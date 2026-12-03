@@ -23,7 +23,8 @@ interface Pilot {
   seed_pair: number[]
   max_agent_attempts_per_episode: number
   max_user_attempts_per_episode: number
-  candidate_cap_cny_micros: number
+  budget_cap_cny_micros: number
+  luna: { model: string; mode: string; roles: string[] }
   cost_inputs: CostInput[]
 }
 
@@ -40,16 +41,23 @@ if (plan.status !== 'draft' || plan.tau2_commit !== split.tau2_commit
 }
 if (plan.seed_pair.length !== 2 || new Set(plan.seed_pair).size !== 2
     || plan.seed_pair.some((seed) => !Number.isSafeInteger(seed))
-    || !Number.isSafeInteger(plan.candidate_cap_cny_micros) || plan.candidate_cap_cny_micros <= 0) {
+    || !Number.isSafeInteger(plan.budget_cap_cny_micros) || plan.budget_cap_cny_micros <= 0) {
   throw new Error('Candidate quote requires a seed pair and a positive integer monetary cap')
 }
 const trialsPerBase = plan.development_task_ids.length * plan.seed_pair.length
 const roleAttempts = new Map([
   ['deepseek_agent', trialsPerBase * plan.max_agent_attempts_per_episode],
   ['qwen_agent', trialsPerBase * plan.max_agent_attempts_per_episode],
-  ['user_simulator', 2 * trialsPerBase * plan.max_user_attempts_per_episode],
-  ['language_judge', 2 * plan.language_task_ids.length * plan.seed_pair.length],
 ])
+const lunaAttempts = {
+  user_simulator: 2 * trialsPerBase * plan.max_user_attempts_per_episode,
+  language_judge: 2 * plan.language_task_ids.length * plan.seed_pair.length,
+}
+if (plan.luna.model !== 'gpt-6-luna' || plan.luna.mode !== 'fresh_codex_subagent_per_inference'
+    || plan.luna.roles.length !== 2 || !Object.keys(lunaAttempts).every((role) => plan.luna.roles.includes(role))
+    || Object.values(lunaAttempts).some((count) => !Number.isSafeInteger(count) || count <= 0)) {
+  throw new Error('Invalid Luna subagent plan')
+}
 if (trialsPerBase === 0 || new Set(plan.development_task_ids).size !== plan.development_task_ids.length
     || new Set(plan.language_task_ids).size !== plan.language_task_ids.length
     || plan.language_task_ids.some((id) => !plan.development_task_ids.includes(id))
@@ -78,7 +86,7 @@ function preflight(checkout: string) {
   const envPath = new URL('../.env', import.meta.url)
   const fileEnv = existsSync(envPath) ? parseEnv(readFileSync(envPath, 'utf8').replace(/^\uFEFF/, '')) : {}
   const credentials = Object.fromEntries(
-    ['DEEPSEEK_API_KEY', 'SILICONFLOW_API_KEY', 'OPENAI_API_KEY'].map((name) => [
+    ['DEEPSEEK_API_KEY', 'SILICONFLOW_API_KEY'].map((name) => [
       name, Boolean((process.env[name] ?? fileEnv[name])?.trim()),
     ]),
   )
@@ -100,9 +108,9 @@ function preflight(checkout: string) {
     worklist,
     launch_ready: false,
     requires: [
-      'User confirmation of task set, simulator, account cost and cap',
       'Verified real-model access and hard input/output token bounds',
-      'Account rate and exchange-rate confirmation',
+      'Verified DeepSeek and Qwen account tariffs',
+      'Luna prompt, logging and abstention rehearsal',
     ],
   }
 }
@@ -118,8 +126,9 @@ console.log(JSON.stringify({
   seed_pair: plan.seed_pair,
   trajectories: 2 * trialsPerBase,
   breakdown,
-  candidate_cap_cny_micros: plan.candidate_cap_cny_micros,
+  budget_cap_cny_micros: plan.budget_cap_cny_micros,
   scenario_cost_cny_micros: total,
-  unallocated_cny_micros: plan.candidate_cap_cny_micros - total,
+  unallocated_cny_micros: plan.budget_cap_cny_micros - total,
+  luna: { ...plan.luna, max_invocations: lunaAttempts, included_in_provider_quote: false },
   ...(args.length === 2 ? { local_preflight: preflight(args[1]) } : {}),
 }, null, 2))

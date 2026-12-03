@@ -14,17 +14,25 @@ from tau2.evaluator.evaluator_env import EnvironmentEvaluator
 LanguageJudge = Callable[[tuple[str, ...], Sequence[Message]], str]
 
 
+class InsufficientLanguageEvidence(ValueError):
+    pass
+
+
 @dataclass(frozen=True)
 class RetailScore:
     db_success: bool
     success: bool | None
-    language_status: Literal["not_required", "skipped_db_failure", "scored", "invalid_response"]
+    language_status: Literal[
+        "not_required", "skipped_db_failure", "scored", "invalid_response", "insufficient_evidence"
+    ]
     assertion_scores: tuple[bool, ...] = ()
     error: str | None = None
 
 
 def validate_assertions(expected: tuple[str, ...], response: str) -> tuple[bool, ...]:
     payload = json.loads(response)
+    if payload == {"status": "insufficient_evidence"}:
+        raise InsufficientLanguageEvidence("Language judge abstained")
     if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
         raise ValueError("language judge must return a results array")
     by_assertion = {}
@@ -68,6 +76,8 @@ def score_retail_trajectory(
     response = judge(expected, trajectory)
     try:
         scores = validate_assertions(expected, response)
+    except InsufficientLanguageEvidence:
+        return RetailScore(True, None, "insufficient_evidence")
     except (TypeError, ValueError) as error:
         return RetailScore(True, None, "invalid_response", error=str(error))
     return RetailScore(True, all(scores), "scored", scores)

@@ -59,6 +59,11 @@ class RetailScoringTests(unittest.TestCase):
         self.assertIsNone(incomplete.success)
         self.assertEqual(incomplete.language_status, "invalid_response")
 
+        judge.return_value = '{"status":"insufficient_evidence"}'
+        abstained = score_retail_trajectory(task, [], judge)
+        self.assertIsNone(abstained.success)
+        self.assertEqual(abstained.language_status, "insufficient_evidence")
+
         task.evaluation_criteria.nl_assertions = []
         judge.reset_mock()
         neutral = score_retail_trajectory(task, [], judge)

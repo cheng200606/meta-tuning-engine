@@ -1,6 +1,6 @@
 # 评测噪声下的 Agent 配置选择：何时复核，何时重跑？
 
-状态：外部实验预注册草案。第 1 周 G0 回放已复现。Retail v2.0.0 的 12 道开发题和 24 道留出题为候选划分，人民币 30 元为开发校准候选上限。确认外部任务、成本核算和开发上限后才可启动有偿校准，正式对照预算及终评规则随后冻结。
+状态：外部实验预注册草案。第 1 周 G0 回放已复现。Retail v2.0.0 的 12 道开发题和 24 道留出题为候选划分。用户已批准开发校准人民币 ¥100 上限，并授权用 GPT-6 Luna 子智能体模拟用户和判语言断言。实际账户费率、请求上界和正式对照规则仍待核验。
 
 ## 第 1 周 G0 只读回放
 
@@ -48,7 +48,7 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 
 - 候选为 τ²-bench Retail v2.0.0，提交 `989d3285ae669e49503324bdb9981bf14fccedeb`。114 道题中有 112 道声明了 `NL_ASSERTION`，但其中 72 道的断言列表为空，上游语言判据对空列表直接给 1。加上 2 道只声明 `DB` 的题，共有 74 道可以直接按数据库终态评分，另外 40 道填写了实际语言断言。候选开发集为 5/12 道有实际断言，候选留出集为 8/24 道。开发校准保留官方奖励定义，记录终态和语言断言各自的分歧、延迟与费用。全量官方判定达到组内预算且足够可靠时直接使用，并保留全量评测成本参照。 [固定版本任务定义](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/domains/retail/tasks.json) · [官方评测说明](https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md)
 - 候选任务文件 SHA-256 为 `8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8`。按参考动作初步划分时，单类换货 24 道、单类退货 19 道、单类修改订单商品 14 道、单类取消订单 8 道，另有混合动作和无需状态变更的题。动作类别可作抽样层，同模板归组需要核查任务情景。
-- 拟比较 DeepSeek 和 Qwen，每个模型使用上述六配置，权重、推理强度、上下文和步数约束、工具接口与模拟用户一致。先验证并行策略能在 Retail 适配器中真实生效。外部 DeepSeek 候选为 `deepseek-flash`，需记录响应模型版本。上游公开基准预设用 `openai/gpt-5.5`，自定义任务常规入口的用户默认值为 `gpt-4.1-2025-04-14`。因此在候选划分运行参数中显式写入选定模拟用户及采样参数。自然语言断言判据候选沿用上游的 `gpt-5.4-mini-2026-03-17`。 [DeepSeek 模型与定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) · [τ²-bench 固定版本配置](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/config.py) · [基准预设构造](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/runner/presets.py)
+- 拟比较 DeepSeek 和 Qwen，每个模型使用六配置，权重、推理强度、上下文和步数约束、工具接口与模拟用户一致。外部 DeepSeek 候选为 `deepseek-flash`，需记录响应模型版本。模拟用户和语言判据分别调用全新的 GPT-6 Luna 子智能体，用户侧只收到用户情景和可见对话，判据侧只收到匿名轨迹和任务断言。此设置采用本项目定义的 Retail 条件。与上游默认模拟用户和判据的可比性需单独说明。 [子智能体提示及输入投影](../analysis/luna_retail_protocol.py) · [上游默认配置](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/config.py)
 - Retail 的两档工具策略定义为每次模型响应接纳前 1 或前 3 个工具调用，由官方编排器依序执行。模型收到实际执行的结果后自行规划下一轮。同一提示风格在两档下使用相同系统提示和工具清单。本地假响应验证了两档分别执行 1 和 3 个读取请求，后续消息中的请求和返回 ID 完整对应。真实开发校准需要报告模型提出多工具调用的比例及上限实际生效的次数，才能判断这项配置差异是否有实质影响。 [候选 Agent](../analysis/retail_agent.py) · [上游工具路由](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/orchestrator/orchestrator.py)
 - [校准任务清单](../configs/retail-calibration-split.json) 从官方 74 道 train 和 40 道 test 池中分别选出 12 和 24 道。用标准化来电原因首句相同或全文相似度至少 0.85 的连通分组定义情景家族，按参考动作和奖励维度分层，同一家族只选一个代表。这个规则可以排除已识别的近重复，语义改写仍可能遗漏。未根据模型得分选题。现有 30 道冻结题保留原用途。
 - 开发题先做两类成对观测。同一份工具记录和终态由现行判据与盲审复核各打一次；同一模型、配置、题目和初态再生成一条独立轨迹，用同一参考判据比对。另记提供商或环境故障，复核时只使用已存证据。人工复核以终态与对话证据判定，分歧由独立评审裁决，证据不足时弃判。校准阶段记录每次模型、模拟用户、重试、机器复核和人工分钟。
@@ -76,9 +76,9 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 
 [首批校准候选](../configs/retail-calibration-pilot.json) 取两基座 × 两道开发题 × 两个种子，共 8 条轨迹。使用同一个 `concise`、每轮最多三次工具调用的配置来核对成交费用和评分链路。题 34 只判 DB，题 76 额外判语言断言。首批暂按每轨迹最多 6 次 Agent 和 6 次模拟用户请求、禁用隐式重试估算。实际需要的调用或 token 上限可能更高，达到上限的轨迹单列。
 
-`node --import tsx/esm analysis/quote-retail-pilot.ts` 复算场景费用 **¥25.16**。其中模拟用户约 **¥23.53**，约占 94%。计算用 DeepSeek 公开峰时价、OpenAI 标准公开价及每美元 ¥7.50 的情景汇率。Qwen 用输入 ¥2、输出 ¥8 每百万 token 的假设价，当前账户实际费率和可用性仍待确认。此金额是给定假设的最高计划支出，未包含额外重试，距拟定 ¥30 上限约 ¥4.84。真实开跑前以账户费率和已核验的 token 上界复算。 [DeepSeek 公开费率](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) · [模拟用户公开费率](https://developers.openai.com/api/docs/models/gpt-5.5) · [语言判据公开费率](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+`node --import tsx/esm analysis/quote-retail-pilot.ts` 复算首批外部 Agent 请求的场景费用 **¥1.16**，由 DeepSeek 公开峰时价和 Qwen 情景费率估出，额外重试另计。GPT-6 Luna 预计最多 48 次模拟用户和 4 次语言判定，单列角色、调用次数和耗时。缺少可核对的 Luna 人民币金额时保留为未知。正式策略比较须对每组同时锁定相同的人民币上限及 Luna 调用上限，并报告实际消耗。两次 Luna 合成案例已验证单轮用户格式和逐条断言输出。实际轨迹上的复核仍须由独立评审完成。 [DeepSeek 公开费率](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
 
-给报价命令加 `--preflight <tau2-checkout>` 可只读核对上游代码和数据是否在固定提交、首批工作清单以及计划和划分哈希。凭据检查仅输出 `DEEPSEEK_API_KEY`、`SILICONFLOW_API_KEY` 和 `OPENAI_API_KEY` 是否存在非空本地值。它不验证凭据是否可用，不读取账户账单，也不发 API 请求。
+给报价命令加 `--preflight <tau2-checkout>` 可只读核对上游代码和数据是否在固定提交、首批工作清单以及计划和划分哈希。凭据检查只输出 `DEEPSEEK_API_KEY` 和 `SILICONFLOW_API_KEY` 是否存在非空本地值。账户访问和费率仍需另行核对。
 
 ## 第 3 周同预算选型
 
