@@ -35,11 +35,21 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 
 - 候选为 τ²-bench Retail v2.0.0，提交 `989d3285ae669e49503324bdb9981bf14fccedeb`。114 道题中 2 道只用 `DB`，112 道用 `DB + NL_ASSERTION`。前者可直接验证终态，后者还要验证对话断言。开发校准保留官方奖励定义，记录确定性终态和语言断言各自的分歧、延迟与费用。全量官方判定达到组内预算且足够可靠时直接使用，并保留全量评测成本参照。 [固定版本任务定义](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/domains/retail/tasks.json) · [官方评测说明](https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md)
 - 候选任务文件 SHA-256 为 `8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8`。按参考动作初步划分时，单类换货 24 道、单类退货 19 道、单类修改订单商品 14 道、单类取消订单 8 道，另有混合动作和无需状态变更的题。动作类别可作抽样层，同模板归组需要核查任务情景。
-- 拟比较 DeepSeek 和 Qwen，每个模型使用上述六配置，权重、推理强度、上下文和步数约束、工具接口与模拟用户一致。先验证并行策略能在 Retail 适配器中真实生效。历史 G0 的 `deepseek-chat` 是旧别名，外部校准候选为当前官方 `deepseek-flash`，需记录响应模型版本。固定版本上游配置的用户模拟器为 `openai/gpt-5.5`，自然语言断言判据为 `gpt-5.4-mini-2026-03-17`。使用这些默认值需要相应提供商凭据，费率按开跑前核实的账号价格及人民币折算冻结。 [DeepSeek 版本变更](https://api-docs.deepseek.com/updates/#date-2026-04-24) · [τ²-bench 固定版本配置](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/config.py)
+- 拟比较 DeepSeek 和 Qwen，每个模型使用上述六配置，权重、推理强度、上下文和步数约束、工具接口与模拟用户一致。先验证并行策略能在 Retail 适配器中真实生效。外部 DeepSeek 候选为 `deepseek-flash`，需记录响应模型版本。上游公开基准预设用 `openai/gpt-5.5`，自定义任务常规入口的用户默认值为 `gpt-4.1-2025-04-14`。因此在候选划分运行参数中显式写入选定模拟用户及采样参数。自然语言断言判据候选沿用上游的 `gpt-5.4-mini-2026-03-17`。 [DeepSeek 模型与定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) · [τ²-bench 固定版本配置](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/config.py) · [基准预设构造](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/runner/presets.py)
 - [校准任务清单](../configs/retail-calibration-split.json) 从官方 74 道 train 和 40 道 test 池中分别选出 12 和 24 道。用标准化来电原因首句相同或全文相似度至少 0.85 的连通分组定义情景家族，按参考动作和奖励维度分层，同一家族只选一个代表。这个规则可以排除已识别的近重复，语义改写仍可能遗漏。未根据模型得分选题。现有 30 道冻结题保留原用途。
 - 开发题先做两类成对观测。同一份工具记录和终态由现行判据与盲审复核各打一次；同一模型、配置、题目和初态再生成一条独立轨迹，用同一参考判据比对。另记提供商或环境故障，复核时只使用已存证据。人工复核以终态与对话证据判定，分歧由独立评审裁决，证据不足时弃判。校准阶段记录每次模型、模拟用户、重试、机器复核和人工分钟。
 
-`python analysis/prepare-retail-split.py <tau2-checkout>` 可从固定提交重新生成任务清单。给上游 Python 3.12 虚拟环境设置 `TAU2_DATA_DIR` 为固定 checkout 的 `data/`，再用该 Python 执行 `analysis/check-retail-db.py`。任务 76 和 34 的无动作负例都返回 `0`，参考动作正例都返回 `1`。实测每题一对用时约 0.4–0.5 秒，费用为零。任务 76 的自然语言断言及真实 Agent 和用户模拟器仍需单独校准。
+`python analysis/prepare-retail-split.py <tau2-checkout>` 已从固定提交逐字重建候选清单。给上游 Python 3.12 虚拟环境设置 `TAU2_DATA_DIR` 为固定 checkout 的 `data/`，在 Windows 用 `-X utf8` 启动 Python，再执行 `analysis/check-retail-db.py`。脚本核对任务文件哈希并阻止联网，只对开发题运行官方 DB 判据。
+
+| 2026-12-03 本地验证 | 结果 |
+| --- | --- |
+| 参考动作轨迹的 DB 通过数 | 12/12 |
+| 无后续动作轨迹的 DB 通过数 | 2/12，题 25 和 50，均另有自然语言断言 |
+| DB 评分耗时 | 每题两条轨迹合计 0.30–0.51 秒，模型 API 费用为零 |
+
+对同时要求 DB 和自然语言断言的题，DB 失败时联合奖赏已确定为 0，可跳过付费语言判定。DB 通过时必须检查任务要求的语言断言，包括无后续动作也通过 DB 的题。固定版本的语言判据会依据返回列表聚合，校准时需核对每条预期断言是否都有唯一布尔判定，缺条、重复和不可解析的结果作为评测异常留痕。开发时用独立复核估计有效机器判定的分歧。 [官方联合评分实现](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/evaluator/evaluator.py) · [固定版本语言判据](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/evaluator/evaluator_nl_assertions.py)
+
+首批预算预留按账户费率与汇率计算，输入暂按缓存未命中。分别冻结 Agent、模拟用户、语言判据的请求次数及单次输入、输出 token 上限。上游已包含内置重试，接入时把每次请求交给同一账本控制，或禁用内置重试并显式重试。拿不到单次调用用量时先保留已预留额度，等待结算或核对后释放。公开费率可供估算，实际单次费用和复核耗时须在获批校准中测量。 [DeepSeek 模型与定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) · [硅基流动定价](https://www.siliconflow.cn/pricing) · [OpenAI API 定价](https://developers.openai.com/api/docs/pricing)
 
 ## 第 3 周同预算选型
 
