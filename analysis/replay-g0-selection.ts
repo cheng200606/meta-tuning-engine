@@ -77,6 +77,64 @@ if (rows.some((row) => typeof row.success !== 'boolean')) throw new Error('Unres
 const classified = rows.map((row) => ({ row, label: classify(row) }))
 const corrections = new Set(classified.filter(({ label }) => label === 'format_error').map(({ row }) => rowKey(row)))
 
+function summarizeSeedPairs() {
+  if (snapshot.seeds.length !== 2 || new Set(snapshot.seeds).size !== 2) {
+    throw new Error('Seed-pair audit requires exactly two distinct archive seeds')
+  }
+  const repaired = new Set(repairs.map(rowKey))
+  const byId = new Map(classified.map(({ row, label }) => [rowKey(row), { row, label }]))
+  const pairs = baseIds.flatMap((base) => snapshot.configs.flatMap((cid) => snapshot.tasks.map((task) => {
+    const outcomes = snapshot.seeds.map((seed) => {
+      const id = key(base, cid, task, seed)
+      const cell = byId.get(id)
+      if (!cell) throw new Error(`Missing seed-pair coordinate: ${id}`)
+      return {
+        label: cell.label, original: cell.row.success === true,
+        rescored: cell.row.success === true || corrections.has(id), repaired: repaired.has(id),
+      }
+    })
+    const [left, right] = outcomes
+    return {
+      base,
+      originalDisagreement: left.original !== right.original,
+      rescoredDisagreement: left.rescored !== right.rescored,
+      formatCorrections: outcomes.filter(({ label }) => label === 'format_error').length,
+      sandbox: outcomes.some(({ label }) => label === 'sandbox_error'),
+      insufficient: outcomes.some(({ label }) => label === 'insufficient_evidence'),
+      repaired: outcomes.some((outcome) => outcome.repaired),
+    }
+  })))
+
+  function summarize(group: typeof pairs) {
+    const usable = group.filter((pair) => !pair.sandbox && !pair.insufficient)
+    const unrepaired = usable.filter((pair) => !pair.repaired)
+    return {
+      total: group.length,
+      originalDisagreements: group.filter((pair) => pair.originalDisagreement).length,
+      afterFormatReviewDisagreements: group.filter((pair) => pair.rescoredDisagreement).length,
+      withFormatCorrection: group.filter((pair) => pair.formatCorrections > 0).length,
+      bothFormatCorrected: group.filter((pair) => pair.formatCorrections === 2).length,
+      disagreementsResolvedByReview: group.filter((pair) => pair.originalDisagreement && !pair.rescoredDisagreement).length,
+      disagreementsRevealedByReview: group.filter((pair) => !pair.originalDisagreement && pair.rescoredDisagreement).length,
+      withSandboxFailure: group.filter((pair) => pair.sandbox).length,
+      withInsufficientEvidence: group.filter((pair) => pair.insufficient).length,
+      withInfrastructureRepair: group.filter((pair) => pair.repaired).length,
+      withoutSandboxOrUnknown: {
+        total: usable.length, disagreements: usable.filter((pair) => pair.rescoredDisagreement).length,
+      },
+      withoutSandboxUnknownOrRepair: {
+        total: unrepaired.length, disagreements: unrepaired.filter((pair) => pair.rescoredDisagreement).length,
+      },
+    }
+  }
+
+  return {
+    seeds: snapshot.seeds,
+    overall: summarize(pairs),
+    byBase: Object.fromEntries(baseIds.map((base) => [base, summarize(pairs.filter((pair) => pair.base === base))])),
+  }
+}
+
 function gate(rescore: boolean) {
   const report = computeG0Report({
     records: rows.map((row) => rescore && corrections.has(rowKey(row)) ? { ...row, success: true } : row),
@@ -169,6 +227,7 @@ console.log(JSON.stringify({
   manifestHash: snapshot.manifestHash,
   counts, infrastructureRepairs: repairs.length, fullTraces: rows.filter((row) => row.trace_path).length,
   gate: { original: gate(false), rescored: gate(true) },
+  seedPairDisagreement: summarizeSeedPairs(),
   rounds: rounds.map(({ keep, tasks, seeds }) => ({ keep, tasks: tasks.map((task) => task.id), seeds })),
   selection,
   failureEvidence: classified.filter(({ label }) => label !== 'pass').map(({ row, label }) =>
