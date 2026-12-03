@@ -80,7 +80,11 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 
 给报价命令加 `--preflight <tau2-checkout>` 可只读核对上游代码和数据是否在固定提交、首批工作清单以及计划和划分哈希。凭据检查只输出 `DEEPSEEK_API_KEY` 和 `SILICONFLOW_API_KEY` 是否存在非空本地值。账户访问和费率仍需另行核对。
 
-[首条 DeepSeek 实测入口](../analysis/run-retail-deepseek-calibration.py) 仅开放开发题 34、76，配置固定为 `concise-p3`，名义种子可选 7、11。为核查供应商用量，单请求按整个 1M 上下文向上取整至 1,048,576 个输入 token，另预留 512 个输出 token。使用公开峰时价，每次运行可选 6 或 16 次请求上限，对应最多预留 ¥12.607488 或 ¥33.619968。启动时将本轮全部预留和过去校准的未结算预留及已确认支出一同纳入 ¥100 上限。超时保留预留，不自动重试。当前供应商采样可复现性未验证。逐次交互可使用 `--file-bridge`。编排器收到精确结束标记后结束对话。触及请求上限的部分轨迹保留供诊断，正式结果记为缺失。财务账本区分 token 估计与账户实扣，Luna 调用另按角色、运行标识和耗时记录。 [DeepSeek 上下文与费率](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+[Retail 开发实测入口](../analysis/run-retail-deepseek-calibration.py) 仅开放开发题 34、76，名义种子可选 7、11，`--config` 可选三种提示和两档工具上限组合，默认 `concise-p3`。为核查 DeepSeek 供应商用量，单请求按整个 1M 上下文向上取整至 1,048,576 个输入 token，另预留 512 个输出 token。使用公开峰时价，每次运行可选 6 或 16 次请求上限，对应最多预留 ¥12.607488 或 ¥33.619968。启动时将本轮全部预留和过去校准的未结算预留及已确认支出一同纳入 ¥100 上限。超时保留预留，不自动重试。当前供应商采样可复现性未验证。逐次交互可使用 `--file-bridge`。编排器收到精确结束标记后结束对话。触及请求上限的部分轨迹保留供诊断，正式结果记为缺失。财务账本区分 token 估计与账户实扣，Luna 调用另按角色、运行标识和耗时记录。 [DeepSeek 上下文与费率](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+
+校准入口复用同一账本支持 `--base qwen`。运行前从硅基流动官网定价数据核对 `Qwen/Qwen3-8B` 的输入和输出价格均明确为零，并通过实际 API 账户的模型列表核对同一 ID。任一核对失败即不发推理请求。Qwen 调用次数、用量、失败和请求编号仍单列。 [硅基流动官方定价](https://www.siliconflow.cn/pricing)
+
+DeepSeek 校准可显式启用 `--use-deepseek-cny-usage-bound`。先通过供应商余额接口验证账户以 CNY 计费，再用峰时未命中价和供应商已返回的 token 数估算费用上界。只对有唯一供应商请求编号、结构和上限均通过核验的历史用量缩小准入时的预留。缺少用量、异常、超时和重复编号仍按原预留计入。新一轮按完整请求上限计入，原始预留、用量估算和实扣状态仍可分别核对。此上界仅用于控制校准继续花费，正式对照仍需要结算数据。 [DeepSeek 币种查询接口](https://api-docs.deepseek.com/api/get-user-balance/) · [DeepSeek 公开费率](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
 
 ## 第 3 周同预算选型
 
