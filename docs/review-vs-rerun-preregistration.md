@@ -78,6 +78,8 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 
 `node --import tsx/esm analysis/quote-retail-pilot.ts` 复算场景费用 **¥25.16**。其中模拟用户约 **¥23.53**，约占 94%。计算用 DeepSeek 公开峰时价、OpenAI 标准公开价及每美元 ¥7.50 的情景汇率。Qwen 用输入 ¥2、输出 ¥8 每百万 token 的假设价，当前账户实际费率和可用性仍待确认。此金额是给定假设的最高计划支出，未包含额外重试，距拟定 ¥30 上限约 ¥4.84。真实开跑前以账户费率和已核验的 token 上界复算。 [DeepSeek 公开费率](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) · [模拟用户公开费率](https://developers.openai.com/api/docs/models/gpt-5.5) · [语言判据公开费率](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
 
+给报价命令加 `--preflight <tau2-checkout>` 可只读核对上游代码和数据是否在固定提交、首批工作清单以及计划和划分哈希。凭据检查仅输出 `DEEPSEEK_API_KEY`、`SILICONFLOW_API_KEY` 和 `OPENAI_API_KEY` 是否存在非空本地值。它不验证凭据是否可用，不读取账户账单，也不发 API 请求。
+
 ## 第 3 周同预算选型
 
 - 三个方法共享初始轨迹和便宜判据。第一组把剩余预算用在独立重跑，第二组随机抽取已存轨迹进行同标准的复核，第三组优先检查有可核查争议且单条改判能改变淘汰结果的记录。若开发估计显示运行分歧更常改变去留，第三组将剩余预算用于重跑。触发阈值、顺序和分配规则只用开发集确定。

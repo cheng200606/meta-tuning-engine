@@ -1,4 +1,7 @@
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
+import { parseEnv } from 'node:util'
 import { priceUsage } from '../packages/search/src/metered-request.ts'
 
 interface CostInput {
@@ -24,10 +27,12 @@ interface Pilot {
   cost_inputs: CostInput[]
 }
 
-const split = JSON.parse(readFileSync(new URL('../configs/retail-calibration-split.json', import.meta.url), 'utf8')) as {
+const splitSource = readFileSync(new URL('../configs/retail-calibration-split.json', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
+const planSource = readFileSync(new URL('../configs/retail-calibration-pilot.json', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
+const split = JSON.parse(splitSource) as {
   tau2_commit: string; development: Array<{ task_id: string }>
 }
-const plan = JSON.parse(readFileSync(new URL('../configs/retail-calibration-pilot.json', import.meta.url), 'utf8')) as Pilot
+const plan = JSON.parse(planSource) as Pilot
 const dev = new Set(split.development.map(({ task_id }) => task_id))
 if (plan.status !== 'draft' || plan.tau2_commit !== split.tau2_commit
     || plan.development_task_ids.some((id) => !dev.has(id))) {
@@ -68,6 +73,44 @@ const breakdown = plan.cost_inputs.map((item) => {
 })
 const total = breakdown.reduce((sum, item) => sum + item.role_cny_micros, 0)
 if (!Number.isSafeInteger(total)) throw new Error('Unsafe candidate quote total')
+
+function preflight(checkout: string) {
+  const envPath = new URL('../.env', import.meta.url)
+  const fileEnv = existsSync(envPath) ? parseEnv(readFileSync(envPath, 'utf8').replace(/^\uFEFF/, '')) : {}
+  const credentials = Object.fromEntries(
+    ['DEEPSEEK_API_KEY', 'SILICONFLOW_API_KEY', 'OPENAI_API_KEY'].map((name) => [
+      name, Boolean((process.env[name] ?? fileEnv[name])?.trim()),
+    ]),
+  )
+  const checkoutCommit = execFileSync('git', ['-C', checkout, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+  const checkoutStatus = execFileSync('git', ['-C', checkout, 'status', '--porcelain', '--', 'src', 'data'],
+    { encoding: 'utf8' }).trim()
+  const hash = (source: string) => createHash('sha256').update(source).digest('hex')
+  const worklist = ['deepseek_agent', 'qwen_agent'].flatMap((role) =>
+    plan.development_task_ids.flatMap((task) => plan.seed_pair.map((seed) => ({
+      role, task_id: task, seed,
+      language_judge_if_db_passes: plan.language_task_ids.includes(task),
+    }))))
+  return {
+    checkout_commit: checkoutCommit,
+    checkout_matches_pinned_code_and_data: checkoutCommit === plan.tau2_commit && checkoutStatus === '',
+    credential_present_locally: credentials,
+    plan_sha256_lf: hash(planSource),
+    split_sha256_lf: hash(splitSource),
+    worklist,
+    launch_ready: false,
+    requires: [
+      'User confirmation of task set, simulator, account cost and cap',
+      'Verified real-model access and hard input/output token bounds',
+      'Account rate and exchange-rate confirmation',
+    ],
+  }
+}
+
+const args = process.argv.slice(2)
+if (args.length !== 0 && (args[0] !== '--preflight' || args.length !== 2)) {
+  throw new Error('Usage: quote-retail-pilot.ts [--preflight <pinned tau2 checkout>]')
+}
 console.log(JSON.stringify({
   status: 'scenario_only',
   account_verified: false,
@@ -78,4 +121,5 @@ console.log(JSON.stringify({
   candidate_cap_cny_micros: plan.candidate_cap_cny_micros,
   scenario_cost_cny_micros: total,
   unallocated_cny_micros: plan.candidate_cap_cny_micros - total,
+  ...(args.length === 2 ? { local_preflight: preflight(args[1]) } : {}),
 }, null, 2))
