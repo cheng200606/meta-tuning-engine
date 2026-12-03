@@ -57,3 +57,5 @@ export {
   type RoundLogEntry,
   type RandomOutcome,
 } from './halving.js'
+
+export { createExperimentCostLedger, type CostAttempt, type CostKind } from './cost-ledger.js'
