@@ -11,6 +11,7 @@ class LunaRetailProtocolTests(unittest.TestCase):
             {"role": "assistant", "content": "How can I help?", "raw_data": "private usage"},
         ])
         self.assertIn("How can I help?", prompt)
+        self.assertIn('return exactly {"role":"user","content":"###STOP###"}', prompt)
         self.assertNotIn("private", prompt)
 
     def test_simulator_checks_role_and_stop_marker(self):
