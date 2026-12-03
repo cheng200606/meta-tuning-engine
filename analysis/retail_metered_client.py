@@ -1,0 +1,67 @@
+"""Forward a turn-based Retail model request to the experiment's metered worker."""
+
+import json
+from subprocess import PIPE, Popen, TimeoutExpired
+
+from tau2.data_model.message import AssistantMessage, ToolCall
+from tau2.utils.llm_utils import to_litellm_messages
+
+
+class MeteredRetailClient:
+    def __init__(self, command, episode_id):
+        self.command = command
+        self.episode_id = episode_id
+        self.ordinal = 0
+
+    def __enter__(self):
+        self.worker = Popen(self.command, stdin=PIPE, stdout=PIPE, text=True, encoding="utf-8")
+        return self
+
+    def __exit__(self, error_type, _value, _traceback):
+        self.worker.stdin.close()
+        try:
+            status = self.worker.wait(timeout=5)
+        except TimeoutExpired:
+            self.worker.kill()
+            self.worker.wait()
+            raise
+        finally:
+            self.worker.stdout.close()
+        if status != 0 and error_type is None:
+            raise RuntimeError(f"Retail metered worker exited with status {status}")
+
+    def complete(self, kind, model, messages, tools=(), **parameters):
+        self.ordinal += 1
+        attempt_id = f"{self.episode_id}:{self.ordinal}"
+        payload = {
+            "id": attempt_id, "kind": kind, "model": model, "parameters": parameters,
+            "messages": to_litellm_messages(list(messages)),
+            "tools": [tool.openai_schema for tool in tools],
+        }
+        self.worker.stdin.write(json.dumps(payload, ensure_ascii=False) + "\n")
+        self.worker.stdin.flush()
+        line = self.worker.stdout.readline()
+        if not line:
+            raise RuntimeError(f"Retail metered worker stopped during {attempt_id}")
+        result = json.loads(line)
+        if result.get("id") != attempt_id or result.get("status") != "completed":
+            raise RuntimeError(f"Retail metered request {attempt_id}: {result.get('status', 'invalid_response')}")
+        response = result["value"]
+        choices = response.get("choices")
+        if not isinstance(choices, list) or len(choices) != 1 or choices[0]["message"]["role"] != "assistant":
+            raise ValueError("Expected exactly one assistant choice")
+        choice = choices[0]["message"]
+        calls = [
+            ToolCall(id=call["id"], name=call["function"]["name"],
+                     arguments=json.loads(call["function"]["arguments"]), requestor="assistant")
+            for call in choice.get("tool_calls") or ()
+        ]
+        return AssistantMessage(
+            role="assistant", content=choice.get("content"), tool_calls=calls or None,
+            usage=response.get("usage"),
+        )
+
+    def generate_agent(self, *, model, tools, messages, call_name, **parameters):
+        if call_name != "agent_response":
+            raise ValueError(f"Unexpected Agent call name: {call_name}")
+        return self.complete("agent", model, messages, tools, **parameters)

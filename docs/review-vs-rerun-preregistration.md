@@ -61,6 +61,8 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 
 [对话请求传输层](../packages/search/src/metered-chat.ts) 已通过本地 HTTP 端点验证。它用调用方提供的输入 token 上界校验完整消息和工具定义，按供应商设置输出限额，禁止隐式重试。OpenAI 的 `max_completion_tokens` 包含推理 token。硅基流动的 `max_tokens` 排除思维链，候选 Qwen 因此显式请求非思考模式，其生效情况须在开发校准确认。DeepSeek 支持单独指定思考模式，候选配置拟显式关闭。 [OpenAI 请求说明](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) · [硅基流动请求说明](https://docs.siliconflow.cn/docs/api/chat-completions-post) · [DeepSeek 请求说明](https://api-docs.deepseek.com/api/create-chat-completion/)
 
+`python -X utf8 analysis/check-retail-metered.py` 在开发题 76 上走通 Python 编排、Node 传输和同一份费用账本。它用假回复完成两次 Agent 调用、两次模拟用户调用和一次语言判定，五次请求都留下预留和用量记录。该入口为固定替身，输入 token 上界和费率只用于本地演练。真实执行还要接入已确认的账户配置、供应商 token 上界计算、固定的模拟用户与判据，并通过校准核对账单。
+
 ## 第 3 周同预算选型
 
 - 三个方法共享初始轨迹和便宜判据。第一组把剩余预算用在独立重跑，第二组随机抽取已存轨迹进行同标准的复核，第三组优先检查有可核查争议且单条改判能改变淘汰结果的记录。若开发估计显示运行分歧更常改变去留，第三组将剩余预算用于重跑。触发阈值、顺序和分配规则只用开发集确定。
