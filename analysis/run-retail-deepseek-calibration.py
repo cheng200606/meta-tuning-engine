@@ -1,6 +1,7 @@
 """Run the first paid development coordinate with separate interactive Luna turns."""
 
 import argparse
+from collections import Counter
 from contextlib import contextmanager
 from dataclasses import asdict
 import hashlib
@@ -15,24 +16,95 @@ def emit(data):
     print(json.dumps(data, ensure_ascii=False), flush=True)
 
 
+DEEPSEEK_TARIFF_ID = "deepseek-flash-public-peak-2026-12-03"
+AGENT_REQUEST_CAP = 2_101_248
+
+
+def verify_deepseek_cny_account(root):
+    js = """
+const response = await fetch('https://api.deepseek.com/user/balance', {
+    headers: {Authorization: 'Bearer ' + process.env.DEEPSEEK_API_KEY},
+    signal: AbortSignal.timeout(15000),
+});
+if (!response.ok) process.exit(1);
+const account = await response.json();
+const currencies = account.balance_infos.map(balance => balance.currency);
+if (!account.is_available || currencies.length !== 1 || currencies[0] !== 'CNY') process.exit(1);
+"""
+    check_output(["node", "--use-env-proxy", f"--env-file={root / '.env'}",
+                  "--input-type=module", "-e", js])
+
+
+def deepseek_usage_ceiling(entry, reservation, receipt_counts):
+    if reservation["kind"] != "agent" or reservation["upperBound"] != AGENT_REQUEST_CAP:
+        return None
+    if entry.get("tariffId") != DEEPSEEK_TARIFF_ID or entry.get("exceedsTokenCeiling") is not False:
+        return None
+    receipt = entry.get("providerRequestId")
+    if not isinstance(receipt, str) or not receipt.strip() or receipt_counts[receipt] != 1:
+        return None
+    if entry.get("usageError") or entry.get("maxInputTokens") != 1_048_576 or entry.get("maxOutputTokens") != 512:
+        return None
+    usage = entry.get("usage")
+    if not isinstance(usage, dict):
+        return None
+    input_tokens = usage.get("inputTokens")
+    output_tokens = usage.get("outputTokens")
+    if type(input_tokens) is not int or not 0 < input_tokens <= 1_048_576:
+        return None
+    if type(output_tokens) is not int or not 0 <= output_tokens <= 512:
+        return None
+    # Peak published price in micro-yuan per token. Assume every input token is uncached.
+    return 2 * input_tokens + 8 * output_tokens
+
+
+def calibration_exposure(out_root, *, use_deepseek_cny_usage=False):
+    journals = [
+        [json.loads(line) for line in journal.read_text(encoding="utf-8").splitlines()]
+        for journal in out_root.glob("retail-calibration-*/costs.jsonl")
+    ]
+    receipts = Counter(
+        row["usage"].get("providerRequestId")
+        for rows in journals for row in rows if row["type"] == "usage"
+    )
+    exposure = 0
+    for rows in journals:
+        if not rows or rows[0]["type"] != "limits":
+            raise ValueError("Unexpected cost journal header")
+        reserved = {}
+        usage = {}
+        settled = {}
+        for row in rows[1:]:
+            if row["type"] == "reserved" and row["kind"] != "human_review":
+                if row["id"] in reserved:
+                    raise ValueError("Duplicate cost reservation")
+                reserved[row["id"]] = row
+            elif row["type"] == "usage":
+                if row["id"] in usage:
+                    raise ValueError("Duplicate usage row")
+                usage[row["id"]] = row["usage"]
+            elif row["type"] == "settled":
+                if row["id"] in settled:
+                    raise ValueError("Duplicate settlement row")
+                settled[row["id"]] = row["actual"]
+        for attempt_id, reservation in reserved.items():
+            if attempt_id in settled:
+                exposure += settled[attempt_id]
+                continue
+            ceiling = None
+            if use_deepseek_cny_usage and attempt_id in usage:
+                ceiling = deepseek_usage_ceiling(usage[attempt_id], reservation, receipts)
+            exposure += reservation["upperBound"] if ceiling is None else ceiling
+    return exposure
+
+
 @contextmanager
-def hold_budget(out_root, output, episode_cap):
+def hold_budget(out_root, output, episode_cap, *, use_deepseek_cny_usage=False):
     lock_path = out_root / ".retail-calibration.lock"
     with lock_path.open("x", encoding="utf-8") as lock:
         lock.write(str(os.getpid()) + "\n")
     try:
-        exposure = 0
-        for journal in out_root.glob("retail-calibration-*/costs.jsonl"):
-            amounts = {}
-            rows = [json.loads(line) for line in journal.read_text(encoding="utf-8").splitlines()]
-            if not rows or rows[0]["type"] != "limits":
-                raise ValueError("Unexpected cost journal header")
-            for row in rows:
-                if row["type"] == "reserved" and row["kind"] != "human_review":
-                    amounts[row["id"]] = row["upperBound"]
-                elif row["type"] == "settled" and row["id"] in amounts:
-                    amounts[row["id"]] = row["actual"]
-            exposure += sum(amounts.values())
+        exposure = calibration_exposure(out_root, use_deepseek_cny_usage=use_deepseek_cny_usage)
         if exposure + episode_cap > 100_000_000:
             raise ValueError("This episode could exceed the approved global yuan cap")
         output.mkdir()
@@ -48,6 +120,10 @@ def main():
     parser.add_argument("--seed", type=int, choices=(7, 11), default=7)
     parser.add_argument("--agent-attempts", type=int, choices=(6, 16), default=6)
     parser.add_argument("--file-bridge", action="store_true")
+    parser.add_argument(
+        "--use-deepseek-cny-usage-bound", action="store_true",
+        help="Verify a direct CNY account and use the rechecked public peak tariff to bound prior usage",
+    )
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
@@ -66,7 +142,12 @@ def main():
     args.output = args.output.resolve()
     if args.output.parent != out_root or not args.output.name.startswith("retail-calibration-"):
         parser.error("Use a new analysis/out/retail-calibration-* directory")
-    with hold_budget(out_root, args.output, 2_101_248 * args.agent_attempts) as prior_exposure:
+    if args.use_deepseek_cny_usage_bound:
+        verify_deepseek_cny_account(root)
+    with hold_budget(
+        out_root, args.output, AGENT_REQUEST_CAP * args.agent_attempts,
+        use_deepseek_cny_usage=args.use_deepseek_cny_usage_bound,
+    ) as prior_exposure:
         run(args, root, task, instructions, prior_exposure)
 
 
@@ -86,8 +167,11 @@ def run(args, root, task, instructions, prior_exposure):
         "base": "deepseek-flash", "seed": args.seed, "temperature": 0, "max_steps": max_steps,
         "commit": check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip(),
         "split_sha256": hashlib.sha256(SPLIT_PATH.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
-        "global_budget_cny_micros": 100_000_000, "episode_reservation_limit_cny_micros": 2_101_248 * args.agent_attempts,
+        "global_budget_cny_micros": 100_000_000, "episode_reservation_limit_cny_micros": AGENT_REQUEST_CAP * args.agent_attempts,
         "prior_exposure_cny_micros": prior_exposure,
+        "prior_exposure_method": (
+            "deepseek_cny_peak_uncached_usage_bound" if args.use_deepseek_cny_usage_bound else "journal_reservations"
+        ),
         "max_agent_attempts": args.agent_attempts, "simulator": "gpt-6-luna", "language_judge": "gpt-6-luna",
     }
 
