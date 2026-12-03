@@ -80,7 +80,7 @@ export function createExperimentCostLedger(filename: string, limits: CostLimits)
 
   return {
     /** Call before dispatching each attempt. A denied reservation authorizes no work. */
-    reserve(attempt: CostAttempt): { settle(actual: number, providerRequestId?: string): void } | null {
+    reserve(attempt: CostAttempt, roundCeiling?: CostLimits): { settle(actual: number, providerRequestId?: string): void } | null {
       const { id, kind, upperBound, retryOf } = attempt
       checkAmount(upperBound, 'upperBound')
       if (!id.trim() || attempts.has(id)) throw new Error(`Invalid or duplicate attempt ID: ${id}`)
@@ -89,8 +89,11 @@ export function createExperimentCostLedger(filename: string, limits: CostLimits)
       }
       const unit = kind === 'human_review' ? 'humanSeconds' : 'cnyMicros'
       const balance = balances[unit]
+      const ceiling = roundCeiling?.[unit] ?? caps[unit]
+      checkAmount(ceiling, 'round ceiling')
       const reason = exceededReservation ? 'reservation_exceeded'
-        : upperBound > caps[unit] - balance.spent - balance.pending ? 'limit' : null
+        : upperBound > caps[unit] - balance.spent - balance.pending ? 'limit'
+        : upperBound > ceiling - balance.spent - balance.pending ? 'round_limit' : null
       if (reason !== null) {
         append({ type: 'denied', ...attempt, reason })
         return null

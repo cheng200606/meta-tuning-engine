@@ -1,3 +1,5 @@
+import path from 'node:path'
+import { createExperimentCostLedger, type CostAttempt } from './cost-ledger.js'
 import {
   findPivotalReviews, mulberry32, rankFixedCohort, type ReviewableEpisode,
 } from './halving.js'
@@ -84,19 +86,21 @@ export async function runReviewRerunRound(spec: ReviewRerunRoundSpec) {
     actions, stop,
   }
 }
-import path from 'node:path'
-import { createExperimentCostLedger, type CostAttempt } from './cost-ledger.js'
-
 type Ledger = ReturnType<typeof createExperimentCostLedger>
-type ComparisonSpec = Omit<ReviewRerunRoundSpec, 'method' | 'dispatch'> & {
+type CommonComparison = {
   journalDirectory: string
   limits: Parameters<typeof createExperimentCostLedger>[1]
   /** Each settled initial expense is charged once to every arm's budget. */
   sharedCosts: ReadonlyArray<Omit<CostAttempt, 'upperBound'> & { actual: number }>
+}
+type ComparisonSpec = Omit<ReviewRerunRoundSpec, 'method' | 'dispatch'> & CommonComparison & {
   dispatch(method: ReviewRerunMethod, action: Action, ledger: Ledger): Promise<ActionResult>
 }
 
-export async function compareReviewRerunRound(spec: ComparisonSpec) {
+async function runComparisonArms<T>(
+  spec: CommonComparison,
+  runArm: (method: ReviewRerunMethod, ledger: Ledger) => Promise<T>,
+) {
   const methods = ['extra_rerun', 'random_review', 'targeted_review'] as const
   const results = []
   for (const method of methods) {
@@ -107,13 +111,93 @@ export async function compareReviewRerunRound(spec: ComparisonSpec) {
         if (!reservation) throw new Error('Shared initial costs exceed the arm limit')
         reservation.settle(actual)
       }
-      const result = await runReviewRerunRound({
-        ...spec, method, dispatch: (action) => spec.dispatch(method, action, ledger),
-      })
-      results.push({ ...result, costs: ledger.summary() })
+      results.push({ method, ...await runArm(method, ledger), costs: ledger.summary() })
     } finally {
       ledger.close()
     }
   }
   return results
+}
+
+export function compareReviewRerunRound(spec: ComparisonSpec) {
+  return runComparisonArms(spec, (method, ledger) => runReviewRerunRound({
+    ...spec, method, dispatch: (action) => spec.dispatch(method, action, ledger),
+  }))
+}
+
+type RoundInputs = Pick<ReviewRerunRoundSpec, 'initial' | 'reviewSources' | 'rerunSources'>
+type SearchRound = Pick<ReviewRerunRoundSpec, 'keep' | 'seed' | 'targetedFallback'> & {
+  /** Cumulative across rounds, including settled and reserved charges. */
+  ceiling: CommonComparison['limits']
+  observationsPerConfig: number
+}
+type MultiRoundSpec = CommonComparison & {
+  shared: RoundInputs
+  rounds: readonly SearchRound[]
+  weights?: RewardWeights
+  prepareRound(
+    method: ReviewRerunMethod, round: number, active: readonly string[], ledger: Ledger,
+  ): Promise<{ status: 'ready'; input: RoundInputs } | { status: 'budget_exhausted' | 'unavailable' }>
+  dispatch(method: ReviewRerunMethod, round: number, action: Action, ledger: Ledger): Promise<ActionResult>
+}
+
+export function compareReviewRerunSearch(spec: MultiRoundSpec) {
+  const originalConfigs = [...new Set(spec.shared.initial.map(({ configId }) => configId))]
+  let previousKeep = originalConfigs.length + 1
+  let previousCeiling = { cnyMicros: 0, humanSeconds: 0 }
+  for (const round of spec.rounds) {
+    if (!Number.isSafeInteger(round.keep) || round.keep < 1 || round.keep >= previousKeep
+        || !Number.isSafeInteger(round.observationsPerConfig) || round.observationsPerConfig < 1) {
+      throw new Error('Rounds must contract the candidate set using balanced observations')
+    }
+    for (const unit of ['cnyMicros', 'humanSeconds'] as const) {
+      if (!Number.isSafeInteger(round.ceiling[unit]) || round.ceiling[unit] < previousCeiling[unit]
+          || round.ceiling[unit] > spec.limits[unit]) {
+        throw new Error('Round ceilings must be cumulative and within the common arm limits')
+      }
+    }
+    previousKeep = round.keep
+    previousCeiling = round.ceiling
+  }
+  if (spec.rounds.at(-1)?.keep !== 1) throw new Error('The last round must select one configuration')
+  for (const [unit, kind] of [['cnyMicros', 'api'], ['humanSeconds', 'human_review']] as const) {
+    const common = spec.sharedCosts.filter((charge) => (charge.kind === 'human_review') === (kind === 'human_review'))
+      .reduce((sum, charge) => sum + charge.actual, 0)
+    if (common > spec.rounds[0].ceiling[unit]) throw new Error('First-round ceiling excludes shared initial costs')
+  }
+
+  return runComparisonArms(spec, async (method, ledger) => {
+    let active = originalConfigs
+    let stopped: { round: number; reason: string } | null = null
+    const rounds = []
+    for (const [index, round] of spec.rounds.entries()) {
+      const roundLedger = { ...ledger, reserve: (attempt: CostAttempt) => ledger.reserve(attempt, round.ceiling) }
+      const prepared = index === 0 ? { status: 'ready' as const, input: spec.shared }
+        : await spec.prepareRound(method, index + 1, active, roundLedger)
+      if (prepared.status !== 'ready') {
+        stopped = { round: index + 1, reason: prepared.status }
+        break
+      }
+      const counts = new Map(active.map((id) => [id, 0]))
+      for (const { configId } of prepared.input.initial) {
+        const count = counts.get(configId)
+        if (count === undefined) throw new Error('An eliminated configuration entered a later round')
+        counts.set(configId, count + 1)
+      }
+      if ([...counts.values()].some((count) => count !== round.observationsPerConfig)) {
+        throw new Error('Round input does not match the frozen observations per configuration')
+      }
+      const result = await runReviewRerunRound({
+        ...prepared.input, ...round, method, weights: spec.weights,
+        dispatch: (action) => spec.dispatch(method, index + 1, action, roundLedger),
+      })
+      active = result.final.kept
+      rounds.push({ round: index + 1, ...result, cumulativeCosts: ledger.summary() })
+      if (ledger.summary().exceededReservation) {
+        stopped = { round: index + 1, reason: 'reservation_exceeded' }
+        break
+      }
+    }
+    return { rounds, stopped, selectedConfigId: stopped === null ? active[0] : null }
+  })
 }

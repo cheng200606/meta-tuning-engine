@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, rmdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, it } from 'vitest'
-import { compareReviewRerunRound, runReviewRerunRound, type ReviewableEpisode } from './index.js'
+import { compareReviewRerunRound, compareReviewRerunSearch, runReviewRerunRound, type ReviewableEpisode } from './index.js'
 
 const cell = (id: string, configId: string, success: boolean, dispute?: string): ReviewableEpisode => ({
   id, configId, dispute, metrics: { success, tool_accuracy: 1, steps: 1, cost: 1 },
@@ -79,4 +79,63 @@ it('records an unavailable review and stops without silently changing the label'
   }])
   expect(result.final).toEqual(result.initial)
   expect(result.stop).toBe('options_exhausted')
+})
+
+it('runs only each arm’s survivors in later rounds and preserves their reserved capacity', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'meta-tuning-review-search-'))
+  const files = ['extra_rerun', 'random_review', 'targeted_review'].map((name) => path.join(dir, `${name}.jsonl`))
+  const first = [
+    cell('z1', 'z', true), cell('z2', 'z', true),
+    cell('b1', 'b', true), cell('b2', 'b', false),
+    cell('a1', 'a', false, 'ambiguous answer'), cell('a2', 'a', false),
+  ]
+  const activeByArm: Record<string, readonly string[]> = {}
+  try {
+    const result = await compareReviewRerunSearch({
+      journalDirectory: dir,
+      limits: { cnyMicros: 110, humanSeconds: 0 },
+      sharedCosts: [{ id: 'shared-agent', kind: 'agent', actual: 60 }],
+      shared: { initial: first, reviewSources: first.map(({ id }) => id), rerunSources: ['z1', 'z1'] },
+      rounds: [
+        { keep: 2, seed: 5, targetedFallback: 'rerun', ceiling: { cnyMicros: 80, humanSeconds: 0 }, observationsPerConfig: 2 },
+        { keep: 1, seed: 6, targetedFallback: 'stop', ceiling: { cnyMicros: 110, humanSeconds: 0 }, observationsPerConfig: 1 },
+      ],
+      async prepareRound(method, round, active, ledger) {
+        expect(round).toBe(2)
+        activeByArm[method] = [...active]
+        for (const id of active) {
+          const admission = ledger.reserve({ id: `mandatory-${id}`, kind: 'agent', upperBound: 10 })
+          if (!admission) return { status: 'budget_exhausted' }
+          admission.settle(10)
+        }
+        return {
+          status: 'ready',
+          input: {
+            initial: active.map((id) => cell(`round-2-${id}`, id, id !== 'b')),
+            reviewSources: [], rerunSources: [],
+          },
+        }
+      },
+      async dispatch(_method, round, action, ledger) {
+        const admission = ledger.reserve({
+          id: `round-${round}-${action.ordinal}`,
+          kind: action.kind === 'review' ? 'machine_review' : 'agent', upperBound: 20,
+        })
+        if (!admission) return { status: 'budget_exhausted' }
+        admission.settle(20)
+        return action.kind === 'review'
+          ? { status: 'reviewed', success: ['a1', 'b1', 'z1', 'z2'].includes(action.sourceId) }
+          : { status: 'reran', episode: cell(`rerun-${action.ordinal}`, action.configId, true) }
+      },
+    })
+    expect(activeByArm.extra_rerun).toEqual(['z', 'b'])
+    expect(activeByArm.targeted_review).toEqual(['z', 'a'])
+    expect(result.find(({ method }) => method === 'targeted_review')?.selectedConfigId).toBe('a')
+    expect(result.every(({ rounds, stopped }) => rounds.length === 2 && stopped === null)).toBe(true)
+    expect(result.map(({ costs }) => costs.cnyMicros.spent)).toEqual([100, 100, 100])
+    expect(readFileSync(files[0], 'utf8')).toContain('"reason":"round_limit"')
+  } finally {
+    for (const file of files) rmSync(file, { force: true })
+    rmdirSync(dir)
+  }
 })

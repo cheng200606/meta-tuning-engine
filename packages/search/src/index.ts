@@ -61,6 +61,8 @@ export {
 } from './halving.js'
 
 export { createExperimentCostLedger, type CostAttempt, type CostKind } from './cost-ledger.js'
-export { compareReviewRerunRound, runReviewRerunRound, type ReviewRerunMethod } from './review-rerun.js'
+export {
+  compareReviewRerunRound, compareReviewRerunSearch, runReviewRerunRound, type ReviewRerunMethod,
+} from './review-rerun.js'
 export { executeMeteredRequest, priceUsage, type MeteredUsage, type TokenTariff } from './metered-request.js'
 export { ChatRequestError, executeMeteredChat } from './metered-chat.js'
