@@ -36,7 +36,9 @@ export function createExperimentCostLedger(filename: string, limits: CostLimits)
     cnyMicros: { spent: 0, pending: 0 },
     humanSeconds: { spent: 0, pending: 0 },
   } satisfies Record<keyof CostLimits, Balance>
-  const attempts = new Map<string, { kind: CostKind; settled: boolean }>()
+  const attempts = new Map<string, {
+    kind: CostKind; unit: keyof CostLimits; upperBound: number; settled: boolean
+  }>()
   const fd = openSync(filename, 'wx')
   let closed = false
   let integrityError = false
@@ -60,6 +62,22 @@ export function createExperimentCostLedger(filename: string, limits: CostLimits)
     throw error
   }
 
+  function settleAttempt(id: string, actual: number, providerRequestId?: string): void {
+    checkAmount(actual, 'actual')
+    const entry = attempts.get(id)
+    if (!entry) throw new Error(`Attempt was not reserved: ${id}`)
+    if (entry.settled) throw new Error(`Attempt already settled: ${id}`)
+    const balance = balances[entry.unit]
+    const total = balance.spent + actual
+    checkAmount(total, 'total spent')
+    const overrun = actual > entry.upperBound
+    append({ type: 'settled', id, actual, providerRequestId, exceededReservation: overrun })
+    entry.settled = true
+    balance.pending -= entry.upperBound
+    balance.spent = total
+    exceededReservation ||= overrun
+  }
+
   return {
     /** Call before dispatching each attempt. A denied reservation authorizes no work. */
     reserve(attempt: CostAttempt): { settle(actual: number, providerRequestId?: string): void } | null {
@@ -78,25 +96,21 @@ export function createExperimentCostLedger(filename: string, limits: CostLimits)
         return null
       }
       append({ type: 'reserved', ...attempt })
-      const entry = { kind, settled: false }
-      attempts.set(id, entry)
+      attempts.set(id, { kind, unit, upperBound, settled: false })
       balance.pending += upperBound
 
       return {
         /** Settle only from observed usage, including explicit zero if known. */
-        settle(actual, providerRequestId) {
-          checkAmount(actual, 'actual')
-          if (entry.settled) throw new Error(`Attempt already settled: ${id}`)
-          const total = balance.spent + actual
-          checkAmount(total, 'total spent')
-          const overrun = actual > upperBound
-          append({ type: 'settled', id, actual, providerRequestId, exceededReservation: overrun })
-          entry.settled = true
-          balance.pending -= upperBound
-          balance.spent = total
-          exceededReservation ||= overrun
-        },
+        settle: (actual, providerRequestId) => settleAttempt(id, actual, providerRequestId),
       }
+    },
+    settleAttempt,
+    recordUsage(id: string, usage: object) {
+      const entry = attempts.get(id)
+      if (!entry || entry.settled || entry.unit !== 'cnyMicros') {
+        throw new Error(`Attempt is not pending API usage: ${id}`)
+      }
+      append({ type: 'usage', id, usage })
     },
     summary() {
       return {
