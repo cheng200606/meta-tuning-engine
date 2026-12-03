@@ -50,3 +50,11 @@ uv run --no-project --python 3.11 --offline python analysis/paired_holdout.py sp
 - `judged.jsonl` 每行给出 `base`、`config_id`、`task_id`、`seed` 和布尔 `success`。无法判定时 `success` 为 `null`，并带 `issue`（`infra_error`、`sandbox_error`、`insufficient_evidence` 或 `judge_error`）。
 
 命令输出带输入哈希的 JSON，可以复核实际搜索支出、原始成功数、按任务配对的差值、家族重采样区间及缺失数据的敏感性界限。它不运行模型或读取原始轨迹。
+
+用已有 Matplotlib 的分析环境制图，输入为上述命令输出的报告 JSON。
+
+```bash
+python analysis/plot_holdout_effect_cost.py holdout-report.json holdout-effect-cost.pdf
+```
+
+支持 PNG、SVG、PDF。用合成数据验证版式时加 `--fixture`，制图会标明示例数据。
