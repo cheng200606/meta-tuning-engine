@@ -11,8 +11,12 @@ const tariff = { tariffId: 'deepseek-flash-public-peak-2026-12-03', input: 2_000
 // Use the entire published 1M context (rounded up to binary 1 Mi tokens).
 const maxInputTokens = 1_048_576
 const maxOutputTokens = 512
-const maxAttempts = 6
-const ledger = createExperimentCostLedger(process.argv[3], { cnyMicros: 12_607_488, humanSeconds: 0 })
+const maxAttempts = Number(process.argv[4] ?? '6')
+if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 16) {
+  throw new Error('Invalid development attempt limit')
+}
+const perRequestMicros = 2 * maxInputTokens + 8 * maxOutputTokens
+const ledger = createExperimentCostLedger(process.argv[3], { cnyMicros: perRequestMicros * maxAttempts, humanSeconds: 0 })
 const lines = createInterface({ input: process.stdin })
 let attempts = 0
 try {

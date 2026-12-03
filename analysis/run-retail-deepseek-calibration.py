@@ -1,6 +1,7 @@
 """Run the first paid development coordinate with separate interactive Luna turns."""
 
 import argparse
+from contextlib import contextmanager
 from dataclasses import asdict
 import hashlib
 import json
@@ -14,38 +15,80 @@ def emit(data):
     print(json.dumps(data, ensure_ascii=False), flush=True)
 
 
+@contextmanager
+def hold_budget(out_root, output, episode_cap):
+    lock_path = out_root / ".retail-calibration.lock"
+    with lock_path.open("x", encoding="utf-8") as lock:
+        lock.write(str(os.getpid()) + "\n")
+    try:
+        exposure = 0
+        for journal in out_root.glob("retail-calibration-*/costs.jsonl"):
+            amounts = {}
+            rows = [json.loads(line) for line in journal.read_text(encoding="utf-8").splitlines()]
+            if not rows or rows[0]["type"] != "limits":
+                raise ValueError("Unexpected cost journal header")
+            for row in rows:
+                if row["type"] == "reserved" and row["kind"] != "human_review":
+                    amounts[row["id"]] = row["upperBound"]
+                elif row["type"] == "settled" and row["id"] in amounts:
+                    amounts[row["id"]] = row["actual"]
+            exposure += sum(amounts.values())
+        if exposure + episode_cap > 100_000_000:
+            raise ValueError("This episode could exceed the approved global yuan cap")
+        output.mkdir()
+        yield exposure
+    finally:
+        lock_path.unlink()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true", required=True)
+    parser.add_argument("--task", choices=("34", "76"), default="76")
+    parser.add_argument("--seed", type=int, choices=(7, 11), default=7)
+    parser.add_argument("--agent-attempts", type=int, choices=(6, 16), default=6)
+    parser.add_argument("--file-bridge", action="store_true")
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
     os.environ["LITELLM_TELEMETRY"] = "False"
 
     from loguru import logger
-    from tau2.data_model.message import UserMessage
-    from tau2.user.user_simulator import DummyUser
-    from luna_retail_protocol import language_prompt, parse_simulator_reply, simulator_prompt
-    from retail_development import SPLIT_PATH, load_development_task, run_development_episode, score_development_trace
-    from retail_metered_client import MeteredRequestStatusError, MeteredRetailClient
+    from retail_development import SPLIT_PATH, load_development_task
 
     logger.remove()
-    task = load_development_task("76")
+    task = load_development_task(args.task)
     instructions = task.user_scenario.instructions
     if hasattr(instructions, "model_dump"):
         instructions = instructions.model_dump(mode="json")
     root = SPLIT_PATH.parents[1]
-    episode_id = "deepseek-flash-76-concise-p3-7"
-    args.output.mkdir()
+    out_root = (root / "analysis" / "out").resolve()
+    args.output = args.output.resolve()
+    if args.output.parent != out_root or not args.output.name.startswith("retail-calibration-"):
+        parser.error("Use a new analysis/out/retail-calibration-* directory")
+    with hold_budget(out_root, args.output, 2_101_248 * args.agent_attempts) as prior_exposure:
+        run(args, root, task, instructions, prior_exposure)
+
+
+def run(args, root, task, instructions, prior_exposure):
+    from tau2.data_model.message import UserMessage
+    from tau2.user.user_simulator import DummyUser
+    from luna_retail_protocol import language_prompt, parse_simulator_reply, simulator_prompt
+    from retail_development import SPLIT_PATH, run_development_episode, score_development_trace
+    from retail_metered_client import MeteredRequestStatusError, MeteredRetailClient
+
+    episode_id = f"deepseek-flash-{task.id}-concise-p3-{args.seed}"
+    max_steps = 24 if args.agent_attempts == 6 else 40
     trace_path = args.output / "trace.json"
     costs = args.output / "costs.jsonl"
     snapshot = {
         "mode": "paid_development_calibration", "task_id": task.id, "config_id": "concise-p3",
-        "base": "deepseek-flash", "seed": 7, "temperature": 0, "max_steps": 24,
+        "base": "deepseek-flash", "seed": args.seed, "temperature": 0, "max_steps": max_steps,
         "commit": check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip(),
         "split_sha256": hashlib.sha256(SPLIT_PATH.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
-        "global_budget_cny_micros": 100_000_000, "episode_reservation_limit_cny_micros": 12_607_488,
-        "max_agent_attempts": 6, "simulator": "gpt-6-luna", "language_judge": "gpt-6-luna",
+        "global_budget_cny_micros": 100_000_000, "episode_reservation_limit_cny_micros": 2_101_248 * args.agent_attempts,
+        "prior_exposure_cny_micros": prior_exposure,
+        "max_agent_attempts": args.agent_attempts, "simulator": "gpt-6-luna", "language_judge": "gpt-6-luna",
     }
 
     def save(name, data):
@@ -55,9 +98,21 @@ def main():
     luna_calls = []
 
     def luna(kind, prompt):
-        emit({"kind": kind, "prompt": prompt})
         started = time.perf_counter()
-        raw = input()
+        if args.file_bridge:
+            stem = f"luna-turn-{len(luna_calls) + 1:02}"
+            request = args.output / f"{stem}.request.json"
+            reply_path = args.output / f"{stem}.reply.json"
+            temporary = request.with_suffix(".tmp")
+            temporary.write_text(json.dumps({"kind": kind, "prompt": prompt}, ensure_ascii=False), encoding="utf-8")
+            temporary.replace(request)
+            emit({"kind": kind, "request": request.name, "reply": reply_path.name})
+            while not reply_path.exists():
+                time.sleep(0.25)
+            raw = reply_path.read_text(encoding="utf-8-sig")
+        else:
+            emit({"kind": kind, "prompt": prompt})
+            raw = input()
         reply = json.loads(raw)
         if not isinstance(reply["response"], str) or not reply["agent_id"]:
             raise ValueError("Expected Luna output and agent ID")
@@ -80,7 +135,8 @@ def main():
         return luna("language_judge", language_prompt(assertions, [m.model_dump(mode="json") for m in history]))
 
     worker = Path(__file__).with_name("retail-deepseek-calibration-worker.ts")
-    command = ["node", f"--env-file={root / '.env'}", "--import", "tsx/esm", str(worker), "--execute", str(costs)]
+    command = ["node", f"--env-file={root / '.env'}", "--import", "tsx/esm", str(worker),
+               "--execute", str(costs), str(args.agent_attempts)]
     row = {key: snapshot[key] for key in ("task_id", "config_id", "base", "seed")}
 
     def save_partial(messages, tool_turns):
@@ -94,7 +150,7 @@ def main():
         with MeteredRetailClient(command, episode_id) as client:
             episode = run_development_episode(
                 task.id, episode_id=episode_id, agent_model="deepseek-flash", agent_args={},
-                user=LunaUser(), prompt_style="concise", tool_limit=3, seed=7, max_steps=24,
+                user=LunaUser(), prompt_style="concise", tool_limit=3, seed=args.seed, max_steps=max_steps,
                 max_errors=2, generate_agent=client.generate_agent, save_partial=save_partial,
             )
         trace_path.write_text(episode.trace.model_dump_json(), encoding="utf-8")
