@@ -4,7 +4,7 @@ import { configId, enumerateConfigs } from '@meta-tuning/action-space'
 import { canonicalYesNo, normalizeAnswer } from '../packages/runner/src/answer-normalize.ts'
 import type { SearchEpisodeRecord } from '../packages/search/src/artifacts.ts'
 import { computeG0Report } from '../packages/search/src/g0-report.ts'
-import { successiveHalving } from '../packages/search/src/halving.ts'
+import { findPivotalReviews, successiveHalving } from '../packages/search/src/halving.ts'
 import { manifestHash } from '../scripts/manifest-hash.ts'
 import { stratifyTasks } from '../scripts/stratify-tasks.ts'
 
@@ -96,18 +96,38 @@ const rounds = [
   { keep: 1, tasks: ordered, seeds: [1] },
 ]
 
-function replay(baseId: string, corrected: ReadonlySet<string>) {
-  return successiveHalving({ baseId, configs, rounds, capAtKeep: true, async runEpisode(config, taskId, seed) {
-    const id = key(baseId, configId(config), taskId, seed)
-    const row = cells.get(id)
-    if (!row) throw new Error(`Missing replay cell: ${id}`)
-    return {
-      success: row.success === true || corrected.has(id),
+function replayCell(base: string, cid: string, task: string, seed: number) {
+  const id = key(base, cid, task, seed)
+  const row = cells.get(id)
+  if (!row) throw new Error(`Missing replay cell: ${id}`)
+  return {
+    id, configId: cid, row,
+    metrics: {
+      success: row.success === true,
       tool_accuracy: row.tool_calls === 0 ? 1 : 1 - row.tool_errors / row.tool_calls,
       steps: row.steps,
       cost: row.prompt_tokens + row.completion_tokens,
-    }
+    },
+  }
+}
+
+function replay(baseId: string, corrected: ReadonlySet<string>) {
+  return successiveHalving({ baseId, configs, rounds, capAtKeep: true, async runEpisode(config, taskId, seed) {
+    const { id, metrics } = replayCell(baseId, configId(config), taskId, seed)
+    return corrected.has(id) ? { ...metrics, success: true } : metrics
   } })
+}
+
+function flagLegacyDispute(row: SearchEpisodeRecord): string | undefined {
+  if (row.task_id !== 'g0-reas-02' || row.success !== false) return
+  const reason = row.failure_reason?.match(/^expected yes, got (.+)$/)?.[1]
+  if (!reason) return
+  try {
+    const answer: unknown = JSON.parse(reason)
+    if (typeof answer === 'string' && answer.trim() !== '') return 'nonempty answer rejected by exact match'
+  } catch {
+    return
+  }
 }
 
 function changedRounds(before: Awaited<ReturnType<typeof replay>>, after: Awaited<ReturnType<typeof replay>>) {
@@ -130,8 +150,16 @@ for (const base of baseIds) {
     const changes = changedRounds(originalSelection, counterfactual)
     if (changes.length) individuallyDecisive.push({ episode: id, winner: counterfactual.best_config_id, changes })
   }
+  const pivotalReviewQueue = originalSelection.roundLog.map(({ round, evaluated }) => {
+    const { tasks, seeds, keep } = rounds[round]
+    const episodes = evaluated.flatMap((cid) => tasks.flatMap((task) => seeds.map((seed) => {
+      const { row, ...episode } = replayCell(base, cid, task.id, seed)
+      return { ...episode, dispute: flagLegacyDispute(row) }
+    })))
+    return { round: round + 1, episodes: findPivotalReviews(episodes, keep) }
+  })
   selection.push({ base, original: originalSelection, rescored: rescoredSelection,
-    changes: changedRounds(originalSelection, rescoredSelection), individuallyDecisive })
+    changes: changedRounds(originalSelection, rescoredSelection), individuallyDecisive, pivotalReviewQueue })
 }
 
 const counts = Object.fromEntries((['pass', 'format_error', 'task_failure', 'sandbox_error', 'insufficient_evidence'] as const)

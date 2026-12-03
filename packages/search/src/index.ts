@@ -46,9 +46,11 @@ export interface SearchOutcome {
 
 export {
   successiveHalving,
+  findPivotalReviews,
   equalBudgetRandom,
   mulberry32,
   type EpisodeMetrics,
+  type ReviewableEpisode,
   type EpisodeRunner,
   type SearchTask,
   type HalvingRound,

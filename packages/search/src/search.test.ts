@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { configId } from '@meta-tuning/action-space'
 import {
   equalBudgetRandom,
+  findPivotalReviews,
   mulberry32,
   successiveHalving,
   type EpisodeMetrics,
@@ -31,6 +32,41 @@ function fakeRunner(truth: Record<string, EpisodeMetrics>): { runner: EpisodeRun
 }
 
 const m = (success: boolean, steps = 3): EpisodeMetrics => ({ success, tool_accuracy: success ? 1 : 0.5, steps, cost: steps * 100 })
+
+describe('findPivotalReviews', () => {
+  it('uses the fixed tie break, requires a dispute, and ignores rank-only changes', () => {
+    const cell = (id: string, configId: string, success: boolean, dispute?: string) => ({
+      id, configId, dispute, metrics: { ...m(success), tool_accuracy: 1 },
+    })
+    const episodes = [
+      cell('a1', 'a', true, 'judges disagree'),
+      cell('a2', 'a', true),
+      cell('b1', 'b', true),
+      cell('b2', 'b', false),
+      cell('c1', 'c', false, 'ambiguous output'),
+      cell('c2', 'c', false),
+      cell('0-first', '0', false, 'ambiguous output'),
+      cell('0-second', '0', false),
+    ]
+    // a's flip only ties b and a still advances. c's flip ties b and c still
+    // loses the tie break. Only the disputed flip at configuration 0 advances.
+    expect(findPivotalReviews(episodes, 2)).toEqual([{
+      episodeId: '0-first', configId: '0', distanceToCutoff: expect.any(Number), added: ['0'], dropped: ['b'],
+    }])
+    expect(findPivotalReviews(episodes, 4)).toEqual([])
+    expect(episodes.find(({ id }) => id === '0-first')?.metrics.success).toBe(false)
+  })
+
+  it('also detects a disputed pass that would be eliminated if reversed', () => {
+    const episodes = [
+      { id: 'a1', configId: 'a', metrics: m(true), dispute: 'contradictory evidence' },
+      { id: 'b1', configId: 'b', metrics: m(true) },
+    ]
+    expect(findPivotalReviews(episodes, 1)).toEqual([{
+      episodeId: 'a1', configId: 'a', distanceToCutoff: 0, added: ['b'], dropped: ['a'],
+    }])
+  })
+})
 
 describe('minMaxNormalizer', () => {
   it('归一化到 0..1，常量列恒 0', () => {

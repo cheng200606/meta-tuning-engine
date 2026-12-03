@@ -3,7 +3,7 @@
 // 奖励 = 0.6·success + 0.2·tool_accuracy − 0.1·norm_steps − 0.1·norm_cost（cohort 内 min-max）。
 // 搜索器与执行环境解耦：注入 EpisodeRunner（真实 runner / mock / 回放均可）。
 import { configId, type AgentConfig } from '@meta-tuning/action-space'
-import { minMaxNormalizer, reward, type MetricMeans, type RewardWeights } from './index.js'
+import { DEFAULT_WEIGHTS, minMaxNormalizer, reward, type MetricMeans, type RewardWeights } from './index.js'
 
 /** 单集指标（runner 的 EpisodeRecord 可直接映射到此）。 */
 export interface EpisodeMetrics {
@@ -96,6 +96,57 @@ function selectSurvivors(scores: Record<string, number>, keep: number, margin: n
   return kept
 }
 
+export interface ReviewableEpisode {
+  id: string
+  configId: string
+  metrics: EpisodeMetrics
+  /** Evidence available before independent review. Omit when there is no concrete dispute. */
+  dispute?: string
+}
+
+/** Compare one hypothetical success flip at a time against the actual fixed-cutoff rule. */
+export function findPivotalReviews(
+  episodes: readonly ReviewableEpisode[],
+  keep: number,
+  weights: RewardWeights = DEFAULT_WEIGHTS,
+) {
+  if (!Number.isInteger(keep) || keep < 1) throw new Error('keep must be a positive integer')
+  const cohort = new Map<string, EpisodeMetrics[]>()
+  const disputed: Array<{ episode: ReviewableEpisode; index: number }> = []
+  const ids = new Set<string>()
+  for (const episode of episodes) {
+    if (ids.has(episode.id)) throw new Error(`Duplicate episode ID: ${episode.id}`)
+    ids.add(episode.id)
+    const group = cohort.get(episode.configId) ?? []
+    if (episode.dispute?.trim()) disputed.push({ episode, index: group.length })
+    group.push(episode.metrics)
+    cohort.set(episode.configId, group)
+  }
+
+  const scores = cohortScore(cohort, weights)
+  const kept = selectSurvivors(scores, keep, 0, true)
+  if (kept.length === cohort.size) return []
+  const cutoff = scores[kept[kept.length - 1]]
+  return disputed.flatMap(({ episode, index }) => {
+    const modified = new Map(cohort)
+    const group = [...cohort.get(episode.configId)!]
+    group[index] = { ...episode.metrics, success: !episode.metrics.success }
+    modified.set(episode.configId, group)
+    const rescored = selectSurvivors(cohortScore(modified, weights), keep, 0, true)
+    const added = rescored.filter((cid) => !kept.includes(cid))
+    if (added.length === 0) return []
+    return [{
+      episodeId: episode.id,
+      configId: episode.configId,
+      distanceToCutoff: Math.abs(scores[episode.configId] - cutoff),
+      added,
+      dropped: kept.filter((cid) => !rescored.includes(cid)),
+    }]
+  }).sort((left, right) =>
+    left.distanceToCutoff - right.distanceToCutoff || left.episodeId.localeCompare(right.episodeId),
+  )
+}
+
 /** 末轮冠军：确定性平局打破（分数降序，同分取字典序较小者）。 */
 function champion(scores: Record<string, number>): string {
   return [...Object.entries(scores)].sort(([cidA, scoreA], [cidB, scoreB]) => scoreB - scoreA || cidA.localeCompare(cidB))[0][0]
@@ -103,7 +154,7 @@ function champion(scores: Record<string, number>): string {
 
 export async function successiveHalving(spec: HalvingSpec): Promise<HalvingOutcome> {
   const margin = spec.margin ?? 0.05
-  const weights = spec.weights ?? { success: 0.6, toolAccuracy: 0.2, steps: 0.1, cost: 0.1 }
+  const weights = spec.weights ?? DEFAULT_WEIGHTS
   if (spec.configs.length === 0) throw new Error('configs empty')
   if (spec.rounds.length === 0) throw new Error('rounds empty')
   const byId = new Map(spec.configs.map((c) => [configId(c), c] as const))
