@@ -104,6 +104,22 @@ export interface ReviewableEpisode {
   dispute?: string
 }
 
+export function rankFixedCohort(
+  episodes: readonly ReviewableEpisode[],
+  keep: number,
+  weights: RewardWeights = DEFAULT_WEIGHTS,
+) {
+  if (!Number.isInteger(keep) || keep < 1) throw new Error('keep must be a positive integer')
+  const cohort = new Map<string, EpisodeMetrics[]>()
+  for (const { configId, metrics } of episodes) {
+    const group = cohort.get(configId) ?? []
+    group.push(metrics)
+    cohort.set(configId, group)
+  }
+  const scores = cohortScore(cohort, weights)
+  return { scores, kept: selectSurvivors(scores, keep, 0, true) }
+}
+
 /** Compare one hypothetical success flip at a time against the actual fixed-cutoff rule. */
 export function findPivotalReviews(
   episodes: readonly ReviewableEpisode[],

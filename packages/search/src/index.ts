@@ -61,3 +61,4 @@ export {
 } from './halving.js'
 
 export { createExperimentCostLedger, type CostAttempt, type CostKind } from './cost-ledger.js'
+export { compareReviewRerunRound, runReviewRerunRound, type ReviewRerunMethod } from './review-rerun.js'
