@@ -29,3 +29,15 @@ uv pip install --native-tls --default-index https://mirrors.aliyun.com/pypi/simp
 
 不要用系统 Python 3.14（PyTorch/LLaMA-Factory 无对应 wheel）。
 本机代理 MITM 环境下 requests/httpx 需设 `SSL_CERT_FILE` 指向代理根证书。
+
+## 留出终评统计
+
+```bash
+uv run --no-project --python 3.11 --offline python analysis/paired_holdout.py split.json selected.json judged.jsonl
+```
+
+- `split.json` 的 `held_out` 是 `task_id`、`family` 记录列表。
+- `selected.json` 含种子列表 `seeds`，以及按基座和方法索引的 `bases`。每组提供 `config_id`、`search_cny_micros` 和 `search_cap_cny_micros`。三种主方法为 `targeted_review`、`extra_rerun` 和 `random_review`。
+- `judged.jsonl` 每行给出 `base`、`config_id`、`task_id`、`seed` 和布尔 `success`。无法判定时 `success` 为 `null`，并带 `issue`（`infra_error`、`sandbox_error`、`insufficient_evidence` 或 `judge_error`）。
+
+命令输出带输入哈希的 JSON，可以复核实际搜索支出、原始成功数、按任务配对的差值、家族重采样区间及缺失数据的敏感性界限。它不运行模型或读取原始轨迹。
