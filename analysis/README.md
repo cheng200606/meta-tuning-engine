@@ -1,6 +1,20 @@
 # analysis/
 
-统计分析与 M5 微调数据处理。**用 uv 管理 Python 3.11 虚拟环境**：
+## G0 v1.1 离线核验
+
+安装仓库依赖后，在仓库根目录执行以下命令。默认读取 `experiments/2026-11-19-m1-g0-full`，也可将 G0 v1.1 归档目录作为参数传入。
+
+```bash
+node --import tsx/esm analysis/v11_recompute.ts
+```
+
+命令读取实验三件套，校验完整的任务坐标，并从 `episodes.jsonl` 独立重算判据，与 `report.json` 核对。缺文件、矩阵缺格或报告不一致时返回非零。预期结果为 648 条记录、646 条有效、2 条 `infra_error`，C1 有 2/3 个基座达标，`delta = 0.0139`，决策为 `DOWNGRADE`。历史快照的版本字段误标在[决议的原始数据一节](../docs/g0-decision-v11.md#6-原始数据)有记录。
+
+## G0 v1.0 历史审计
+
+`g0_artifact_sensitivity.ts` 用于测量效度审计。`g0_report.py` 读取已作废的 v1.0 全量与修复产物，用于复现当时的热力图和 bootstrap 摘要。历史结果仅作效度审计证据。
+
+运行历史 Python 脚本时，在 `analysis/` 下用 uv 安装 Python 3.11 环境。
 
 ```bash
 uv venv --python 3.11

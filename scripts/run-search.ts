@@ -6,7 +6,7 @@
 // 纪律：M3 真实跑批会消耗预算，本脚本不自动执行；--execute 必须显式给 --approval。
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { JSON_SCHEMA, load as loadYaml } from 'js-yaml'
@@ -69,22 +69,25 @@ function assertFrozenG0(): void {
   }
 }
 
-function buildRounds(configCount: number, taskCount: number): { rounds: HalvingRound[]; warnings: string[]; estimatedEpisodes: number } {
+function buildRounds(configCount: number, taskCount: number): { rounds: HalvingRound[]; warnings: string[]; estimatedEpisodes: number; maxEpisodes: number } {
   const warnings: string[] = []
   if (taskCount < DEFAULT_ROUND_SPECS[DEFAULT_ROUND_SPECS.length - 1].tasks) {
     warnings.push(`任务集仅 ${taskCount} 个（目标 ${REQUIRED_TASK_COUNT}）：轮次按现有任务数执行，dev 集补齐后重跑`)
   }
   const rounds: HalvingRound[] = []
   let estimated = 0
+  let maxEpisodes = 0
   let survivors = configCount
   for (const r of DEFAULT_ROUND_SPECS) {
     const nTasks = Math.min(r.tasks, taskCount)
     const keep = Math.min(r.keep, survivors)
     rounds.push({ keep, tasks: allTasks.slice(0, nTasks).map((t) => ({ id: t.id })), seeds: r.seeds })
-    estimated += survivors * nTasks * r.seeds.length
-    survivors = keep // 保守估算：并列保留会使实际 episode 更多
+    const episodesPerConfig = nTasks * r.seeds.length
+    estimated += survivors * episodesPerConfig
+    maxEpisodes += configCount * episodesPerConfig // 所有配置都在淘汰裕量之内时可进入末轮
+    survivors = keep
   }
-  return { rounds, warnings, estimatedEpisodes: estimated }
+  return { rounds, warnings, estimatedEpisodes: estimated, maxEpisodes }
 }
 
 type EpisodeSource = (config: AgentConfig, taskId: string, seed: number) => Promise<{
@@ -244,7 +247,7 @@ function help(): string {
   --method     halving（默认）| random
   --seed       随机对照 rng 种子（默认 0）
   --approval   组长预算/超参冻结批准标识（--execute 必填，写入快照留痕）
-  --out        产物目录（--self-test 默认 analysis/out/m3-selftest）`
+  --out        指定一个尚不存在的产物目录（--self-test 默认每次在 analysis/out/m3-selftest 下新建子目录）`
 }
 
 function argValue(args: string[], flag: string): string | undefined {
@@ -272,7 +275,7 @@ async function main(): Promise<number> {
   const av = availability[baseId]
   if (av === undefined) throw new Error(`availability for ${baseId} missing（先跑 probe-bases.ts 实测填写）`)
   const configs = enumerateConfigs(av)
-  const { rounds, warnings, estimatedEpisodes } = buildRounds(configs.length, allTasks.length)
+  const { rounds, warnings, estimatedEpisodes, maxEpisodes } = buildRounds(configs.length, allTasks.length)
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim()
 
   console.log(`base=${baseId} model=${base.model} method=${method} mode=${mode}`)
@@ -280,9 +283,9 @@ async function main(): Promise<number> {
   console.log(`任务集：g0 ${g0Manifest.tasks.length} + dev ${devManifest.tasks.length} = ${allTasks.length} 个（要求 ${REQUIRED_TASK_COUNT}）`)
   console.log(`g0 manifest sha256=${g0Hash}（与冻结协议一致）`)
   for (const w of warnings) console.log('  ⚠ ' + w)
-  if (method === 'random') console.log('（下列轮次仅为 halving 的预算基准，random 取相同 episode 预算）')
   for (const [i, r] of rounds.entries()) console.log(`round ${i}: keep=${r.keep} tasks=${r.tasks.length} seeds=${JSON.stringify(r.seeds)}`)
-  console.log(`预计 episode：${estimatedEpisodes}（实际随并列保留浮动；random 取同预算）`)
+  console.log(`halving episode：${estimatedEpisodes}–${maxEpisodes}（按并列保留计算，另计 infra 补跑）`)
+  console.log(`random 当前固定 ${estimatedEpisodes} episode；实际等预算匹配待 M3 方案冻结前接入。`)
 
   if (mode === 'dry-run') {
     console.log('dry-run 完成（零 API）。--execute 需：30 任务 + --approval + .env 密钥 + 冻结校验通过。')
@@ -300,9 +303,28 @@ async function main(): Promise<number> {
   }
 
   if (mode === 'self-test') {
-    const outRoot = argValue(args, '--out') ?? path.join(root, 'analysis/out/m3-selftest')
-    rmSync(outRoot, { recursive: true, force: true })
-    mkdirSync(outRoot, { recursive: true })
+    const requestedOut = argValue(args, '--out')
+    if (args.includes('--out') && (!requestedOut?.trim() || requestedOut.startsWith('--'))) {
+      console.error('[self-test] --out 需要指定一个尚不存在的目录。')
+      return 1
+    }
+    let outRoot: string
+    if (requestedOut === undefined) {
+      const parentDir = path.join(root, 'analysis/out/m3-selftest')
+      mkdirSync(parentDir, { recursive: true })
+      outRoot = mkdtempSync(path.join(parentDir, 'run-'))
+    } else {
+      outRoot = path.resolve(requestedOut)
+      mkdirSync(path.dirname(outRoot), { recursive: true })
+      try {
+        mkdirSync(outRoot)
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
+        console.error(`[self-test] 产物路径已存在：${outRoot}。请指定新目录。`)
+        return 1
+      }
+    }
+    console.log(`[self-test] out=${outRoot}`)
     const selfConfigs = configs.slice(0, 2)
     const selfTasks = allTasks.slice(0, 2)
     const selfRounds: HalvingRound[] = [{ keep: 1, tasks: selfTasks.map((t) => ({ id: t.id })), seeds: [0] }]

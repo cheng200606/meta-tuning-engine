@@ -1,4 +1,4 @@
-# G0 结果统计（P3.3）：合并口径矩阵 + bootstrap 95% CI + 热力图。
+# G0 v1.0 历史审计：已作废数据的合并口径矩阵、bootstrap 95% CI 和热力图。
 # 数据：experiments/2026-11-10-m1-g0-full/{episodes.jsonl, repair-episodes.jsonl}
 # 运行：analysis/.venv/Scripts/python.exe analysis/g0_report.py（仓库根）
 import json
@@ -73,13 +73,13 @@ for i in range(len(BASES)):
     for j in range(len(CONFIGS)):
         ax.text(j, i, f"{data[i][j]:.2f}", ha="center", va="center", fontsize=8)
 fig.colorbar(im)
-ax.set_title("G0 success rate r(b,c) — merged caliber (n=24 per cell)")
+ax.set_title("G0 v1.0 (superseded): merged success rate (n=24 per cell)")
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, "g0-heatmap.png"), dpi=150)
 
 # 摘要
 with open(os.path.join(OUT, "g0-summary.md"), "w", encoding="utf-8") as f:
-    f.write("# G0 统计摘要（合并口径，自动生成 analysis/g0_report.py）\n\n")
+    f.write("# G0 v1.0 历史统计摘要（已作废数据，合并口径）\n\n")
     f.write("| 基座 | 最优配置 | 最优完成率 [95% CI] | gap |\n|---|---|---|---|\n")
     for b in BASES:
         c = per_model_best[b]

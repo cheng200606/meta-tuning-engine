@@ -1,11 +1,11 @@
-// G0 门禁实验流水线（协议：docs/g0-protocol.md v1.0）
+// G0 门禁实验流水线（协议：docs/g0-protocol.md）
 // 运行：node --env-file=.env --import tsx/esm scripts/run-g0.ts --smoke | --full | --plumbing
 // --smoke：deepseek-v3 × 2 配置 × 前 5 任务 × 2 seed = 20 episode（协议 §4.1）
 // --full：3 基座 × 9 配置 × 12 任务 × 2 seed = 648 episode；要求 availability 全部实测填写
 // --plumbing：本地假端点（scripts/plumbing-mock.ts）验证实验机器，非 G0 实验，不受冻结门禁约束
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { JSON_SCHEMA, load as loadYaml } from 'js-yaml'
@@ -30,6 +30,8 @@ const manifest = JSON.parse(readFileSync(path.join(root, 'tasks/g0/tasks.manifes
 const manifestHash = createHash('sha256').update(readFileSync(path.join(root, 'tasks/g0/tasks.manifest.json'))).digest('hex')
 
 const protocol = readFileSync(path.join(root, 'docs/g0-protocol.md'), 'utf8')
+const protocolVersion = protocol.match(/^\| 版本 \| (v\d+\.\d+)\b/m)?.[1]
+if (protocolVersion === undefined) throw new Error('missing protocol version in docs/g0-protocol.md')
 if (!protocol.includes(manifestHash)) {
   console.error('manifest sha256 does not match frozen protocol — refreeze required')
   process.exit(1)
@@ -57,12 +59,23 @@ if (mode === 'full') {
   }
 }
 
-const stamp = new Date().toISOString().slice(0, 10)
-const outDir = path.join(root, 'experiments', `${stamp}-m1-g0-${mode}`)
-mkdirSync(outDir, { recursive: true })
+function createOutputDir(): string {
+  if (mode === 'plumbing') {
+    const parent = path.join(root, 'analysis', 'out', 'g0-plumbing')
+    mkdirSync(parent, { recursive: true })
+    return mkdtempSync(path.join(parent, 'run-'))
+  }
+  const stamp = new Date().toISOString().slice(0, 10)
+  const dir = path.join(root, 'experiments', `${stamp}-m1-g0-${mode}`)
+  // Exclusive creation prevents appending episodes to a run that already exists.
+  mkdirSync(dir)
+  return dir
+}
+
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim()
+const outDir = createOutputDir()
 writeFileSync(path.join(outDir, 'config.snapshot.json'), JSON.stringify({
-  protocol: 'g0-protocol.md v1.0', mode, manifestHash, commit,
+  protocol: `g0-protocol.md ${protocolVersion}`, mode, manifestHash, commit,
   bases: runBases.map((b) => ({ id: b.id, model: b.model, base_url: b.base_url })),
   configs: runConfigs.map(configId), tasks: runTasks.map((t) => t.id), seeds,
   temperature: 0, maxSteps: 10, concurrency: 2,
