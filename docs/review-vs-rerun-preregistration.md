@@ -59,6 +59,8 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 
 [单请求计费入口](../packages/search/src/metered-request.ts) 以冻结的账户费率和输入、输出上限计算预留。输入按缓存命中和未命中分别计算，推理 token 属于已经计费的输出总数。用量换算值作为估计单列，只有供应商账单或账户核对确认的金额才结算。超时和账单未到的请求保留原预留额度，待取得证据后按原请求编号对账。发送端须使用同一 token 上限，并将每个物理请求和重试单独接入。已验证假请求和假账单，真实供应商用量格式及价格仍依开发校准确认。
 
+[对话请求传输层](../packages/search/src/metered-chat.ts) 已通过本地 HTTP 端点验证。它用调用方提供的输入 token 上界校验完整消息和工具定义，按供应商设置输出限额，禁止隐式重试。OpenAI 的 `max_completion_tokens` 包含推理 token。硅基流动的 `max_tokens` 排除思维链，候选 Qwen 因此显式请求非思考模式，其生效情况须在开发校准确认。DeepSeek 支持单独指定思考模式，候选配置拟显式关闭。 [OpenAI 请求说明](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) · [硅基流动请求说明](https://docs.siliconflow.cn/docs/api/chat-completions-post) · [DeepSeek 请求说明](https://api-docs.deepseek.com/api/create-chat-completion/)
+
 ## 第 3 周同预算选型
 
 - 三个方法共享初始轨迹和便宜判据。第一组把剩余预算用在独立重跑，第二组随机抽取已存轨迹进行同标准的复核，第三组优先检查有可核查争议且单条改判能改变淘汰结果的记录。若开发估计显示运行分歧更常改变去留，第三组将剩余预算用于重跑。触发阈值、顺序和分配规则只用开发集确定。
