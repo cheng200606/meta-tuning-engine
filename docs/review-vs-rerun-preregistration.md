@@ -62,7 +62,7 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 | 开发题参考轨迹需要语言评分 | 5/12，仅用本地假判据验证评分路径 |
 | DB 评分耗时 | 每题两条轨迹合计约 0.2–0.5 秒，模型 API 费用为零 |
 
-对有实际语言断言的题，DB 失败时联合奖赏已确定为 0，可跳过付费语言判定。DB 通过时才评语言断言。[本地评分接口](../analysis/retail_scoring.py) 保留两项各自的判定，检查每条预期断言是否都有唯一布尔结果，将缺条、重复和不可解析的应答留为评测异常。开发时用独立复核估计有效机器判定的分歧。实际自然语言断言判定仍需获批后接入模型。 [官方联合评分实现](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/evaluator/evaluator.py) · [固定版本语言判据](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/evaluator/evaluator_nl_assertions.py)
+对有实际语言断言的题，DB 失败时联合奖赏已确定为 0，可跳过付费语言判定。DB 通过时才评语言断言。[本地评分接口](../analysis/retail_scoring.py) 保留两项各自的判定，检查每条预期断言是否都有唯一布尔结果，将缺条、重复和不可解析的应答留为评测异常。开发时用独立复核估计有效机器判定的分歧。开发校准已用 Luna 走通真实轨迹的匿名语言判分。独立复核仍待采样。 [官方联合评分实现](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/evaluator/evaluator.py) · [固定版本语言判据](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/evaluator/evaluator_nl_assertions.py)
 
 `python -X utf8 analysis/check-retail-development.py` 使用同一固定上游环境在开发题 76 上演练两种配对。它先运行候选 Agent 和本地假用户，将两条轨迹各自序列化和重新载入，再输出 JSON 评分和轨迹哈希。同一轨迹的两个假判据出现分歧时，两次 DB 都通过。独立模拟回合少执行一个工具动作时，用同一参考判据回放得到 DB 失败，跳过语言评分。脚本阻止联网，这些设定用于验证数据链路。真实误判率、运行波动和单次成本由实际开发轨迹估计。
 
@@ -80,7 +80,7 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 
 给报价命令加 `--preflight <tau2-checkout>` 可只读核对上游代码和数据是否在固定提交、首批工作清单以及计划和划分哈希。凭据检查只输出 `DEEPSEEK_API_KEY` 和 `SILICONFLOW_API_KEY` 是否存在非空本地值。账户访问和费率仍需另行核对。
 
-[首条 DeepSeek 实测入口](../analysis/run-retail-deepseek-calibration.py) 仅开放开发题 34、76，配置固定为 `concise-p3`，名义种子可选 7、11。为核查供应商用量，单请求按整个 1M 上下文向上取整至 1,048,576 个输入 token，另预留 512 个输出 token。使用公开峰时价，每次运行可选 6 或 16 次请求上限，对应最多预留 ¥12.607488 或 ¥33.619968。启动时将本轮全部预留和过去校准的未结算预留及已确认支出一同纳入 ¥100 上限。超时保留预留，不自动重试。当前供应商采样可复现性未验证。 逐次交互可使用 `--file-bridge`。编排器收到精确结束标记后结束对话。触及请求上限的部分轨迹保留供诊断，正式结果记为缺失。财务账本区分 token 估计与账户实扣，Luna 调用另按角色、运行标识和耗时记录。 [DeepSeek 上下文与费率](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+[首条 DeepSeek 实测入口](../analysis/run-retail-deepseek-calibration.py) 仅开放开发题 34、76，配置固定为 `concise-p3`，名义种子可选 7、11。为核查供应商用量，单请求按整个 1M 上下文向上取整至 1,048,576 个输入 token，另预留 512 个输出 token。使用公开峰时价，每次运行可选 6 或 16 次请求上限，对应最多预留 ¥12.607488 或 ¥33.619968。启动时将本轮全部预留和过去校准的未结算预留及已确认支出一同纳入 ¥100 上限。超时保留预留，不自动重试。当前供应商采样可复现性未验证。逐次交互可使用 `--file-bridge`。编排器收到精确结束标记后结束对话。触及请求上限的部分轨迹保留供诊断，正式结果记为缺失。财务账本区分 token 估计与账户实扣，Luna 调用另按角色、运行标识和耗时记录。 [DeepSeek 上下文与费率](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
 
 ## 第 3 周同预算选型
 
