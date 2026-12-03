@@ -12,6 +12,8 @@ node --import tsx/esm analysis/v11_recompute.ts
 
 ## G0 v1.0 历史审计
 
+配置选型的只读回放命令、判定证据与晋级变化见[复核与重跑预注册草案](../docs/review-vs-rerun-preregistration.md)。Retail 校准使用独立的上游 Python 3.12 环境。
+
 `g0_artifact_sensitivity.ts` 用于测量效度审计。`g0_report.py` 读取已作废的 v1.0 全量与修复产物，用于复现当时的热力图和 bootstrap 摘要。历史结果仅作效度审计证据。
 
 运行历史 Python 脚本时，在 `analysis/` 下用 uv 安装 Python 3.11 环境。

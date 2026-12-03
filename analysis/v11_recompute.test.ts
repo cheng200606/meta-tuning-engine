@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, test } from 'vitest'
+import { manifestHash } from '../scripts/manifest-hash.ts'
 import { verifyV11Archive } from './v11_recompute.js'
 
 const archive = fileURLToPath(new URL('../experiments/2026-11-19-m1-g0-full/', import.meta.url))
@@ -36,6 +37,22 @@ afterEach(() => {
 })
 
 describe('G0 v1.1 archive verifier', () => {
+  test('accepts CRLF checkout bytes while detecting a manifest content edit', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'meta-tuning-manifest-'))
+    const copy = path.join(dir, 'tasks.manifest.json')
+    const source = readFileSync(path.join(repo, 'tasks/g0/tasks.manifest.json'), 'utf8').replace(/\r\n/g, '\n')
+    const frozen = '43059cb4d2e5be37dd83553bd9ecbddd0bc4dd3a0ec43944c21cc89b6fea1004'
+    try {
+      writeFileSync(copy, source.replace(/\n/g, '\r\n'))
+      expect(manifestHash(copy)).toBe(frozen)
+      writeFileSync(copy, source.replace('g0-tool-01', 'g0-tool-99'))
+      expect(manifestHash(copy)).not.toBe(frozen)
+    } finally {
+      rmSync(copy, { force: true })
+      rmdirSync(dir)
+    }
+  })
+
   test('recomputes the archived decision and reconciles the two infra_error coordinates', () => {
     const result = verifyV11Archive(path.resolve(archive))
     expect(result.warning).toContain('v1.0')

@@ -5,7 +5,6 @@
 //   产物严格按 experiments/README.md 三件套落盘，infra_error 按协议 §2 处理。
 // 纪律：M3 真实跑批会消耗预算，本脚本不自动执行；--execute 必须显式给 --approval。
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,6 +25,8 @@ import { fixturesByTask as g0Fixtures } from '../tasks/g0/env/fixtures.ts'
 import { checkers as g0Checkers } from '../tasks/g0/checks/index.ts'
 import { checkers as devCheckers } from '../tasks/dev/checks/index.ts'
 import { fixturesByTask as devFixtures } from '../tasks/dev/env/fixtures.ts'
+import { manifestHash } from './manifest-hash.ts'
+import { stratifyTasks } from './stratify-tasks.ts'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PROTOCOL_REF = '开发实验方案.md §6.2/§6.3 + experiments/README.md'
@@ -48,9 +49,10 @@ const g0ManifestPath = path.join(root, 'tasks/g0/tasks.manifest.json')
 const devManifestPath = path.join(root, 'tasks/dev/manifest.json')
 const g0Manifest = JSON.parse(readFileSync(g0ManifestPath, 'utf8')) as { tasks: ManifestTask[] }
 const devManifest = JSON.parse(readFileSync(devManifestPath, 'utf8')) as { tasks: ManifestTask[] }
-const g0Hash = createHash('sha256').update(readFileSync(g0ManifestPath)).digest('hex')
-const devHash = createHash('sha256').update(readFileSync(devManifestPath)).digest('hex')
+const g0Hash = manifestHash(g0ManifestPath)
+const devHash = manifestHash(devManifestPath)
 const allTasks: ManifestTask[] = [...g0Manifest.tasks, ...devManifest.tasks]
+const stratifiedTasks = stratifyTasks(allTasks)
 const fixtures = { ...g0Fixtures, ...devFixtures }
 
 const DEFAULT_ROUND_SPECS = [
@@ -69,25 +71,22 @@ function assertFrozenG0(): void {
   }
 }
 
-function buildRounds(configCount: number, taskCount: number): { rounds: HalvingRound[]; warnings: string[]; estimatedEpisodes: number; maxEpisodes: number } {
+function buildRounds(configCount: number, taskCount: number): { rounds: HalvingRound[]; warnings: string[]; estimatedEpisodes: number } {
   const warnings: string[] = []
   if (taskCount < DEFAULT_ROUND_SPECS[DEFAULT_ROUND_SPECS.length - 1].tasks) {
     warnings.push(`任务集仅 ${taskCount} 个（目标 ${REQUIRED_TASK_COUNT}）：轮次按现有任务数执行，dev 集补齐后重跑`)
   }
   const rounds: HalvingRound[] = []
   let estimated = 0
-  let maxEpisodes = 0
   let survivors = configCount
   for (const r of DEFAULT_ROUND_SPECS) {
     const nTasks = Math.min(r.tasks, taskCount)
     const keep = Math.min(r.keep, survivors)
-    rounds.push({ keep, tasks: allTasks.slice(0, nTasks).map((t) => ({ id: t.id })), seeds: r.seeds })
-    const episodesPerConfig = nTasks * r.seeds.length
-    estimated += survivors * episodesPerConfig
-    maxEpisodes += configCount * episodesPerConfig // 所有配置都在淘汰裕量之内时可进入末轮
+    rounds.push({ keep, tasks: stratifiedTasks.slice(0, nTasks).map((t) => ({ id: t.id })), seeds: r.seeds })
+    estimated += survivors * nTasks * r.seeds.length
     survivors = keep
   }
-  return { rounds, warnings, estimatedEpisodes: estimated, maxEpisodes }
+  return { rounds, warnings, estimatedEpisodes: estimated }
 }
 
 type EpisodeSource = (config: AgentConfig, taskId: string, seed: number) => Promise<{
@@ -181,7 +180,8 @@ async function runWithArtifacts(opts: RunOptions): Promise<{ code: number; valid
     temperature: 0,
     max_steps: 10,
     seeds: opts.method === 'halving' ? [...new Set(opts.rounds.flatMap((r) => r.seeds))] : [0, 1, 2],
-    margin: 0.05,
+    margin: 0,
+    cap_at_keep: opts.method === 'halving',
     weights: DEFAULT_WEIGHTS,
     rounds: opts.method === 'halving'
       ? opts.rounds.map((r) => ({ keep: r.keep, tasks: r.tasks.map((t) => t.id), seeds: r.seeds }))
@@ -207,7 +207,7 @@ async function runWithArtifacts(opts: RunOptions): Promise<{ code: number; valid
   let best = ''
   try {
     const outcome = opts.method === 'halving'
-      ? await successiveHalving({ baseId: opts.base.id, configs: opts.configs, rounds: opts.rounds, runEpisode: runner })
+      ? await successiveHalving({ baseId: opts.base.id, configs: opts.configs, rounds: opts.rounds, capAtKeep: true, runEpisode: runner })
       : await equalBudgetRandom({
         baseId: opts.base.id, configs: opts.configs, runEpisode: runner,
         budget: opts.budget, tasks: opts.tasks.map((t) => ({ id: t.id })), seeds: [0, 1, 2], rng: mulberry32(opts.seed),
@@ -275,7 +275,7 @@ async function main(): Promise<number> {
   const av = availability[baseId]
   if (av === undefined) throw new Error(`availability for ${baseId} missing（先跑 probe-bases.ts 实测填写）`)
   const configs = enumerateConfigs(av)
-  const { rounds, warnings, estimatedEpisodes, maxEpisodes } = buildRounds(configs.length, allTasks.length)
+  const { rounds, warnings, estimatedEpisodes } = buildRounds(configs.length, allTasks.length)
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim()
 
   console.log(`base=${baseId} model=${base.model} method=${method} mode=${mode}`)
@@ -283,9 +283,9 @@ async function main(): Promise<number> {
   console.log(`任务集：g0 ${g0Manifest.tasks.length} + dev ${devManifest.tasks.length} = ${allTasks.length} 个（要求 ${REQUIRED_TASK_COUNT}）`)
   console.log(`g0 manifest sha256=${g0Hash}（与冻结协议一致）`)
   for (const w of warnings) console.log('  ⚠ ' + w)
-  for (const [i, r] of rounds.entries()) console.log(`round ${i}: keep=${r.keep} tasks=${r.tasks.length} seeds=${JSON.stringify(r.seeds)}`)
-  console.log(`halving episode：${estimatedEpisodes}–${maxEpisodes}（按并列保留计算，另计 infra 补跑）`)
-  console.log(`random 当前固定 ${estimatedEpisodes} episode；实际等预算匹配待 M3 方案冻结前接入。`)
+  if (method === 'random') console.log('（下列轮次仅为 halving 的样本数基准，random 使用相同的计划 episode 数）')
+  for (const [i, r] of rounds.entries()) console.log(`round ${i}: keep=${r.keep} tasks=${r.tasks.length} seeds=${JSON.stringify(r.seeds)} [${r.tasks.map((t) => t.id).join(', ')}]`)
+  console.log(`计划 episode：${estimatedEpisodes}（晋级人数有上限，infra 补跑另计；实际付费预算由各实验分别冻结）`)
 
   if (mode === 'dry-run') {
     console.log('dry-run 完成（零 API）。--execute 需：30 任务 + --approval + .env 密钥 + 冻结校验通过。')
@@ -326,7 +326,7 @@ async function main(): Promise<number> {
     }
     console.log(`[self-test] out=${outRoot}`)
     const selfConfigs = configs.slice(0, 2)
-    const selfTasks = allTasks.slice(0, 2)
+    const selfTasks = stratifiedTasks.slice(0, 2)
     const selfRounds: HalvingRound[] = [{ keep: 1, tasks: selfTasks.map((t) => ({ id: t.id })), seeds: [0] }]
     const budget = selfConfigs.length * selfTasks.length
     let code = 0

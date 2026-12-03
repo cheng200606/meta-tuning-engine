@@ -4,14 +4,18 @@ import path from 'node:path'
 import { expect, it } from 'vitest'
 import { validateArtifacts } from './artifacts.js'
 
-it('reports the halving budget range and the current fixed random budget', () => {
-  const result = spawnSync(process.execPath, [
-    '--import', 'tsx/esm', 'scripts/run-search.ts', '--dry-run',
-  ], { encoding: 'utf8' })
+it('reports a fixed episode plan for both methods and balances the early task categories', () => {
+  for (const method of ['halving', 'random']) {
+    const result = spawnSync(process.execPath, [
+      '--import', 'tsx/esm', 'scripts/run-search.ts', '--dry-run', '--method', method,
+    ], { encoding: 'utf8' })
 
-  expect(result.status, result.stderr).toBe(0)
-  expect(result.stdout).toContain('halving episode：648–3240')
-  expect(result.stdout).toContain('random 当前固定 648 episode')
+    expect(result.status, result.stderr).toBe(0)
+    expect(result.stdout).toContain('计划 episode：648（')
+    expect(result.stdout).toContain(
+      'round 0: keep=9 tasks=6 seeds=[0] [g0-tool-01, g0-reas-01, g0-code-01, g0-tool-02, g0-reas-02, g0-code-02]',
+    )
+  }
 })
 
 it('writes a self-test to a new directory and preserves it when the path is reused', () => {

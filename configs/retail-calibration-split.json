@@ -1,0 +1,189 @@
+{
+  "tau2_commit": "989d3285ae669e49503324bdb9981bf14fccedeb",
+  "tasks_sha256": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8",
+  "selection_seed": "review-vs-rerun-retail-v1",
+  "development": [
+    {
+      "task_id": "76",
+      "family": "76",
+      "stratum": "cancel"
+    },
+    {
+      "task_id": "34",
+      "family": "33",
+      "stratum": "db-only"
+    },
+    {
+      "task_id": "107",
+      "family": "107",
+      "stratum": "exchange"
+    },
+    {
+      "task_id": "78",
+      "family": "78",
+      "stratum": "mixed"
+    },
+    {
+      "task_id": "109",
+      "family": "109",
+      "stratum": "modify"
+    },
+    {
+      "task_id": "25",
+      "family": "25",
+      "stratum": "no-write"
+    },
+    {
+      "task_id": "14",
+      "family": "14",
+      "stratum": "return"
+    },
+    {
+      "task_id": "50",
+      "family": "50",
+      "stratum": "transfer"
+    },
+    {
+      "task_id": "69",
+      "family": "69",
+      "stratum": "cancel"
+    },
+    {
+      "task_id": "29",
+      "family": "29",
+      "stratum": "exchange"
+    },
+    {
+      "task_id": "103",
+      "family": "103",
+      "stratum": "mixed"
+    },
+    {
+      "task_id": "15",
+      "family": "15",
+      "stratum": "modify"
+    }
+  ],
+  "held_out": [
+    {
+      "task_id": "38",
+      "family": "36",
+      "stratum": "cancel"
+    },
+    {
+      "task_id": "49",
+      "family": "49",
+      "stratum": "exchange"
+    },
+    {
+      "task_id": "64",
+      "family": "64",
+      "stratum": "mixed"
+    },
+    {
+      "task_id": "60",
+      "family": "60",
+      "stratum": "modify"
+    },
+    {
+      "task_id": "68",
+      "family": "67",
+      "stratum": "no-write"
+    },
+    {
+      "task_id": "53",
+      "family": "53",
+      "stratum": "return"
+    },
+    {
+      "task_id": "12",
+      "family": "12",
+      "stratum": "transfer"
+    },
+    {
+      "task_id": "90",
+      "family": "90",
+      "stratum": "cancel"
+    },
+    {
+      "task_id": "70",
+      "family": "70",
+      "stratum": "exchange"
+    },
+    {
+      "task_id": "55",
+      "family": "54",
+      "stratum": "mixed"
+    },
+    {
+      "task_id": "111",
+      "family": "111",
+      "stratum": "modify"
+    },
+    {
+      "task_id": "62",
+      "family": "62",
+      "stratum": "no-write"
+    },
+    {
+      "task_id": "108",
+      "family": "108",
+      "stratum": "return"
+    },
+    {
+      "task_id": "27",
+      "family": "27",
+      "stratum": "exchange"
+    },
+    {
+      "task_id": "74",
+      "family": "74",
+      "stratum": "mixed"
+    },
+    {
+      "task_id": "71",
+      "family": "71",
+      "stratum": "modify"
+    },
+    {
+      "task_id": "65",
+      "family": "65",
+      "stratum": "no-write"
+    },
+    {
+      "task_id": "5",
+      "family": "5",
+      "stratum": "return"
+    },
+    {
+      "task_id": "77",
+      "family": "77",
+      "stratum": "exchange"
+    },
+    {
+      "task_id": "32",
+      "family": "31",
+      "stratum": "mixed"
+    },
+    {
+      "task_id": "40",
+      "family": "40",
+      "stratum": "modify"
+    },
+    {
+      "task_id": "51",
+      "family": "51",
+      "stratum": "return"
+    },
+    {
+      "task_id": "18",
+      "family": "18",
+      "stratum": "exchange"
+    },
+    {
+      "task_id": "102",
+      "family": "101",
+      "stratum": "mixed"
+    }
+  ]
+}

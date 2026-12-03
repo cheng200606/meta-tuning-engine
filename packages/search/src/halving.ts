@@ -34,6 +34,8 @@ export interface HalvingSpec {
   rounds: HalvingRound[]
   /** 淘汰裕量（方案 §6.2：5pp）。与第 keep 名的得分差 < margin 者并列保留。 */
   margin?: number
+  /** Keep rounds within a fixed episode plan, including when scores tie. */
+  capAtKeep?: boolean
   weights?: RewardWeights
   runEpisode: EpisodeRunner
 }
@@ -82,8 +84,9 @@ function cohortScore(episodes: Map<string, EpisodeMetrics[]>, weights: RewardWei
 }
 
 /** 幸存者选择：按分取前 keep，分差 < margin 的并列一并保留。 */
-function selectSurvivors(scores: Record<string, number>, keep: number, margin: number): string[] {
-  const ranked = [...Object.entries(scores)].sort(([, a], [, b]) => b - a)
+function selectSurvivors(scores: Record<string, number>, keep: number, margin: number, capAtKeep: boolean): string[] {
+  const ranked = Object.entries(scores).sort(([cidA, a], [cidB, b]) => b - a || cidA.localeCompare(cidB))
+  if (capAtKeep) return ranked.slice(0, keep).map(([cid]) => cid)
   const kept: string[] = []
   const cutoffIndex = Math.min(keep, ranked.length) - 1
   const cutoff = ranked[cutoffIndex]?.[1] ?? -Infinity
@@ -132,7 +135,7 @@ export async function successiveHalving(spec: HalvingSpec): Promise<HalvingOutco
     const isFinal = r === spec.rounds.length - 1
     const kept = isFinal && spec.rounds.length > 1
       ? [champion(scores)] // 末轮冠军：确定性平局打破（分数字典序）
-      : selectSurvivors(scores, round.keep, margin)
+      : selectSurvivors(scores, round.keep, margin, spec.capAtKeep ?? false)
     survivors = survivors.filter((cid) => kept.includes(cid))
     roundLog.push({ round: r, evaluated: [...evaluated.keys()], scores, kept: survivors, episodes: round.tasks.length * round.seeds.length * evaluated.size })
   }

@@ -1,9 +1,9 @@
 // 独立核验 G0 v1.1 全量归档，按冻结协议 §5 重算判据。
-import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
+import { manifestHash } from '../scripts/manifest-hash.ts'
 
 const BASES = ['deepseek-v3', 'qwen3-8b', 'glm-4.5-air']
 const CONFIGS = [
@@ -62,9 +62,8 @@ function frozenChoice<T extends string | number>(value: unknown, choices: readon
 
 function readTaskIds(): string[] {
   const filename = fileURLToPath(new URL('../tasks/g0/tasks.manifest.json', import.meta.url))
-  const source = readFileSync(filename)
-  checkEqual(createHash('sha256').update(source).digest('hex'), MANIFEST_HASH, 'tasks.manifest.json SHA-256')
-  const manifest = JSON.parse(source.toString('utf8')) as { tasks: { id: string }[] }
+  checkEqual(manifestHash(filename), MANIFEST_HASH, 'tasks.manifest.json SHA-256')
+  const manifest = JSON.parse(readFileSync(filename, 'utf8')) as { tasks: { id: string }[] }
   return manifest.tasks.map((task) => task.id)
 }
 

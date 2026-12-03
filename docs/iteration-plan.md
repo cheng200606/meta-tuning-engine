@@ -23,7 +23,7 @@
 ### 本轮实施结果
 
 - P0 已验收。离线核验通过并复算出 `C1=true`、`C2=false`、`delta=0.0139`。专项用例覆盖缺失、重复和未知坐标，报告缺失、损坏及关键字段不一致。已将命令接入 GitHub Actions；本轮执行的是本地验证。
-- P1 已验收。G0 `--plumbing` 两次各写 6 条模拟 episode、正确的 v1.1 元数据和完整三件套。M3 `--self-test` 的 halving、random 各写 4 条模拟 episode，复用目录失败后旧标记和报告内容保持一致。`--dry-run` 展示 27 配置、30 任务、halving 648–3240、random 648。
+- P1 已验收。G0 `--plumbing` 两次各写 6 条模拟 episode、正确的 v1.1 元数据和完整三件套。M3 `--self-test` 的 halving、random 各写 4 条模拟 episode，复用目录失败后旧标记和报告内容保持一致。当时 `--dry-run` 展示 halving 648–3240、random 648。2026-12-03 工程修复后，两者均计划 648 个 episode，补跑和实际费用另计。27 配置是旧 M3 搜索入口的范围，新的复核与重跑研究每个基座使用 6 个配置。[预注册草案](review-vs-rerun-preregistration.md)
 - `pnpm build`、`pnpm typecheck`、`pnpm test` 全通过，共 203 项测试。两个冻结清单的 SHA-256 与冻结记录相同，实验归档、协议与判定器无差异。本轮外部模型调用为 0。
 
 ---
