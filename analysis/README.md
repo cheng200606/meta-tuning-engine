@@ -32,6 +32,15 @@ uv pip install --native-tls --default-index https://mirrors.aliyun.com/pypi/simp
 
 ## 留出终评统计
 
+本地盲审材料导出与最终判定回收：
+
+```bash
+uv run --no-project --python 3.11 --offline python analysis/blind_retail_review.py export episodes.jsonl blind-review
+uv run --no-project --python 3.11 --offline python analysis/blind_retail_review.py collect blind-review/private reviewed.jsonl judged.jsonl
+```
+
+导出输入的每行包含 `base`、`config_id`、`task_id`、`seed`、已独立核验的布尔 `db_success`、任务的 `assertions` 字符串列表和 `messages`。只给评审 `review_packets.jsonl`，索引和自动分保留在 `private/` 下。回收输入每行含 `case_id`、与断言顺序对应的 `assertion_verdicts`（布尔或 `null`）及整数 `review_seconds`，使用已达成一致或裁决后的结论。
+
 ```bash
 uv run --no-project --python 3.11 --offline python analysis/paired_holdout.py split.json selected.json judged.jsonl
 ```
