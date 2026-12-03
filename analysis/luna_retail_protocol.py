@@ -15,6 +15,14 @@ def simulator_prompt(instructions, messages):
         for message in messages
         if message["role"] in {"assistant", "user"} and message.get("content")
     ]
+    # Retail opens with a fixed greeting before asking for verification.
+    if isinstance(instructions, dict) and len(dialogue) == 1 and dialogue[0] == {
+        "role": "assistant", "content": "Hi! How can I help you today?",
+    }:
+        instructions = {
+            key: value for key, value in instructions.items()
+            if key not in {"known_info", "unknown_info"}
+        }
     case = json.dumps({"scenario": instructions, "dialogue": dialogue}, ensure_ascii=False)
     return (
         "Act as the Retail customer for exactly one turn. Use no tools, files, or external sources. "

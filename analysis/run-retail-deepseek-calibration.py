@@ -1,4 +1,4 @@
-"""Run the first paid development coordinate with separate interactive Luna turns."""
+"""Run one Retail development coordinate with separate interactive Luna turns."""
 
 import argparse
 from collections import Counter
@@ -18,6 +18,7 @@ def emit(data):
 
 DEEPSEEK_TARIFF_ID = "deepseek-flash-public-peak-2026-12-03"
 AGENT_REQUEST_CAP = 2_101_248
+MODELS = {"deepseek": "deepseek-flash", "qwen": "Qwen/Qwen3-8B"}
 
 
 def verify_deepseek_cny_account(root):
@@ -116,6 +117,7 @@ def hold_budget(out_root, output, episode_cap, *, use_deepseek_cny_usage=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true", required=True)
+    parser.add_argument("--base", choices=MODELS, default="deepseek")
     parser.add_argument("--task", choices=("34", "76"), default="76")
     parser.add_argument("--seed", type=int, choices=(7, 11), default=7)
     parser.add_argument("--agent-attempts", type=int, choices=(6, 16), default=6)
@@ -144,30 +146,32 @@ def main():
         parser.error("Use a new analysis/out/retail-calibration-* directory")
     if args.use_deepseek_cny_usage_bound:
         verify_deepseek_cny_account(root)
+    episode_cap = AGENT_REQUEST_CAP * args.agent_attempts if args.base == "deepseek" else 0
     with hold_budget(
-        out_root, args.output, AGENT_REQUEST_CAP * args.agent_attempts,
+        out_root, args.output, episode_cap,
         use_deepseek_cny_usage=args.use_deepseek_cny_usage_bound,
     ) as prior_exposure:
-        run(args, root, task, instructions, prior_exposure)
+        run(args, root, task, instructions, prior_exposure, episode_cap)
 
 
-def run(args, root, task, instructions, prior_exposure):
+def run(args, root, task, instructions, prior_exposure, episode_cap):
     from tau2.data_model.message import UserMessage
     from tau2.user.user_simulator import DummyUser
     from luna_retail_protocol import language_prompt, parse_simulator_reply, simulator_prompt
     from retail_development import SPLIT_PATH, run_development_episode, score_development_trace
     from retail_metered_client import MeteredRequestStatusError, MeteredRetailClient
 
-    episode_id = f"deepseek-flash-{task.id}-concise-p3-{args.seed}"
+    model = MODELS[args.base]
+    episode_id = f"{model}-{task.id}-concise-p3-{args.seed}"
     max_steps = 24 if args.agent_attempts == 6 else 40
     trace_path = args.output / "trace.json"
     costs = args.output / "costs.jsonl"
     snapshot = {
         "mode": "paid_development_calibration", "task_id": task.id, "config_id": "concise-p3",
-        "base": "deepseek-flash", "seed": args.seed, "temperature": 0, "max_steps": max_steps,
+        "base": model, "seed": args.seed, "temperature": 0, "max_steps": max_steps,
         "commit": check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip(),
         "split_sha256": hashlib.sha256(SPLIT_PATH.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
-        "global_budget_cny_micros": 100_000_000, "episode_reservation_limit_cny_micros": AGENT_REQUEST_CAP * args.agent_attempts,
+        "global_budget_cny_micros": 100_000_000, "episode_reservation_limit_cny_micros": episode_cap,
         "prior_exposure_cny_micros": prior_exposure,
         "prior_exposure_method": (
             "deepseek_cny_peak_uncached_usage_bound" if args.use_deepseek_cny_usage_bound else "journal_reservations"
@@ -218,9 +222,9 @@ def run(args, root, task, instructions, prior_exposure):
     def judge(assertions, history):
         return luna("language_judge", language_prompt(assertions, [m.model_dump(mode="json") for m in history]))
 
-    worker = Path(__file__).with_name("retail-deepseek-calibration-worker.ts")
-    command = ["node", f"--env-file={root / '.env'}", "--import", "tsx/esm", str(worker),
-               "--execute", str(costs), str(args.agent_attempts)]
+    worker = Path(__file__).with_name("retail-calibration-worker.ts")
+    command = ["node", "--use-env-proxy", f"--env-file={root / '.env'}", "--import", "tsx/esm", str(worker),
+               "--execute", str(costs), str(args.agent_attempts), args.base]
     row = {key: snapshot[key] for key in ("task_id", "config_id", "base", "seed")}
 
     def save_partial(messages, tool_turns):
@@ -233,7 +237,7 @@ def run(args, root, task, instructions, prior_exposure):
     try:
         with MeteredRetailClient(command, episode_id) as client:
             episode = run_development_episode(
-                task.id, episode_id=episode_id, agent_model="deepseek-flash", agent_args={},
+                task.id, episode_id=episode_id, agent_model=model, agent_args={},
                 user=LunaUser(), prompt_style="concise", tool_limit=3, seed=args.seed, max_steps=max_steps,
                 max_errors=2, generate_agent=client.generate_agent, save_partial=save_partial,
             )

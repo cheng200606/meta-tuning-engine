@@ -14,6 +14,24 @@ class LunaRetailProtocolTests(unittest.TestCase):
         self.assertIn('return exactly {"role":"user","content":"###STOP###"}', prompt)
         self.assertNotIn("private", prompt)
 
+    def test_fixed_opening_withholds_verification_fields_until_after_greeting(self):
+        scenario = {
+            "reason_for_call": "Return the chair",
+            "known_info": "Pat Lee, postal code 12345",
+            "unknown_info": "No email",
+        }
+        greeting = {"role": "assistant", "content": "Hi! How can I help you today?"}
+        prompt = simulator_prompt(scenario, [greeting])
+        self.assertIn("Return the chair", prompt)
+        self.assertNotIn("12345", prompt)
+        self.assertNotIn("No email", prompt)
+        prompt = simulator_prompt(scenario, [
+            greeting,
+            {"role": "user", "content": "I'd like to return the chair."},
+            {"role": "assistant", "content": "What's your name and ZIP code?"},
+        ])
+        self.assertIn("Pat Lee, postal code 12345", prompt)
+
     def test_simulator_checks_role_and_stop_marker(self):
         self.assertEqual(parse_simulator_reply('{"role":"user","content":"Cancel A17."}'), "Cancel A17.")
         self.assertEqual(parse_simulator_reply('{"role":"user","content":"###STOP###"}'), STOP)
