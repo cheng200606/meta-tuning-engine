@@ -48,7 +48,7 @@ class DevelopmentEpisode:
 def run_development_episode(
     task_id: str, *, episode_id: str, agent_model: str, agent_args: dict, user,
     prompt_style: str, tool_limit: int, seed: int, max_steps: int, max_errors: int,
-    generate_agent,
+    generate_agent, save_partial=None,
 ) -> DevelopmentEpisode:
     task = load_development_task(task_id)
     env = get_environment()
@@ -57,10 +57,16 @@ def run_development_episode(
         llm_args=agent_args, prompt_style=prompt_style, tool_limit=tool_limit,
         generate_agent=generate_agent,
     )
-    trace = RetailTextOrchestrator(
+    orchestrator = RetailTextOrchestrator(
         domain="retail", task=task, environment=env, agent=agent, user=user,
         simulation_id=episode_id, seed=seed, max_steps=max_steps, max_errors=max_errors,
-    ).run()
+    )
+    try:
+        trace = orchestrator.run()
+    except Exception:
+        if save_partial is not None:
+            save_partial(orchestrator.get_trajectory(), tuple(agent.tool_turns))
+        raise
     return DevelopmentEpisode(trace, tuple(agent.tool_turns))
 
 

@@ -7,6 +7,12 @@ from tau2.data_model.message import AssistantMessage, ToolCall
 from tau2.utils.llm_utils import to_litellm_messages
 
 
+class MeteredRequestStatusError(RuntimeError):
+    def __init__(self, attempt_id, status):
+        super().__init__(f"Retail metered request {attempt_id}: {status}")
+        self.status = status
+
+
 class MeteredRetailClient:
     def __init__(self, command, episode_id):
         self.command = command
@@ -44,8 +50,10 @@ class MeteredRetailClient:
         if not line:
             raise RuntimeError(f"Retail metered worker stopped during {attempt_id}")
         result = json.loads(line)
-        if result.get("id") != attempt_id or result.get("status") != "completed":
-            raise RuntimeError(f"Retail metered request {attempt_id}: {result.get('status', 'invalid_response')}")
+        if result.get("id") != attempt_id:
+            raise MeteredRequestStatusError(attempt_id, "mismatched_attempt_id")
+        if result.get("status") != "completed":
+            raise MeteredRequestStatusError(attempt_id, result.get("status", "invalid_response"))
         response = result["value"]
         choices = response.get("choices")
         if not isinstance(choices, list) or len(choices) != 1 or choices[0]["message"]["role"] != "assistant":

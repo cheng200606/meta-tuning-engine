@@ -27,7 +27,7 @@ def main():
     from tau2.user.user_simulator import DummyUser
     from luna_retail_protocol import language_prompt, parse_simulator_reply, simulator_prompt
     from retail_development import SPLIT_PATH, load_development_task, run_development_episode, score_development_trace
-    from retail_metered_client import MeteredRetailClient
+    from retail_metered_client import MeteredRequestStatusError, MeteredRetailClient
 
     logger.remove()
     task = load_development_task("76")
@@ -69,7 +69,7 @@ def main():
     class LunaUser(DummyUser):
         def generate_next_message(self, message, state):
             if len(luna_calls) >= 6:
-                raise RuntimeError("Simulator call limit")
+                raise MeteredRequestStatusError(episode_id, "simulator_attempt_limit")
             state.messages.append(message)
             prompt = simulator_prompt(instructions, [m.model_dump(mode="json") for m in state.messages])
             reply = UserMessage.text(parse_simulator_reply(luna("user_simulator", prompt)))
@@ -82,17 +82,30 @@ def main():
     worker = Path(__file__).with_name("retail-deepseek-calibration-worker.ts")
     command = ["node", f"--env-file={root / '.env'}", "--import", "tsx/esm", str(worker), "--execute", str(costs)]
     row = {key: snapshot[key] for key in ("task_id", "config_id", "base", "seed")}
+
+    def save_partial(messages, tool_turns):
+        save("trace.partial.json", {
+            "messages": [message.model_dump(mode="json") for message in messages],
+            "tool_turns": tool_turns,
+        })
+        row["trace_path"] = "trace.partial.json"
+
     try:
         with MeteredRetailClient(command, episode_id) as client:
             episode = run_development_episode(
                 task.id, episode_id=episode_id, agent_model="deepseek-flash", agent_args={},
                 user=LunaUser(), prompt_style="concise", tool_limit=3, seed=7, max_steps=24,
-                max_errors=2, generate_agent=client.generate_agent,
+                max_errors=2, generate_agent=client.generate_agent, save_partial=save_partial,
             )
         trace_path.write_text(episode.trace.model_dump_json(), encoding="utf-8")
         score = score_development_trace(episode.trace, judge)
         row.update(success=score.success, score=asdict(score), tool_turns=episode.tool_turns,
                    termination_reason=episode.trace.termination_reason.value, trace_path=trace_path.name)
+    except MeteredRequestStatusError as error:
+        if error.status in {"agent_attempt_limit", "simulator_attempt_limit", "budget_exhausted"}:
+            row.update(success=None, status="truncated", failure_reason=error.status)
+        else:
+            row.update(success="infra_error", failure_reason=error.status)
     except Exception as error:
         row.update(success="infra_error", failure_reason=type(error).__name__)
     (args.output / "episodes.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")

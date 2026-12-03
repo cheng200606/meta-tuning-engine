@@ -19,7 +19,8 @@ try {
   for await (const line of lines) {
     const request = JSON.parse(line)
     if (request.model !== model || request.kind !== 'agent' || attempts >= maxAttempts) {
-      console.log(JSON.stringify({ id: request.id, status: 'out_of_scope_or_attempt_limit' }))
+      const status = attempts >= maxAttempts ? 'agent_attempt_limit' : 'out_of_scope'
+      console.log(JSON.stringify({ id: request.id, status }))
       continue
     }
     attempts++

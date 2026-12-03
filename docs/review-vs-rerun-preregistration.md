@@ -80,6 +80,8 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 
 给报价命令加 `--preflight <tau2-checkout>` 可只读核对上游代码和数据是否在固定提交、首批工作清单以及计划和划分哈希。凭据检查只输出 `DEEPSEEK_API_KEY` 和 `SILICONFLOW_API_KEY` 是否存在非空本地值。账户访问和费率仍需另行核对。
 
+[首条 DeepSeek 实测入口](../analysis/run-retail-deepseek-calibration.py) 只接受开发题 76、候选 `concise-p3` 和名义种子 7。为核查供应商用量，单请求按整个 1M 上下文向上取整至 1,048,576 个输入 token，另预留 512 个输出 token。使用公开峰时价，六次请求合计预留最多 ¥12.607488，超时保留预留，不自动重试。当前供应商采样可复现性未验证。财务账本区分 token 估计与账户实扣，Luna 调用另按角色、运行标识和耗时记录。 [DeepSeek 上下文与费率](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+
 ## 第 3 周同预算选型
 
 - 三个方法共享初始轨迹和便宜判据。第一组把剩余预算用在独立重跑，第二组随机抽取已存轨迹进行同标准的复核，第三组优先检查有可核查争议且单条改判能改变淘汰结果的记录。若开发估计显示运行分歧更常改变去留，第三组将剩余预算用于重跑。触发阈值、顺序和分配规则只用开发集确定。
