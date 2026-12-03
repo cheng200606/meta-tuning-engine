@@ -19,6 +19,7 @@ def emit(data):
 DEEPSEEK_TARIFF_ID = "deepseek-flash-public-peak-2026-12-03"
 AGENT_REQUEST_CAP = 2_101_248
 MODELS = {"deepseek": "deepseek-flash", "qwen": "Qwen/Qwen3-8B"}
+MAX_SIMULATOR_ATTEMPTS = 6
 
 
 def verify_deepseek_cny_account(root):
@@ -115,9 +116,16 @@ def hold_budget(out_root, output, episode_cap, *, use_deepseek_cny_usage=False):
 
 
 def main():
+    os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
+    os.environ["LITELLM_TELEMETRY"] = "False"
+
+    from retail_agent import RETAIL_CONFIGS
+
+    configs = {f"{style}-p{limit}": (style, limit) for style, limit in RETAIL_CONFIGS}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true", required=True)
     parser.add_argument("--base", choices=MODELS, default="deepseek")
+    parser.add_argument("--config", choices=configs, default="concise-p3")
     parser.add_argument("--task", choices=("34", "76"), default="76")
     parser.add_argument("--seed", type=int, choices=(7, 11), default=7)
     parser.add_argument("--agent-attempts", type=int, choices=(6, 16), default=6)
@@ -128,9 +136,6 @@ def main():
     )
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
-    os.environ["LITELLM_TELEMETRY"] = "False"
-
     from loguru import logger
     from retail_development import SPLIT_PATH, load_development_task
 
@@ -151,23 +156,25 @@ def main():
         out_root, args.output, episode_cap,
         use_deepseek_cny_usage=args.use_deepseek_cny_usage_bound,
     ) as prior_exposure:
-        run(args, root, task, instructions, prior_exposure, episode_cap)
+        run(args, root, task, instructions, prior_exposure, episode_cap, configs[args.config])
 
 
-def run(args, root, task, instructions, prior_exposure, episode_cap):
+def run(args, root, task, instructions, prior_exposure, episode_cap, configuration):
     from tau2.data_model.message import UserMessage
     from tau2.user.user_simulator import DummyUser
+    import luna_retail_protocol
     from luna_retail_protocol import language_prompt, parse_simulator_reply, simulator_prompt
     from retail_development import SPLIT_PATH, run_development_episode, score_development_trace
     from retail_metered_client import MeteredRequestStatusError, MeteredRetailClient
 
     model = MODELS[args.base]
-    episode_id = f"{model}-{task.id}-concise-p3-{args.seed}"
+    prompt_style, tool_limit = configuration
+    episode_id = f"{model}-{task.id}-{args.config}-{args.seed}"
     max_steps = 24 if args.agent_attempts == 6 else 40
     trace_path = args.output / "trace.json"
     costs = args.output / "costs.jsonl"
     snapshot = {
-        "mode": "paid_development_calibration", "task_id": task.id, "config_id": "concise-p3",
+        "mode": "paid_development_calibration", "task_id": task.id, "config_id": args.config,
         "base": model, "seed": args.seed, "temperature": 0, "max_steps": max_steps,
         "commit": check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip(),
         "split_sha256": hashlib.sha256(SPLIT_PATH.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
@@ -176,7 +183,12 @@ def run(args, root, task, instructions, prior_exposure, episode_cap):
         "prior_exposure_method": (
             "deepseek_cny_peak_uncached_usage_bound" if args.use_deepseek_cny_usage_bound else "journal_reservations"
         ),
-        "max_agent_attempts": args.agent_attempts, "simulator": "gpt-6-luna", "language_judge": "gpt-6-luna",
+        "prompt_style": prompt_style, "tool_limit": tool_limit,
+        "max_agent_attempts": args.agent_attempts, "max_simulator_attempts": MAX_SIMULATOR_ATTEMPTS,
+        "simulator": luna_retail_protocol.MODEL, "language_judge": luna_retail_protocol.MODEL,
+        "luna_protocol_sha256": hashlib.sha256(
+            Path(luna_retail_protocol.__file__).read_bytes().replace(b"\r\n", b"\n")
+        ).hexdigest(),
     }
 
     def save(name, data):
@@ -211,7 +223,7 @@ def run(args, root, task, instructions, prior_exposure, episode_cap):
 
     class LunaUser(DummyUser):
         def generate_next_message(self, message, state):
-            if len(luna_calls) >= 6:
+            if len(luna_calls) >= MAX_SIMULATOR_ATTEMPTS:
                 raise MeteredRequestStatusError(episode_id, "simulator_attempt_limit")
             state.messages.append(message)
             prompt = simulator_prompt(instructions, [m.model_dump(mode="json") for m in state.messages])
@@ -238,7 +250,7 @@ def run(args, root, task, instructions, prior_exposure, episode_cap):
         with MeteredRetailClient(command, episode_id) as client:
             episode = run_development_episode(
                 task.id, episode_id=episode_id, agent_model=model, agent_args={},
-                user=LunaUser(), prompt_style="concise", tool_limit=3, seed=args.seed, max_steps=max_steps,
+                user=LunaUser(), prompt_style=prompt_style, tool_limit=tool_limit, seed=args.seed, max_steps=max_steps,
                 max_errors=2, generate_agent=client.generate_agent, save_partial=save_partial,
             )
         trace_path.write_text(episode.trace.model_dump_json(), encoding="utf-8")
