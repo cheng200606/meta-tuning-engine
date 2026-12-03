@@ -1,5 +1,7 @@
 # analysis/
 
+配置选型的只读 G0 回放和 Retail 校准见[复核与重跑预注册草案](../docs/review-vs-rerun-preregistration.md)。Retail 使用独立的上游 Python 3.12 环境。
+
 统计分析与 M5 微调数据处理。**用 uv 管理 Python 3.11 虚拟环境**：
 
 ```bash

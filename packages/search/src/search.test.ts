@@ -110,6 +110,17 @@ describe('successiveHalving', () => {
     expect([a, b]).toContain(out.best_config_id) // 字典序平局打破
   })
 
+  it('caps exact ties at the scheduled episode count in fixed-budget runs', async () => {
+    const out = await successiveHalving({
+      ...spec(async () => m(true), 1),
+      configs: [...CONFIGS].reverse(),
+      capAtKeep: true,
+    })
+    const winner = CONFIGS.map(configId).sort()[0]
+    expect(out.roundLog.map((round) => round.kept)).toEqual([[winner], [winner]])
+    expect(out.episodes).toBe(4 * 2 + 1 * 2 * 2)
+  })
+
   it('roundLog 记录每轮评估与预算', async () => {
     const truth: Record<string, EpisodeMetrics> = {}
     for (const c of CONFIGS) {

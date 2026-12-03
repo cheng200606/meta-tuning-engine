@@ -7,7 +7,6 @@
 // 运行：node --env-file=.env --import tsx/esm scripts/run-consistency.ts
 import { spawn } from 'node:child_process'
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -20,6 +19,7 @@ import { MockTools } from '../packages/runner/src/mock-tools.ts'
 import { VirtualFS } from '../packages/runner/src/virtual-fs.ts'
 import { fixturesByTask } from '../tasks/g0/env/fixtures.ts'
 import { checkers } from '../tasks/g0/checks/index.ts'
+import { manifestHash as hashManifest } from './manifest-hash.ts'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dsh = path.join(root, 'vendor/deepseek-harness')
@@ -40,7 +40,7 @@ const apiKey = process.env[base.api_key_env]
 if (!apiKey) throw new Error(`missing env ${base.api_key_env} (.env)`)
 
 const manifest = JSON.parse(readFileSync(path.join(root, 'tasks/g0/tasks.manifest.json'), 'utf8')) as { tasks: Array<Task & { category: Task['category'] }> }
-const manifestHash = createHash('sha256').update(readFileSync(path.join(root, 'tasks/g0/tasks.manifest.json'))).digest('hex')
+const manifestHash = hashManifest(path.join(root, 'tasks/g0/tasks.manifest.json'))
 const tasks = TASK_IDS.map((id) => manifest.tasks.find((t) => t.id === id)).filter((t): t is Task => t !== undefined)
 if (tasks.length !== TASK_IDS.length) throw new Error('manifest missing planned tasks')
 

@@ -39,6 +39,7 @@ export interface SnapshotMeta {
   max_steps: number
   seeds: number[]
   margin: number
+  cap_at_keep?: boolean
   weights: RewardWeights
   rounds: Array<{ keep: number; tasks: string[]; seeds: number[] }> | null
   estimated_episodes: number

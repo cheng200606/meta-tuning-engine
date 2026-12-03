@@ -4,7 +4,6 @@
 // --full：3 基座 × 9 配置 × 12 任务 × 2 seed = 648 episode；要求 availability 全部实测填写
 // --plumbing：本地假端点（scripts/plumbing-mock.ts）验证实验机器，非 G0 实验，不受冻结门禁约束
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,6 +14,7 @@ import { MockTools } from '../packages/runner/src/mock-tools.ts'
 import { computeG0Report } from '../packages/search/src/g0-report.ts'
 import { fixturesByTask } from '../tasks/g0/env/fixtures.ts'
 import { checkers } from '../tasks/g0/checks/index.ts'
+import { manifestHash as hashManifest } from './manifest-hash.ts'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const mode = process.argv.includes('--full') ? 'full' : process.argv.includes('--smoke') ? 'smoke' : process.argv.includes('--plumbing') ? 'plumbing' : null
@@ -27,7 +27,7 @@ interface BaseConfig { id: string; model: string; base_url: string; api_key_env:
 const bases = (loadYaml(readFileSync(path.join(root, 'configs/bases.yaml'), 'utf8'), { schema: JSON_SCHEMA }) as { bases: BaseConfig[] }).bases
 const availability = (loadYaml(readFileSync(path.join(root, 'configs/availability.yaml'), 'utf8'), { schema: JSON_SCHEMA }) as { bases: Record<string, Availability> }).bases
 const manifest = JSON.parse(readFileSync(path.join(root, 'tasks/g0/tasks.manifest.json'), 'utf8')) as { tasks: Array<Task & { category: Task['category'] }> }
-const manifestHash = createHash('sha256').update(readFileSync(path.join(root, 'tasks/g0/tasks.manifest.json'))).digest('hex')
+const manifestHash = hashManifest(path.join(root, 'tasks/g0/tasks.manifest.json'))
 
 const protocol = readFileSync(path.join(root, 'docs/g0-protocol.md'), 'utf8')
 if (!protocol.includes(manifestHash)) {

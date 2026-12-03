@@ -8,7 +8,6 @@
 // 产物：experiments/<date>-m1-g0-diag-dev01/{config.snapshot.json, episodes.jsonl, report.json}
 // 运行：node --env-file=.env --import tsx/esm scripts/run-g0-diag.ts
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,6 +17,7 @@ import { runEpisode, type EpisodeRecord, type Task } from '../packages/runner/sr
 import { MockTools } from '../packages/runner/src/mock-tools.ts'
 import { fixturesByTask } from '../tasks/g0/env/fixtures.ts'
 import { checkers } from '../tasks/g0/checks/index.ts'
+import { manifestHash as hashManifest } from './manifest-hash.ts'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const TASK_IDS = ['g0-reas-02', 'g0-code-01', 'g0-code-02']
@@ -26,7 +26,7 @@ interface BaseConfig { id: string; model: string; base_url: string; api_key_env:
 const bases = (loadYaml(readFileSync(path.join(root, 'configs/bases.yaml'), 'utf8'), { schema: JSON_SCHEMA }) as { bases: BaseConfig[] }).bases
 const availability = (loadYaml(readFileSync(path.join(root, 'configs/availability.yaml'), 'utf8'), { schema: JSON_SCHEMA }) as { bases: Record<string, Availability> }).bases
 const manifest = JSON.parse(readFileSync(path.join(root, 'tasks/g0/tasks.manifest.json'), 'utf8')) as { tasks: Array<Task & { category: Task['category'] }> }
-const manifestHash = createHash('sha256').update(readFileSync(path.join(root, 'tasks/g0/tasks.manifest.json'))).digest('hex')
+const manifestHash = hashManifest(path.join(root, 'tasks/g0/tasks.manifest.json'))
 const tasks = TASK_IDS.map((id) => manifest.tasks.find((t) => t.id === id)).filter((t): t is Task => t !== undefined)
 if (tasks.length !== TASK_IDS.length) throw new Error('manifest missing diagnostic tasks')
 
