@@ -51,6 +51,8 @@ node --import tsx/esm analysis/replay-g0-selection.ts
 
 对有实际语言断言的题，DB 失败时联合奖赏已确定为 0，可跳过付费语言判定。DB 通过时才评语言断言。[本地评分接口](../analysis/retail_scoring.py) 保留两项各自的判定，检查每条预期断言是否都有唯一布尔结果，将缺条、重复和不可解析的应答留为评测异常。开发时用独立复核估计有效机器判定的分歧。实际自然语言断言判定仍需获批后接入模型。 [官方联合评分实现](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/evaluator/evaluator.py) · [固定版本语言判据](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/src/tau2/evaluator/evaluator_nl_assertions.py)
 
+`python -X utf8 analysis/check-retail-development.py` 使用同一固定上游环境在开发题 76 上演练两种配对。它先运行候选 Agent 和本地假用户，将两条轨迹各自序列化和重新载入，再输出 JSON 评分和轨迹哈希。同一轨迹的两个假判据出现分歧时，两次 DB 都通过。独立模拟回合少执行一个工具动作时，用同一参考判据回放得到 DB 失败，跳过语言评分。脚本阻止联网，这些设定用于验证数据链路。真实误判率、运行波动和单次成本由实际开发轨迹估计。
+
 首批预算预留按账户费率与汇率计算，输入暂按缓存未命中。分别冻结 Agent、模拟用户、语言判据的请求次数及单次输入、输出 token 上限。上游已包含内置重试，接入时把每次请求交给同一账本控制，或禁用内置重试并显式重试。拿不到单次调用用量时先保留已预留额度，等待结算或核对后释放。公开费率可供估算，实际单次费用和复核耗时须在获批校准中测量。 [DeepSeek 模型与定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) · [硅基流动定价](https://www.siliconflow.cn/pricing) · [OpenAI API 定价](https://developers.openai.com/api/docs/pricing)
 
 ## 第 3 周同预算选型
