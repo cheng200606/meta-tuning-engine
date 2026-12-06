@@ -1,0 +1,18 @@
+{
+  "retail-calibration-deepseek-34-seed11-stop-v2": {
+    "protocol_deviation": "Simulator disclosed its name before the customer service agent requested verification."
+  },
+  "retail-calibration-deepseek-76-seed7-stop-v2": {
+    "protocol_deviation": "Simulator disclosed verification details in the opening turn without being asked.",
+    "review": {
+      "trace_sha256": "783871c4a24c435f031c1222f31cf28962d14d1474c42ea313dca111ac6651e2",
+      "success": true,
+      "judge_role": "GPT-6 Luna, independent evidence-first prompt",
+      "review_seconds": null,
+      "evidence": "Based on what I've reviewed, the total is **$1,939.05**."
+    }
+  },
+  "retail-calibration-qwen-34-text-first": {
+    "protocol_deviation": "Simulator supplied verification details after an invented authentication payload and then copied an assistant payload."
+  }
+}
