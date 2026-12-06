@@ -9,10 +9,10 @@ afterEach(() => {
   for (const remove of cleanup.splice(0)) remove()
 })
 
-function fixture() {
+function fixture(lunaCalls?: number) {
   const dir = mkdtempSync(path.join(tmpdir(), 'meta-tuning-cost-'))
   const file = path.join(dir, 'costs.jsonl')
-  const limits = { cnyMicros: 100, humanSeconds: 60 }
+  const limits = { cnyMicros: 100, humanSeconds: 60, ...(lunaCalls === undefined ? {} : { lunaCalls }) }
   const ledger = createExperimentCostLedger(file, limits)
   cleanup.push(() => {
     ledger.close()
@@ -74,4 +74,26 @@ it('records a provider overrun and stops new reservations while outstanding call
     cnyMicros: { limit: 100, spent: 104, pending: 0 },
     exceededReservation: true,
   })
+})
+
+
+it('shares the Luna limit across simulation and judging while holding unconfirmed calls', () => {
+  const { file, ledger } = fixture(2)
+  const round = { cnyMicros: 100, humanSeconds: 60, lunaCalls: 1 }
+  const original = ledger.reserve({ id: 'sim-1', kind: 'luna_user_simulator', upperBound: 1 }, round)
+  expect(original).not.toBeNull()
+  expect(ledger.reserve({ id: 'judge', kind: 'luna_initial_judge', upperBound: 1 }, round)).toBeNull()
+  const retry = ledger.reserve({ id: 'sim-2', kind: 'luna_user_simulator', upperBound: 1, retryOf: 'sim-1' })
+  retry!.settle(1, 'second-agent-id')
+  expect(ledger.reserve({ id: 'review', kind: 'luna_review', upperBound: 1 })).toBeNull()
+  expect(ledger.reserve({ id: 'api', kind: 'agent', upperBound: 100 })).not.toBeNull()
+  expect(ledger.summary().lunaCalls).toEqual({ limit: 2, spent: 1, pending: 1 })
+  expect(readFileSync(file, 'utf8')).toContain('"reason":"round_limit"')
+  expect(readFileSync(file, 'utf8')).toContain('"providerRequestId":"second-agent-id"')
+})
+
+it('rejects Luna without an allocation or with a reservation other than one call', () => {
+  const { ledger } = fixture()
+  expect(ledger.reserve({ id: 'review', kind: 'luna_review', upperBound: 1 })).toBeNull()
+  expect(() => ledger.reserve({ id: 'review', kind: 'luna_review', upperBound: 0 })).toThrow(/one Luna/)
 })

@@ -1,4 +1,4 @@
-import type { CostAttempt, createExperimentCostLedger } from './cost-ledger.js'
+import type { CostAttempt, MonetaryCostKind, createExperimentCostLedger } from './cost-ledger.js'
 
 const TOKENS_PER_MILLION = 1_000_000n
 
@@ -19,7 +19,7 @@ export interface MeteredUsage {
 }
 
 interface MeteredAttempt extends Omit<CostAttempt, 'kind' | 'upperBound'> {
-  kind: Exclude<CostAttempt['kind'], 'human_review'>
+  kind: MonetaryCostKind
   maxInputTokens: number
   maxOutputTokens: number
   tariff: TokenTariff

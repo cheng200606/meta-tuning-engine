@@ -181,3 +181,37 @@ it('rejects invalid development evidence before any dispatch', async () => {
   })).rejects.toThrow('Invalid development retention counts')
   expect(called).toBe(false)
 })
+
+
+it('enforces one shared Luna cap across all three methods even at zero API cost', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'meta-tuning-luna-round-'))
+  const methods = ['extra_rerun', 'random_review', 'targeted_review']
+  try {
+    const arms = await compareReviewRerunRound({
+      journalDirectory: dir,
+      limits: { cnyMicros: 0, humanSeconds: 0, lunaCalls: 2 },
+      sharedCosts: [{ id: 'shared-user', kind: 'luna_user_simulator', actual: 1 }],
+      initial, keep: 1, seed: 5, reviewSources: ['a1', 'z1'],
+      rerunSources: ['z1', 'z1'], targetedFallback: 'rerun',
+      async dispatch(_method, action, ledger) {
+        const reservation = ledger.reserve({
+          id: `extra-${action.ordinal}`, upperBound: 1,
+          kind: action.kind === 'review' ? 'luna_review' : 'luna_user_simulator',
+        })
+        if (!reservation) return { status: 'budget_exhausted' }
+        reservation.settle(1)
+        return action.kind === 'review'
+          ? { status: 'reviewed', success: true }
+          : { status: 'reran', episode: cell('rerun', action.configId, true) }
+      },
+    })
+    expect(arms.map(arm => arm.method)).toEqual(methods)
+    for (const arm of arms) {
+      expect(arm.costs.lunaCalls).toEqual({ limit: 2, spent: 2, pending: 0 })
+      expect(arm.actions.filter(({ result }) => result.status !== 'budget_exhausted')).toHaveLength(1)
+    }
+  } finally {
+    for (const method of methods) rmSync(path.join(dir, `${method}.jsonl`), { force: true })
+    rmdirSync(dir)
+  }
+})

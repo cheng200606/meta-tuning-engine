@@ -1,11 +1,20 @@
 import { appendFileSync, closeSync, fsyncSync, openSync } from 'node:fs'
 
-export type CostKind = 'agent' | 'user_simulator' | 'initial_judge' | 'machine_review' | 'human_review'
+export type MonetaryCostKind = 'agent' | 'user_simulator' | 'initial_judge' | 'machine_review'
+export type CostKind = MonetaryCostKind | 'human_review' | 'luna_user_simulator' | 'luna_initial_judge' | 'luna_review'
+
+export const COST_UNITS = ['cnyMicros', 'humanSeconds', 'lunaCalls'] as const
+
+export function costUnit(kind: CostKind): typeof COST_UNITS[number] {
+  if (kind === 'human_review') return 'humanSeconds'
+  if (kind === 'luna_user_simulator' || kind === 'luna_initial_judge' || kind === 'luna_review') return 'lunaCalls'
+  return 'cnyMicros'
+}
 
 export interface CostAttempt {
   id: string
   kind: CostKind
-  /** Millionths of a yuan for API calls, seconds for human review. */
+  /** Millionths of a yuan for API calls, seconds for human review, or one Luna invocation. */
   upperBound: number
   retryOf?: string
 }
@@ -13,6 +22,7 @@ export interface CostAttempt {
 interface CostLimits {
   cnyMicros: number
   humanSeconds: number
+  lunaCalls?: number
 }
 
 interface Balance {
@@ -31,10 +41,12 @@ function checkAmount(amount: number, field: string): void {
 export function createExperimentCostLedger(filename: string, limits: CostLimits) {
   checkAmount(limits.cnyMicros, 'cnyMicros')
   checkAmount(limits.humanSeconds, 'humanSeconds')
+  if (limits.lunaCalls !== undefined) checkAmount(limits.lunaCalls, 'lunaCalls')
   const caps = { ...limits }
   const balances = {
     cnyMicros: { spent: 0, pending: 0 },
     humanSeconds: { spent: 0, pending: 0 },
+    lunaCalls: { spent: 0, pending: 0 },
   } satisfies Record<keyof CostLimits, Balance>
   const attempts = new Map<string, {
     kind: CostKind; unit: keyof CostLimits; upperBound: number; settled: boolean
@@ -67,6 +79,7 @@ export function createExperimentCostLedger(filename: string, limits: CostLimits)
     const entry = attempts.get(id)
     if (!entry) throw new Error(`Attempt was not reserved: ${id}`)
     if (entry.settled) throw new Error(`Attempt already settled: ${id}`)
+    if (entry.unit === 'lunaCalls' && actual > 1) throw new Error('Luna settlement must describe one attempt')
     const balance = balances[entry.unit]
     const total = balance.spent + actual
     checkAmount(total, 'total spent')
@@ -87,12 +100,14 @@ export function createExperimentCostLedger(filename: string, limits: CostLimits)
       if (retryOf !== undefined && attempts.get(retryOf)?.kind !== kind) {
         throw new Error(`Retry must reference a reserved attempt of the same kind: ${retryOf}`)
       }
-      const unit = kind === 'human_review' ? 'humanSeconds' : 'cnyMicros'
+      const unit = costUnit(kind)
+      if (unit === 'lunaCalls' && upperBound !== 1) throw new Error('Reserve one Luna invocation per attempt')
       const balance = balances[unit]
-      const ceiling = roundCeiling?.[unit] ?? caps[unit]
+      const cap = caps[unit] ?? 0
+      const ceiling = roundCeiling?.[unit] ?? cap
       checkAmount(ceiling, 'round ceiling')
       const reason = exceededReservation ? 'reservation_exceeded'
-        : upperBound > caps[unit] - balance.spent - balance.pending ? 'limit'
+        : upperBound > cap - balance.spent - balance.pending ? 'limit'
         : upperBound > ceiling - balance.spent - balance.pending ? 'round_limit' : null
       if (reason !== null) {
         append({ type: 'denied', ...attempt, reason })
@@ -119,6 +134,7 @@ export function createExperimentCostLedger(filename: string, limits: CostLimits)
       return {
         cnyMicros: { limit: caps.cnyMicros, ...balances.cnyMicros },
         humanSeconds: { limit: caps.humanSeconds, ...balances.humanSeconds },
+        ...(caps.lunaCalls === undefined ? {} : { lunaCalls: { limit: caps.lunaCalls, ...balances.lunaCalls } }),
         unsettledAttemptIds: [...attempts].filter(([, value]) => !value.settled).map(([id]) => id),
         exceededReservation,
       }

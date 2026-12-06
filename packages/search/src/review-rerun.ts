@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { createExperimentCostLedger, type CostAttempt } from './cost-ledger.js'
+import { COST_UNITS, costUnit, createExperimentCostLedger, type CostAttempt } from './cost-ledger.js'
 import {
   findPivotalReviews, mulberry32, rankFixedCohort, type ReviewableEpisode,
 } from './halving.js'
@@ -140,6 +140,9 @@ async function runComparisonArms<T>(
   runArm: (method: ReviewRerunMethod, ledger: Ledger) => Promise<T>,
 ) {
   const methods = ['extra_rerun', 'random_review', 'targeted_review'] as const
+  if (spec.sharedCosts.some(attempt => costUnit(attempt.kind) === 'lunaCalls' && attempt.actual !== 1)) {
+    throw new Error('A shared Luna charge must represent one dispatched invocation')
+  }
   const results = []
   for (const method of methods) {
     const ledger = createExperimentCostLedger(path.join(spec.journalDirectory, `${method}.jsonl`), spec.limits)
@@ -183,27 +186,30 @@ type MultiRoundSpec = CommonComparison & {
 export function compareReviewRerunSearch(spec: MultiRoundSpec) {
   const originalConfigs = [...new Set(spec.shared.initial.map(({ configId }) => configId))]
   let previousKeep = originalConfigs.length + 1
-  let previousCeiling = { cnyMicros: 0, humanSeconds: 0 }
+  let previousCeiling: CommonComparison['limits'] = { cnyMicros: 0, humanSeconds: 0 }
   for (const round of spec.rounds) {
     decideTargetedAction(round.developmentRule)
     if (!Number.isSafeInteger(round.keep) || round.keep < 1 || round.keep >= previousKeep
         || !Number.isSafeInteger(round.observationsPerConfig) || round.observationsPerConfig < 1) {
       throw new Error('Rounds must contract the candidate set using balanced observations')
     }
-    for (const unit of ['cnyMicros', 'humanSeconds'] as const) {
-      if (!Number.isSafeInteger(round.ceiling[unit]) || round.ceiling[unit] < previousCeiling[unit]
-          || round.ceiling[unit] > spec.limits[unit]) {
+    for (const unit of COST_UNITS) {
+      const limit = spec.limits[unit] ?? 0
+      const ceiling = round.ceiling[unit] ?? limit
+      if (!Number.isSafeInteger(ceiling) || ceiling < (previousCeiling[unit] ?? 0) || ceiling > limit) {
         throw new Error('Round ceilings must be cumulative and within the common arm limits')
       }
     }
     previousKeep = round.keep
-    previousCeiling = round.ceiling
+    previousCeiling = { ...round.ceiling, lunaCalls: round.ceiling.lunaCalls ?? spec.limits.lunaCalls }
   }
   if (spec.rounds.at(-1)?.keep !== 1) throw new Error('The last round must select one configuration')
-  for (const [unit, kind] of [['cnyMicros', 'api'], ['humanSeconds', 'human_review']] as const) {
-    const common = spec.sharedCosts.filter((charge) => (charge.kind === 'human_review') === (kind === 'human_review'))
+  for (const unit of COST_UNITS) {
+    const common = spec.sharedCosts.filter((charge) => costUnit(charge.kind) === unit)
       .reduce((sum, charge) => sum + charge.actual, 0)
-    if (common > spec.rounds[0].ceiling[unit]) throw new Error('First-round ceiling excludes shared initial costs')
+    if (common > (spec.rounds[0].ceiling[unit] ?? spec.limits[unit] ?? 0)) {
+      throw new Error('First-round ceiling excludes shared initial costs')
+    }
   }
 
   return runComparisonArms(spec, async (method, ledger) => {
