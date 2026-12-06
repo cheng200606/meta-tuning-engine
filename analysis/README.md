@@ -41,6 +41,12 @@ uv pip install --native-tls --default-index https://mirrors.aliyun.com/pypi/simp
 
 ## 留出终评统计
 
+Retail 开发归档可以直接生成盲审材料。使用固定上游 Python 环境，对显式列出的开发运行目录重放官方 DB，核对快照、轨迹坐标及报告，验证通过后才生成新目录。DB 失败或无语言断言的结果写入私有自动分，评审只接收公共材料。私有索引另记原始轨迹文件的 SHA-256，回收时保留这一来源。
+
+```bash
+python -X utf8 analysis/export-retail-calibration-review.py analysis/out/new-review analysis/out/retail-calibration-deepseek-107-seed7-greeting-v3
+```
+
 本地盲审材料导出与最终判定回收：
 
 ```bash

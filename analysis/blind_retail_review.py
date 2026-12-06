@@ -115,6 +115,9 @@ def collect_reviews(index, reviews, automatic=()):
         ):
             raise ValueError("Expected one Boolean or null verdict per assertion")
         result = {field: case[field] for field in ("base", "config_id", "task_id", "seed", "trace_sha256")}
+        for field in ("archive", "archive_trace_sha256"):
+            if field in case:
+                result[field] = case[field]
         result["review_seconds"] = seconds
         if False in verdicts:
             result["success"] = False
