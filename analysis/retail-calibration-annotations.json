@@ -17,5 +17,14 @@
   },
   "retail-calibration-deepseek-76-seed11-greeting-v3": {
     "protocol_deviation": "The second simulator turn used an inline scenario summary after a file-access failure. That summary omitted the scenario's explicit reason for the potential skateboard cancellation."
+  },
+  "retail-calibration-deepseek-107-seed7-greeting-v3": {
+    "review": {
+      "trace_sha256": "cefeff2c9d037aa35bf3e8a7441af337b8c45ac36565682188f91434123f9123",
+      "success": true,
+      "judge_role": "GPT-6 Luna, independent evidence-first prompt",
+      "review_seconds": null,
+      "evidence": "Both exchanges have been successfully processed! ✅"
+    }
   }
 }
