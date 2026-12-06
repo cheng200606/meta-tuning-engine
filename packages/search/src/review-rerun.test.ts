@@ -139,3 +139,45 @@ it('runs only each arm’s survivors in later rounds and preserves their reserve
     rmdirSync(dir)
   }
 })
+
+
+it.each([
+  { review: 1, rerun: 8, observed: 10, expectedKind: 'rerun', reason: 'development_prefers_rerun' },
+  { review: 8, rerun: 1, observed: 10, expectedKind: 'review', reason: 'development_prefers_review' },
+  { review: 1, rerun: 2, observed: 2, expectedKind: 'review', reason: 'insufficient_development_observations' },
+  { review: 3, rerun: 4, observed: 10, expectedKind: 'review', reason: 'development_rate_gap_below_threshold' },
+])('records the targeted action selected from frozen development evidence ($reason)', async ({
+  review, rerun, observed, expectedKind, reason,
+}) => {
+  const result = await runReviewRerunRound({
+    method: 'targeted_review', initial, keep: 1, seed: 5,
+    reviewSources: ['a1'], rerunSources: ['z1'], targetedFallback: 'stop',
+    developmentRule: {
+      review: { changedRetention: review, observed },
+      rerun: { changedRetention: rerun, observed },
+      minimumObservations: 4, minimumRateGap: 0.2, inconclusive: 'review',
+    },
+    async dispatch() { return { status: 'budget_exhausted' } },
+  })
+  expect(result.targetedDecision).toEqual({ prefer: expectedKind, reason })
+  expect(result.actions.map(({ action }) => action.kind)).toEqual([expectedKind])
+  expect(result.stop).toBe('budget_exhausted')
+})
+
+it('rejects invalid development evidence before any dispatch', async () => {
+  let called = false
+  await expect(runReviewRerunRound({
+    method: 'targeted_review', initial, keep: 1, seed: 5,
+    reviewSources: ['a1'], rerunSources: ['z1'], targetedFallback: 'stop',
+    developmentRule: {
+      review: { changedRetention: 9, observed: 8 },
+      rerun: { changedRetention: 3, observed: 8 },
+      minimumObservations: 4, minimumRateGap: 0.2, inconclusive: 'review',
+    },
+    async dispatch() {
+      called = true
+      return { status: 'budget_exhausted' }
+    },
+  })).rejects.toThrow('Invalid development retention counts')
+  expect(called).toBe(false)
+})

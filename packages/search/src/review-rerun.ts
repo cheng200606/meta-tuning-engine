@@ -13,6 +13,40 @@ type ActionResult =
   | { status: 'reviewed'; success: boolean }
   | { status: 'reran'; episode: ReviewableEpisode }
 
+type PivotalFrequency = { changedRetention: number; observed: number }
+type DevelopmentRule = {
+  review: PivotalFrequency
+  rerun: PivotalFrequency
+  minimumObservations: number
+  minimumRateGap: number
+  inconclusive: 'review' | 'rerun'
+}
+
+function decideTargetedAction(rule: DevelopmentRule | undefined) {
+  if (!rule) return { prefer: 'review', reason: 'pivotal_review_default' } as const
+  const { review, rerun, minimumObservations, minimumRateGap, inconclusive } = rule
+  if (!Number.isSafeInteger(minimumObservations) || minimumObservations < 1
+      || !Number.isFinite(minimumRateGap) || minimumRateGap <= 0 || minimumRateGap > 1) {
+    throw new Error('Invalid development thresholds')
+  }
+  for (const evidence of [review, rerun]) {
+    if (!Number.isSafeInteger(evidence.observed) || !Number.isSafeInteger(evidence.changedRetention)
+        || evidence.changedRetention < 0 || evidence.observed < evidence.changedRetention) {
+      throw new Error('Invalid development retention counts')
+    }
+  }
+  if (Math.min(review.observed, rerun.observed) < minimumObservations) {
+    return { prefer: inconclusive, reason: 'insufficient_development_observations' } as const
+  }
+  const gap = rerun.changedRetention / rerun.observed - review.changedRetention / review.observed
+  if (Math.abs(gap) < minimumRateGap) {
+    return { prefer: inconclusive, reason: 'development_rate_gap_below_threshold' } as const
+  }
+  return gap > 0
+    ? { prefer: 'rerun', reason: 'development_prefers_rerun' } as const
+    : { prefer: 'review', reason: 'development_prefers_review' } as const
+}
+
 interface ReviewRerunRoundSpec {
   method: ReviewRerunMethod
   initial: readonly ReviewableEpisode[]
@@ -23,6 +57,8 @@ interface ReviewRerunRoundSpec {
   keep: number
   seed: number
   targetedFallback: 'rerun' | 'stop'
+  /** Freeze counts, thresholds and default using development evidence before search. */
+  developmentRule?: DevelopmentRule
   weights?: RewardWeights
   /** The dispatcher journals shared costs before starting and reserves each billable attempt itself. */
   dispatch(action: Action): Promise<ActionResult>
@@ -30,6 +66,7 @@ interface ReviewRerunRoundSpec {
 
 /** Select one fixed-capacity round using a caller-owned journal and provider adapter. */
 export async function runReviewRerunRound(spec: ReviewRerunRoundSpec) {
+  const targeted = decideTargetedAction(spec.developmentRule)
   const original = new Map(spec.initial.map((episode) => [episode.id, episode]))
   if (original.size !== spec.initial.length) throw new Error('Duplicate initial episode IDs')
   const initial = rankFixedCohort(spec.initial, spec.keep, spec.weights)
@@ -49,13 +86,13 @@ export async function runReviewRerunRound(spec: ReviewRerunRoundSpec) {
     if (spec.method === 'random_review' && remainingReviews.size > 0) {
       const pool = [...remainingReviews].sort()
       id = pool[Math.floor(rng() * pool.length)]
-    } else if (spec.method === 'targeted_review') {
+    } else if (spec.method === 'targeted_review' && targeted.prefer === 'review') {
       id = findPivotalReviews([...evidence.values()], spec.keep, spec.weights)
         .find((candidate) => remainingReviews.has(candidate.episodeId))?.episodeId
     }
     const kind = id === undefined ? 'rerun' : 'review'
     if (id === undefined && (spec.method === 'extra_rerun'
-        || (spec.method === 'targeted_review' && spec.targetedFallback === 'rerun'))) {
+        || (spec.method === 'targeted_review' && (targeted.prefer === 'rerun' || spec.targetedFallback === 'rerun')))) {
       id = spec.rerunSources[rerunIndex++]
     }
     if (id === undefined) break
@@ -84,6 +121,7 @@ export async function runReviewRerunRound(spec: ReviewRerunRoundSpec) {
   return {
     method: spec.method, initial, final: rankFixedCohort([...evidence.values()], spec.keep, spec.weights),
     actions, stop,
+    ...(spec.method === 'targeted_review' ? { targetedDecision: targeted } : {}),
   }
 }
 type Ledger = ReturnType<typeof createExperimentCostLedger>
@@ -120,13 +158,14 @@ async function runComparisonArms<T>(
 }
 
 export function compareReviewRerunRound(spec: ComparisonSpec) {
+  decideTargetedAction(spec.developmentRule)
   return runComparisonArms(spec, (method, ledger) => runReviewRerunRound({
     ...spec, method, dispatch: (action) => spec.dispatch(method, action, ledger),
   }))
 }
 
 type RoundInputs = Pick<ReviewRerunRoundSpec, 'initial' | 'reviewSources' | 'rerunSources'>
-type SearchRound = Pick<ReviewRerunRoundSpec, 'keep' | 'seed' | 'targetedFallback'> & {
+type SearchRound = Pick<ReviewRerunRoundSpec, 'keep' | 'seed' | 'targetedFallback' | 'developmentRule'> & {
   /** Cumulative across rounds, including settled and reserved charges. */
   ceiling: CommonComparison['limits']
   observationsPerConfig: number
@@ -146,6 +185,7 @@ export function compareReviewRerunSearch(spec: MultiRoundSpec) {
   let previousKeep = originalConfigs.length + 1
   let previousCeiling = { cnyMicros: 0, humanSeconds: 0 }
   for (const round of spec.rounds) {
+    decideTargetedAction(round.developmentRule)
     if (!Number.isSafeInteger(round.keep) || round.keep < 1 || round.keep >= previousKeep
         || !Number.isSafeInteger(round.observationsPerConfig) || round.observationsPerConfig < 1) {
       throw new Error('Rounds must contract the candidate set using balanced observations')
