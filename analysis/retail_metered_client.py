@@ -44,17 +44,7 @@ class MeteredRetailClient:
             "messages": to_litellm_messages(list(messages)),
             "tools": [tool.openai_schema for tool in tools],
         }
-        self.worker.stdin.write(json.dumps(payload, ensure_ascii=False) + "\n")
-        self.worker.stdin.flush()
-        line = self.worker.stdout.readline()
-        if not line:
-            raise RuntimeError(f"Retail metered worker stopped during {attempt_id}")
-        result = json.loads(line)
-        if result.get("id") != attempt_id:
-            raise MeteredRequestStatusError(attempt_id, "mismatched_attempt_id")
-        if result.get("status") != "completed":
-            raise MeteredRequestStatusError(attempt_id, result.get("status", "invalid_response"))
-        response = result["value"]
+        response = self.exchange(payload)["value"]
         choices = response.get("choices")
         if not isinstance(choices, list) or len(choices) != 1 or choices[0]["message"]["role"] != "assistant":
             raise ValueError("Expected exactly one assistant choice")
@@ -68,6 +58,29 @@ class MeteredRetailClient:
             role="assistant", content=choice.get("content"), tool_calls=calls or None,
             usage=response.get("usage"),
         )
+
+    def exchange(self, payload):
+        attempt_id = payload["id"]
+        self.worker.stdin.write(json.dumps(payload, ensure_ascii=False) + "\n")
+        self.worker.stdin.flush()
+        line = self.worker.stdout.readline()
+        if not line:
+            raise RuntimeError(f"Retail metered worker stopped during {attempt_id}")
+        result = json.loads(line)
+        if result.get("id") != attempt_id:
+            raise MeteredRequestStatusError(attempt_id, "mismatched_attempt_id")
+        if result.get("status") != "completed":
+            raise MeteredRequestStatusError(attempt_id, result.get("status", "invalid_response"))
+        return result
+
+    def reserve_luna(self, call_number, role, retry_of=None):
+        kinds = {"user_simulator": "luna_user_simulator", "language_judge": "luna_initial_judge"}
+        attempt = f"{self.episode_id}:luna:{call_number}"
+        self.exchange({"id": attempt, "kind": kinds[role], "operation": "reserve_luna", "retryOf": retry_of})
+        return attempt
+
+    def settle_luna(self, attempt, agent_id):
+        self.exchange({"id": attempt, "operation": "settle_luna", "agentId": agent_id})
 
     def generate_agent(self, *, model, tools, messages, call_name, **parameters):
         if call_name != "agent_response":

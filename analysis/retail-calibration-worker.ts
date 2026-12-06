@@ -42,8 +42,10 @@ const { model, key, provider, baseUrl, maxInputTokens, tariff, parameters } = ba
 if (!key?.trim() || process.argv[2] !== '--execute' || !process.argv[3]) {
   throw new Error('An explicit calibration run and matching local credential are required')
 }
-const diagnosticMode = process.argv[6]
-if (diagnosticMode !== undefined && (baseName !== 'qwen' || diagnosticMode !== '--diagnose-auto-tools')) {
+const mode = process.argv[6]
+const diagnosticAutoTools = mode === '--diagnose-auto-tools' && baseName === 'qwen'
+const meterLuna = mode === '--meter-luna'
+if (mode !== undefined && !diagnosticAutoTools && !meterLuna) {
   throw new Error('Unknown Retail diagnostic mode')
 }
 if (baseName === 'qwen') await verifyQwenPricing(key)
@@ -53,12 +55,37 @@ if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 16) {
   throw new Error('Invalid development attempt limit')
 }
 const perRequestMicros = Math.ceil((tariff.input * maxInputTokens + tariff.output * maxOutputTokens) / 1_000_000)
-const ledger = createExperimentCostLedger(process.argv[3], { cnyMicros: perRequestMicros * maxAttempts, humanSeconds: 0 })
+const ledger = createExperimentCostLedger(process.argv[3], {
+  cnyMicros: perRequestMicros * maxAttempts, humanSeconds: 0, ...(meterLuna ? { lunaCalls: 7 } : {}),
+})
+const lunaPending = new Set<string>()
 const lines = createInterface({ input: process.stdin })
 let attempts = 0
 try {
   for await (const line of lines) {
     const request = JSON.parse(line)
+    if (meterLuna && request.operation === 'reserve_luna') {
+      const { id, kind } = request
+      if (kind !== 'luna_user_simulator' && kind !== 'luna_initial_judge') {
+        console.log(JSON.stringify({ id, status: 'out_of_scope' }))
+        continue
+      }
+      const reserved = ledger.reserve({ id, kind, upperBound: 1, retryOf: request.retryOf ?? undefined })
+      if (reserved) lunaPending.add(id)
+      console.log(JSON.stringify({ id, status: reserved ? 'completed' : 'budget_exhausted' }))
+      continue
+    }
+    if (meterLuna && request.operation === 'settle_luna') {
+      const { id, agentId } = request
+      if (!lunaPending.has(id) || typeof agentId !== 'string' || !agentId.trim()) {
+        console.log(JSON.stringify({ id, status: 'out_of_scope' }))
+        continue
+      }
+      ledger.settleAttempt(id, 1, agentId)
+      lunaPending.delete(id)
+      console.log(JSON.stringify({ id, status: 'completed' }))
+      continue
+    }
     if (request.model !== model || request.kind !== 'agent' || attempts >= maxAttempts) {
       const status = attempts >= maxAttempts ? 'agent_attempt_limit' : 'out_of_scope'
       console.log(JSON.stringify({ id: request.id, status }))
@@ -72,7 +99,7 @@ try {
         provider, model, baseUrl, apiKey: key,
         noCacheBilling: baseName === 'qwen',
         timeoutMs: 45_000, messages: request.messages, tools: request.tools,
-        parameters: diagnosticMode ? { ...parameters, tool_choice: 'auto' } : parameters,
+        parameters: diagnosticAutoTools ? { ...parameters, tool_choice: 'auto' } : parameters,
         boundInputTokens: () => maxInputTokens,
       })
       console.log(JSON.stringify({ id: request.id, ...result }))

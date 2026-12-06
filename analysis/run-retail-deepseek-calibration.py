@@ -77,7 +77,7 @@ def calibration_exposure(out_root, *, use_deepseek_cny_usage=False):
         usage = {}
         settled = {}
         for row in rows[1:]:
-            if row["type"] == "reserved" and row["kind"] != "human_review":
+            if row["type"] == "reserved" and row["kind"] != "human_review" and not row["kind"].startswith("luna_"):
                 if row["id"] in reserved:
                     raise ValueError("Duplicate cost reservation")
                 reserved[row["id"]] = row
@@ -187,6 +187,7 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
         "prompt_style": prompt_style, "tool_limit": tool_limit,
         "text_first_turn": args.text_first_turn,
         "max_agent_attempts": args.agent_attempts, "max_simulator_attempts": MAX_SIMULATOR_ATTEMPTS,
+        "luna_calls_limit": MAX_SIMULATOR_ATTEMPTS + 1,
         "simulator": luna_retail_protocol.MODEL, "language_judge": luna_retail_protocol.MODEL,
         "luna_protocol_sha256": hashlib.sha256(
             Path(luna_retail_protocol.__file__).read_bytes().replace(b"\r\n", b"\n")
@@ -200,33 +201,43 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
     luna_calls = []
 
     def luna(kind, prompt):
-        started = time.perf_counter()
-        if args.file_bridge:
-            stem = f"luna-turn-{len(luna_calls) + 1:02}"
-            request = args.output / f"{stem}.request.json"
-            reply_path = args.output / f"{stem}.reply.json"
-            temporary = request.with_suffix(".tmp")
-            temporary.write_text(json.dumps({"kind": kind, "prompt": prompt}, ensure_ascii=False), encoding="utf-8")
-            temporary.replace(request)
-            emit({"kind": kind, "request": request.name, "reply": reply_path.name})
-            while not reply_path.exists():
-                time.sleep(0.25)
-            raw = reply_path.read_text(encoding="utf-8-sig")
-        else:
-            emit({"kind": kind, "prompt": prompt})
-            raw = input()
-        reply = json.loads(raw)
-        if not isinstance(reply["response"], str) or not reply["agent_id"]:
-            raise ValueError("Expected Luna output and agent ID")
-        luna_calls.append({"role": kind, "agent_id": reply["agent_id"],
-                           "elapsed_seconds": time.perf_counter() - started})
-        save("luna-calls.json", luna_calls)
-        return reply["response"]
+        retry_of = None
+        while True:
+            if kind == "user_simulator" and len(luna_calls) >= MAX_SIMULATOR_ATTEMPTS:
+                raise MeteredRequestStatusError(episode_id, "simulator_attempt_limit")
+            attempt = client.reserve_luna(len(luna_calls) + 1, kind, retry_of=retry_of)
+            started = time.perf_counter()
+            if args.file_bridge:
+                stem = f"luna-turn-{len(luna_calls) + 1:02}"
+                request = args.output / f"{stem}.request.json"
+                reply_path = args.output / f"{stem}.reply.json"
+                temporary = request.with_suffix(".tmp")
+                temporary.write_text(json.dumps({"kind": kind, "attempt_id": attempt, "prompt": prompt}, ensure_ascii=False), encoding="utf-8")
+                temporary.replace(request)
+                emit({"kind": kind, "attempt_id": attempt, "request": request.name, "reply": reply_path.name})
+                while not reply_path.exists():
+                    time.sleep(0.25)
+                raw = reply_path.read_text(encoding="utf-8-sig")
+            else:
+                emit({"kind": kind, "attempt_id": attempt, "prompt": prompt})
+                raw = input()
+            reply = json.loads(raw)
+            retry = reply.get("retry", False)
+            if type(retry) is not bool or not isinstance(reply.get("agent_id"), str) or not reply["agent_id"].strip():
+                raise ValueError("Expected Luna agent ID and Boolean retry flag")
+            if not retry and not isinstance(reply.get("response"), str):
+                raise ValueError("Expected Luna output and agent ID")
+            client.settle_luna(attempt, reply["agent_id"])
+            luna_calls.append({"role": kind, "attempt_id": attempt, "agent_id": reply["agent_id"],
+                               "elapsed_seconds": time.perf_counter() - started,
+                               "status": "retry_requested" if retry else "completed"})
+            save("luna-calls.json", luna_calls)
+            if not retry:
+                return reply["response"]
+            retry_of = attempt
 
     class LunaUser(DummyUser):
         def generate_next_message(self, message, state):
-            if len(luna_calls) >= MAX_SIMULATOR_ATTEMPTS:
-                raise MeteredRequestStatusError(episode_id, "simulator_attempt_limit")
             state.messages.append(message)
             prompt = simulator_prompt(instructions, [m.model_dump(mode="json") for m in state.messages])
             reply = UserMessage.text(parse_simulator_reply(luna("user_simulator", prompt)))
@@ -238,7 +249,7 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
 
     worker = Path(__file__).with_name("retail-calibration-worker.ts")
     command = ["node", "--use-env-proxy", f"--env-file={root / '.env'}", "--import", "tsx/esm", str(worker),
-               "--execute", str(costs), str(args.agent_attempts), args.base]
+               "--execute", str(costs), str(args.agent_attempts), args.base, "--meter-luna"]
     row = {key: snapshot[key] for key in ("task_id", "config_id", "base", "seed")}
 
     def save_partial(messages, tool_turns):
@@ -256,8 +267,9 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
                 max_errors=2, generate_agent=client.generate_agent, save_partial=save_partial,
                 text_first_turn=args.text_first_turn,
             )
-        trace_path.write_text(episode.trace.model_dump_json(), encoding="utf-8")
-        score = score_development_trace(episode.trace, judge)
+            trace_path.write_text(episode.trace.model_dump_json(), encoding="utf-8")
+            row["trace_path"] = trace_path.name
+            score = score_development_trace(episode.trace, judge)
         row.update(success=score.success, score=asdict(score), tool_turns=episode.tool_turns,
                    termination_reason=episode.trace.termination_reason.value, trace_path=trace_path.name)
     except MeteredRequestStatusError as error:
@@ -269,10 +281,15 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
         row.update(success="infra_error", failure_reason=type(error).__name__)
     (args.output / "episodes.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
     entries = [json.loads(line) for line in costs.read_text(encoding="utf-8").splitlines()] if costs.exists() else []
-    settled = [entry for entry in entries if entry["type"] == "settled"]
+    reserved = {entry["id"]: entry for entry in entries if entry["type"] == "reserved"}
+    luna = {key for key, entry in reserved.items() if entry["kind"].startswith("luna_")}
+    settled = [entry for entry in entries if entry["type"] == "settled" and entry["id"] not in luna]
+    completed_luna = sum(entry["type"] == "settled" and entry["id"] in luna for entry in entries)
     report = {
         "seed": snapshot["seed"], "commit": snapshot["commit"], "episode": row, "luna": luna_calls,
-        "reserved_cny_micros": sum(entry["upperBound"] for entry in entries if entry["type"] == "reserved"),
+        "reserved_cny_micros": sum(entry["upperBound"] for key, entry in reserved.items() if key not in luna),
+        "luna_call_budget": {"limit": snapshot["luna_calls_limit"], "settled": completed_luna,
+                             "pending": len(luna) - completed_luna},
         "settled_cny_micros": sum(entry["actual"] for entry in settled) if settled else None,
         "estimated_cny_micros": sum(entry["usage"].get("estimatedCnyMicros", 0)
                                     for entry in entries if entry["type"] == "usage"),
