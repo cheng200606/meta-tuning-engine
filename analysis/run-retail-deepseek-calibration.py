@@ -130,6 +130,7 @@ def main():
     parser.add_argument("--seed", type=int, choices=(7, 11), default=7)
     parser.add_argument("--agent-attempts", type=int, choices=(6, 16), default=6)
     parser.add_argument("--file-bridge", action="store_true")
+    parser.add_argument("--text-first-turn", action="store_true", help="Diagnostic protocol shared by both bases")
     parser.add_argument(
         "--use-deepseek-cny-usage-bound", action="store_true",
         help="Verify a direct CNY account and use the rechecked public peak tariff to bound prior usage",
@@ -184,6 +185,7 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
             "deepseek_cny_peak_uncached_usage_bound" if args.use_deepseek_cny_usage_bound else "journal_reservations"
         ),
         "prompt_style": prompt_style, "tool_limit": tool_limit,
+        "text_first_turn": args.text_first_turn,
         "max_agent_attempts": args.agent_attempts, "max_simulator_attempts": MAX_SIMULATOR_ATTEMPTS,
         "simulator": luna_retail_protocol.MODEL, "language_judge": luna_retail_protocol.MODEL,
         "luna_protocol_sha256": hashlib.sha256(
@@ -252,6 +254,7 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
                 task.id, episode_id=episode_id, agent_model=model, agent_args={},
                 user=LunaUser(), prompt_style=prompt_style, tool_limit=tool_limit, seed=args.seed, max_steps=max_steps,
                 max_errors=2, generate_agent=client.generate_agent, save_partial=save_partial,
+                text_first_turn=args.text_first_turn,
             )
         trace_path.write_text(episode.trace.model_dump_json(), encoding="utf-8")
         score = score_development_trace(episode.trace, judge)

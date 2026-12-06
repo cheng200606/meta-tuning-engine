@@ -47,6 +47,27 @@ class RetailAgentTests(unittest.TestCase):
             self.assertEqual(prompts[style, 1], prompts[style, 3])
         self.assertEqual(len(set(prompts.values())), 3)
 
+    def test_text_first_turn_restores_tools_after_first_customer_message(self):
+        for style, limit in RETAIL_CONFIGS:
+            with self.subTest(style=style, limit=limit):
+                calls = []
+                env = get_environment()
+
+                def generate_agent(**request):
+                    calls.append(request["tools"])
+                    return AssistantMessage.text("What is your name and ZIP code?")
+
+                agent = RetailAgent(
+                    tools=env.get_tools(), domain_policy=env.get_policy(), llm="fixture",
+                    llm_args={}, prompt_style=style, tool_limit=limit,
+                    generate_agent=generate_agent, text_first_turn=True,
+                )
+                state = agent.get_init_state([AssistantMessage.text("How may I help?")])
+                _, state = agent.generate_next_message(UserMessage.text("Check my orders."), state)
+                agent.generate_next_message(UserMessage.text("Pat Lee, ZIP 12345."), state)
+                self.assertEqual(calls, [[], agent.tools])
+                self.assertTrue(agent.tools)
+
     def test_tau2_routes_only_admitted_calls_and_returns_their_results(self):
         logger.remove()
         task = next(task for task in get_tasks("train") if task.id == "34")

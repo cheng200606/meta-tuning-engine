@@ -48,14 +48,14 @@ class DevelopmentEpisode:
 def run_development_episode(
     task_id: str, *, episode_id: str, agent_model: str, agent_args: dict, user,
     prompt_style: str, tool_limit: int, seed: int, max_steps: int, max_errors: int,
-    generate_agent, save_partial=None,
+    generate_agent, save_partial=None, text_first_turn=False,
 ) -> DevelopmentEpisode:
     task = load_development_task(task_id)
     env = get_environment()
     agent = RetailAgent(
         tools=env.get_tools(), domain_policy=env.get_policy(), llm=agent_model,
         llm_args=agent_args, prompt_style=prompt_style, tool_limit=tool_limit,
-        generate_agent=generate_agent,
+        generate_agent=generate_agent, text_first_turn=text_first_turn,
     )
     orchestrator = RetailTextOrchestrator(
         domain="retail", task=task, environment=env, agent=agent, user=user,

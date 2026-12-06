@@ -22,7 +22,7 @@ RETAIL_INSTRUCTION = AGENT_INSTRUCTION.replace(
 class RetailAgent(LLMAgent[LLMAgentState]):
     def __init__(
         self, *, tools, domain_policy, llm, llm_args, prompt_style: str,
-        tool_limit: int, generate_agent: Callable[..., AssistantMessage],
+        tool_limit: int, generate_agent: Callable[..., AssistantMessage], text_first_turn: bool = False,
     ):
         if (prompt_style, tool_limit) not in RETAIL_CONFIGS:
             raise ValueError(f"Unsupported Retail configuration: {prompt_style}/{tool_limit}")
@@ -30,6 +30,7 @@ class RetailAgent(LLMAgent[LLMAgentState]):
         self.prompt_style = prompt_style
         self.tool_limit = tool_limit
         self.generate_agent = generate_agent
+        self.text_first_turn = text_first_turn
         self.tool_turns: list[tuple[int, int]] = []
 
     @property
@@ -42,15 +43,20 @@ class RetailAgent(LLMAgent[LLMAgentState]):
     ) -> AssistantMessage:
         if isinstance(message, UserMessage) and message.is_audio:
             raise ValueError("RetailAgent expects turn-based text messages")
+        hide_tools = self.text_first_turn and isinstance(message, UserMessage) and not any(
+            isinstance(prior, UserMessage) for prior in state.messages
+        )
         if isinstance(message, MultiToolMessage):
             state.messages.extend(message.tool_messages)
         else:
             state.messages.append(message)
         response = self.generate_agent(
-            model=self.llm, tools=self.tools, messages=state.system_messages + state.messages,
+            model=self.llm, tools=[] if hide_tools else self.tools, messages=state.system_messages + state.messages,
             call_name="agent_response", **self.llm_args,
         )
         calls = response.tool_calls or []
+        if hide_tools and calls:
+            raise ValueError("Retail model returned tool calls on a text-only opening")
         if not calls:
             return response
         admitted_calls = calls[:self.tool_limit]
