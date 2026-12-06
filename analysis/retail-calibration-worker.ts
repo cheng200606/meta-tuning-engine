@@ -42,6 +42,10 @@ const { model, key, provider, baseUrl, maxInputTokens, tariff, parameters } = ba
 if (!key?.trim() || process.argv[2] !== '--execute' || !process.argv[3]) {
   throw new Error('An explicit calibration run and matching local credential are required')
 }
+const diagnosticMode = process.argv[6]
+if (diagnosticMode !== undefined && (baseName !== 'qwen' || diagnosticMode !== '--diagnose-auto-tools')) {
+  throw new Error('Unknown Retail diagnostic mode')
+}
 if (baseName === 'qwen') await verifyQwenPricing(key)
 const maxOutputTokens = 512
 const maxAttempts = Number(process.argv[4] ?? '6')
@@ -68,7 +72,7 @@ try {
         provider, model, baseUrl, apiKey: key,
         noCacheBilling: baseName === 'qwen',
         timeoutMs: 45_000, messages: request.messages, tools: request.tools,
-        parameters,
+        parameters: diagnosticMode ? { ...parameters, tool_choice: 'auto' } : parameters,
         boundInputTokens: () => maxInputTokens,
       })
       console.log(JSON.stringify({ id: request.id, ...result }))
