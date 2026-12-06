@@ -126,7 +126,7 @@ def main():
     parser.add_argument("--execute", action="store_true", required=True)
     parser.add_argument("--base", choices=MODELS, default="deepseek")
     parser.add_argument("--config", choices=configs, default="concise-p3")
-    parser.add_argument("--task", choices=("34", "76"), default="76")
+    parser.add_argument("--task", default="76", help="Task ID from the fixed Retail development split")
     parser.add_argument("--seed", type=int, choices=(7, 11), default=7)
     parser.add_argument("--agent-attempts", type=int, choices=(6, 16), default=6)
     parser.add_argument("--file-bridge", action="store_true")
