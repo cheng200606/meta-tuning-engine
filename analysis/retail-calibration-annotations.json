@@ -14,5 +14,8 @@
   },
   "retail-calibration-qwen-34-text-first": {
     "protocol_deviation": "Simulator supplied verification details after an invented authentication payload and then copied an assistant payload."
+  },
+  "retail-calibration-deepseek-76-seed11-greeting-v3": {
+    "protocol_deviation": "The second simulator turn used an inline scenario summary after a file-access failure. That summary omitted the scenario's explicit reason for the potential skateboard cancellation."
   }
 }
