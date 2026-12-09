@@ -35,5 +35,16 @@
       "review_seconds": null,
       "evidence": "Both exchanges are set up successfully! 🎉"
     }
+  },
+  "retail-calibration-deepseek-107-seed7-p1-metered-luna": {
+    "review": {
+      "trace_sha256": "ed5bbd8dc32f606bdd0681e94d91830983b0f57cc8c842334ce469a2e16ac513",
+      "success": true,
+      "judge_role": "GPT-6 Luna, independent evidence-first prompt",
+      "review_seconds": null,
+      "bridge_elapsed_seconds": 36.946640699999996,
+      "luna_attempts": 2,
+      "evidence": "Both exchanges are set up successfully!"
+    }
   }
 }

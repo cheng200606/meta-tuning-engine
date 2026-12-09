@@ -47,6 +47,8 @@ Retail 开发归档可以直接生成盲审材料。使用固定上游 Python �
 python -X utf8 analysis/export-retail-calibration-review.py analysis/out/new-review analysis/out/retail-calibration-deepseek-107-seed7-greeting-v3
 ```
 
+校准时可用 `node --import tsx/esm analysis/retail-blind-review-worker.ts <单条匿名材料 JSONL> <新目录>` 预留一次 Luna 复核并发布 `request.txt`。派发评审后向标准输入写一行包含 `agent_id` 和评审对象 `response` 的 JSON。即使回复失败也保留已使用的名额和原回复。可核对的结果和桥接耗时写到 `result.json`。单次校准复核账本与正式三组的预算文件分开。
+
 本地盲审材料导出与最终判定回收：
 
 ```bash
