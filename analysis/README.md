@@ -17,7 +17,7 @@ node --import tsx/esm analysis/v11_recompute.ts
 Retail 的零 API 验证入口包括 `check-retail-db.py`、`test_retail_agent.py` 和 `check-retail-development.py`。第三个入口在开发题上连通本地 Agent、官方工具状态和两种配对评分。`check-retail-metered.py` 用同一题的本地假回复验证 Agent、模拟用户和语言判据进入同一本费用账。固定版本及环境参数见[外部开发校准](../docs/review-vs-rerun-preregistration.md#第-2-周外部开发校准)。
 
 
-开发校准使用 `--file-bridge` 时，每个请求文件在 Luna 名额预留成功后才发布，文件里的 `attempt_id` 可与费用账本核对。正常回复文件包含 `agent_id` 和字符串 `response`。若已派发的子智能体因读取失败等原因无法完成，回复写入该次的 `agent_id` 和 `"retry": true`。入口结算这次调用，再申请新名额并发布同一份完整提示。每条开发轨迹最多六次模拟尝试，模拟与初判合计最多七次调用。报告将 Luna 的已结算与待确认数量和人民币费用分别列出。
+开发校准使用 `--file-bridge` 时，每个请求文件在 Luna 名额预留成功后才发布，文件里的 `attempt_id` 可与费用账本核对。正常回复文件包含 `agent_id` 和字符串 `response`。若已派发的子智能体因读取失败等原因无法完成，回复写入该次的 `agent_id` 和 `"retry": true`。入口结算这次调用，再申请新名额并发布同一份完整提示。默认每条开发轨迹最多六次模拟尝试，模拟与初判合计最多七次调用。较长的开发校准可显式使用 `--simulator-attempts 12`，模拟与初判总额度为十三次，快照记录新上限。报告将 Luna 的已结算与待确认数量和人民币费用分别列出。
 
 可先核算两基座、六配置初始队列的预留和 Luna 上限：
 

@@ -129,6 +129,7 @@ def main():
     parser.add_argument("--task", default="76", help="Task ID from the fixed Retail development split")
     parser.add_argument("--seed", type=int, choices=(7, 11), default=7)
     parser.add_argument("--agent-attempts", type=int, choices=(6, 16), default=6)
+    parser.add_argument("--simulator-attempts", type=int, choices=(6, 12), default=MAX_SIMULATOR_ATTEMPTS)
     parser.add_argument("--file-bridge", action="store_true")
     parser.add_argument("--text-first-turn", action="store_true", help="Diagnostic protocol shared by both bases")
     parser.add_argument(
@@ -186,8 +187,8 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
         ),
         "prompt_style": prompt_style, "tool_limit": tool_limit,
         "text_first_turn": args.text_first_turn,
-        "max_agent_attempts": args.agent_attempts, "max_simulator_attempts": MAX_SIMULATOR_ATTEMPTS,
-        "luna_calls_limit": MAX_SIMULATOR_ATTEMPTS + 1,
+        "max_agent_attempts": args.agent_attempts, "max_simulator_attempts": args.simulator_attempts,
+        "luna_calls_limit": args.simulator_attempts + 1,
         "simulator": luna_retail_protocol.MODEL, "language_judge": luna_retail_protocol.MODEL,
         "luna_protocol_sha256": hashlib.sha256(
             Path(luna_retail_protocol.__file__).read_bytes().replace(b"\r\n", b"\n")
@@ -203,7 +204,7 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
     def luna(kind, prompt):
         retry_of = None
         while True:
-            if kind == "user_simulator" and len(luna_calls) >= MAX_SIMULATOR_ATTEMPTS:
+            if kind == "user_simulator" and len(luna_calls) >= args.simulator_attempts:
                 raise MeteredRequestStatusError(episode_id, "simulator_attempt_limit")
             attempt = client.reserve_luna(len(luna_calls) + 1, kind, retry_of=retry_of)
             started = time.perf_counter()
@@ -249,7 +250,7 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
 
     worker = Path(__file__).with_name("retail-calibration-worker.ts")
     command = ["node", "--use-env-proxy", f"--env-file={root / '.env'}", "--import", "tsx/esm", str(worker),
-               "--execute", str(costs), str(args.agent_attempts), args.base, "--meter-luna"]
+               "--execute", str(costs), str(args.agent_attempts), args.base, "--meter-luna", str(args.simulator_attempts + 1)]
     row = {key: snapshot[key] for key in ("task_id", "config_id", "base", "seed")}
 
     def save_partial(messages, tool_turns):
