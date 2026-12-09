@@ -71,12 +71,15 @@ def read_run(folder):
 
 
 def summarize(out_root, annotations):
-    runs, repeat_groups, diagnostics = [], defaultdict(list), []
+    runs, repeat_groups, diagnostics, unfinalized = [], defaultdict(list), [], []
     for folder in sorted(out_root.glob("retail-calibration-*")):
         if not folder.is_dir():
             continue
         if not (folder / "report.json").is_file():
-            diagnostics.append(folder.name)
+            if (folder / "config.snapshot.json").is_file():
+                unfinalized.append(folder.name)
+            else:
+                diagnostics.append(folder.name)
             continue
         entry, key = read_run(folder)
         annotation = annotations.get(folder.name, {})
@@ -111,6 +114,7 @@ def summarize(out_root, annotations):
     return {
         "run_statuses": dict(Counter(run["status"] for run in runs)),
         "unpaired_diagnostic_directories": diagnostics,
+        "unfinalized_calibration_directories": unfinalized,
         "same_condition_outcome_pairs": pairs,
         "review_pairs": [run["run"] for run in runs if run.get("language_review")],
         "runs": runs,
