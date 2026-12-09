@@ -25,6 +25,14 @@ Retail 的零 API 验证入口包括 `check-retail-db.py`、`test_retail_agent.p
 python -X utf8 analysis/quote-retail-development-cohort.py analysis/out 34 107
 ```
 
+供应商结算归档可按请求编号与日志离线核对：
+
+```bash
+python -X utf8 analysis/reconcile-retail-costs.py <费用账本 JSONL> --receipts <本地账单 JSONL>
+```
+
+等价的本地账单行需要 `provider_request_id`、精确到微元的非负整数 `cny_micros` 和用于人工回查的 `receipt_ref`。先从已确认的供应商账单整理这些字段，费用估算值不得作为实扣输入。缺少请求编号或匹配账单的调用保留原预留金额。命令拒绝重复或冲突的供应商编号，仅输出对账报告，不追加结算行。省略 `--receipts` 可先清点待对账请求，`--summary-only` 可省略私有路径及逐笔明细。
+
 本机真实开发轨迹可只读汇总。输出包含截断、基础设施错误、可比较的重跑对和有来源哈希的同轨迹盲判记录。人工登记的模拟用户偏离会从重跑对中排除，原始运行状态仍保留。工具输出和原日志留在本地忽略目录。
 
 ```bash
