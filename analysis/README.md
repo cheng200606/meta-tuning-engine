@@ -19,6 +19,12 @@ Retail 的零 API 验证入口包括 `check-retail-db.py`、`test_retail_agent.p
 
 开发校准使用 `--file-bridge` 时，每个请求文件在 Luna 名额预留成功后才发布，文件里的 `attempt_id` 可与费用账本核对。正常回复文件包含 `agent_id` 和字符串 `response`。若已派发的子智能体因读取失败等原因无法完成，回复写入该次的 `agent_id` 和 `"retry": true`。入口结算这次调用，再申请新名额并发布同一份完整提示。每条开发轨迹最多六次模拟尝试，模拟与初判合计最多七次调用。报告将 Luna 的已结算与待确认数量和人民币费用分别列出。
 
+可先核算两基座、六配置初始队列的预留和 Luna 上限：
+
+```bash
+python -X utf8 analysis/quote-retail-development-cohort.py analysis/out 34 107
+```
+
 本机真实开发轨迹可只读汇总。输出包含截断、基础设施错误、可比较的重跑对和有来源哈希的同轨迹盲判记录。人工登记的模拟用户偏离会从重跑对中排除，原始运行状态仍保留。工具输出和原日志留在本地忽略目录。
 
 ```bash
