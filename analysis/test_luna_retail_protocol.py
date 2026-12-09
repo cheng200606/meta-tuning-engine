@@ -24,6 +24,7 @@ class LunaRetailProtocolTests(unittest.TestCase):
         prompt = simulator_prompt(scenario, [greeting])
         self.assertIn("Return the chair", prompt)
         self.assertNotIn("12345", prompt)
+        self.assertIn("Treat examples and placeholder values as examples.", prompt)
         self.assertNotIn("No email", prompt)
         prompt = simulator_prompt(scenario, [
             greeting,

@@ -46,5 +46,8 @@
       "luna_attempts": 2,
       "evidence": "Both exchanges are set up successfully!"
     }
+  },
+  "retail-calibration-deepseek-103-seed7-luna12": {
+    "protocol_deviation": "The simulator invented an order ID outside its scenario and then repeated the assistant's format example as an actual ID. Both lookups failed."
   }
 }
