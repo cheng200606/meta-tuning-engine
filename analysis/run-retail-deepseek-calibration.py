@@ -128,8 +128,8 @@ def main():
     parser.add_argument("--config", choices=configs, default="concise-p3")
     parser.add_argument("--task", default="76", help="Task ID from the fixed Retail development split")
     parser.add_argument("--seed", type=int, choices=(7, 11), default=7)
-    parser.add_argument("--agent-attempts", type=int, choices=(6, 16), default=6)
-    parser.add_argument("--simulator-attempts", type=int, choices=(6, 12), default=MAX_SIMULATOR_ATTEMPTS)
+    parser.add_argument("--agent-attempts", type=int, choices=(6, 16, 32), default=6)
+    parser.add_argument("--simulator-attempts", type=int, choices=(6, 12, 18), default=MAX_SIMULATOR_ATTEMPTS)
     parser.add_argument("--file-bridge", action="store_true")
     parser.add_argument("--text-first-turn", action="store_true", help="Diagnostic protocol shared by both bases")
     parser.add_argument(
@@ -172,7 +172,7 @@ def run(args, root, task, instructions, prior_exposure, episode_cap, configurati
     model = MODELS[args.base]
     prompt_style, tool_limit = configuration
     episode_id = f"{model}-{task.id}-{args.config}-{args.seed}"
-    max_steps = 24 if args.agent_attempts == 6 else 40
+    max_steps = {6: 24, 16: 40, 32: 64}[args.agent_attempts]
     trace_path = args.output / "trace.json"
     costs = args.output / "costs.jsonl"
     snapshot = {

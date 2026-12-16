@@ -49,11 +49,11 @@ if (mode !== undefined && !diagnosticAutoTools && !meterLuna) {
   throw new Error('Unknown Retail diagnostic mode')
 }
 const lunaCalls = Number(process.argv[7] ?? '7')
-if (meterLuna && lunaCalls !== 7 && lunaCalls !== 13) throw new Error('Invalid Luna calibration quota')
+if (meterLuna && lunaCalls !== 7 && lunaCalls !== 13 && lunaCalls !== 19) throw new Error('Invalid Luna calibration quota')
 if (baseName === 'qwen') await verifyQwenPricing(key)
 const maxOutputTokens = 512
 const maxAttempts = Number(process.argv[4] ?? '6')
-if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 16) {
+if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 32) {
   throw new Error('Invalid development attempt limit')
 }
 const perRequestMicros = Math.ceil((tariff.input * maxInputTokens + tariff.output * maxOutputTokens) / 1_000_000)
