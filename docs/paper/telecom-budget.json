@@ -1,0 +1,3925 @@
+{
+  "revision": "989d3285ae669e49503324bdb9981bf14fccedeb",
+  "price_unit": "one hypothetical complete review",
+  "levels": [
+    "0",
+    "1/16",
+    "1/8",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1"
+  ],
+  "prices": [
+    "1/4",
+    "1",
+    "4",
+    "16"
+  ],
+  "panels": {
+    "default": {
+      "original": {
+        "0": {
+          "searches": 24,
+          "total_cap": 0,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2088",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 72.0,
+                "success_pct": 38.15789474
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -17.43421053
+            },
+            "uniform": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2088",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 72.0,
+                "success_pct": 38.15789474
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -17.43421053
+            },
+            "within_leader": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2088",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 72.0,
+                "success_pct": 38.15789474
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -17.43421053
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "4": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/16": {
+          "searches": 24,
+          "total_cap": 208,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 1.0,
+              "certified_fraction": "1",
+              "certified_pct": 4.16666667,
+              "read_expected": 208.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2122",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 69.0,
+                "success_pct": 38.77923977
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -16.8128655
+            },
+            "uniform": {
+              "certified_expected": 0.00691459,
+              "certified_fraction": "230/33263",
+              "certified_pct": 0.02881079,
+              "read_expected": 208.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "69460964/33263",
+                "workflow_expected": 0.02074377,
+                "disagree_with_review_expected": 71.97925623,
+                "success_pct": 38.16219108
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -17.42991418
+            },
+            "within_leader": {
+              "certified_expected": 1.0,
+              "certified_fraction": "1",
+              "certified_pct": 4.16666667,
+              "read_expected": 208.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2122",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 69.0,
+                "success_pct": 38.77923977
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -16.8128655
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 832,
+              "spent": 208.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "10004018590941801482048026/3288641136545716476525",
+              "workflow_expected": 71.99903069,
+              "disagree_with_review_expected": 0.00096931,
+              "success_pct": 55.59195108,
+              "rerun_effect_pp": -0.00015419
+            },
+            "1": {
+              "extra_executions": 208,
+              "spent": 208.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "25744445/8463",
+              "workflow_expected": 71.99998523,
+              "disagree_with_review_expected": 1.477e-05,
+              "success_pct": 55.5921031,
+              "rerun_effect_pp": -2.16e-06
+            },
+            "4": {
+              "extra_executions": 48,
+              "spent": 192.0,
+              "unused": 16.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 208.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/8": {
+          "searches": 24,
+          "total_cap": 432,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 7.0,
+              "certified_fraction": "7",
+              "certified_pct": 29.16666667,
+              "read_expected": 401.0,
+              "unused": 31.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2296",
+                "workflow_expected": 21.0,
+                "disagree_with_review_expected": 51.0,
+                "success_pct": 41.95906433
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -13.63304094
+            },
+            "uniform": {
+              "certified_expected": 1.99718344,
+              "certified_fraction": "485097721621233305/242890918871795502",
+              "certified_pct": 8.32159768,
+              "read_expected": 424.41345658,
+              "unused": 7.58654342,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "23815993998220487681/11040496312354341",
+                "workflow_expected": 5.99155033,
+                "disagree_with_review_expected": 66.00844967,
+                "success_pct": 39.42157998
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -16.17052528
+            },
+            "within_leader": {
+              "certified_expected": 7.0,
+              "certified_fraction": "7",
+              "certified_pct": 29.16666667,
+              "read_expected": 400.94,
+              "unused": 31.06,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2296",
+                "workflow_expected": 21.0,
+                "disagree_with_review_expected": 51.0,
+                "success_pct": 41.95906433
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -13.63304094
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 1728,
+              "spent": 432.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "24459574728074299999966387/8040636404955445738755",
+              "workflow_expected": 71.99958398,
+              "disagree_with_review_expected": 0.00041602,
+              "success_pct": 55.59201159,
+              "rerun_effect_pp": -9.368e-05
+            },
+            "1": {
+              "extra_executions": 432,
+              "spent": 432.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "5384709214365320632399/1770122851969822350",
+              "workflow_expected": 71.999691,
+              "disagree_with_review_expected": 0.000309,
+              "success_pct": 55.59205879,
+              "rerun_effect_pp": -4.647e-05
+            },
+            "4": {
+              "extra_executions": 96,
+              "spent": 384.0,
+              "unused": 48.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 432.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/4": {
+          "searches": 24,
+          "total_cap": 896,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 15.0,
+              "certified_fraction": "15",
+              "certified_pct": 62.5,
+              "read_expected": 607.0,
+              "unused": 289.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2690",
+                "workflow_expected": 45.0,
+                "disagree_with_review_expected": 27.0,
+                "success_pct": 49.15935673
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -6.43274854
+            },
+            "uniform": {
+              "certified_expected": 9.46760844,
+              "certified_fraction": "10206656281037999/1078060668686736",
+              "certified_pct": 39.44836848,
+              "read_expected": 757.16121836,
+              "unused": 138.83878164,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "1292756159387719955/539030334343368",
+                "workflow_expected": 28.40282531,
+                "disagree_with_review_expected": 43.59717469,
+                "success_pct": 43.82857199
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -11.76353327
+            },
+            "within_leader": {
+              "certified_expected": 15.61285614,
+              "certified_fraction": "2652796/169911",
+              "certified_pct": 65.05356726,
+              "read_expected": 605.20860533,
+              "unused": 290.79139467,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "461850616/169911",
+                "workflow_expected": 46.83856843,
+                "disagree_with_review_expected": 25.16143157,
+                "success_pct": 49.67455012
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -5.91755514
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3584,
+              "spent": 896.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 896,
+              "spent": 896.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "80032125310877250311080433/26309129092365731812200",
+              "workflow_expected": 71.99896685,
+              "disagree_with_review_expected": 0.00103315,
+              "success_pct": 55.59193481,
+              "rerun_effect_pp": -0.00017045
+            },
+            "4": {
+              "extra_executions": 208,
+              "spent": 832.0,
+              "unused": 64.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "25744445/8463",
+              "workflow_expected": 71.99998523,
+              "disagree_with_review_expected": 1.477e-05,
+              "success_pct": 55.5921031,
+              "rerun_effect_pp": -2.16e-06
+            },
+            "16": {
+              "extra_executions": 48,
+              "spent": 768.0,
+              "unused": 128.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/2": {
+          "searches": 24,
+          "total_cap": 1808,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 697.0,
+              "unused": 1111.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            },
+            "uniform": {
+              "certified_expected": 19.35869685,
+              "certified_fraction": "783015302486850288614980846892/40447727883969178035410086665",
+              "certified_pct": 80.66123689,
+              "read_expected": 1053.72844677,
+              "unused": 754.27155323,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "115046330314739881932539051424152/40447727883969178035410086665",
+                "workflow_expected": 58.07609056,
+                "disagree_with_review_expected": 13.92390944,
+                "success_pct": 51.97955428
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -3.61255099
+            },
+            "within_leader": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 693.61299525,
+              "unused": 1114.38700475,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 896.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 1808,
+              "spent": 1808.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "122297893387240670020110914/40203182024777228693775",
+              "workflow_expected": 71.99961951,
+              "disagree_with_review_expected": 0.00038049,
+              "success_pct": 55.59202056,
+              "rerun_effect_pp": -8.47e-05
+            },
+            "4": {
+              "extra_executions": 432,
+              "spent": 1728.0,
+              "unused": 80.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "5384709214365320632399/1770122851969822350",
+              "workflow_expected": 71.999691,
+              "disagree_with_review_expected": 0.000309,
+              "success_pct": 55.59205879,
+              "rerun_effect_pp": -4.647e-05
+            },
+            "16": {
+              "extra_executions": 96,
+              "spent": 1536.0,
+              "unused": 272.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "3/4": {
+          "searches": 24,
+          "total_cap": 2704,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 697.0,
+              "unused": 2007.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            },
+            "uniform": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 1119.415436,
+              "unused": 1584.584564,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            },
+            "within_leader": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 693.61299525,
+              "unused": 2010.38700475,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 1792.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 2704,
+              "spent": 2704.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3694199825566092048460482439/1214398446987022926649020",
+              "workflow_expected": 71.99998629,
+              "disagree_with_review_expected": 1.371e-05,
+              "success_pct": 55.5921015,
+              "rerun_effect_pp": -3.76e-06
+            },
+            "4": {
+              "extra_executions": 656,
+              "spent": 2624.0,
+              "unused": 80.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "423189132404743740827946361/139115725059160308308850",
+              "workflow_expected": 71.99924462,
+              "disagree_with_review_expected": 0.00075538,
+              "success_pct": 55.59198661,
+              "rerun_effect_pp": -0.00011865
+            },
+            "16": {
+              "extra_executions": 144,
+              "spent": 2304.0,
+              "unused": 400.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1": {
+          "searches": 24,
+          "total_cap": 3648,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 697.0,
+              "unused": 2951.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            },
+            "uniform": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 1119.415436,
+              "unused": 2528.584564,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            },
+            "within_leader": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 693.61299525,
+              "unused": 2954.38700475,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 2736.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 3648,
+              "spent": 3648.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "4": {
+              "extra_executions": 896,
+              "spent": 3584.0,
+              "unused": 64.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "80032125310877250311080433/26309129092365731812200",
+              "workflow_expected": 71.99896685,
+              "disagree_with_review_expected": 0.00103315,
+              "success_pct": 55.59193481,
+              "rerun_effect_pp": -0.00017045
+            },
+            "16": {
+              "extra_executions": 208,
+              "spent": 3328.0,
+              "unused": 320.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "25744445/8463",
+              "workflow_expected": 71.99998523,
+              "disagree_with_review_expected": 1.477e-05,
+              "success_pct": 55.5921031,
+              "rerun_effect_pp": -2.16e-06
+            }
+          }
+        }
+      },
+      "workflow": {
+        "0": {
+          "searches": 24,
+          "total_cap": 0,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2088",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 72.0,
+                "success_pct": 38.15789474
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -17.43421053
+            },
+            "uniform": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2088",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 72.0,
+                "success_pct": 38.15789474
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -17.43421053
+            },
+            "within_leader": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2088",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 72.0,
+                "success_pct": 38.15789474
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -17.43421053
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "4": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/16": {
+          "searches": 24,
+          "total_cap": 208,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 1.0,
+              "certified_fraction": "1",
+              "certified_pct": 4.16666667,
+              "read_expected": 207.0,
+              "unused": 1.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2122",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 69.0,
+                "success_pct": 38.77923977
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -16.8128655
+            },
+            "uniform": {
+              "certified_expected": 0.06601131,
+              "certified_fraction": "4681305/70916716",
+              "certified_pct": 0.27504711,
+              "read_expected": 207.98746731,
+              "unused": 0.01253269,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "74116633689/35458358",
+                "workflow_expected": 0.19803392,
+                "disagree_with_review_expected": 71.80196608,
+                "success_pct": 38.19891053
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -17.39319473
+            },
+            "within_leader": {
+              "certified_expected": 1.6,
+              "certified_fraction": "8/5",
+              "certified_pct": 6.66666667,
+              "read_expected": 207.0,
+              "unused": 1.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "10712/5",
+                "workflow_expected": 4.8,
+                "disagree_with_review_expected": 67.2,
+                "success_pct": 39.15204678
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -16.44005848
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 832,
+              "spent": 208.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "16510167908857968545164987/5427407749823699919300",
+              "workflow_expected": 71.99985396,
+              "disagree_with_review_expected": 0.00014604,
+              "success_pct": 55.59208349,
+              "rerun_effect_pp": -2.177e-05
+            },
+            "1": {
+              "extra_executions": 208,
+              "spent": 208.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "4": {
+              "extra_executions": 48,
+              "spent": 192.0,
+              "unused": 16.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 208.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/8": {
+          "searches": 24,
+          "total_cap": 432,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 8.0,
+              "certified_fraction": "8",
+              "certified_pct": 33.33333333,
+              "read_expected": 394.0,
+              "unused": 38.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2316",
+                "workflow_expected": 24.0,
+                "disagree_with_review_expected": 48.0,
+                "success_pct": 42.3245614
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -13.26754386
+            },
+            "uniform": {
+              "certified_expected": 2.32649661,
+              "certified_fraction": "37801562801143723/16248277591766766",
+              "certified_pct": 9.69373589,
+              "read_expected": 421.22780337,
+              "unused": 10.77219663,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "193904221171704674951/89365526754717213",
+                "workflow_expected": 6.97948984,
+                "disagree_with_review_expected": 65.02051016,
+                "success_pct": 39.65255308
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -15.93955218
+            },
+            "within_leader": {
+              "certified_expected": 8.0,
+              "certified_fraction": "8",
+              "certified_pct": 33.33333333,
+              "read_expected": 393.87222222,
+              "unused": 38.12777778,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2316",
+                "workflow_expected": 24.0,
+                "disagree_with_review_expected": 48.0,
+                "success_pct": 42.3245614
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -13.26754386
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 1728,
+              "spent": 432.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4129545170854335514376818/1357510042395075254595",
+              "workflow_expected": 71.99997147,
+              "disagree_with_review_expected": 2.853e-05,
+              "success_pct": 55.59210017,
+              "rerun_effect_pp": -5.09e-06
+            },
+            "1": {
+              "extra_executions": 432,
+              "spent": 432.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "163173132223352308517/53640086423327950",
+              "workflow_expected": 71.99997524,
+              "disagree_with_review_expected": 2.476e-05,
+              "success_pct": 55.59210163,
+              "rerun_effect_pp": -3.64e-06
+            },
+            "4": {
+              "extra_executions": 96,
+              "spent": 384.0,
+              "unused": 48.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 432.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/4": {
+          "searches": 24,
+          "total_cap": 896,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 16.0,
+              "certified_fraction": "16",
+              "certified_pct": 66.66666667,
+              "read_expected": 587.0,
+              "unused": 309.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2736",
+                "workflow_expected": 48.0,
+                "disagree_with_review_expected": 24.0,
+                "success_pct": 50.0
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -5.59210526
+            },
+            "uniform": {
+              "certified_expected": 10.21333864,
+              "certified_fraction": "14807356850177945/1449805726854576",
+              "certified_pct": 42.55557767,
+              "read_expected": 741.9953556,
+              "unused": 154.0046444,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "252730412168728141/103557551918184",
+                "workflow_expected": 30.64001592,
+                "disagree_with_review_expected": 41.35998408,
+                "success_pct": 44.59946424
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -10.99264102
+            },
+            "within_leader": {
+              "certified_expected": 16.0,
+              "certified_fraction": "16",
+              "certified_pct": 66.66666667,
+              "read_expected": 586.35179211,
+              "unused": 309.64820789,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "2736",
+                "workflow_expected": 48.0,
+                "disagree_with_review_expected": 24.0,
+                "success_pct": 50.0
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -5.59210526
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3584,
+              "spent": 896.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 896,
+              "spent": 896.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "103778196647687976757655399/34115134427463256635600",
+              "workflow_expected": 71.99985036,
+              "disagree_with_review_expected": 0.00014964,
+              "success_pct": 55.59208261,
+              "rerun_effect_pp": -2.265e-05
+            },
+            "4": {
+              "extra_executions": 208,
+              "spent": 832.0,
+              "unused": 64.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "16": {
+              "extra_executions": 48,
+              "spent": 768.0,
+              "unused": 128.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/2": {
+          "searches": 24,
+          "total_cap": 1808,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 665.0,
+              "unused": 1143.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            },
+            "uniform": {
+              "certified_expected": 19.65398256,
+              "certified_fraction": "53484873938943768712139014481/2721324992768484088638861495",
+              "certified_pct": 81.89159399,
+              "read_expected": 1022.21966636,
+              "unused": 785.78033364,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "67574358461154653451563486896/23663695589291165988164013",
+                "workflow_expected": 58.96194767,
+                "disagree_with_review_expected": 13.03805233,
+                "success_pct": 52.18591141
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": -3.40619386
+            },
+            "within_leader": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 664.84286763,
+              "unused": 1143.15713237,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 896.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 1808,
+              "spent": 1808.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "908499948869143209476621791/298652209326916556010900",
+              "workflow_expected": 71.99997421,
+              "disagree_with_review_expected": 2.579e-05,
+              "success_pct": 55.59210086,
+              "rerun_effect_pp": -4.4e-06
+            },
+            "4": {
+              "extra_executions": 432,
+              "spent": 1728.0,
+              "unused": 80.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "163173132223352308517/53640086423327950",
+              "workflow_expected": 71.99997524,
+              "disagree_with_review_expected": 2.476e-05,
+              "success_pct": 55.59210163,
+              "rerun_effect_pp": -3.64e-06
+            },
+            "16": {
+              "extra_executions": 96,
+              "spent": 1536.0,
+              "unused": 272.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "3/4": {
+          "searches": 24,
+          "total_cap": 2704,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 665.0,
+              "unused": 2039.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            },
+            "uniform": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 1080.10304395,
+              "unused": 1623.89695605,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            },
+            "within_leader": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 664.84286763,
+              "unused": 2039.15713237,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 1792.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 2704,
+              "spent": 2704.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "23988312179069899773055351/7885704201214434588630",
+              "workflow_expected": 71.99999999,
+              "disagree_with_review_expected": 1e-08,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": -0.0
+            },
+            "4": {
+              "extra_executions": 656,
+              "spent": 2624.0,
+              "unused": 80.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "19235905801095678798743152/6323442048143650377675",
+              "workflow_expected": 71.99990456,
+              "disagree_with_review_expected": 9.544e-05,
+              "success_pct": 55.59209108,
+              "rerun_effect_pp": -1.419e-05
+            },
+            "16": {
+              "extra_executions": 144,
+              "spent": 2304.0,
+              "unused": 400.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1": {
+          "searches": 24,
+          "total_cap": 3648,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "3042",
+            "workflow_expected": 72.0,
+            "disagree_with_review_expected": 0.0,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 665.0,
+              "unused": 2983.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            },
+            "uniform": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 1080.10304395,
+              "unused": 2567.89695605,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            },
+            "within_leader": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 664.84286763,
+              "unused": 2983.15713237,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "3042",
+                "workflow_expected": 72.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 55.59210526
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 0.0
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 2736.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 3648,
+              "spent": 3648.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            },
+            "4": {
+              "extra_executions": 896,
+              "spent": 3584.0,
+              "unused": 64.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "103778196647687976757655399/34115134427463256635600",
+              "workflow_expected": 71.99985036,
+              "disagree_with_review_expected": 0.00014964,
+              "success_pct": 55.59208261,
+              "rerun_effect_pp": -2.265e-05
+            },
+            "16": {
+              "extra_executions": 208,
+              "spent": 3328.0,
+              "unused": 320.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "3042",
+              "workflow_expected": 72.0,
+              "disagree_with_review_expected": 0.0,
+              "success_pct": 55.59210526,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        }
+      }
+    },
+    "op": {
+      "original": {
+        "0": {
+          "searches": 24,
+          "total_cap": 0,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4496",
+            "workflow_expected": 6.0,
+            "disagree_with_review_expected": 3.0,
+            "success_pct": 82.16374269
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            },
+            "uniform": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            },
+            "within_leader": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4496",
+              "workflow_expected": 6.0,
+              "disagree_with_review_expected": 3.0,
+              "success_pct": 82.16374269,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4496",
+              "workflow_expected": 6.0,
+              "disagree_with_review_expected": 3.0,
+              "success_pct": 82.16374269,
+              "rerun_effect_pp": 0.0
+            },
+            "4": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4496",
+              "workflow_expected": 6.0,
+              "disagree_with_review_expected": 3.0,
+              "success_pct": 82.16374269,
+              "rerun_effect_pp": 0.0
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4496",
+              "workflow_expected": 6.0,
+              "disagree_with_review_expected": 3.0,
+              "success_pct": 82.16374269,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/16": {
+          "searches": 24,
+          "total_cap": 208,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4496",
+            "workflow_expected": 6.0,
+            "disagree_with_review_expected": 3.0,
+            "success_pct": 82.16374269
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 208.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            },
+            "uniform": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 208.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            },
+            "within_leader": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 208.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 832,
+              "spent": 208.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "51045463672070209250987985627283/11326691836683785312318824542",
+              "workflow_expected": 5.91312549,
+              "disagree_with_review_expected": 3.1182537,
+              "success_pct": 82.35841491,
+              "rerun_effect_pp": 0.19467222
+            },
+            "1": {
+              "extra_executions": 208,
+              "spent": 208.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "507525961/112840",
+              "workflow_expected": 6.04068002,
+              "disagree_with_review_expected": 3.05203533,
+              "success_pct": 82.19569955,
+              "rerun_effect_pp": 0.03195686
+            },
+            "4": {
+              "extra_executions": 48,
+              "spent": 192.0,
+              "unused": 16.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "292236/65",
+              "workflow_expected": 6.03076923,
+              "disagree_with_review_expected": 3.03076923,
+              "success_pct": 82.16261808,
+              "rerun_effect_pp": -0.00112461
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 208.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4496",
+              "workflow_expected": 6.0,
+              "disagree_with_review_expected": 3.0,
+              "success_pct": 82.16374269,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/8": {
+          "searches": 24,
+          "total_cap": 432,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4496",
+            "workflow_expected": 6.0,
+            "disagree_with_review_expected": 3.0,
+            "success_pct": 82.16374269
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 432.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            },
+            "uniform": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 432.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            },
+            "within_leader": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 432.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 1728,
+              "spent": 432.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "334217518691900840703607/74022705690955126170",
+              "workflow_expected": 5.6511002,
+              "disagree_with_review_expected": 3.37784013,
+              "success_pct": 82.51219994,
+              "rerun_effect_pp": 0.34845725
+            },
+            "1": {
+              "extra_executions": 432,
+              "spent": 432.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4340328021011483444479/964229424426328632",
+              "workflow_expected": 5.99321699,
+              "disagree_with_review_expected": 3.04449905,
+              "success_pct": 82.26139757,
+              "rerun_effect_pp": 0.09765488
+            },
+            "4": {
+              "extra_executions": 96,
+              "spent": 384.0,
+              "unused": 48.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "9352311/2080",
+              "workflow_expected": 6.04423077,
+              "disagree_with_review_expected": 3.04615385,
+              "success_pct": 82.16928665,
+              "rerun_effect_pp": 0.00554396
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 432.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4496",
+              "workflow_expected": 6.0,
+              "disagree_with_review_expected": 3.0,
+              "success_pct": 82.16374269,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/4": {
+          "searches": 24,
+          "total_cap": 896,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4496",
+            "workflow_expected": 6.0,
+            "disagree_with_review_expected": 3.0,
+            "success_pct": 82.16374269
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 8.0,
+              "certified_fraction": "8",
+              "certified_pct": 33.33333333,
+              "read_expected": 772.0,
+              "unused": 124.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            },
+            "uniform": {
+              "certified_expected": 3.16022446,
+              "certified_fraction": "2088859851625451459323/660984646823405063236",
+              "certified_pct": 13.16760194,
+              "read_expected": 885.82525538,
+              "unused": 10.17474462,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            },
+            "within_leader": {
+              "certified_expected": 8.0,
+              "certified_fraction": "8",
+              "certified_pct": 33.33333333,
+              "read_expected": 773.22222222,
+              "unused": 122.77777778,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3584,
+              "spent": 896.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "296004/65",
+              "workflow_expected": 4.07692308,
+              "disagree_with_review_expected": 3.04615385,
+              "success_pct": 83.2219973,
+              "rerun_effect_pp": 1.05825461
+            },
+            "1": {
+              "extra_executions": 896,
+              "spent": 896.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "1276136591782392489579724678960699/283167295917094632807970613550",
+              "workflow_expected": 5.91312556,
+              "disagree_with_review_expected": 3.11825376,
+              "success_pct": 82.35841491,
+              "rerun_effect_pp": 0.19467222
+            },
+            "4": {
+              "extra_executions": 208,
+              "spent": 832.0,
+              "unused": 64.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "507525961/112840",
+              "workflow_expected": 6.04068002,
+              "disagree_with_review_expected": 3.05203533,
+              "success_pct": 82.19569955,
+              "rerun_effect_pp": 0.03195686
+            },
+            "16": {
+              "extra_executions": 48,
+              "spent": 768.0,
+              "unused": 128.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "292236/65",
+              "workflow_expected": 6.03076923,
+              "disagree_with_review_expected": 3.03076923,
+              "success_pct": 82.16261808,
+              "rerun_effect_pp": -0.00112461
+            }
+          }
+        },
+        "1/2": {
+          "searches": 24,
+          "total_cap": 1808,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4496",
+            "workflow_expected": 6.0,
+            "disagree_with_review_expected": 3.0,
+            "success_pct": 82.16374269
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 20.0,
+              "certified_fraction": "20",
+              "certified_pct": 83.33333333,
+              "read_expected": 1093.0,
+              "unused": 715.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4496",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            },
+            "uniform": {
+              "certified_expected": 8.55457232,
+              "certified_fraction": "15703257607183447422674845504913579140547041/1835656653737057122201864165227059143408200",
+              "certified_pct": 35.64405135,
+              "read_expected": 1500.80865286,
+              "unused": 307.19134714,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "1704507709680073554289855460636336/379116483469767249619629651411",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 82.16374269
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 2.37573099
+            },
+            "within_leader": {
+              "certified_expected": 20.37199136,
+              "certified_fraction": "602668491/29583190",
+              "certified_pct": 84.88329732,
+              "read_expected": 1094.07630727,
+              "unused": 713.92369273,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "1029615288/227563",
+                "workflow_expected": 4.93017977,
+                "disagree_with_review_expected": 1.93017977,
+                "success_pct": 82.68509758
+              },
+              "certified_selection_pp": 0.52135489,
+              "fallback_effect_pp": 1.85437611
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 896.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4556",
+              "workflow_expected": 4.0,
+              "disagree_with_review_expected": 3.0,
+              "success_pct": 83.26023392,
+              "rerun_effect_pp": 1.09649123
+            },
+            "1": {
+              "extra_executions": 1808,
+              "spent": 1808.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "468740069980622297922502432/103816844731564564453425",
+              "workflow_expected": 5.65110005,
+              "disagree_with_review_expected": 3.37783998,
+              "success_pct": 82.51219994,
+              "rerun_effect_pp": 0.34845725
+            },
+            "4": {
+              "extra_executions": 432,
+              "spent": 1728.0,
+              "unused": 80.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4340328021011483444479/964229424426328632",
+              "workflow_expected": 5.99321699,
+              "disagree_with_review_expected": 3.04449905,
+              "success_pct": 82.26139757,
+              "rerun_effect_pp": 0.09765488
+            },
+            "16": {
+              "extra_executions": 96,
+              "spent": 1536.0,
+              "unused": 272.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "9352311/2080",
+              "workflow_expected": 6.04423077,
+              "disagree_with_review_expected": 3.04615385,
+              "success_pct": 82.16928665,
+              "rerun_effect_pp": 0.00554396
+            }
+          }
+        },
+        "3/4": {
+          "searches": 24,
+          "total_cap": 2704,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4496",
+            "workflow_expected": 6.0,
+            "disagree_with_review_expected": 3.0,
+            "success_pct": 82.16374269
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 1124.0,
+              "unused": 1580.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 83.62573099
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 83.62573099
+              },
+              "certified_selection_pp": 1.4619883,
+              "fallback_effect_pp": 0.0
+            },
+            "uniform": {
+              "certified_expected": 16.64788112,
+              "certified_fraction": "183360771829584298777054/11014060616112671270725",
+              "certified_pct": 69.36617135,
+              "read_expected": 1866.92021098,
+              "unused": 837.07978902,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "8594509310831819762/1857870581675713",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "6415723950718925392/1426982916347917",
+                "workflow_expected": 5.99976983,
+                "disagree_with_review_expected": 2.99976983,
+                "success_pct": 82.16385486
+              },
+              "certified_selection_pp": 0.00011217,
+              "fallback_effect_pp": 2.37561882
+            },
+            "within_leader": {
+              "certified_expected": 23.9868498,
+              "certified_fraction": "82083/3422",
+              "certified_pct": 99.94520748,
+              "read_expected": 1103.95170895,
+              "unused": 1600.04829105,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 83.62573099
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "7827736/1711",
+                "workflow_expected": 3.03945061,
+                "disagree_with_review_expected": 0.03945061,
+                "success_pct": 83.60650555
+              },
+              "certified_selection_pp": 1.44276286,
+              "fallback_effect_pp": 0.01922545
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 1792.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4556",
+              "workflow_expected": 4.0,
+              "disagree_with_review_expected": 3.0,
+              "success_pct": 83.26023392,
+              "rerun_effect_pp": 1.09649123
+            },
+            "1": {
+              "extra_executions": 2704,
+              "spent": 2704.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "271968612516923909964622845989309/60065790043020073625933160450",
+              "workflow_expected": 5.10457041,
+              "disagree_with_review_expected": 3.48185979,
+              "success_pct": 82.74571314,
+              "rerun_effect_pp": 0.58197045
+            },
+            "4": {
+              "extra_executions": 656,
+              "spent": 2624.0,
+              "unused": 80.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "836891059365293521913366099/185795983731334489465680",
+              "workflow_expected": 5.94898255,
+              "disagree_with_review_expected": 3.06583237,
+              "success_pct": 82.31642821,
+              "rerun_effect_pp": 0.15268552
+            },
+            "16": {
+              "extra_executions": 144,
+              "spent": 2304.0,
+              "unused": 400.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "24553313/5460",
+              "workflow_expected": 6.04613095,
+              "disagree_with_review_expected": 3.0518544,
+              "success_pct": 82.18099,
+              "rerun_effect_pp": 0.01724731
+            }
+          }
+        },
+        "1": {
+          "searches": 24,
+          "total_cap": 3648,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4496",
+            "workflow_expected": 6.0,
+            "disagree_with_review_expected": 3.0,
+            "success_pct": 82.16374269
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 1124.0,
+              "unused": 2524.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 83.62573099
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 83.62573099
+              },
+              "certified_selection_pp": 1.4619883,
+              "fallback_effect_pp": 0.0
+            },
+            "uniform": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 2022.2921138,
+              "unused": 1625.7078862,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 83.62573099
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 83.62573099
+              },
+              "certified_selection_pp": 1.4619883,
+              "fallback_effect_pp": 0.0
+            },
+            "within_leader": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 1104.00956985,
+              "unused": 2543.99043015,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 83.62573099
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 83.62573099
+              },
+              "certified_selection_pp": 1.4619883,
+              "fallback_effect_pp": 0.0
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 2736.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4556",
+              "workflow_expected": 4.0,
+              "disagree_with_review_expected": 3.0,
+              "success_pct": 83.26023392,
+              "rerun_effect_pp": 1.09649123
+            },
+            "1": {
+              "extra_executions": 3648,
+              "spent": 3648.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4556",
+              "workflow_expected": 4.0,
+              "disagree_with_review_expected": 3.0,
+              "success_pct": 83.26023392,
+              "rerun_effect_pp": 1.09649123
+            },
+            "4": {
+              "extra_executions": 896,
+              "spent": 3584.0,
+              "unused": 64.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "1276136591782392489579724678960699/283167295917094632807970613550",
+              "workflow_expected": 5.91312556,
+              "disagree_with_review_expected": 3.11825376,
+              "success_pct": 82.35841491,
+              "rerun_effect_pp": 0.19467222
+            },
+            "16": {
+              "extra_executions": 208,
+              "spent": 3328.0,
+              "unused": 320.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "507525961/112840",
+              "workflow_expected": 6.04068002,
+              "disagree_with_review_expected": 3.05203533,
+              "success_pct": 82.19569955,
+              "rerun_effect_pp": 0.03195686
+            }
+          }
+        }
+      },
+      "workflow": {
+        "0": {
+          "searches": 24,
+          "total_cap": 0,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4378",
+            "workflow_expected": 12.0,
+            "disagree_with_review_expected": 6.0,
+            "success_pct": 80.00730994
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            },
+            "uniform": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            },
+            "within_leader": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 0.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4378",
+              "workflow_expected": 12.0,
+              "disagree_with_review_expected": 6.0,
+              "success_pct": 80.00730994,
+              "rerun_effect_pp": 0.0
+            },
+            "1": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4378",
+              "workflow_expected": 12.0,
+              "disagree_with_review_expected": 6.0,
+              "success_pct": 80.00730994,
+              "rerun_effect_pp": 0.0
+            },
+            "4": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4378",
+              "workflow_expected": 12.0,
+              "disagree_with_review_expected": 6.0,
+              "success_pct": 80.00730994,
+              "rerun_effect_pp": 0.0
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4378",
+              "workflow_expected": 12.0,
+              "disagree_with_review_expected": 6.0,
+              "success_pct": 80.00730994,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/16": {
+          "searches": 24,
+          "total_cap": 208,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4378",
+            "workflow_expected": 12.0,
+            "disagree_with_review_expected": 6.0,
+            "success_pct": 80.00730994
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 208.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            },
+            "uniform": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 208.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            },
+            "within_leader": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 208.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 832,
+              "spent": 208.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "2272577509541564878449517769/515356954357578611062785",
+              "workflow_expected": 10.56557959,
+              "disagree_with_review_expected": 5.43481036,
+              "success_pct": 80.58690464,
+              "rerun_effect_pp": 0.5795947
+            },
+            "1": {
+              "extra_executions": 208,
+              "spent": 208.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "1484748287/338520",
+              "workflow_expected": 11.60067352,
+              "disagree_with_review_expected": 5.84105814,
+              "success_pct": 80.1534854,
+              "rerun_effect_pp": 0.14617546
+            },
+            "4": {
+              "extra_executions": 48,
+              "spent": 192.0,
+              "unused": 16.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "284683/65",
+              "workflow_expected": 11.90769231,
+              "disagree_with_review_expected": 5.96923077,
+              "success_pct": 80.03908007,
+              "rerun_effect_pp": 0.03177013
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 208.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4378",
+              "workflow_expected": 12.0,
+              "disagree_with_review_expected": 6.0,
+              "success_pct": 80.00730994,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/8": {
+          "searches": 24,
+          "total_cap": 432,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4378",
+            "workflow_expected": 12.0,
+            "disagree_with_review_expected": 6.0,
+            "success_pct": 80.00730994
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 432.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            },
+            "uniform": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 432.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            },
+            "within_leader": {
+              "certified_expected": 0.0,
+              "certified_fraction": "0",
+              "certified_pct": 0.0,
+              "read_expected": 432.0,
+              "unused": 0.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 1728,
+              "spent": 432.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "8660251722362783318875/1955316754100701446",
+              "workflow_expected": 9.88287057,
+              "disagree_with_review_expected": 5.37517826,
+              "success_pct": 80.94076511,
+              "rerun_effect_pp": 0.93345517
+            },
+            "1": {
+              "extra_executions": 432,
+              "spent": 432.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "71105705315132999530099858123/16179733583270378457636300",
+              "workflow_expected": 11.2000714,
+              "disagree_with_review_expected": 5.66545601,
+              "success_pct": 80.31321173,
+              "rerun_effect_pp": 0.30590179
+            },
+            "4": {
+              "extra_executions": 96,
+              "spent": 384.0,
+              "unused": 48.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "9113951/2080",
+              "workflow_expected": 11.80817308,
+              "disagree_with_review_expected": 5.93028846,
+              "success_pct": 80.07505869,
+              "rerun_effect_pp": 0.06774875
+            },
+            "16": {
+              "extra_executions": 0,
+              "spent": 0.0,
+              "unused": 432.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4378",
+              "workflow_expected": 12.0,
+              "disagree_with_review_expected": 6.0,
+              "success_pct": 80.00730994,
+              "rerun_effect_pp": 0.0
+            }
+          }
+        },
+        "1/4": {
+          "searches": 24,
+          "total_cap": 896,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4378",
+            "workflow_expected": 12.0,
+            "disagree_with_review_expected": 6.0,
+            "success_pct": 80.00730994
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 8.0,
+              "certified_fraction": "8",
+              "certified_pct": 33.33333333,
+              "read_expected": 781.0,
+              "unused": 115.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            },
+            "uniform": {
+              "certified_expected": 2.2365427,
+              "certified_fraction": "173920045326708403927/77762899626282948616",
+              "certified_pct": 9.31892791,
+              "read_expected": 890.0561282,
+              "unused": 5.9438718,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            },
+            "within_leader": {
+              "certified_expected": 8.0,
+              "certified_fraction": "8",
+              "certified_pct": 33.33333333,
+              "read_expected": 781.27777778,
+              "unused": 114.72222222,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4626",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3584,
+              "spent": 896.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "290708/65",
+              "workflow_expected": 8.38461538,
+              "disagree_with_review_expected": 4.38461538,
+              "success_pct": 81.73301844,
+              "rerun_effect_pp": 1.7257085
+            },
+            "1": {
+              "extra_executions": 896,
+              "spent": 896.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "266216222413003744848234626531/60370386081887780153069100",
+              "workflow_expected": 10.5655818,
+              "disagree_with_review_expected": 5.43481257,
+              "success_pct": 80.5869046,
+              "rerun_effect_pp": 0.57959466
+            },
+            "4": {
+              "extra_executions": 208,
+              "spent": 832.0,
+              "unused": 64.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "1484748287/338520",
+              "workflow_expected": 11.60067352,
+              "disagree_with_review_expected": 5.84105814,
+              "success_pct": 80.1534854,
+              "rerun_effect_pp": 0.14617546
+            },
+            "16": {
+              "extra_executions": 48,
+              "spent": 768.0,
+              "unused": 128.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "284683/65",
+              "workflow_expected": 11.90769231,
+              "disagree_with_review_expected": 5.96923077,
+              "success_pct": 80.03908007,
+              "rerun_effect_pp": 0.03177013
+            }
+          }
+        },
+        "1/2": {
+          "searches": 24,
+          "total_cap": 1808,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4378",
+            "workflow_expected": 12.0,
+            "disagree_with_review_expected": 6.0,
+            "success_pct": 80.00730994
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 19.0,
+              "certified_fraction": "19",
+              "certified_pct": 79.16666667,
+              "read_expected": 1115.0,
+              "unused": 693.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 83.62573099
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4378",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 3.61842105
+            },
+            "uniform": {
+              "certified_expected": 8.30483792,
+              "certified_fraction": "72072592990780608041699452463024895217394950453/8678386465861364487323598340535496602369054760",
+              "certified_pct": 34.60349133,
+              "read_expected": 1515.44272849,
+              "unused": 292.55727151,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4397828370801461896214731245509599931941/950676258279606981455843330200951131",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "553257321543547006278246205518906/126372161156589083206543217137",
+                "workflow_expected": 12.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 80.00730994
+              },
+              "certified_selection_pp": 0.0,
+              "fallback_effect_pp": 4.53216374
+            },
+            "within_leader": {
+              "certified_expected": 19.32717753,
+              "certified_fraction": "8796301/455126",
+              "certified_pct": 80.52990637,
+              "read_expected": 1115.76743616,
+              "unused": 692.23256384,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4576",
+                "workflow_expected": 3.0,
+                "disagree_with_review_expected": 3.0,
+                "success_pct": 83.62573099
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "997140614/227563",
+                "workflow_expected": 11.85666607,
+                "disagree_with_review_expected": 5.85666607,
+                "success_pct": 80.07716079
+              },
+              "certified_selection_pp": 0.06985084,
+              "fallback_effect_pp": 3.54857021
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 896.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4482",
+              "workflow_expected": 8.0,
+              "disagree_with_review_expected": 4.0,
+              "success_pct": 81.90789474,
+              "rerun_effect_pp": 1.9005848
+            },
+            "1": {
+              "extra_executions": 1808,
+              "spent": 1808.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "971680243921266470959013993/219386539810098702241200",
+              "workflow_expected": 9.8828675,
+              "disagree_with_review_expected": 5.3751752,
+              "success_pct": 80.94076517,
+              "rerun_effect_pp": 0.93345522
+            },
+            "4": {
+              "extra_executions": 432,
+              "spent": 1728.0,
+              "unused": 80.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "71105705315132999530099858123/16179733583270378457636300",
+              "workflow_expected": 11.2000714,
+              "disagree_with_review_expected": 5.66545601,
+              "success_pct": 80.31321173,
+              "rerun_effect_pp": 0.30590179
+            },
+            "16": {
+              "extra_executions": 96,
+              "spent": 1536.0,
+              "unused": 272.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "9113951/2080",
+              "workflow_expected": 11.80817308,
+              "disagree_with_review_expected": 5.93028846,
+              "success_pct": 80.07505869,
+              "rerun_effect_pp": 0.06774875
+            }
+          }
+        },
+        "3/4": {
+          "searches": 24,
+          "total_cap": 2704,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4378",
+            "workflow_expected": 12.0,
+            "disagree_with_review_expected": 6.0,
+            "success_pct": 80.00730994
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 23.0,
+              "certified_fraction": "23",
+              "certified_pct": 95.83333333,
+              "read_expected": 1219.0,
+              "unused": 1485.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4510",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 82.41959064
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4510",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 82.41959064
+              },
+              "certified_selection_pp": 2.4122807,
+              "fallback_effect_pp": 0.0
+            },
+            "uniform": {
+              "certified_expected": 16.30169726,
+              "certified_fraction": "6737354714783861191411595531/413291610559011876762684900",
+              "certified_pct": 67.92373858,
+              "read_expected": 1896.42416679,
+              "unused": 807.57583321,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "214862732770747135421/46446764541892825",
+                "workflow_expected": 0.0,
+                "disagree_with_review_expected": 6.0,
+                "success_pct": 84.53947368
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "17690924680922242582757/4040868515144675775",
+                "workflow_expected": 11.99997845,
+                "disagree_with_review_expected": 5.99997845,
+                "success_pct": 80.00732044
+              },
+              "certified_selection_pp": 1.05e-05,
+              "fallback_effect_pp": 4.53215324
+            },
+            "within_leader": {
+              "certified_expected": 22.85719142,
+              "certified_fraction": "22526585/985536",
+              "certified_pct": 95.23829757,
+              "read_expected": 1188.94889602,
+              "unused": 1515.05110398,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4510",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 82.41959064
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "7655124/1711",
+                "workflow_expected": 7.87258913,
+                "disagree_with_review_expected": 1.87258913,
+                "success_pct": 81.76287079
+              },
+              "certified_selection_pp": 1.75556085,
+              "fallback_effect_pp": 0.65671985
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 1792.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4482",
+              "workflow_expected": 8.0,
+              "disagree_with_review_expected": 4.0,
+              "success_pct": 81.90789474,
+              "rerun_effect_pp": 1.9005848
+            },
+            "1": {
+              "extra_executions": 2704,
+              "spent": 2704.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "262554378868947453074883661291/59129571822497201272452660",
+              "workflow_expected": 9.59724044,
+              "disagree_with_review_expected": 5.46647121,
+              "success_pct": 81.14624782,
+              "rerun_effect_pp": 1.13893788
+            },
+            "4": {
+              "extra_executions": 656,
+              "spent": 2624.0,
+              "unused": 80.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "7484537858896023474092025989074/1699975189896794536583013975",
+              "workflow_expected": 10.85293868,
+              "disagree_with_review_expected": 5.52793868,
+              "success_pct": 80.45931256,
+              "rerun_effect_pp": 0.45200261
+            },
+            "16": {
+              "extra_executions": 144,
+              "spent": 2304.0,
+              "unused": 400.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "15957089/3640",
+              "workflow_expected": 11.70499084,
+              "disagree_with_review_expected": 5.88672161,
+              "success_pct": 80.11359027,
+              "rerun_effect_pp": 0.10628032
+            }
+          }
+        },
+        "1": {
+          "searches": 24,
+          "total_cap": 3648,
+          "initial": {
+            "choices": 72,
+            "weighted_trials": 5472,
+            "earned_fraction": "4378",
+            "workflow_expected": 12.0,
+            "disagree_with_review_expected": 6.0,
+            "success_pct": 80.00730994
+          },
+          "review": {
+            "directed": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 1220.0,
+              "unused": 2428.0,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4510",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 82.41959064
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4510",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 82.41959064
+              },
+              "certified_selection_pp": 2.4122807,
+              "fallback_effect_pp": 0.0
+            },
+            "uniform": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 2060.33743993,
+              "unused": 1587.66256007,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4510",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 82.41959064
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4510",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 82.41959064
+              },
+              "certified_selection_pp": 2.4122807,
+              "fallback_effect_pp": 0.0
+            },
+            "within_leader": {
+              "certified_expected": 24.0,
+              "certified_fraction": "24",
+              "certified_pct": 100.0,
+              "read_expected": 1206.70166537,
+              "unused": 2441.29833463,
+              "fallback_original": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4510",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 82.41959064
+              },
+              "fallback_primary": {
+                "choices": 72,
+                "weighted_trials": 5472,
+                "earned_fraction": "4510",
+                "workflow_expected": 6.0,
+                "disagree_with_review_expected": 0.0,
+                "success_pct": 82.41959064
+              },
+              "certified_selection_pp": 2.4122807,
+              "fallback_effect_pp": 0.0
+            }
+          },
+          "rerun": {
+            "1/4": {
+              "extra_executions": 3648,
+              "spent": 912.0,
+              "unused": 2736.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4482",
+              "workflow_expected": 8.0,
+              "disagree_with_review_expected": 4.0,
+              "success_pct": 81.90789474,
+              "rerun_effect_pp": 1.9005848
+            },
+            "1": {
+              "extra_executions": 3648,
+              "spent": 3648.0,
+              "unused": 0.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "4482",
+              "workflow_expected": 8.0,
+              "disagree_with_review_expected": 4.0,
+              "success_pct": 81.90789474,
+              "rerun_effect_pp": 1.9005848
+            },
+            "4": {
+              "extra_executions": 896,
+              "spent": 3584.0,
+              "unused": 64.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "266216222413003744848234626531/60370386081887780153069100",
+              "workflow_expected": 10.5655818,
+              "disagree_with_review_expected": 5.43481257,
+              "success_pct": 80.5869046,
+              "rerun_effect_pp": 0.57959466
+            },
+            "16": {
+              "extra_executions": 208,
+              "spent": 3328.0,
+              "unused": 320.0,
+              "choices": 72,
+              "weighted_trials": 5472,
+              "earned_fraction": "1484748287/338520",
+              "workflow_expected": 11.60067352,
+              "disagree_with_review_expected": 5.84105814,
+              "success_pct": 80.1534854,
+              "rerun_effect_pp": 0.14617546
+            }
+          }
+        }
+      }
+    }
+  }
+}

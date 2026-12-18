@@ -11,7 +11,8 @@ import sys
 from fractions import Fraction
 
 from render_english_refs import bibliography
-from render_evidence import supplement
+from render_bibliography import library
+from render_evidence import supplement, budget_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / 'docs/paper'
@@ -33,7 +34,8 @@ def checksums():
                                 'docs/g0-protocol.md', 'pnpm-lock.yaml', 'packages/search/src/halving.ts',
                                 'packages/search/src/index.ts', 'packages/search/src/review-rerun.ts',
                                 'packages/search/src/review-certificate.ts', 'scripts/stratify-tasks.ts',
-                                'packages/search/src/cost-ledger.ts', 'scripts/manifest-hash.ts',
+                                'packages/search/src/cost-ledger.ts', 'scripts/manifest-hash.ts', 'scripts/run-search.ts',
+                                'configs/bases.yaml','configs/availability.yaml',
                                 'packages/search/src/g0-report.ts', 'packages/action-space/src/index.ts',
                                 'packages/runner/src/answer-normalize.ts', 'packages/search/src/artifacts.ts',
                                 'docs/g0-decision-v11.md', 'docs/review-vs-rerun-preregistration.md',
@@ -44,12 +46,13 @@ def checksums():
         files.extend(root / name for name in ('episodes.jsonl', 'config.snapshot.json', 'report.json'))
     files.append(ROOT / 'experiments/2026-11-10-m1-g0-full/repair-episodes.jsonl')
     files.extend(SCRIPTS / s for s in (
-        'audit-schedules.ts', 'replay-g0-selection.ts', 'v11_recompute.ts', 'g0_crossfit.py', 'masked_replay.py',
+        'audit-schedules.ts', 'replay-g0-selection.ts', 'v11_recompute.ts', 'v11_recompute.test.ts', 'g0_crossfit.py', 'masked_replay.py',
         'arb_audit.py', 'arb_uncertainty.py', 'arb_grouped.py', 'arb_transfer.py', 'arb_variants.py', 'certificate_cost.py', 'paired_design.py',
         'mobile_audit.py', 'mobile_sensitivity.py', 'forecast_audit.py', 'fetch-mobile-labels.ps1', 'shared_audit.py',
         'telecom_replay.py', 'telecom_size.py', 'test_telecom_replay.py', 'telecom_figures.py', 'fetch-telecom.ps1',
-        'telecom_components.py', 'render_evidence.py', 'export_paper_bundle.py',
-        'english_figure.py', 'render_english_refs.py', 'build-english.ps1', 'check_paper_pdf.py',
+        'telecom_components.py', 'telecom_budget.py', 'budget_figures.py', 'test_telecom_budget.py',
+        'render_evidence.py', 'export_paper_bundle.py',
+        'english_figure.py', 'render_english_refs.py', 'render_bibliography.py', 'build-english.ps1', 'check_paper_pdf.py',
         'plan_retail_panel.py', 'test_retail_panel.py',
         'paired_search_blocks.py', 'test_paired_search_blocks.py',
         'test_selection_audit.py', 'test_shared_audit.py', 'test_forecast_audit.py', 'test_paired_holdout.py',
@@ -74,7 +77,7 @@ def check_english(tables):
     require(bib == bibliography(), 'Stale English references')
     bodies = re.findall(r'\\begin\{tabular\}.*?\n(.*?)\\end\{tabular\}',tex,re.S)
     selected = [tables[0],tables[2],tables[5]+tables[6],tables[8],
-                [tables[10][i][:-1] for i in (0,1,6,7,8,9)]]
+                [tables[10][i][:-1] for i in (0,1,6,7,8,9)],tables[11]]
     def numeric(values):
         return [[float(x.replace(',','')) for x in value.replace('\\','').rstrip('%').split('/')]
                 for value in values[1:]]
@@ -150,11 +153,69 @@ def check_telecom(tables):
              sizes['panels']['default']['curves'].values()]==[-1.0846,.4129],'Small subsets')
 
 
+def check_budgets(rows):
+    data = read('telecom-budget')
+    published = read('telecom')
+    require(data['revision']==published['revision'],'Changed capped panel source')
+    require(data['levels']==['0','1/16','1/8','1/4','1/2','3/4','1'] and
+            data['prices']==['1/4','1','4','16'],'Missing budget conditions')
+    expected = []
+    for mode,panel in data['panels'].items():
+        for priority,group in panel.items():
+            target = published['panels'][mode]['primary' if priority=='original' else 'workflow_priority']
+            require(list(group)==data['levels'],'Cap levels')
+            for level,x in group.items():
+                n = x['searches']
+                cap = x['total_cap']
+                require(n==24 and cap==16*sum(int(m*Fraction(level)) for m in (65,78,85)),'Search caps')
+                require(x['initial']['success_pct']==target['methods']['primary']['success_pct'],'Initial choice')
+                require(list(x['rerun'])==data['prices'],'Missing unit price')
+                for kind,r in x['review'].items():
+                    require(abs(r['read_expected']+r['unused']-cap)<1e-6 and r['unused']>=0,'Audit charge')
+                    require(abs(r['certified_pct']-float(Fraction(r['certified_fraction'])*100/n))<1e-7,
+                            'Certification percentage')
+                    if level=='1':
+                        require(r['certified_pct']==100 and r['fallback_primary']['success_pct']==
+                                target['methods']['review']['success_pct'],'Review endpoint')
+                    if r['certified_fraction']=='0':
+                        require(r['certified_selection_pp']==0 and r['fallback_original']['success_pct']==
+                                target['methods']['fixed_original']['success_pct'],'No release under cap')
+                    for choice in ('fallback_primary','fallback_original'):
+                        score = x['initial']['success_pct']+r['certified_selection_pp']
+                        if choice=='fallback_original':
+                            score += r['fallback_effect_pp']
+                        require(abs(score-r[choice]['success_pct'])<1e-6,'Attribution')
+                for price,v in x['rerun'].items():
+                    require(v['extra_executions']*Fraction(price)==v['spent'] and
+                            v['spent']+v['unused']==cap and v['unused']>=0,'Rerun charges')
+                    require(abs(v['success_pct']-x['initial']['success_pct']-v['rerun_effect_pp'])<1e-6,'Rerun effect')
+                    if level=='1' and price=='1':
+                        require(v['success_pct']==target['methods']['rerun']['success_pct'],'Rerun endpoint')
+                    if not cap:
+                        require(v['success_pct']==x['initial']['success_pct'],'Initial endpoint')
+        main = panel['original']['1/8']
+        for audit in main['review'].values():
+            expected.append([f"{audit['certified_pct']:.2f}%", f"{audit['read_expected']:.2f}",
+                             f"{audit['fallback_original']['success_pct']:.2f}%",
+                             f"{audit['fallback_primary']['success_pct']:.2f}%",f"{main['rerun']['1']['success_pct']:.2f}%"])
+        reference = published['panels'][mode]['primary']
+        require(main['review']['directed']['read_expected']==reference['workload']['directed_capped_reads']
+                and main['review']['directed']['fallback_original']['success_pct']==
+                reference['methods']['capped_directed']['success_pct'],'Original deterministic cap')
+    require(expected==[r[1:] for r in rows],'Capped comparison table')
+    grid=budget_csv()
+    require(len(grid.splitlines())==309 and (PAPER/'resource-grid.csv').read_text(encoding='utf8')==grid,
+            'Missing resource rows')
+
+
 def check_manuscript():
     doc = (PAPER / 'manuscript.md').read_text(encoding='utf8')
     lit = (PAPER / 'literature.md').read_text(encoding='utf8')
     refs = read('references')
     require(len({r['url'] for r in refs}) == len(refs) == 54, 'Reference list')
+    require(library(refs) == (PAPER / 'references.bib').read_text(encoding='utf8'), 'Stale BibTeX library')
+    require(sum(len(v['authors']) for v in refs) == 238 and
+            len({v['doi'] for v in refs if 'doi' in v}) == 16, 'Bibliographic metadata')
     for i, ref in enumerate(refs, 1):
         linked = f"[{ref['title']}]({ref['url']})"
         require(f"[{i}] {ref['author']} ({ref['year']}). {linked}. {ref['venue']}." in doc and
@@ -174,9 +235,10 @@ def check_manuscript():
                 require((PAPER / path.split('#')[0]).is_file(), f'{md.name}: {path}')
     tables = re.findall(r'(?m)(?:^\|.*\|\n)+', doc)
     tables = [[[v.strip() for v in line.strip('|').split('|')] for line in t.splitlines()[2:]] for t in tables]
-    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10], 'Unexpected table structure')
+    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10, 6], 'Unexpected table structure')
     cited = check_english(tables)
     check_telecom(tables)
+    check_budgets(tables[11])
     require((PAPER/'data-tables.md').read_text(encoding='utf8')==supplement(),'Stale secondary results')
     from plan_retail_panel import build, SPLIT
     require(build(json.loads(SPLIT.read_bytes()))==read('retail-design'),'Changed development plan')
@@ -274,7 +336,7 @@ def check_manuscript():
                 if 2*sum(math.comb(d,j) for j in range(min(i,d-i)+1)) / 2**d <= .025:
                     result += mass * math.comb(d,i)*p**i*(1-p)**(d-i)
         require(abs(result-r['power']['24']) < 1e-9, 'Exact planning calculation')
-    print(f'Validated 11 Chinese and 5 English tables, 54 references ({cited} cited in English), '
+    print(f'Validated 12 Chinese and 6 English tables, 308 budget rows, 54 references ({cited} cited in English), '
           'Telecom counts, masked effect range and 8 planning scenarios.')
 
 
@@ -292,7 +354,7 @@ def regenerate(include_external, include_local):
         outputs.update({key:[sys.executable,'analysis/'+filename+'.py'] for key,filename in
                         [('mobile','mobile_audit'),('mobile-cost','mobile_sensitivity'),('shared','shared_audit'),
                          ('telecom','telecom_replay'),('telecom-size','telecom_size'),
-                         ('telecom-components','telecom_components')]})
+                         ('telecom-components','telecom_components'),('telecom-budget','telecom_budget')]})
     if include_local:
         outputs['retail'] = [str(SCRIPTS / 'out/tau2-bench-v2.0.0/.venv/Scripts/python.exe'),
                              'analysis/verify_retail_evidence.py']

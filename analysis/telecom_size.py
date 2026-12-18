@@ -37,11 +37,11 @@ def uniform_leader(fixed, hidden):
     return Fraction(need*(sizes[winner]+1),success[winner]+1)
 
 
-def selection_profile(margins):
-    """Exactly count subsets by size and score gap, grouping equal margins."""
+def selection_profile(margins, offset=0):
+    """Exactly count subsets by size and score gap, optionally starting at a fixed margin."""
     grouped = Counter(map(int,margins))
     n = sum(grouped.values())
-    counts = {(0,0):1}
+    counts = {(0,int(offset)):1}
     for gap,reps in sorted(grouped.items(),key=lambda pair:pair[1]):
         after = Counter()
         coeffs = [comb(reps,r) for r in range(reps+1)]

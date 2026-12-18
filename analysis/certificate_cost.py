@@ -27,7 +27,7 @@ def _multiply(a, b):
     return out
 
 
-def exact_costs(fixed, unknown, k):
+def _supporting_subsets(fixed, unknown, k):
     """Hindsight minimum and exact uniform-without-replacement stopping time.
 
     Each entry of unknown is a list of hidden outcomes for one candidate.
@@ -58,6 +58,21 @@ def exact_costs(fixed, unknown, k):
             stable[i] += count
     if stable[-1] != 1 or minimum != next(i for i, mass in enumerate(stable) if mass):
         raise ValueError('Threshold and subset enumeration disagree')
+    return m, total, minimum, stable
+
+
+def uniform_stopping_cdf(fixed, unknown, k):
+    """P(stable by j), for j=0..m in a uniform random order of all unknowns."""
+    m, total, _, stable = _supporting_subsets(fixed, unknown, k)
+    # A prefix is a uniform subset. Non-supporting labels never change certification.
+    neutral = m-total
+    favorable = _multiply(stable, [comb(neutral,r) for r in range(neutral+1)])
+    return [Fraction(count,comb(m,j)) for j,count in enumerate(favorable)]
+
+
+def exact_costs(fixed, unknown, k):
+    """Retrospective minimum and mean cost under uniform sampling."""
+    m, total, minimum, stable = _supporting_subsets(fixed, unknown, k)
     expectation = sum((1 - Fraction(stable[i], comb(total, i)) for i in range(total)), Fraction())
     expectation *= Fraction(m + 1, total + 1)
     return dict(minimum=minimum, uniform=float(expectation), uniform_fraction=str(expectation), available=m)

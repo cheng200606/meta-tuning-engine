@@ -276,7 +276,13 @@ async function main(): Promise<number> {
   if (av === undefined) throw new Error(`availability for ${baseId} missing（先跑 probe-bases.ts 实测填写）`)
   const configs = enumerateConfigs(av)
   const { rounds, warnings, estimatedEpisodes } = buildRounds(configs.length, allTasks.length)
-  const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim()
+  // Zero-API archive self-tests preserve the source commit even outside a Git checkout.
+  // A real run still requires the original Git lookup and all execution gates below.
+  const archiveStamp = path.join(root, 'PAPER-SOURCE-REVISION')
+  const commit = mode !== 'execute' && !existsSync(path.join(root, '.git')) && existsSync(archiveStamp)
+    ? readFileSync(archiveStamp, 'utf8').trim()
+    : execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim()
+  if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('Invalid source revision')
 
   console.log(`base=${baseId} model=${base.model} method=${method} mode=${mode}`)
   console.log(`availability: parallel_tool_calls=${av.parallel_tool_calls} reasoning_effort=${av.reasoning_effort} → 合法配置 ${configs.length} 个`)

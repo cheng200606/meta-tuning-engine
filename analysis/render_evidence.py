@@ -1,6 +1,9 @@
 """Render prespecified secondary panels and post hoc controls from the pinned result files."""
 from pathlib import Path
 import json
+import csv
+from fractions import Fraction
+from io import StringIO
 
 ROOT = Path(__file__).resolve().parents[1]/'docs/paper'
 RULES = {'assert_internet_speed':'网速','assert_data_refueling_amount':'充值量',
@@ -11,6 +14,34 @@ PRIORITY = {'original':'原版优先','workflow':'工作流优先'}
 
 def read(n):
     return json.loads((ROOT/(n+'.json')).read_bytes())
+
+
+def budget_csv():
+    """All predeclared conditions. A rerun does not certify the original table."""
+    out=StringIO()
+    fields=['panel','priority','t','total_cap','searches','method','fallback','price',
+            'expended','unused','certified_pct','choices','disagree_with_review_expected','success_pct',
+            'certified_selection_pp','fallback_effect_pp','rerun_effect_pp']
+    writer=csv.DictWriter(out,fieldnames=fields,lineterminator='\n')
+    writer.writeheader()
+    for mode,group in read('telecom-budget')['panels'].items():
+        for priority,series in group.items():
+            for t,x in series.items():
+                shared=dict(panel=mode,priority=priority,t=float(Fraction(t)),total_cap=x['total_cap'],
+                            searches=x['searches'])
+                def add(s,**kwargs):
+                    writer.writerow({**shared,**kwargs,**{k:s[k] for k in
+                                      ('choices','disagree_with_review_expected','success_pct')}})
+                add(x['initial'],method='initial',expended=0,unused=x['total_cap'])
+                for name,r in x['review'].items():
+                    for f in ('fallback_original','fallback_primary'):
+                        add(r[f],method=name,fallback=f,price=1,expended=r['read_expected'],unused=r['unused'],
+                            certified_pct=r['certified_pct'],certified_selection_pp=r['certified_selection_pp'],
+                            fallback_effect_pp=r['fallback_effect_pp'] if f=='fallback_original' else 0)
+                for p,r in x['rerun'].items():
+                    add(r,method='rerun',price=float(Fraction(p)),expended=r['spent'],unused=r['unused'],
+                        rerun_effect_pp=r['rerun_effect_pp'])
+    return out.getvalue()
 
 
 def supplement():
@@ -129,8 +160,26 @@ def supplement():
            ('limit','directed_capped_reads','directed_uncertified','random_capped_reads','random_uncertified')]]
             for p,title in PANELS.items()])
     out.append('[电信主分析及去截断题、五折验证](telecom.json) · [全部 65 个题量与查询顺序](telecom-size.json) · [逐模型单项消融与去截断题](telecom-components.json)')
+    out.append('## 7　相同上限下的核定率、重跑与回退')
+    out.append('以下为原版优先。上限 B=2⌊nt⌋，n 是该折选型题数。每条复核计 1，重跑假设单价 p 取 1/4、1、4、16。各组在每个搜索获得相同上限。重跑对所有可取等大子集求平均。核定率按 24 个初始搜索计算，成功率按 72 次重叠的有序试验对和两次留出试验逐题加权。所有率的单位为 %。')
+    grid=read('telecom-budget')
+    for mode,title in PANELS.items():
+        out.append('### '+title)
+        cases=grid['panels'][mode]['original']
+        rows=[]
+        for t,x in cases.items():
+            d=x['review']['directed']
+            rows.append([t,x['total_cap'],*[f"{v['certified_pct']:.3f}" for v in x['review'].values()],
+                         f"{d['read_expected']:.2f}",f"{d['unused']:.2f}",
+                         *[f"{d[f]['success_pct']:.4f}" for f in ('fallback_original','fallback_primary')]])
+        table(['t','合计上限','定向核定','全池核定','列内核定','定向消耗','定向未用','回退原版','沿用初判'],rows)
+        table(['t','不追加','p=1/4','p=1','p=4','p=16'],
+              [[t,f"{v['initial']['success_pct']:.5f}",*[f"{x['success_pct']:.5f}" for x in v['rerun'].values()]]
+               for t,v in cases.items()])
+    out.append('额外参考计划面板在 t=1/8 时全部未核定。改动回退项便会改变相对重跑的方向，见[核定率与回退图](figures/budget.png)。[所有上限、单价、平局及回退条件 CSV](resource-grid.csv)共 308 行，价格和费用全部为假设单位。空项表示该量对对应方法不适用。[原始计数及精确分数](telecom-budget.json) · [分析记录](telecom-budget-plan.md)')
     return '\n\n'.join(out)+'\n'
 
 
 if __name__=='__main__':
     (ROOT/'data-tables.md').write_text(supplement(),encoding='utf8',newline='\n')
+    (ROOT/'resource-grid.csv').write_text(budget_csv(),encoding='utf8',newline='\n')

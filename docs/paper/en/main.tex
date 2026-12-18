@@ -14,7 +14,7 @@ Verifying Agent Selection with Imperfect Evaluators}
 \maketitle
 
 \begin{abstract}
-A correct change to a single verdict can move an agent search farther from the decision obtained by reviewing every disputed trajectory. In a retired configuration study, 13 of 432 balanced schedules selected a different winner from full format review. Correcting one pivotal verdict per round raised this count to 70. We study which labels suffice to reproduce the retained sets of a fixed search. For binary outcomes we derive a minimum certificate, the exact cost of random querying, and the asymptotically tight deterministic worst-case ratio for equal-length columns. A policy that plans using provisional labels achieves the minimum under perfect forecasts. Our analysis separates failures of the query order from errors excluded by the screening rule. In 150 web trajectories, two automatic evaluators jointly missed three expert positives. On 652 mobile trajectories, certifying six winners consumed 391--496 labels when calibration included every label in one complete source panel, compared with 528.25 in expectation under random querying. Simpler forecasts sometimes cost less. In an independent archive of 1,824 Telecom interactions, extended checks reversed 52 primary verdicts. Both review and rerunning selected the same policy in all 72 default comparisons. We find no reliable advantage on new tasks.
+A correct change to a single verdict can move an agent search farther from the decision obtained by reviewing every disputed trajectory. In a retired configuration study, 13 of 432 balanced schedules selected a different winner from full format review. Correcting one pivotal verdict per round raised this count to 70. We study which labels suffice to reproduce the retained sets of a fixed search. For binary outcomes we derive a minimum certificate, the exact cost of random querying, and the asymptotically tight deterministic worst-case ratio for equal-length columns. A policy that plans using provisional labels achieves the minimum under perfect forecasts. Our analysis separates failures of the query order from errors excluded by the screening rule. In 150 web trajectories, two automatic evaluators jointly missed three expert positives. On 652 mobile trajectories, certifying six winners consumed 391--496 labels when calibration included every label in one complete source panel, compared with 528.25 in expectation under random querying. Simpler forecasts sometimes cost less. In an independent archive of 1,824 Telecom interactions, extended checks reversed 52 primary verdicts. Both methods selected the same policy in all 72 default comparisons. In a separate capped condition, changing the fallback reversed the apparent gain from review even though no search was certified.
 \end{abstract}
 
 \section{Introduction}
@@ -279,7 +279,7 @@ The historical effect is concentrated in one task. The web and mobile panels com
 The archive contrasts an intentionally abbreviated rule with recorded checks. A new interaction may fix a failed action even if the original grade was accurate. A review can reverse the grade of an existing conversation but cannot execute a missing action. To separate these mechanisms, first compare two verdicts on one frozen trace, including tool results. Then compare independent executions under one fixed evaluator, starting from identical database snapshots. Control the tool schema, turn limits, prompt hash, user simulator, and service version. A nominal seed alone cannot establish equal server-side randomness.
 
 \paragraph{What a selection study would have to show.}
-Report both the chance of reaching a certified decision and the success rate of the selected policy on disjoint task families. If a policy abstains, compare the same fixed fallback and report extreme bounds for unresolved cases. Charge every arm for the reference labels it uses and for each new execution. Distinguish common initialization and shared final evaluation from marginal policy costs. A claim about financial savings additionally requires matched invoices or reconciled account charges. The pilot has neither the sample size nor the receipts to make that claim.
+Report both the chance of reaching a certified decision and the success rate of the selected policy on disjoint task families. Changing only the fallback reverses a capped comparison from $+2.28$ to $-0.10$ points with zero certifications (Appendix~\ref{app:budget}). Charge every arm for the reference labels it uses and for each new execution. Distinguish common initialization and shared final evaluation from marginal policy costs. A claim about financial savings additionally requires matched invoices or reconciled account charges. The pilot has neither the sample size nor the receipts to make that claim.
 
 A local correction can break a symmetry that protected a selection. Examining the entire uncertainty boundary can certify the decision and makes the cost of an incomplete screening rule visible. In the public panels, simple query orders are often close to a more elaborate forecast-based policy. A prospective trial should compare blinded reviews and new executions on equal resources, followed by a locked evaluation on new task families.
 
@@ -396,5 +396,47 @@ The historical and valid archives are dated 10 and 19 November 2026. A stale pro
 
 \paragraph{Research integrity and impact.}
 Treating a biased grader as truth could systematically disadvantage agents whose successful responses differ from its preferred style. Publish the source of each label, inspect disagreements and agreements, allow unresolved cases, and require explicit authorization for new human review. The public records used here were collected by their respective authors. This study recruited no new human participants. AI assistance supported study design, implementation, analysis and drafting. Independent author review of proofs, data permissions, artifact anonymization, research ethics, the disclosure statement and the current venue checklist is pending.
+
+\clearpage
+\section{What a capped comparison measures}
+\label{app:budget}
+
+\paragraph{Holding the opportunity to spend fixed.}
+We extended the original fixed-order experiment after observing its results. Let $n$ denote the number of selection tasks, $B=2\lfloor nt\rfloor$ the cap on additional observations in review units, and $p$ the assumed cost of one execution with its primary check. Both configurations receive a second trial on a uniformly sampled subset of $\min(n,\lfloor B/(2p)\rfloor)$ tasks. Average the two scores on each repeated task before averaging over tasks. Each review arm stops at certification or at $B$. All arms keep the same initial observations and final evaluation. The two panels use different information. These are hypothetical costs.
+
+\begin{table}[!htb]
+\centering
+\caption{Expected performance for $t=1/8$ and $p=1$, original policy first in ties. The total cap is 432 units over 24 initial searches. The two review columns differ only in the choice made without certification. The final column averages over all eligible rerun subsets.}
+\label{tab:budget}
+\begin{tabular}{lrrrrr}
+\toprule
+Panel and query order & Certified & Reads & Original fallback & Initial choice & Rerun\\
+\midrule
+Default, directed & 29.17\% & 401.00 & 41.96\% & 55.59\% & 55.59\%\\
+Default, pool & 8.32\% & 424.41 & 39.42\% & 55.59\% & 55.59\%\\
+Default, leader & 29.17\% & 400.94 & 41.96\% & 55.59\% & 55.59\%\\
+Oracle, directed & 0.00\% & 432.00 & 84.54\% & 82.16\% & 82.26\%\\
+Oracle, pool & 0.00\% & 432.00 & 84.54\% & 82.16\% & 82.26\%\\
+Oracle, leader & 0.00\% & 432.00 & 84.54\% & 82.16\% & 82.26\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Separating selection from fallback.}
+Write $Y(P)$ for the validation score of choice $P$, $I$ for the initial choice, $H$ for the fully verified choice, $F$ for the fallback and $R$ for the rerun choice. Let $q$ be the conditional probability of certification for a fixed initial search. The expected difference on that search is
+\[
+  q\{Y(H)-Y(I)\}+(1-q)\{Y(F)-Y(I)\}-\{\mathbb{E}Y(R)-Y(I)\}.
+\]
+Only the first term is a gain from a certified change. In the oracle-plan panel of Table~\ref{tab:budget}, $q=0$ in every case. The nominal advantage of review comes entirely from the original policy's high score and vanishes if the initial choice is retained. In the default panel the initial and verified policies always agree. A larger fraction of certified choices need not increase success on new tasks.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{budget.png}
+\caption{Left, the directed and within-leader orders nearly overlap. Right, at $t=1/8$ with oracle plans, changing the fallback changes the sign of the reported gap at equal assumed unit prices. Markers denote computed grid points.}
+\label{fig:budget}
+\end{figure}
+
+\paragraph{Exact expectations.}
+For pool sampling, convolve the supporting-subset polynomial of Appendix~\ref{app:counts} with the binomial counts of nonsupporting cells. Divide the coefficient at each budget by the number of equally sized subsets. For leader sampling, convolve the independent positions of required hits within columns. The $h$th hit among $s$ in $u$ positions falls at $j$ with probability $\binom{j-1}{h-1}\binom{u-j}{s-h}/\binom{u}{s}$ for $h>0$. For reruns, start at twice the initial total margin and count subsets by the sum of second-trial margins minus first-trial margins. The release contains every cap, price, priority and fallback, including unused capacity.
 
 \end{document}

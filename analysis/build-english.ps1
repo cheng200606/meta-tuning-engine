@@ -25,7 +25,7 @@ try {
         [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry('neurips_2026.sty'),
             (Join-Path $draft 'neurips_2026.sty'),$true)
     } finally { $zip.Dispose() }
-    foreach ($file in @('main.tex','references.tex','comparison.png','telecom.png')) {
+    foreach ($file in @('main.tex','references.tex','comparison.png','telecom.png','budget.png')) {
         Copy-Item -LiteralPath (Join-Path $source $file) -Destination $draft
     }
     $flags = @('--untrusted','--keep-logs')

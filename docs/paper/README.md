@@ -2,11 +2,11 @@
 
 [中文论文 PDF](manuscript.pdf) · [中文源稿](manuscript.md) · [English preprint](en/main.pdf) · [LaTeX](en/main.tex) · [补充结果表](data-tables.md)
 
-[54 项文献与先行工作比较](literature.md) · [书目数据](references.json) · [前瞻设计与投稿验收表](protocol.md) · [开发排程](retail-design.json) · [校验清单](checksums.json)
+[54 项文献与先行工作比较](literature.md) · [BibTeX](references.bib) · [完整书目](references.json) · [前瞻设计与投稿验收表](protocol.md) · [开发排程](retail-design.json) · [校验清单](checksums.json)
 
 **研究结论的边界。** 对固定轨迹的评分做局部纠错，可能增加相对于全面复核的选型偏差。只有先指定哪些判定可以变化，才能证明某个晋级集合已经不受这些变化影响。确定同一名单的查询量、新任务表现和供应商费用需要各自的证据。尚未证实复核普遍胜过重跑，也没有实付节省结论。
 
-本文按 NeurIPS 研究论文组织。中文稿 26 页，英文稿使用 [2026 年官方模板](https://neurips.cc/Conferences/2026/MainTrackHandbook)的 preprint 模式，正文 9 页，含参考文献与附录共 15 页。英文版按首次引用顺序选用 45 项文献，编号与中文稿不同。论文尚未投稿，作者与机构、伦理及许可确认、投稿年度清单、独立评审和真实终评仍待完成。
+本文按 NeurIPS 研究论文组织。中文稿 27 页，英文稿使用 [2026 年官方模板](https://neurips.cc/Conferences/2026/MainTrackHandbook)的 preprint 模式，正文 9 页，含参考文献与附录共 16 页。英文版按首次引用顺序选用 45 项文献，编号与中文稿不同。论文尚未投稿，作者与机构、伦理及许可确认、投稿年度清单、独立评审和真实终评仍待完成。
 
 ## 1　数据、结果与边界
 
@@ -21,11 +21,12 @@
 | 表 8、9、图 1、附录 D | τ²-bench 作者的电信历史试验。默认和额外计划条件各 1,824 条，三个意图、两个基座与四次试验 | [主分析](telecom.json) · [题量与顺序](telecom-size.json) · [单项删除](telecom-components.json) |
 | 表 10 | 本项目 Retail 开发校准。15 份二元结果可在本机重放，其他状态单列 | [核查摘要](retail.json) |
 | 表 11、附录 C | 选择评审时，一份人评可同时核对十位评审 | [共享标签](shared.json) |
+| 表 12、图 5、附录 F | 两个交互面板、两种平局规则、七档上限与四种假设相对单价。区分完成核定和未核定回退 | [精确分布汇总](telecom-budget.json) · [全部 308 行](resource-grid.csv) |
 | 图 4、附录 E | 独立二元配对功效，以及未来独立搜索和终评任务族的估计方案 | [功效情景](power.json) · [多块分析](../../analysis/paired_search_blocks.py) |
 
-**图件**　[电信题量](figures/telecom.png) · [排程对比](figures/selection.png) · [公开数据核验](figures/external.png) · [样本规划](figures/power.png)
+**图件**　[电信题量](figures/telecom.png) · [排程对比](figures/selection.png) · [公开数据核验](figures/external.png) · [样本规划](figures/power.png) · [上限与回退](figures/budget.png)
 
-**分析记录**　[网页主分析](external-plan.md) · [开题费](group-plan.md) · [移动端主分析](mobile-plan.md) · [计入校准](mobile-cost-plan.md) · [共享评审](shared-label-plan.md) · [电信主分析](telecom-plan.md) · [训练题量](telecom-size-plan.md) · [单项消融](telecom-component-plan.md)。这些是内部记录。推导或分析前已知的信息在各自文件中说明。结果已知后增加的探索不作确认性检验。
+**分析记录**　[网页主分析](external-plan.md) · [开题费](group-plan.md) · [移动端主分析](mobile-plan.md) · [计入校准](mobile-cost-plan.md) · [共享评审](shared-label-plan.md) · [电信主分析](telecom-plan.md) · [训练题量](telecom-size-plan.md) · [单项消融](telecom-component-plan.md) · [等额上限与回退](telecom-budget-plan.md)。这些是内部记录。推导或分析前已知的信息在各自文件中说明。结果已知后增加的探索不作确认性检验。
 
 ## 2　复算层次
 
@@ -56,7 +57,7 @@ uv pip install --python $py --native-tls --index-url https://mirrors.aliyun.com/
 & $py -X utf8 -m unittest discover -s analysis -p 'test_retail_panel.py'
 ```
 
-此层首先执行 v11_recompute.ts。原始快照误标 v1.0，会显示版本提示。正式决议仍为 DOWNGRADE。随后执行排程、按题交叉验证、遮蔽和功效计算，与四份存档 JSON 比较，不写回实验目录。
+仓库沿用仅准许 esbuild 的构建规则，按 [pnpm 11 后的配置语法](https://pnpm.io/blog/releases/11.0)指定 allowBuilds。首次安装需要读取镜像中的包元数据。此层首先执行 v11_recompute.ts。原始快照误标 v1.0，会显示版本提示。正式决议仍为 DOWNGRADE。随后执行排程、按题交叉验证、遮蔽和功效计算，与四份存档 JSON 比较，不写回实验目录。
 
 ### 2.3　增加三个公开来源
 
@@ -67,7 +68,7 @@ uv pip install --python $py --native-tls --index-url https://mirrors.aliyun.com/
 & $py -X utf8 analysis/verify_paper.py --external
 ```
 
-三个脚本均可追加 `-Proxy 'http://127.0.0.1:7892'`。只获取缺失文件。已存在文件如不匹配会报错。此层含上一步，共重算 15 份结果 JSON。
+三个脚本均可追加 `-Proxy 'http://127.0.0.1:7892'`。只获取缺失文件。已存在文件如不匹配会报错。此层含上一步，共重算 16 份结果 JSON。
 
 - [AgentRewardBench 固定快照](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench/tree/b6d17e646009d6cb63d5dd7be78807b680693f61)只需要 Git 树、划分与标注 CSV 和三种 Agent 的 1,683 份开发判定文件。CSV 原件含公开划分信息，先取 dev，再做标签分析。逐个核对实际使用文件的 Git 对象。
 - [MobileJudgeBench 固定快照](https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/tree/2170e51c79ba52d8c8d1e0e224c8f7f42b004324)只取作者公布的校验文件和两个 CSV。按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)注明来源，二次分析做对齐、分层和聚合。
@@ -82,7 +83,7 @@ $env:TAU2_DATA_DIR = (Resolve-Path "$bench/data").Path
 & $py -X utf8 analysis/verify_paper.py --external --local-retail
 ```
 
-完整 Python 测试使用已有的上游 Python 3.12 环境。最后一条共重算 16 份结果文件。表 10 需要 analysis/out 下的原始模拟轨迹和本地费用账本，不能仅从公开摘要重建。核验会阻止 Python 网络请求，检查 DB、哈希、复核证据和两条新增校准的记账。报告是一个时间截面。新校准改变目录清单后会显示差异。
+完整 Python 测试使用已有的上游 Python 3.12 环境。最后一条共重算 17 份结果文件。表 10 需要 analysis/out 下的原始模拟轨迹和本地费用账本，不能仅从公开摘要重建。核验会阻止 Python 网络请求，检查 DB、哈希、复核证据和两条新增校准的记账。报告是一个时间截面。新校准改变目录清单后会显示差异。
 
 ## 3　生成图表与稿件
 
@@ -90,7 +91,9 @@ $env:TAU2_DATA_DIR = (Resolve-Path "$bench/data").Path
 & $py -X utf8 analysis/render_evidence.py
 & $py -X utf8 analysis/paper_figures.py
 & $py -X utf8 analysis/telecom_figures.py
+& $py -X utf8 analysis/budget_figures.py
 & $py -X utf8 analysis/english_figure.py
+& $py -X utf8 analysis/render_bibliography.py
 & $py -X utf8 analysis/render_english_refs.py
 # 初次创建排版环境
 uv venv --python 3.11 analysis/out/paper-env
@@ -105,7 +108,7 @@ uv pip install --python $pdfpy --native-tls --index-url https://mirrors.aliyun.c
 
 ## 4　从已提交版本导出复算包
 
-在仓库执行 `analysis/.venv/Scripts/python.exe -X utf8 analysis/export_paper_bundle.py`。脚本只读取 Git 的 HEAD 提交，按文件清单生成本地 ZIP 并再次校验各项哈希。解压后进入 meta-tuning-engine 子目录即可执行第 2.1 至 2.3 节。压缩包不含密钥文件、原始模拟对话、上游大型数据、第三方代码副本或项目 test 任务目录。G0 原始归档、开发任务和 Retail 划分元数据在包内。精简包中的自动测试范围小于完整项目。对外分发前仍需核对许可、匿名性与研究数据使用条件。
+在仓库执行 `analysis/.venv/Scripts/python.exe -X utf8 analysis/export_paper_bundle.py`。脚本只读取 Git 的 HEAD 提交，按文件清单生成本地 ZIP 并再次校验各项哈希。解压后进入 meta-tuning-engine 子目录即可执行第 2.1 至 2.3 节。压缩包不含密钥文件、原始模拟对话、上游大型数据、第三方代码副本或项目 test 任务目录。G0 原始归档、开发任务和 Retail 划分元数据在包内。精简包中的 147 项 TypeScript 测试少于完整项目的 237 项。没有 .git 目录时，零调用自测读取包内的 PAPER-SOURCE-REVISION 作为原提交号。真实执行仍走原门禁。对外分发前仍需核对许可、匿名性与研究数据使用条件。
 
 ## 5　实现入口与使用条件
 
