@@ -1,0 +1,4509 @@
+{
+  "type": "hypothetical_exact_coverage_diagnostic_no_agent_data",
+  "alpha": "1/40",
+  "axes": "independent iid searches and independent iid single-task families",
+  "quantile": "left generalized inverse of the complete conditional resampling law",
+  "scenarios": {
+    "sparse": {
+      "search": {
+        "support": [
+          0,
+          1
+        ],
+        "positive_probability": "1/20"
+      },
+      "family": {
+        "support": [
+          -1,
+          1
+        ],
+        "positive_probability": "3/4"
+      },
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 54.0360087663,
+          "coverage_ceiling_pct": 45.9639912337,
+          "percentile": {
+            "coverage_pct": 45.906374564,
+            "positive_pct": 0.0396934957,
+            "negative_pct": 1.1445e-06,
+            "zero_interval_pct": 54.0360087663
+          },
+          "known_support": {
+            "coverage_pct": 99.9991967881,
+            "positive_pct": 7.2798578338,
+            "negative_pct": 0.0001013677,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 1.2e-09,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 54.0360087663,
+          "coverage_ceiling_pct": 45.9639912337,
+          "percentile": {
+            "coverage_pct": 45.8653582691,
+            "positive_pct": 0.0978186616,
+            "negative_pct": 1.53e-08,
+            "zero_interval_pct": 54.0360087663
+          },
+          "known_support": {
+            "coverage_pct": 99.995989561,
+            "positive_pct": 19.4039379959,
+            "negative_pct": 1.8365e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 9.2e-09,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 54.0360087663,
+          "coverage_ceiling_pct": 45.9639912337,
+          "percentile": {
+            "coverage_pct": 45.8307579317,
+            "positive_pct": 0.1803512627,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 54.0360087663
+          },
+          "known_support": {
+            "coverage_pct": 99.9903645104,
+            "positive_pct": 36.7764060004,
+            "negative_pct": 1.5e-09,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 2.99e-08,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 54.0360087663,
+          "coverage_ceiling_pct": 45.9639912337,
+          "percentile": {
+            "coverage_pct": 45.7824420987,
+            "positive_pct": 0.2226751572,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 54.0360087663
+          },
+          "known_support": {
+            "coverage_pct": 99.9700249837,
+            "positive_pct": 45.7574445132,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 3.71e-08,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 54.0360087663,
+          "coverage_ceiling_pct": 45.9639912337,
+          "percentile": {
+            "coverage_pct": 45.7464656884,
+            "positive_pct": 0.2236400174,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 54.0360087663
+          },
+          "known_support": {
+            "coverage_pct": 99.9360976693,
+            "positive_pct": 45.9639595067,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 3.74e-08,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 29.1989024339,
+          "coverage_ceiling_pct": 70.8010975661,
+          "percentile": {
+            "coverage_pct": 70.5876814228,
+            "positive_pct": 0.23341076,
+            "negative_pct": 2.24706e-05,
+            "zero_interval_pct": 29.1989024339
+          },
+          "known_support": {
+            "coverage_pct": 99.9983434294,
+            "positive_pct": 11.213602451,
+            "negative_pct": 0.0001561427,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999969,
+            "positive_pct": 4.0646e-06,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 29.1989024339,
+          "coverage_ceiling_pct": 70.8010975661,
+          "percentile": {
+            "coverage_pct": 70.6807796865,
+            "positive_pct": 0.3629015741,
+            "negative_pct": 2.321e-07,
+            "zero_interval_pct": 29.1989024339
+          },
+          "known_support": {
+            "coverage_pct": 99.9954433598,
+            "positive_pct": 29.8890516324,
+            "negative_pct": 2.8289e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999999,
+            "positive_pct": 3.16487e-05,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 29.1989024339,
+          "coverage_ceiling_pct": 70.8010975661,
+          "percentile": {
+            "coverage_pct": 70.6779989876,
+            "positive_pct": 0.5239353319,
+            "negative_pct": 1e-10,
+            "zero_interval_pct": 29.1989024339
+          },
+          "known_support": {
+            "coverage_pct": 99.9905078923,
+            "positive_pct": 56.6489079707,
+            "negative_pct": 2.4e-09,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999999,
+            "positive_pct": 0.0001026666,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 29.1989024339,
+          "coverage_ceiling_pct": 70.8010975661,
+          "percentile": {
+            "coverage_pct": 70.6750125603,
+            "positive_pct": 0.5960629497,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 29.1989024339
+          },
+          "known_support": {
+            "coverage_pct": 99.9794851838,
+            "positive_pct": 70.4829412415,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999997,
+            "positive_pct": 0.000127247,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 29.1989024339,
+          "coverage_ceiling_pct": 70.8010975661,
+          "percentile": {
+            "coverage_pct": 70.6948307793,
+            "positive_pct": 0.5974548701,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 29.1989024339
+          },
+          "known_support": {
+            "coverage_pct": 99.9518365567,
+            "positive_pct": 70.8010486951,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999992,
+            "positive_pct": 0.0001283147,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 8.5257590334,
+          "coverage_ceiling_pct": 91.4742409666,
+          "percentile": {
+            "coverage_pct": 90.0095922354,
+            "positive_pct": 2.1726043215,
+            "negative_pct": 0.0001322636,
+            "zero_interval_pct": 8.5257590334
+          },
+          "known_support": {
+            "coverage_pct": 99.9974214111,
+            "positive_pct": 14.48785129,
+            "negative_pct": 0.0002017347,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999994601,
+            "positive_pct": 0.0017540277,
+            "negative_pct": 3.3e-09,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 8.5257590334,
+          "coverage_ceiling_pct": 91.4742409666,
+          "percentile": {
+            "coverage_pct": 90.79459335,
+            "positive_pct": 5.5072810714,
+            "negative_pct": 3.5229e-06,
+            "zero_interval_pct": 8.5257590334
+          },
+          "known_support": {
+            "coverage_pct": 99.9950196995,
+            "positive_pct": 38.6163266569,
+            "negative_pct": 3.6549e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999901,
+            "positive_pct": 0.0136577659,
+            "negative_pct": 2e-10,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 8.5257590334,
+          "coverage_ceiling_pct": 91.4742409666,
+          "percentile": {
+            "coverage_pct": 90.8886248492,
+            "positive_pct": 7.9528847172,
+            "negative_pct": 2.2e-09,
+            "zero_interval_pct": 8.5257590334
+          },
+          "known_support": {
+            "coverage_pct": 99.9932120452,
+            "positive_pct": 73.1897673389,
+            "negative_pct": 3.1e-09,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999985,
+            "positive_pct": 0.0443050104,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 8.5257590334,
+          "coverage_ceiling_pct": 91.4742409666,
+          "percentile": {
+            "coverage_pct": 91.1592380755,
+            "positive_pct": 9.0329091252,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 8.5257590334
+          },
+          "known_support": {
+            "coverage_pct": 99.9830126175,
+            "positive_pct": 91.0631864872,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999956,
+            "positive_pct": 0.054912468,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 8.5257590334,
+          "coverage_ceiling_pct": 91.4742409666,
+          "percentile": {
+            "coverage_pct": 91.2470726792,
+            "positive_pct": 9.0667865373,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 8.5257590334
+          },
+          "known_support": {
+            "coverage_pct": 99.962212317,
+            "positive_pct": 91.4741778257,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999865,
+            "positive_pct": 0.055373245,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 0.726885671,
+          "coverage_ceiling_pct": 99.273114329,
+          "percentile": {
+            "coverage_pct": 96.2497004404,
+            "positive_pct": 16.4392162096,
+            "negative_pct": 0.0013485904,
+            "zero_interval_pct": 0.726885671
+          },
+          "known_support": {
+            "coverage_pct": 99.9929519611,
+            "positive_pct": 15.7230505801,
+            "negative_pct": 0.0002189341,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999548315,
+            "positive_pct": 0.1619724353,
+            "negative_pct": 3.048e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 0.726885671,
+          "coverage_ceiling_pct": 99.273114329,
+          "percentile": {
+            "coverage_pct": 95.1144490237,
+            "positive_pct": 28.715717204,
+            "negative_pct": 1.42402e-05,
+            "zero_interval_pct": 0.726885671
+          },
+          "known_support": {
+            "coverage_pct": 99.9924581422,
+            "positive_pct": 41.9086616153,
+            "negative_pct": 3.9665e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999920516,
+            "positive_pct": 1.2612010574,
+            "negative_pct": 1.67e-08,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 0.726885671,
+          "coverage_ceiling_pct": 99.273114329,
+          "percentile": {
+            "coverage_pct": 94.7425852569,
+            "positive_pct": 46.5204526432,
+            "negative_pct": 1.85e-08,
+            "zero_interval_pct": 0.726885671
+          },
+          "known_support": {
+            "coverage_pct": 99.989229008,
+            "positive_pct": 79.4297505394,
+            "negative_pct": 3.3e-09,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999161727,
+            "positive_pct": 4.0912639902,
+            "negative_pct": 2e-10,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 0.726885671,
+          "coverage_ceiling_pct": 99.273114329,
+          "percentile": {
+            "coverage_pct": 94.6392987563,
+            "positive_pct": 52.5864628438,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.726885671
+          },
+          "known_support": {
+            "coverage_pct": 99.9839740515,
+            "positive_pct": 98.8270143353,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999167646,
+            "positive_pct": 5.0707899814,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 0.726885671,
+          "coverage_ceiling_pct": 99.273114329,
+          "percentile": {
+            "coverage_pct": 94.8296993045,
+            "positive_pct": 52.7481707515,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.726885671
+          },
+          "known_support": {
+            "coverage_pct": 99.9712533969,
+            "positive_pct": 99.2730458049,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999667969,
+            "positive_pct": 5.1133395783,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 0.0052836278,
+          "coverage_ceiling_pct": 99.9947163722,
+          "percentile": {
+            "coverage_pct": 96.5635120273,
+            "positive_pct": 36.6984960162,
+            "negative_pct": 0.0034755706,
+            "zero_interval_pct": 0.0052836278
+          },
+          "known_support": {
+            "coverage_pct": 99.980586754,
+            "positive_pct": 15.8373391818,
+            "negative_pct": 0.0002205255,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9963062353,
+            "positive_pct": 1.9810001503,
+            "negative_pct": 3.7276e-06,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 0.0052836278,
+          "coverage_ceiling_pct": 99.9947163722,
+          "percentile": {
+            "coverage_pct": 96.5156147375,
+            "positive_pct": 57.8323758374,
+            "negative_pct": 3.59812e-05,
+            "zero_interval_pct": 0.0052836278
+          },
+          "known_support": {
+            "coverage_pct": 99.979246036,
+            "positive_pct": 42.2132896714,
+            "negative_pct": 3.9953e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9961609011,
+            "positive_pct": 15.4250905683,
+            "negative_pct": 2.039e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 0.0052836278,
+          "coverage_ceiling_pct": 99.9947163722,
+          "percentile": {
+            "coverage_pct": 96.6990343916,
+            "positive_pct": 87.9586240163,
+            "negative_pct": 9.9e-08,
+            "zero_interval_pct": 0.0052836278
+          },
+          "known_support": {
+            "coverage_pct": 99.977434702,
+            "positive_pct": 80.0071140145,
+            "negative_pct": 3.4e-09,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9936374581,
+            "positive_pct": 50.0381102748,
+            "negative_pct": 2.1e-09,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 0.0052836278,
+          "coverage_ceiling_pct": 99.9947163722,
+          "percentile": {
+            "coverage_pct": 96.4064323068,
+            "positive_pct": 96.3192735468,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0052836278
+          },
+          "known_support": {
+            "coverage_pct": 99.961148243,
+            "positive_pct": 99.5453737415,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9905662874,
+            "positive_pct": 62.0181804152,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "effect_pp": 2.5,
+          "all_zero_axis_pct": 0.0052836278,
+          "coverage_ceiling_pct": 99.9947163722,
+          "percentile": {
+            "coverage_pct": 96.2515891977,
+            "positive_pct": 96.5537557498,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0052836278
+          },
+          "known_support": {
+            "coverage_pct": 99.9287928858,
+            "positive_pct": 99.99464735,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9845093556,
+            "positive_pct": 62.5385822828,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        }
+      ]
+    },
+    "regular": {
+      "search": {
+        "support": [
+          0,
+          1
+        ],
+        "positive_probability": "1/5"
+      },
+      "family": {
+        "support": [
+          -1,
+          1
+        ],
+        "positive_probability": "3/4"
+      },
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 93.1280523264,
+          "percentile": {
+            "coverage_pct": 91.5451170106,
+            "positive_pct": 4.9390683977,
+            "negative_pct": 0.0003021891,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.9961106318,
+            "positive_pct": 14.749784844,
+            "negative_pct": 0.000205382,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999998718,
+            "positive_pct": 0.0001970198,
+            "negative_pct": 4e-10,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 93.1280523264,
+          "percentile": {
+            "coverage_pct": 92.3295395338,
+            "positive_pct": 10.0165210542,
+            "negative_pct": 3.35e-06,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.9954903461,
+            "positive_pct": 39.3144917253,
+            "negative_pct": 3.7209e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999998616,
+            "positive_pct": 0.0015340981,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 93.1280523264,
+          "percentile": {
+            "coverage_pct": 92.2345574598,
+            "positive_pct": 17.013962675,
+            "negative_pct": 2.6e-09,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.9922720356,
+            "positive_pct": 74.5130039941,
+            "negative_pct": 3.1e-09,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999994,
+            "positive_pct": 0.0049765262,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 93.1280523264,
+          "percentile": {
+            "coverage_pct": 92.4679808751,
+            "positive_pct": 20.4664893184,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.9869214269,
+            "positive_pct": 92.7095661749,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.0061680007,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 93.1280523264,
+          "percentile": {
+            "coverage_pct": 92.626771659,
+            "positive_pct": 20.5430836285,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.9690101217,
+            "positive_pct": 93.127988044,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999997,
+            "positive_pct": 0.0062197572,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 99.5277633517,
+          "percentile": {
+            "coverage_pct": 96.7147951272,
+            "positive_pct": 21.1012428678,
+            "negative_pct": 0.00203143,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.9910349024,
+            "positive_pct": 15.7633823405,
+            "negative_pct": 0.0002194957,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999583341,
+            "positive_pct": 0.1145891655,
+            "negative_pct": 2.156e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 99.5277633517,
+          "percentile": {
+            "coverage_pct": 95.7100556742,
+            "positive_pct": 32.8077174029,
+            "negative_pct": 2.09864e-05,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.9889090271,
+            "positive_pct": 42.0161630248,
+            "negative_pct": 3.9766e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999926591,
+            "positive_pct": 0.8922504403,
+            "negative_pct": 1.18e-08,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 99.5277633517,
+          "percentile": {
+            "coverage_pct": 95.4402679933,
+            "positive_pct": 47.8294220688,
+            "negative_pct": 2.34e-08,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.9880975378,
+            "positive_pct": 79.6334986386,
+            "negative_pct": 3.3e-09,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9997707982,
+            "positive_pct": 2.8944093215,
+            "negative_pct": 1e-10,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 99.5277633517,
+          "percentile": {
+            "coverage_pct": 95.3307363175,
+            "positive_pct": 53.8864149443,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.9842645019,
+            "positive_pct": 99.0805190509,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9997284999,
+            "positive_pct": 3.5873856649,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 99.5277633517,
+          "percentile": {
+            "coverage_pct": 95.492080367,
+            "positive_pct": 54.012253073,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.9694182683,
+            "positive_pct": 99.5276946518,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9997688439,
+            "positive_pct": 3.6174878412,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 99.9977699255,
+          "percentile": {
+            "coverage_pct": 96.4337356688,
+            "positive_pct": 37.2308581789,
+            "negative_pct": 0.0035356033,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.9766358518,
+            "positive_pct": 15.8378228089,
+            "negative_pct": 0.0002205323,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9948814285,
+            "positive_pct": 2.0349957588,
+            "negative_pct": 3.8292e-06,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 99.9977699255,
+          "percentile": {
+            "coverage_pct": 96.7355664443,
+            "positive_pct": 59.232470331,
+            "negative_pct": 3.78898e-05,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.981554579,
+            "positive_pct": 42.2145787448,
+            "negative_pct": 3.9954e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9965443039,
+            "positive_pct": 15.8455282707,
+            "negative_pct": 2.095e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 99.9977699255,
+          "percentile": {
+            "coverage_pct": 96.9204639228,
+            "positive_pct": 88.8922907414,
+            "negative_pct": 1.013e-07,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.9760501605,
+            "positive_pct": 80.0095572035,
+            "negative_pct": 3.4e-09,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9947764888,
+            "positive_pct": 51.4019860991,
+            "negative_pct": 2.2e-09,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 99.9977699255,
+          "percentile": {
+            "coverage_pct": 96.8861603027,
+            "positive_pct": 97.2807932894,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.9653071576,
+            "positive_pct": 99.5484135731,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9923419134,
+            "positive_pct": 63.7085939115,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 99.9977699255,
+          "percentile": {
+            "coverage_pct": 96.5369469654,
+            "positive_pct": 97.5160612119,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.9443920208,
+            "positive_pct": 99.9977009012,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9856202435,
+            "positive_pct": 64.2431802381,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 99.9999999503,
+          "percentile": {
+            "coverage_pct": 96.153817487,
+            "positive_pct": 39.0665097255,
+            "negative_pct": 0.003760919,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.9648959183,
+            "positive_pct": 15.8381760042,
+            "negative_pct": 0.0002205372,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.98951727,
+            "positive_pct": 3.1628267,
+            "negative_pct": 5.9514e-06,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 99.9999999503,
+          "percentile": {
+            "coverage_pct": 96.9786685978,
+            "positive_pct": 60.7402150676,
+            "negative_pct": 3.88536e-05,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.9703328091,
+            "positive_pct": 42.2155201614,
+            "negative_pct": 3.9955e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9930349385,
+            "positive_pct": 24.6274026236,
+            "negative_pct": 3.256e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 99.9999999503,
+          "percentile": {
+            "coverage_pct": 97.4242651309,
+            "positive_pct": 92.9472728849,
+            "negative_pct": 1.455e-07,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.975064208,
+            "positive_pct": 80.0113414762,
+            "negative_pct": 3.4e-09,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9959330456,
+            "positive_pct": 79.8898834858,
+            "negative_pct": 3.3e-09,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 99.9999999503,
+          "percentile": {
+            "coverage_pct": 97.1811040069,
+            "positive_pct": 99.7662171083,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.9732075207,
+            "positive_pct": 99.5506335769,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9951858653,
+            "positive_pct": 99.0170328209,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 99.9999999503,
+          "percentile": {
+            "coverage_pct": 97.1096203697,
+            "positive_pct": 99.9992137233,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.9584379462,
+            "positive_pct": 99.9999309244,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9917303373,
+            "positive_pct": 99.8478964234,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 95.9108996456,
+            "positive_pct": 39.0675008297,
+            "negative_pct": 0.0037610531,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9492760169,
+            "positive_pct": 15.838176012,
+            "negative_pct": 0.0002205372,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9795139907,
+            "positive_pct": 3.1676352018,
+            "negative_pct": 5.9605e-06,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.6980943778,
+            "positive_pct": 60.7412338166,
+            "negative_pct": 3.88549e-05,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9482139463,
+            "positive_pct": 42.2155201824,
+            "negative_pct": 3.9955e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9887232772,
+            "positive_pct": 24.6648441034,
+            "negative_pct": 3.261e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.2372378972,
+            "positive_pct": 92.9559551857,
+            "negative_pct": 1.457e-07,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9638290873,
+            "positive_pct": 80.011341516,
+            "negative_pct": 3.4e-09,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9929837125,
+            "positive_pct": 80.0113415016,
+            "negative_pct": 3.4e-09,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.4091126958,
+            "positive_pct": 99.7669935241,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9725481154,
+            "positive_pct": 99.5506336264,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9959782551,
+            "positive_pct": 99.1675701833,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.3715618634,
+            "positive_pct": 99.9999855244,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9715676254,
+            "positive_pct": 99.9999309742,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9948291028,
+            "positive_pct": 99.9996969625,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        }
+      ]
+    },
+    "weak": {
+      "search": {
+        "support": [
+          0,
+          1
+        ],
+        "positive_probability": "1/5"
+      },
+      "family": {
+        "support": [
+          -1,
+          1
+        ],
+        "positive_probability": "3/5"
+      },
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 93.1280523264,
+          "percentile": {
+            "coverage_pct": 90.4035117953,
+            "positive_pct": 0.8657442338,
+            "negative_pct": 0.0246250635,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.9638991756,
+            "positive_pct": 1.8244754936,
+            "negative_pct": 0.0296861595,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999814719,
+            "positive_pct": 1.35391e-05,
+            "negative_pct": 1.044e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 93.1280523264,
+          "percentile": {
+            "coverage_pct": 91.1608048199,
+            "positive_pct": 1.2273692826,
+            "negative_pct": 0.0053517557,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.9431149381,
+            "positive_pct": 3.722415561,
+            "negative_pct": 0.01006713,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999937166,
+            "positive_pct": 8.36504e-05,
+            "negative_pct": 1.073e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 93.1280523264,
+          "percentile": {
+            "coverage_pct": 91.8257358333,
+            "positive_pct": 2.1060675873,
+            "negative_pct": 0.0006299096,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.9758639059,
+            "positive_pct": 7.567318621,
+            "negative_pct": 0.0014003951,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999969213,
+            "positive_pct": 0.0005054012,
+            "negative_pct": 9.35e-08,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 93.1280523264,
+          "percentile": {
+            "coverage_pct": 91.6948630707,
+            "positive_pct": 6.1747791146,
+            "negative_pct": 8.79745e-05,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.9896298543,
+            "positive_pct": 25.5600317055,
+            "negative_pct": 0.0002543408,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999995859,
+            "positive_pct": 0.001299956,
+            "negative_pct": 6.2e-09,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 93.1280523264,
+          "percentile": {
+            "coverage_pct": 91.844455431,
+            "positive_pct": 12.0762870876,
+            "negative_pct": 1.275e-06,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.9932767449,
+            "positive_pct": 55.9341522951,
+            "negative_pct": 4.4259e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999999869,
+            "positive_pct": 0.0030124936,
+            "negative_pct": 1e-10,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 99.5277633517,
+          "percentile": {
+            "coverage_pct": 96.4240253121,
+            "positive_pct": 4.5069630368,
+            "negative_pct": 0.1517843913,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.9520130146,
+            "positive_pct": 1.9498524949,
+            "negative_pct": 0.0317261769,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9971575136,
+            "positive_pct": 0.0078745075,
+            "negative_pct": 6.06916e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 99.5277633517,
+          "percentile": {
+            "coverage_pct": 96.7952667812,
+            "positive_pct": 5.1830966156,
+            "negative_pct": 0.029147089,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.9301281033,
+            "positive_pct": 3.9782180106,
+            "negative_pct": 0.0107589379,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9990359837,
+            "positive_pct": 0.0486521238,
+            "negative_pct": 6.24006e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 99.5277633517,
+          "percentile": {
+            "coverage_pct": 96.5440061908,
+            "positive_pct": 8.1038349668,
+            "negative_pct": 0.0039071953,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.9539330327,
+            "positive_pct": 8.0873407969,
+            "negative_pct": 0.0014966295,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9995276552,
+            "positive_pct": 0.2939475847,
+            "negative_pct": 5.43974e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 99.5277633517,
+          "percentile": {
+            "coverage_pct": 96.0919657621,
+            "positive_pct": 18.8180819427,
+            "negative_pct": 0.0003847575,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.974670391,
+            "positive_pct": 27.3165037097,
+            "negative_pct": 0.000271819,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9996805372,
+            "positive_pct": 0.7560704984,
+            "negative_pct": 3.628e-06,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 99.5277633517,
+          "percentile": {
+            "coverage_pct": 95.6104852015,
+            "positive_pct": 36.4218900549,
+            "negative_pct": 7.9385e-06,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.9855534496,
+            "positive_pct": 59.7779179725,
+            "negative_pct": 4.7301e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999714416,
+            "positive_pct": 1.752103615,
+            "negative_pct": 3.33e-08,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 99.9977699255,
+          "percentile": {
+            "coverage_pct": 96.0821530094,
+            "positive_pct": 7.8989562787,
+            "negative_pct": 0.2647474358,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.8927600356,
+            "positive_pct": 1.9590604129,
+            "negative_pct": 0.0318759995,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9754281898,
+            "positive_pct": 0.1398438437,
+            "negative_pct": 0.001077825,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 99.9977699255,
+          "percentile": {
+            "coverage_pct": 96.9527521501,
+            "positive_pct": 9.3577865457,
+            "negative_pct": 0.0526234136,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.9048044807,
+            "positive_pct": 3.997004614,
+            "negative_pct": 0.0108097456,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9633734696,
+            "positive_pct": 0.8640159396,
+            "negative_pct": 0.0011081768,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 99.9977699255,
+          "percentile": {
+            "coverage_pct": 97.0942192648,
+            "positive_pct": 18.3417457228,
+            "negative_pct": 0.0127035816,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.9254841535,
+            "positive_pct": 8.125532184,
+            "negative_pct": 0.0015036972,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9856768321,
+            "positive_pct": 5.2202325193,
+            "negative_pct": 0.0009660473,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 99.9977699255,
+          "percentile": {
+            "coverage_pct": 97.0465056362,
+            "positive_pct": 33.6992407175,
+            "negative_pct": 0.0006782781,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.957343288,
+            "positive_pct": 27.4455022512,
+            "negative_pct": 0.0002731026,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9927604799,
+            "positive_pct": 13.4271006381,
+            "negative_pct": 6.44307e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 99.9977699255,
+          "percentile": {
+            "coverage_pct": 96.8125428102,
+            "positive_pct": 67.7946742473,
+            "negative_pct": 1.93201e-05,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.9704304465,
+            "positive_pct": 60.0602112088,
+            "negative_pct": 4.7524e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9939266418,
+            "positive_pct": 31.1157115861,
+            "negative_pct": 5.914e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 99.9999999503,
+          "percentile": {
+            "coverage_pct": 96.2992427336,
+            "positive_pct": 8.3440783356,
+            "negative_pct": 0.2810088031,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.7739311628,
+            "positive_pct": 1.9591041014,
+            "negative_pct": 0.0318767104,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9671427822,
+            "positive_pct": 0.2173477958,
+            "negative_pct": 0.0016751748,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 99.9999999503,
+          "percentile": {
+            "coverage_pct": 96.8928992216,
+            "positive_pct": 9.5959068615,
+            "negative_pct": 0.0539621343,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.8393701588,
+            "positive_pct": 3.9970937501,
+            "negative_pct": 0.0108099867,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.945295778,
+            "positive_pct": 1.3428689819,
+            "negative_pct": 0.0017223481,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 99.9999999503,
+          "percentile": {
+            "coverage_pct": 97.2552782402,
+            "positive_pct": 21.4269778966,
+            "negative_pct": 0.0170130817,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.8693777742,
+            "positive_pct": 8.1257133894,
+            "negative_pct": 0.0015037307,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9647024719,
+            "positive_pct": 8.1133784779,
+            "negative_pct": 0.001501448,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 99.9999999503,
+          "percentile": {
+            "coverage_pct": 97.3266722801,
+            "positive_pct": 34.8398969029,
+            "negative_pct": 0.0007123334,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.9166312913,
+            "positive_pct": 27.4461143064,
+            "negative_pct": 0.0002731087,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9795224527,
+            "positive_pct": 20.8686392673,
+            "negative_pct": 0.0001001394,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 99.9999999503,
+          "percentile": {
+            "coverage_pct": 97.2483188275,
+            "positive_pct": 70.824220334,
+            "negative_pct": 2.25599e-05,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.9536342966,
+            "positive_pct": 60.0615505962,
+            "negative_pct": 4.7525e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9899819095,
+            "positive_pct": 48.3605938571,
+            "negative_pct": 9.191e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.4624346804,
+            "positive_pct": 8.344332288,
+            "negative_pct": 0.281018368,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.623006174,
+            "positive_pct": 1.9591041024,
+            "negative_pct": 0.0318767104,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9662130009,
+            "positive_pct": 0.2176782336,
+            "negative_pct": 0.0016777216,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.8406150644,
+            "positive_pct": 9.5961471369,
+            "negative_pct": 0.0539638319,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.7328147439,
+            "positive_pct": 3.9970937521,
+            "negative_pct": 0.0108099867,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9414006483,
+            "positive_pct": 1.3449105696,
+            "negative_pct": 0.0017249666,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.1375262692,
+            "positive_pct": 21.438784037,
+            "negative_pct": 0.0170309353,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.7946264331,
+            "positive_pct": 8.1257133935,
+            "negative_pct": 0.0015037307,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9456153912,
+            "positive_pct": 8.125713392,
+            "negative_pct": 0.0015037307,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.3608641178,
+            "positive_pct": 34.840385304,
+            "negative_pct": 0.000712352,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.857022965,
+            "positive_pct": 27.44611432,
+            "negative_pct": 0.0002731087,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9649666273,
+            "positive_pct": 20.9003662321,
+            "negative_pct": 0.0001002917,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "effect_pp": 4.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.4003455126,
+            "positive_pct": 70.8275633264,
+            "negative_pct": 2.25664e-05,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9129367563,
+            "positive_pct": 60.0615506261,
+            "negative_pct": 4.7525e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.979720056,
+            "positive_pct": 48.4341173311,
+            "negative_pct": 9.205e-07,
+            "zero_interval_pct": 0.0
+          }
+        }
+      ]
+    },
+    "neutral": {
+      "search": {
+        "support": [
+          0,
+          1
+        ],
+        "positive_probability": "1/5"
+      },
+      "family": {
+        "support": [
+          -1,
+          1
+        ],
+        "positive_probability": "1/2"
+      },
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.635777997,
+            "positive_pct": 0.1821110015,
+            "negative_pct": 0.1821110015,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.4088551366,
+            "positive_pct": 0.2955724317,
+            "negative_pct": 0.2955724317,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.999996963,
+            "positive_pct": 1.5185e-06,
+            "negative_pct": 1.5185e-06,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.7477786672,
+            "positive_pct": 0.1261106664,
+            "negative_pct": 0.1261106664,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.3843536208,
+            "positive_pct": 0.3078231896,
+            "negative_pct": 0.3078231896,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999903974,
+            "positive_pct": 4.8013e-06,
+            "negative_pct": 4.8013e-06,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.8240854768,
+            "positive_pct": 0.0879572616,
+            "negative_pct": 0.0879572616,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.4863800275,
+            "positive_pct": 0.2568099863,
+            "negative_pct": 0.2568099863,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999656967,
+            "positive_pct": 1.71517e-05,
+            "negative_pct": 1.71517e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.7287839972,
+            "positive_pct": 0.1356080014,
+            "negative_pct": 0.1356080014,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 99.0365052651,
+            "positive_pct": 0.4817473675,
+            "negative_pct": 0.4817473675,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999653372,
+            "positive_pct": 1.73314e-05,
+            "negative_pct": 1.73314e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 6.8719476736,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.7624602708,
+            "positive_pct": 0.1187698646,
+            "negative_pct": 0.1187698646,
+            "zero_interval_pct": 6.8719476736
+          },
+          "known_support": {
+            "coverage_pct": 98.9434164923,
+            "positive_pct": 0.5282917539,
+            "negative_pct": 0.5282917539,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999704235,
+            "positive_pct": 1.47883e-05,
+            "negative_pct": 1.47883e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.9165189966,
+            "positive_pct": 1.0417405017,
+            "negative_pct": 1.0417405017,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.3682319709,
+            "positive_pct": 0.3158840145,
+            "negative_pct": 0.3158840145,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9982336432,
+            "positive_pct": 0.0008831784,
+            "negative_pct": 0.0008831784,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 98.776306467,
+            "positive_pct": 0.6118467665,
+            "negative_pct": 0.6118467665,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.3420467238,
+            "positive_pct": 0.3289766381,
+            "negative_pct": 0.3289766381,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9944150177,
+            "positive_pct": 0.0027924911,
+            "negative_pct": 0.0027924911,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.1396726443,
+            "positive_pct": 0.4301636778,
+            "negative_pct": 0.4301636778,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 99.4510843317,
+            "positive_pct": 0.2744578341,
+            "negative_pct": 0.2744578341,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9800487652,
+            "positive_pct": 0.0099756174,
+            "negative_pct": 0.0099756174,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.0043728193,
+            "positive_pct": 0.4978135903,
+            "negative_pct": 0.4978135903,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 98.970294411,
+            "positive_pct": 0.5148527945,
+            "negative_pct": 0.5148527945,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9798396873,
+            "positive_pct": 0.0100801564,
+            "negative_pct": 0.0100801564,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.4722366483,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 98.9299205217,
+            "positive_pct": 0.5350397392,
+            "negative_pct": 0.5350397392,
+            "zero_interval_pct": 0.4722366483
+          },
+          "known_support": {
+            "coverage_pct": 98.8708086265,
+            "positive_pct": 0.5645956868,
+            "negative_pct": 0.5645956868,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9827979341,
+            "positive_pct": 0.008601033,
+            "negative_pct": 0.008601033,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.3585684271,
+            "positive_pct": 1.8207157864,
+            "negative_pct": 1.8207157864,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.3652485307,
+            "positive_pct": 0.3173757346,
+            "negative_pct": 0.3173757346,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9686311646,
+            "positive_pct": 0.0156844177,
+            "negative_pct": 0.0156844177,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.7906908306,
+            "positive_pct": 1.1046545847,
+            "negative_pct": 1.1046545847,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.3389396273,
+            "positive_pct": 0.3305301864,
+            "negative_pct": 0.3305301864,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9008159699,
+            "positive_pct": 0.0495920151,
+            "negative_pct": 0.0495920151,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.6753806074,
+            "positive_pct": 1.1623096963,
+            "negative_pct": 1.1623096963,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 99.4484921508,
+            "positive_pct": 0.2757539246,
+            "negative_pct": 0.2757539246,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.6456848433,
+            "positive_pct": 0.1771575784,
+            "negative_pct": 0.1771575784,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 98.232610288,
+            "positive_pct": 0.883694856,
+            "negative_pct": 0.883694856,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 98.9654317639,
+            "positive_pct": 0.5172841181,
+            "negative_pct": 0.5172841181,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.6419718154,
+            "positive_pct": 0.1790140923,
+            "negative_pct": 0.1790140923,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0022300745,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.7451992025,
+            "positive_pct": 1.1274003988,
+            "negative_pct": 1.1274003988,
+            "zero_interval_pct": 0.0022300745
+          },
+          "known_support": {
+            "coverage_pct": 98.865476171,
+            "positive_pct": 0.5672619145,
+            "negative_pct": 0.5672619145,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.6945074954,
+            "positive_pct": 0.1527462523,
+            "negative_pct": 0.1527462523,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.1427035639,
+            "positive_pct": 1.9286482181,
+            "negative_pct": 1.9286482181,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.3652343753,
+            "positive_pct": 0.3173828123,
+            "negative_pct": 0.3173828123,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9512459966,
+            "positive_pct": 0.0243770017,
+            "negative_pct": 0.0243770017,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.7344806481,
+            "positive_pct": 1.1327596759,
+            "negative_pct": 1.1327596759,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.3389248851,
+            "positive_pct": 0.3305375574,
+            "negative_pct": 0.3305375574,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.8458464116,
+            "positive_pct": 0.0770767942,
+            "negative_pct": 0.0770767942,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.0719476849,
+            "positive_pct": 1.4640261575,
+            "negative_pct": 1.4640261575,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 99.4484798517,
+            "positive_pct": 0.2757600741,
+            "negative_pct": 0.2757600741,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.4493170646,
+            "positive_pct": 0.2753414677,
+            "negative_pct": 0.2753414677,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 98.1567029419,
+            "positive_pct": 0.9216485291,
+            "negative_pct": 0.9216485291,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 98.9654086922,
+            "positive_pct": 0.5172956539,
+            "negative_pct": 0.5172956539,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.4435462105,
+            "positive_pct": 0.2782268947,
+            "negative_pct": 0.2782268947,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 4.97e-08,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.4988298738,
+            "positive_pct": 1.2505850631,
+            "negative_pct": 1.2505850631,
+            "zero_interval_pct": 4.97e-08
+          },
+          "known_support": {
+            "coverage_pct": 98.8654508703,
+            "positive_pct": 0.5672745649,
+            "negative_pct": 0.5672745649,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.5251981013,
+            "positive_pct": 0.2374009493,
+            "negative_pct": 0.2374009493,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.142578125,
+            "positive_pct": 1.9287109375,
+            "negative_pct": 1.9287109375,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.365234375,
+            "positive_pct": 0.3173828125,
+            "negative_pct": 0.3173828125,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.951171875,
+            "positive_pct": 0.0244140625,
+            "negative_pct": 0.0244140625,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.7344155312,
+            "positive_pct": 1.1327922344,
+            "negative_pct": 1.1327922344,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.3389248848,
+            "positive_pct": 0.3305375576,
+            "negative_pct": 0.3305375576,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.8456120491,
+            "positive_pct": 0.0771939754,
+            "negative_pct": 0.0771939754,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.0695053282,
+            "positive_pct": 1.4652473359,
+            "negative_pct": 1.4652473359,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.4484798514,
+            "positive_pct": 0.2757600743,
+            "negative_pct": 0.2757600743,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.4484798515,
+            "positive_pct": 0.2757600742,
+            "negative_pct": 0.2757600742,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 98.1566647069,
+            "positive_pct": 0.9216676466,
+            "negative_pct": 0.9216676466,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 98.9654086917,
+            "positive_pct": 0.5172956541,
+            "negative_pct": 0.5172956541,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.4427002239,
+            "positive_pct": 0.2786498881,
+            "negative_pct": 0.2786498881,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.4983903073,
+            "positive_pct": 1.2508048464,
+            "negative_pct": 1.2508048464,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 98.8654508697,
+            "positive_pct": 0.5672745651,
+            "negative_pct": 0.5672745651,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.5244762515,
+            "positive_pct": 0.2377618742,
+            "negative_pct": 0.2377618742,
+            "zero_interval_pct": 0.0
+          }
+        }
+      ]
+    },
+    "reversed": {
+      "search": {
+        "support": [
+          -1,
+          1
+        ],
+        "positive_probability": "3/5"
+      },
+      "family": {
+        "support": [
+          -1,
+          1
+        ],
+        "positive_probability": "3/4"
+      },
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.7567838099,
+            "positive_pct": 1.7766784386,
+            "negative_pct": 0.0520006931,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9949469899,
+            "positive_pct": 0.3102864263,
+            "negative_pct": 0.0050530101,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9949469899,
+            "positive_pct": 0.0068952525,
+            "negative_pct": 5.31571e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.6264325625,
+            "positive_pct": 3.8855413193,
+            "negative_pct": 0.1245397703,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9719730794,
+            "positive_pct": 0.827045989,
+            "negative_pct": 0.0134569974,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9806369316,
+            "positive_pct": 0.053689997,
+            "negative_pct": 0.0004138081,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.4514765275,
+            "positive_pct": 6.8381725371,
+            "negative_pct": 0.2273802705,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.7949848532,
+            "positive_pct": 1.567505474,
+            "negative_pct": 0.0255049837,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9703684774,
+            "positive_pct": 0.1741672749,
+            "negative_pct": 0.0013423676,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.4292840972,
+            "positive_pct": 8.3110743802,
+            "negative_pct": 0.2798245344,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.6887370985,
+            "positive_pct": 1.9503005473,
+            "negative_pct": 0.0317334672,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9670850085,
+            "positive_pct": 0.2158662151,
+            "negative_pct": 0.0016637557,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.480159548,
+            "positive_pct": 8.3443226737,
+            "negative_pct": 0.2810179993,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.6018740532,
+            "positive_pct": 1.9591027501,
+            "negative_pct": 0.0318766884,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9658425581,
+            "positive_pct": 0.217677574,
+            "negative_pct": 0.0016777165,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 98.8515281024,
+            "positive_pct": 2.4483530666,
+            "negative_pct": 0.0112206544,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9893356285,
+            "positive_pct": 0.6330667677,
+            "negative_pct": 0.0017209198,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9914319502,
+            "positive_pct": 0.0426018608,
+            "negative_pct": 5.47208e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 98.1127359932,
+            "positive_pct": 4.7915535795,
+            "negative_pct": 0.0247855163,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9614119272,
+            "positive_pct": 1.6873939201,
+            "negative_pct": 0.0045636518,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9670723294,
+            "positive_pct": 0.3317200955,
+            "negative_pct": 0.0004254647,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.998455075,
+            "positive_pct": 8.4325912882,
+            "negative_pct": 0.0473278073,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.8665303484,
+            "positive_pct": 3.1981283327,
+            "negative_pct": 0.0086492155,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9493877177,
+            "positive_pct": 1.0760809891,
+            "negative_pct": 0.001380169,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.8601390591,
+            "positive_pct": 9.5616733865,
+            "negative_pct": 0.0537447251,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.7769113469,
+            "positive_pct": 3.9791321569,
+            "negative_pct": 0.0107614102,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9417600407,
+            "positive_pct": 1.3337151335,
+            "negative_pct": 0.0017106075,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 96.7995107447,
+            "positive_pct": 9.5961379133,
+            "negative_pct": 0.0539637657,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.7015153298,
+            "positive_pct": 3.9970909931,
+            "negative_pct": 0.0108099792,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9323222687,
+            "positive_pct": 1.3449064945,
+            "negative_pct": 0.0017249614,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 98.5758486065,
+            "positive_pct": 4.3064703249,
+            "negative_pct": 0.0018783308,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9788450995,
+            "positive_pct": 1.2869647928,
+            "negative_pct": 0.0002560837,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9972553299,
+            "positive_pct": 0.257392958,
+            "negative_pct": 4.8117e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.5527893661,
+            "positive_pct": 9.2270223401,
+            "negative_pct": 0.0045722387,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9556679108,
+            "positive_pct": 3.4303121776,
+            "negative_pct": 0.0006351324,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9895736356,
+            "positive_pct": 2.0041945412,
+            "negative_pct": 0.0003709193,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.2156817777,
+            "positive_pct": 15.5198791151,
+            "negative_pct": 0.0098642952,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.893683003,
+            "positive_pct": 6.5014922939,
+            "negative_pct": 0.0012031554,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9599226131,
+            "positive_pct": 6.5014922939,
+            "negative_pct": 0.0012031554,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.292333833,
+            "positive_pct": 20.8893647565,
+            "negative_pct": 0.0162411043,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.8323333624,
+            "positive_pct": 8.0891991699,
+            "negative_pct": 0.0014969734,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.943507721,
+            "positive_pct": 8.0580725338,
+            "negative_pct": 0.0014912132,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.1137737243,
+            "positive_pct": 21.4375787366,
+            "negative_pct": 0.0170291065,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.7681415889,
+            "positive_pct": 8.1257077846,
+            "negative_pct": 0.0015037297,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9266869449,
+            "positive_pct": 8.125688771,
+            "negative_pct": 0.0015037261,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.3142948432,
+            "positive_pct": 11.8936286042,
+            "negative_pct": 0.0012248349,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9888380309,
+            "positive_pct": 4.3469638951,
+            "negative_pct": 0.0001037843,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9958652523,
+            "positive_pct": 0.6620473583,
+            "negative_pct": 4.4226e-06,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.315278577,
+            "positive_pct": 19.7926384324,
+            "negative_pct": 0.000362278,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.969387129,
+            "positive_pct": 11.5865199301,
+            "negative_pct": 0.0001163909,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9924752624,
+            "positive_pct": 5.15504275,
+            "negative_pct": 2.48049e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.5460057835,
+            "positive_pct": 30.2367304188,
+            "negative_pct": 0.0005909864,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9233496646,
+            "positive_pct": 21.9600042615,
+            "negative_pct": 0.0002185188,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9768940356,
+            "positive_pct": 16.7226634071,
+            "negative_pct": 8.02454e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.5184271404,
+            "positive_pct": 34.7007195913,
+            "negative_pct": 0.0007076853,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.8888108784,
+            "positive_pct": 27.3227807114,
+            "negative_pct": 0.0002718814,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9641553646,
+            "positive_pct": 20.7263853592,
+            "negative_pct": 9.94568e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.350568729,
+            "positive_pct": 34.8403645976,
+            "negative_pct": 0.0007123512,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.8244053626,
+            "positive_pct": 27.4460953751,
+            "negative_pct": 0.0002731085,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9426316984,
+            "positive_pct": 20.9003029037,
+            "negative_pct": 0.0001002913,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.0505657803,
+            "positive_pct": 23.8308418376,
+            "negative_pct": 0.0020826938,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9828148633,
+            "positive_pct": 9.5126541037,
+            "negative_pct": 0.0001332108,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9960121349,
+            "positive_pct": 1.5342161508,
+            "negative_pct": 2.9161e-06,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.3720920116,
+            "positive_pct": 39.0429365902,
+            "negative_pct": 2.93604e-05,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9671439494,
+            "positive_pct": 25.3552960264,
+            "negative_pct": 4.4061e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9952676355,
+            "positive_pct": 11.9461995369,
+            "negative_pct": 3.85e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.423834625,
+            "positive_pct": 61.043888316,
+            "negative_pct": 1.57531e-05,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9558003026,
+            "positive_pct": 48.0560523912,
+            "negative_pct": 3.8046e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9881609422,
+            "positive_pct": 38.752787035,
+            "negative_pct": 7.381e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.4756792669,
+            "positive_pct": 70.4119808705,
+            "negative_pct": 2.19991e-05,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9310736766,
+            "positive_pct": 59.7916542141,
+            "negative_pct": 4.7312e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9787134078,
+            "positive_pct": 48.0309373142,
+            "negative_pct": 9.128e-07,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "effect_pp": 10.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 97.5236400192,
+            "positive_pct": 70.8274148643,
+            "negative_pct": 2.25661e-05,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.8818213881,
+            "positive_pct": 60.0615091681,
+            "negative_pct": 4.7525e-06,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9626497128,
+            "positive_pct": 48.433970575,
+            "negative_pct": 9.205e-07,
+            "zero_interval_pct": 0.0
+          }
+        }
+      ]
+    },
+    "double-null": {
+      "search": {
+        "support": [
+          -1,
+          1
+        ],
+        "positive_probability": "1/2"
+      },
+      "family": {
+        "support": [
+          -1,
+          1
+        ],
+        "positive_probability": "1/2"
+      },
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9550580978,
+            "positive_pct": 0.0224709511,
+            "negative_pct": 0.0224709511,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.995970726,
+            "positive_pct": 0.002014637,
+            "negative_pct": 0.002014637,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999761581,
+            "positive_pct": 1.19209e-05,
+            "negative_pct": 1.19209e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9643146701,
+            "positive_pct": 0.017842665,
+            "negative_pct": 0.017842665,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9958037224,
+            "positive_pct": 0.0020981388,
+            "negative_pct": 0.0020981388,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999246153,
+            "positive_pct": 3.76924e-05,
+            "negative_pct": 3.76924e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9730123231,
+            "positive_pct": 0.0134938385,
+            "negative_pct": 0.0134938385,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9964991397,
+            "positive_pct": 0.0017504302,
+            "negative_pct": 0.0017504302,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9997307031,
+            "positive_pct": 0.0001346485,
+            "negative_pct": 0.0001346485,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9549578197,
+            "positive_pct": 0.0225210901,
+            "negative_pct": 0.0225210901,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.99343277,
+            "positive_pct": 0.003283615,
+            "negative_pct": 0.003283615,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.999727881,
+            "positive_pct": 0.0001360595,
+            "negative_pct": 0.0001360595,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9602128631,
+            "positive_pct": 0.0198935685,
+            "negative_pct": 0.0198935685,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9927982721,
+            "positive_pct": 0.0036008639,
+            "negative_pct": 0.0036008639,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9997678107,
+            "positive_pct": 0.0001160947,
+            "negative_pct": 0.0001160947,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9643146701,
+            "positive_pct": 0.017842665,
+            "negative_pct": 0.017842665,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9958037224,
+            "positive_pct": 0.0020981388,
+            "negative_pct": 0.0020981388,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9999246153,
+            "positive_pct": 3.76924e-05,
+            "negative_pct": 3.76924e-05,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9744157728,
+            "positive_pct": 0.0127921136,
+            "negative_pct": 0.0127921136,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9956297969,
+            "positive_pct": 0.0021851015,
+            "negative_pct": 0.0021851015,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9997616436,
+            "positive_pct": 0.0001191782,
+            "negative_pct": 0.0001191782,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9694615446,
+            "positive_pct": 0.0152692277,
+            "negative_pct": 0.0152692277,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9963540375,
+            "positive_pct": 0.0018229812,
+            "negative_pct": 0.0018229812,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9991485193,
+            "positive_pct": 0.0004257403,
+            "negative_pct": 0.0004257403,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9712140548,
+            "positive_pct": 0.0143929726,
+            "negative_pct": 0.0143929726,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9931605743,
+            "positive_pct": 0.0034197128,
+            "negative_pct": 0.0034197128,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9991395963,
+            "positive_pct": 0.0004302019,
+            "negative_pct": 0.0004302019,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9756147187,
+            "positive_pct": 0.0121926407,
+            "negative_pct": 0.0121926407,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.992499778,
+            "positive_pct": 0.003750111,
+            "negative_pct": 0.003750111,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9992658486,
+            "positive_pct": 0.0003670757,
+            "negative_pct": 0.0003670757,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9730123231,
+            "positive_pct": 0.0134938385,
+            "negative_pct": 0.0134938385,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9964991397,
+            "positive_pct": 0.0017504302,
+            "negative_pct": 0.0017504302,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9997307031,
+            "positive_pct": 0.0001346485,
+            "negative_pct": 0.0001346485,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9694615446,
+            "positive_pct": 0.0152692277,
+            "negative_pct": 0.0152692277,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9963540375,
+            "positive_pct": 0.0018229812,
+            "negative_pct": 0.0018229812,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9991485193,
+            "positive_pct": 0.0004257403,
+            "negative_pct": 0.0004257403,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9816432962,
+            "positive_pct": 0.0091783519,
+            "negative_pct": 0.0091783519,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9969582553,
+            "positive_pct": 0.0015208724,
+            "negative_pct": 0.0015208724,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9969582553,
+            "positive_pct": 0.0015208724,
+            "negative_pct": 0.0015208724,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9813072285,
+            "positive_pct": 0.0093463857,
+            "negative_pct": 0.0093463857,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9942940205,
+            "positive_pct": 0.0028529898,
+            "negative_pct": 0.0028529898,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9969263794,
+            "positive_pct": 0.0015368103,
+            "negative_pct": 0.0015368103,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9808863061,
+            "positive_pct": 0.009556847,
+            "negative_pct": 0.009556847,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.993742733,
+            "positive_pct": 0.0031286335,
+            "negative_pct": 0.0031286335,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9973773907,
+            "positive_pct": 0.0013113046,
+            "negative_pct": 0.0013113046,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9549578197,
+            "positive_pct": 0.0225210901,
+            "negative_pct": 0.0225210901,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.99343277,
+            "positive_pct": 0.003283615,
+            "negative_pct": 0.003283615,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.999727881,
+            "positive_pct": 0.0001360595,
+            "negative_pct": 0.0001360595,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9712140548,
+            "positive_pct": 0.0143929726,
+            "negative_pct": 0.0143929726,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9931605743,
+            "positive_pct": 0.0034197128,
+            "negative_pct": 0.0034197128,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9991395963,
+            "positive_pct": 0.0004302019,
+            "negative_pct": 0.0004302019,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9813072285,
+            "positive_pct": 0.0093463857,
+            "negative_pct": 0.0093463857,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9942940205,
+            "positive_pct": 0.0028529898,
+            "negative_pct": 0.0028529898,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9969263794,
+            "positive_pct": 0.0015368103,
+            "negative_pct": 0.0015368103,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9802819514,
+            "positive_pct": 0.0098590243,
+            "negative_pct": 0.0098590243,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9892962082,
+            "positive_pct": 0.0053518959,
+            "negative_pct": 0.0053518959,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9968941696,
+            "positive_pct": 0.0015529152,
+            "negative_pct": 0.0015529152,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9785642333,
+            "positive_pct": 0.0107178833,
+            "negative_pct": 0.0107178833,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9882620533,
+            "positive_pct": 0.0058689733,
+            "negative_pct": 0.0058689733,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9973499072,
+            "positive_pct": 0.0013250464,
+            "negative_pct": 0.0013250464,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9602128631,
+            "positive_pct": 0.0198935685,
+            "negative_pct": 0.0198935685,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9927982721,
+            "positive_pct": 0.0036008639,
+            "negative_pct": 0.0036008639,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9997678107,
+            "positive_pct": 0.0001160947,
+            "negative_pct": 0.0001160947,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9756147187,
+            "positive_pct": 0.0121926407,
+            "negative_pct": 0.0121926407,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.992499778,
+            "positive_pct": 0.003750111,
+            "negative_pct": 0.003750111,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9992658486,
+            "positive_pct": 0.0003670757,
+            "negative_pct": 0.0003670757,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9808863061,
+            "positive_pct": 0.009556847,
+            "negative_pct": 0.009556847,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.993742733,
+            "positive_pct": 0.0031286335,
+            "negative_pct": 0.0031286335,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9973773907,
+            "positive_pct": 0.0013113046,
+            "negative_pct": 0.0013113046,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9785642333,
+            "positive_pct": 0.0107178833,
+            "negative_pct": 0.0107178833,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9882620533,
+            "positive_pct": 0.0058689733,
+            "negative_pct": 0.0058689733,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9973499072,
+            "positive_pct": 0.0013250464,
+            "negative_pct": 0.0013250464,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "effect_pp": 0.0,
+          "all_zero_axis_pct": 0.0,
+          "coverage_ceiling_pct": 100.0,
+          "percentile": {
+            "coverage_pct": 99.9769451231,
+            "positive_pct": 0.0115274384,
+            "negative_pct": 0.0115274384,
+            "zero_interval_pct": 0.0
+          },
+          "known_support": {
+            "coverage_pct": 99.9871279827,
+            "positive_pct": 0.0064360086,
+            "negative_pct": 0.0064360086,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9977387716,
+            "positive_pct": 0.0011306142,
+            "negative_pct": 0.0011306142,
+            "zero_interval_pct": 0.0
+          }
+        }
+      ]
+    },
+    "rare-both": {
+      "search": {
+        "support": [
+          0,
+          1
+        ],
+        "positive_probability": "1/20"
+      },
+      "family": {
+        "support": [
+          0,
+          1
+        ],
+        "positive_probability": "1/20"
+      },
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 78.8731150987,
+          "coverage_ceiling_pct": 21.1268849013,
+          "percentile": {
+            "coverage_pct": 21.1268060094,
+            "positive_pct": 7.8892e-05,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 78.8731150987
+          },
+          "known_support": {
+            "coverage_pct": 99.9988619053,
+            "positive_pct": 21.1268849013,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.0,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 67.4569897213,
+          "coverage_ceiling_pct": 32.5430102787,
+          "percentile": {
+            "coverage_pct": 32.5416741283,
+            "positive_pct": 0.0013361504,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 67.4569897213
+          },
+          "known_support": {
+            "coverage_pct": 99.9979101158,
+            "positive_pct": 32.5430102787,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.0,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 57.954787901,
+          "coverage_ceiling_pct": 42.045212099,
+          "percentile": {
+            "coverage_pct": 42.0370360613,
+            "positive_pct": 0.0081760377,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 57.954787901
+          },
+          "known_support": {
+            "coverage_pct": 99.9961903206,
+            "positive_pct": 42.045212099,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.0,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 54.3701144323,
+          "coverage_ceiling_pct": 45.6298855677,
+          "percentile": {
+            "coverage_pct": 45.5781460823,
+            "positive_pct": 0.0811376979,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 54.3701144323
+          },
+          "known_support": {
+            "coverage_pct": 99.9930925226,
+            "positive_pct": 45.6298855677,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 1.9e-09,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 54.0384373325,
+          "coverage_ceiling_pct": 45.9615626675,
+          "percentile": {
+            "coverage_pct": 45.8446481472,
+            "positive_pct": 0.2068974107,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 54.0384373325
+          },
+          "known_support": {
+            "coverage_pct": 99.9863056524,
+            "positive_pct": 45.9615626675,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 2.34e-08,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 67.4569897213,
+          "coverage_ceiling_pct": 32.5430102787,
+          "percentile": {
+            "coverage_pct": 32.5416741283,
+            "positive_pct": 0.0013361504,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 67.4569897213
+          },
+          "known_support": {
+            "coverage_pct": 99.9979101158,
+            "positive_pct": 32.5430102787,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.0,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 49.8720458343,
+          "coverage_ceiling_pct": 50.1279541657,
+          "percentile": {
+            "coverage_pct": 50.1243846402,
+            "positive_pct": 0.0035695255,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 49.8720458343
+          },
+          "known_support": {
+            "coverage_pct": 99.9958241011,
+            "positive_pct": 50.1279541657,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 2e-10,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 35.2352334054,
+          "coverage_ceiling_pct": 64.7647665946,
+          "percentile": {
+            "coverage_pct": 64.7401477301,
+            "positive_pct": 0.0541700049,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 35.2352334054
+          },
+          "known_support": {
+            "coverage_pct": 99.9953746108,
+            "positive_pct": 64.7647665946,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 7.11e-08,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 29.713545467,
+          "coverage_ceiling_pct": 70.286454533,
+          "percentile": {
+            "coverage_pct": 70.2106011293,
+            "positive_pct": 0.3151467437,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 29.713545467
+          },
+          "known_support": {
+            "coverage_pct": 99.9926230347,
+            "positive_pct": 70.286454533,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 6.5612e-06,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 29.2026433003,
+          "coverage_ceiling_pct": 70.7973566997,
+          "percentile": {
+            "coverage_pct": 70.6754225597,
+            "positive_pct": 0.576865414,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 29.2026433003
+          },
+          "known_support": {
+            "coverage_pct": 99.9897217168,
+            "positive_pct": 70.7973566997,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 8.02467e-05,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 57.954787901,
+          "coverage_ceiling_pct": 42.045212099,
+          "percentile": {
+            "coverage_pct": 42.0370360613,
+            "positive_pct": 0.0081760377,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 57.954787901
+          },
+          "known_support": {
+            "coverage_pct": 99.9961903206,
+            "positive_pct": 42.045212099,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.0,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 35.2352334054,
+          "coverage_ceiling_pct": 64.7647665946,
+          "percentile": {
+            "coverage_pct": 64.7401477301,
+            "positive_pct": 0.0541700049,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 35.2352334054
+          },
+          "known_support": {
+            "coverage_pct": 99.9953746108,
+            "positive_pct": 64.7647665946,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 7.11e-08,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 16.3246323959,
+          "coverage_ceiling_pct": 83.6753676041,
+          "percentile": {
+            "coverage_pct": 83.5954080883,
+            "positive_pct": 0.822067095,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 16.3246323959
+          },
+          "known_support": {
+            "coverage_pct": 99.9954333454,
+            "positive_pct": 83.6753676041,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 3.06621e-05,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 9.1906721836,
+          "coverage_ceiling_pct": 90.8093278164,
+          "percentile": {
+            "coverage_pct": 89.9295007451,
+            "positive_pct": 4.7825686627,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 9.1906721836
+          },
+          "known_support": {
+            "coverage_pct": 99.9943673022,
+            "positive_pct": 90.8093278164,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.0028314392,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 8.5305921918,
+          "coverage_ceiling_pct": 91.4694078082,
+          "percentile": {
+            "coverage_pct": 90.4715073875,
+            "positive_pct": 8.7543295528,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 8.5305921918
+          },
+          "known_support": {
+            "coverage_pct": 99.9909082188,
+            "positive_pct": 91.4694078082,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.0346298522,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 54.3701144323,
+          "coverage_ceiling_pct": 45.6298855677,
+          "percentile": {
+            "coverage_pct": 45.5781460823,
+            "positive_pct": 0.0811376979,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 54.3701144323
+          },
+          "known_support": {
+            "coverage_pct": 99.9930925226,
+            "positive_pct": 45.6298855677,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 1.9e-09,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 29.713545467,
+          "coverage_ceiling_pct": 70.286454533,
+          "percentile": {
+            "coverage_pct": 70.2106011293,
+            "positive_pct": 0.3151467437,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 29.713545467
+          },
+          "known_support": {
+            "coverage_pct": 99.9926230347,
+            "positive_pct": 70.286454533,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 6.5612e-06,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 9.1906721836,
+          "coverage_ceiling_pct": 90.8093278164,
+          "percentile": {
+            "coverage_pct": 89.9295007451,
+            "positive_pct": 4.7825686627,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 9.1906721836
+          },
+          "known_support": {
+            "coverage_pct": 99.9943673022,
+            "positive_pct": 90.8093278164,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.0028314392,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 1.4484877141,
+          "coverage_ceiling_pct": 98.5515122859,
+          "percentile": {
+            "coverage_pct": 94.2092679439,
+            "positive_pct": 27.8237179822,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 1.4484877141
+          },
+          "known_support": {
+            "coverage_pct": 99.9924793294,
+            "positive_pct": 98.5515122859,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.261464001,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 0.7321308928,
+          "coverage_ceiling_pct": 99.2678691072,
+          "percentile": {
+            "coverage_pct": 94.4670270458,
+            "positive_pct": 50.9303710572,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.7321308928
+          },
+          "known_support": {
+            "coverage_pct": 99.9881536447,
+            "positive_pct": 99.2678691072,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9993794409,
+            "positive_pct": 3.1978294596,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 54.0384373325,
+          "coverage_ceiling_pct": 45.9615626675,
+          "percentile": {
+            "coverage_pct": 45.8446481472,
+            "positive_pct": 0.2068974107,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 54.0384373325
+          },
+          "known_support": {
+            "coverage_pct": 99.9863056524,
+            "positive_pct": 45.9615626675,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 2.34e-08,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 29.2026433003,
+          "coverage_ceiling_pct": 70.7973566997,
+          "percentile": {
+            "coverage_pct": 70.6754225597,
+            "positive_pct": 0.576865414,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 29.2026433003
+          },
+          "known_support": {
+            "coverage_pct": 99.9897217168,
+            "positive_pct": 70.7973566997,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 8.02467e-05,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 8.5305921918,
+          "coverage_ceiling_pct": 91.4694078082,
+          "percentile": {
+            "coverage_pct": 90.4715073875,
+            "positive_pct": 8.7543295528,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 8.5305921918
+          },
+          "known_support": {
+            "coverage_pct": 99.9909082188,
+            "positive_pct": 91.4694078082,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 100.0,
+            "positive_pct": 0.0346298522,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 0.7321308928,
+          "coverage_ceiling_pct": 99.2678691072,
+          "percentile": {
+            "coverage_pct": 94.4670270458,
+            "positive_pct": 50.9303710572,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.7321308928
+          },
+          "known_support": {
+            "coverage_pct": 99.9881536447,
+            "positive_pct": 99.2678691072,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9993794409,
+            "positive_pct": 3.1978294596,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "effect_pp": 0.25,
+          "all_zero_axis_pct": 0.0105669764,
+          "coverage_ceiling_pct": 99.9894330236,
+          "percentile": {
+            "coverage_pct": 95.5732827447,
+            "positive_pct": 93.0325025308,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0105669764
+          },
+          "known_support": {
+            "coverage_pct": 99.9826083682,
+            "positive_pct": 99.9894330236,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          },
+          "ternary": {
+            "coverage_pct": 99.9971374428,
+            "positive_pct": 39.1109797669,
+            "negative_pct": 0.0,
+            "zero_interval_pct": 0.0
+          }
+        }
+      ]
+    }
+  }
+}
