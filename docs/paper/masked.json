@@ -1,0 +1,1610 @@
+{
+  "missing": [
+    [
+      "qwen3-8b",
+      "constrained-p1-roff",
+      "g0-code-04",
+      1
+    ],
+    [
+      "qwen3-8b",
+      "constrained-p3-roff",
+      "g0-code-04",
+      1
+    ]
+  ],
+  "scenarios": {
+    "00": {
+      "deepseek-v3": {
+        "cases": 1152,
+        "different_bits": 672,
+        "policies": {
+          "none": {
+            "mismatch": 80,
+            "queries": 0,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 1080,
+            "queries": 1152,
+            "successes": 6236,
+            "better": 0,
+            "worse": 328
+          },
+          "leader_reveal_1": {
+            "mismatch": 80,
+            "queries": 1152,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "reveal_2": {
+            "mismatch": 60,
+            "queries": 2304,
+            "successes": 6580,
+            "better": 0,
+            "worse": 16
+          },
+          "leader_reveal_2": {
+            "mismatch": 52,
+            "queries": 1232,
+            "successes": 6516,
+            "better": 0,
+            "worse": 48
+          },
+          "reveal_3": {
+            "mismatch": 4,
+            "queries": 2400,
+            "successes": 6608,
+            "better": 0,
+            "worse": 4
+          },
+          "leader_reveal_3": {
+            "mismatch": 16,
+            "queries": 1284,
+            "successes": 6580,
+            "better": 0,
+            "worse": 16
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2420,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 1304,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 1080,
+            "queries": 1152,
+            "successes": 6236,
+            "better": 0,
+            "worse": 328
+          },
+          "leader_rerun_1": {
+            "mismatch": 80,
+            "queries": 1152,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "rerun_2": {
+            "mismatch": 80,
+            "queries": 2304,
+            "successes": 6556,
+            "better": 0,
+            "worse": 28
+          },
+          "leader_rerun_2": {
+            "mismatch": 68,
+            "queries": 1216,
+            "successes": 6492,
+            "better": 0,
+            "worse": 60
+          },
+          "rerun_3": {
+            "mismatch": 24,
+            "queries": 2396,
+            "successes": 6584,
+            "better": 0,
+            "worse": 16
+          },
+          "leader_rerun_3": {
+            "mismatch": 36,
+            "queries": 1264,
+            "successes": 6556,
+            "better": 0,
+            "worse": 28
+          },
+          "rerun_9": {
+            "mismatch": 20,
+            "queries": 2416,
+            "successes": 6600,
+            "better": 0,
+            "worse": 12
+          },
+          "leader_rerun_9": {
+            "mismatch": 20,
+            "queries": 1284,
+            "successes": 6600,
+            "better": 0,
+            "worse": 12
+          }
+        }
+      },
+      "qwen3-8b": {
+        "cases": 1152,
+        "different_bits": 672,
+        "policies": {
+          "none": {
+            "mismatch": 87,
+            "queries": 0,
+            "successes": 3554,
+            "better": 2,
+            "worse": 41
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 3690,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 568,
+            "queries": 1152,
+            "successes": 3782,
+            "better": 145,
+            "worse": 17
+          },
+          "leader_reveal_1": {
+            "mismatch": 87,
+            "queries": 1152,
+            "successes": 3554,
+            "better": 2,
+            "worse": 41
+          },
+          "reveal_2": {
+            "mismatch": 19,
+            "queries": 2098,
+            "successes": 3669,
+            "better": 1,
+            "worse": 6
+          },
+          "leader_reveal_2": {
+            "mismatch": 10,
+            "queries": 1719,
+            "successes": 3658,
+            "better": 1,
+            "worse": 9
+          },
+          "reveal_3": {
+            "mismatch": 2,
+            "queries": 2222,
+            "successes": 3681,
+            "better": 0,
+            "worse": 2
+          },
+          "leader_reveal_3": {
+            "mismatch": 4,
+            "queries": 2003,
+            "successes": 3678,
+            "better": 1,
+            "worse": 3
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2324,
+            "successes": 3690,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 2162,
+            "successes": 3690,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 580,
+            "queries": 1152,
+            "successes": 3757,
+            "better": 145,
+            "worse": 26
+          },
+          "leader_rerun_1": {
+            "mismatch": 87,
+            "queries": 1152,
+            "successes": 3554,
+            "better": 2,
+            "worse": 41
+          },
+          "rerun_2": {
+            "mismatch": 106,
+            "queries": 2098,
+            "successes": 3668,
+            "better": 1,
+            "worse": 6
+          },
+          "leader_rerun_2": {
+            "mismatch": 100,
+            "queries": 1715,
+            "successes": 3645,
+            "better": 1,
+            "worse": 12
+          },
+          "rerun_3": {
+            "mismatch": 97,
+            "queries": 2219,
+            "successes": 3683,
+            "better": 1,
+            "worse": 2
+          },
+          "leader_rerun_3": {
+            "mismatch": 98,
+            "queries": 2002,
+            "successes": 3674,
+            "better": 1,
+            "worse": 4
+          },
+          "rerun_9": {
+            "mismatch": 96,
+            "queries": 2319,
+            "successes": 3690,
+            "better": 1,
+            "worse": 1
+          },
+          "leader_rerun_9": {
+            "mismatch": 96,
+            "queries": 2162,
+            "successes": 3690,
+            "better": 1,
+            "worse": 1
+          }
+        }
+      },
+      "glm-4.5-air": {
+        "cases": 1152,
+        "different_bits": 96,
+        "policies": {
+          "none": {
+            "mismatch": 0,
+            "queries": 0,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 1104,
+            "queries": 1152,
+            "successes": 6624,
+            "better": 0,
+            "worse": 288
+          },
+          "leader_reveal_1": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_2": {
+            "mismatch": 48,
+            "queries": 2304,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_2": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_3": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_3": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 1104,
+            "queries": 1152,
+            "successes": 6624,
+            "better": 0,
+            "worse": 288
+          },
+          "leader_rerun_1": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_2": {
+            "mismatch": 48,
+            "queries": 2304,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_2": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_3": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_3": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_9": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_9": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          }
+        }
+      }
+    },
+    "01": {
+      "deepseek-v3": {
+        "cases": 1152,
+        "different_bits": 672,
+        "policies": {
+          "none": {
+            "mismatch": 80,
+            "queries": 0,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 1080,
+            "queries": 1152,
+            "successes": 6236,
+            "better": 0,
+            "worse": 328
+          },
+          "leader_reveal_1": {
+            "mismatch": 80,
+            "queries": 1152,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "reveal_2": {
+            "mismatch": 60,
+            "queries": 2304,
+            "successes": 6580,
+            "better": 0,
+            "worse": 16
+          },
+          "leader_reveal_2": {
+            "mismatch": 52,
+            "queries": 1232,
+            "successes": 6516,
+            "better": 0,
+            "worse": 48
+          },
+          "reveal_3": {
+            "mismatch": 4,
+            "queries": 2400,
+            "successes": 6608,
+            "better": 0,
+            "worse": 4
+          },
+          "leader_reveal_3": {
+            "mismatch": 16,
+            "queries": 1284,
+            "successes": 6580,
+            "better": 0,
+            "worse": 16
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2420,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 1304,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 1080,
+            "queries": 1152,
+            "successes": 6236,
+            "better": 0,
+            "worse": 328
+          },
+          "leader_rerun_1": {
+            "mismatch": 80,
+            "queries": 1152,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "rerun_2": {
+            "mismatch": 80,
+            "queries": 2304,
+            "successes": 6556,
+            "better": 0,
+            "worse": 28
+          },
+          "leader_rerun_2": {
+            "mismatch": 68,
+            "queries": 1216,
+            "successes": 6492,
+            "better": 0,
+            "worse": 60
+          },
+          "rerun_3": {
+            "mismatch": 24,
+            "queries": 2396,
+            "successes": 6584,
+            "better": 0,
+            "worse": 16
+          },
+          "leader_rerun_3": {
+            "mismatch": 36,
+            "queries": 1264,
+            "successes": 6556,
+            "better": 0,
+            "worse": 28
+          },
+          "rerun_9": {
+            "mismatch": 20,
+            "queries": 2416,
+            "successes": 6600,
+            "better": 0,
+            "worse": 12
+          },
+          "leader_rerun_9": {
+            "mismatch": 20,
+            "queries": 1284,
+            "successes": 6600,
+            "better": 0,
+            "worse": 12
+          }
+        }
+      },
+      "qwen3-8b": {
+        "cases": 1152,
+        "different_bits": 768,
+        "policies": {
+          "none": {
+            "mismatch": 121,
+            "queries": 0,
+            "successes": 3278,
+            "better": 11,
+            "worse": 63
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 3402,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 540,
+            "queries": 1140,
+            "successes": 3590,
+            "better": 165,
+            "worse": 19
+          },
+          "leader_reveal_1": {
+            "mismatch": 121,
+            "queries": 1140,
+            "successes": 3278,
+            "better": 11,
+            "worse": 63
+          },
+          "reveal_2": {
+            "mismatch": 26,
+            "queries": 2072,
+            "successes": 3411,
+            "better": 8,
+            "worse": 6
+          },
+          "leader_reveal_2": {
+            "mismatch": 20,
+            "queries": 1730,
+            "successes": 3397,
+            "better": 8,
+            "worse": 11
+          },
+          "reveal_3": {
+            "mismatch": 6,
+            "queries": 2243,
+            "successes": 3416,
+            "better": 5,
+            "worse": 1
+          },
+          "leader_reveal_3": {
+            "mismatch": 11,
+            "queries": 2012,
+            "successes": 3420,
+            "better": 8,
+            "worse": 3
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2355,
+            "successes": 3402,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 2213,
+            "successes": 3402,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 549,
+            "queries": 1140,
+            "successes": 3565,
+            "better": 164,
+            "worse": 25
+          },
+          "leader_rerun_1": {
+            "mismatch": 121,
+            "queries": 1140,
+            "successes": 3278,
+            "better": 11,
+            "worse": 63
+          },
+          "rerun_2": {
+            "mismatch": 113,
+            "queries": 2072,
+            "successes": 3428,
+            "better": 13,
+            "worse": 5
+          },
+          "leader_rerun_2": {
+            "mismatch": 107,
+            "queries": 1728,
+            "successes": 3396,
+            "better": 10,
+            "worse": 11
+          },
+          "rerun_3": {
+            "mismatch": 104,
+            "queries": 2243,
+            "successes": 3446,
+            "better": 14,
+            "worse": 2
+          },
+          "leader_rerun_3": {
+            "mismatch": 105,
+            "queries": 2018,
+            "successes": 3434,
+            "better": 13,
+            "worse": 3
+          },
+          "rerun_9": {
+            "mismatch": 105,
+            "queries": 2348,
+            "successes": 3446,
+            "better": 15,
+            "worse": 3
+          },
+          "leader_rerun_9": {
+            "mismatch": 105,
+            "queries": 2226,
+            "successes": 3446,
+            "better": 15,
+            "worse": 3
+          }
+        }
+      },
+      "glm-4.5-air": {
+        "cases": 1152,
+        "different_bits": 96,
+        "policies": {
+          "none": {
+            "mismatch": 0,
+            "queries": 0,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 1104,
+            "queries": 1152,
+            "successes": 6624,
+            "better": 0,
+            "worse": 288
+          },
+          "leader_reveal_1": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_2": {
+            "mismatch": 48,
+            "queries": 2304,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_2": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_3": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_3": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 1104,
+            "queries": 1152,
+            "successes": 6624,
+            "better": 0,
+            "worse": 288
+          },
+          "leader_rerun_1": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_2": {
+            "mismatch": 48,
+            "queries": 2304,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_2": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_3": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_3": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_9": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_9": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          }
+        }
+      }
+    },
+    "10": {
+      "deepseek-v3": {
+        "cases": 1152,
+        "different_bits": 672,
+        "policies": {
+          "none": {
+            "mismatch": 80,
+            "queries": 0,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 1080,
+            "queries": 1152,
+            "successes": 6236,
+            "better": 0,
+            "worse": 328
+          },
+          "leader_reveal_1": {
+            "mismatch": 80,
+            "queries": 1152,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "reveal_2": {
+            "mismatch": 60,
+            "queries": 2304,
+            "successes": 6580,
+            "better": 0,
+            "worse": 16
+          },
+          "leader_reveal_2": {
+            "mismatch": 52,
+            "queries": 1232,
+            "successes": 6516,
+            "better": 0,
+            "worse": 48
+          },
+          "reveal_3": {
+            "mismatch": 4,
+            "queries": 2400,
+            "successes": 6608,
+            "better": 0,
+            "worse": 4
+          },
+          "leader_reveal_3": {
+            "mismatch": 16,
+            "queries": 1284,
+            "successes": 6580,
+            "better": 0,
+            "worse": 16
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2420,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 1304,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 1080,
+            "queries": 1152,
+            "successes": 6236,
+            "better": 0,
+            "worse": 328
+          },
+          "leader_rerun_1": {
+            "mismatch": 80,
+            "queries": 1152,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "rerun_2": {
+            "mismatch": 80,
+            "queries": 2304,
+            "successes": 6556,
+            "better": 0,
+            "worse": 28
+          },
+          "leader_rerun_2": {
+            "mismatch": 68,
+            "queries": 1216,
+            "successes": 6492,
+            "better": 0,
+            "worse": 60
+          },
+          "rerun_3": {
+            "mismatch": 24,
+            "queries": 2396,
+            "successes": 6584,
+            "better": 0,
+            "worse": 16
+          },
+          "leader_rerun_3": {
+            "mismatch": 36,
+            "queries": 1264,
+            "successes": 6556,
+            "better": 0,
+            "worse": 28
+          },
+          "rerun_9": {
+            "mismatch": 20,
+            "queries": 2416,
+            "successes": 6600,
+            "better": 0,
+            "worse": 12
+          },
+          "leader_rerun_9": {
+            "mismatch": 20,
+            "queries": 1284,
+            "successes": 6600,
+            "better": 0,
+            "worse": 12
+          }
+        }
+      },
+      "qwen3-8b": {
+        "cases": 1152,
+        "different_bits": 768,
+        "policies": {
+          "none": {
+            "mismatch": 95,
+            "queries": 0,
+            "successes": 3489,
+            "better": 3,
+            "worse": 47
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 3645,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 573,
+            "queries": 1152,
+            "successes": 3686,
+            "better": 138,
+            "worse": 29
+          },
+          "leader_reveal_1": {
+            "mismatch": 95,
+            "queries": 1152,
+            "successes": 3489,
+            "better": 3,
+            "worse": 47
+          },
+          "reveal_2": {
+            "mismatch": 22,
+            "queries": 2096,
+            "successes": 3619,
+            "better": 1,
+            "worse": 8
+          },
+          "leader_reveal_2": {
+            "mismatch": 23,
+            "queries": 1727,
+            "successes": 3571,
+            "better": 1,
+            "worse": 21
+          },
+          "reveal_3": {
+            "mismatch": 3,
+            "queries": 2235,
+            "successes": 3644,
+            "better": 1,
+            "worse": 1
+          },
+          "leader_reveal_3": {
+            "mismatch": 7,
+            "queries": 2022,
+            "successes": 3628,
+            "better": 1,
+            "worse": 5
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2361,
+            "successes": 3645,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 2207,
+            "successes": 3645,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 586,
+            "queries": 1152,
+            "successes": 3653,
+            "better": 138,
+            "worse": 39
+          },
+          "leader_rerun_1": {
+            "mismatch": 95,
+            "queries": 1152,
+            "successes": 3489,
+            "better": 3,
+            "worse": 47
+          },
+          "rerun_2": {
+            "mismatch": 110,
+            "queries": 2096,
+            "successes": 3599,
+            "better": 1,
+            "worse": 12
+          },
+          "leader_rerun_2": {
+            "mismatch": 111,
+            "queries": 1720,
+            "successes": 3550,
+            "better": 1,
+            "worse": 25
+          },
+          "rerun_3": {
+            "mismatch": 99,
+            "queries": 2231,
+            "successes": 3629,
+            "better": 1,
+            "worse": 4
+          },
+          "leader_rerun_3": {
+            "mismatch": 102,
+            "queries": 2017,
+            "successes": 3605,
+            "better": 1,
+            "worse": 10
+          },
+          "rerun_9": {
+            "mismatch": 99,
+            "queries": 2355,
+            "successes": 3633,
+            "better": 1,
+            "worse": 3
+          },
+          "leader_rerun_9": {
+            "mismatch": 99,
+            "queries": 2203,
+            "successes": 3633,
+            "better": 1,
+            "worse": 3
+          }
+        }
+      },
+      "glm-4.5-air": {
+        "cases": 1152,
+        "different_bits": 96,
+        "policies": {
+          "none": {
+            "mismatch": 0,
+            "queries": 0,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 1104,
+            "queries": 1152,
+            "successes": 6624,
+            "better": 0,
+            "worse": 288
+          },
+          "leader_reveal_1": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_2": {
+            "mismatch": 48,
+            "queries": 2304,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_2": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_3": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_3": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 1104,
+            "queries": 1152,
+            "successes": 6624,
+            "better": 0,
+            "worse": 288
+          },
+          "leader_rerun_1": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_2": {
+            "mismatch": 48,
+            "queries": 2304,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_2": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_3": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_3": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_9": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_9": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          }
+        }
+      }
+    },
+    "11": {
+      "deepseek-v3": {
+        "cases": 1152,
+        "different_bits": 672,
+        "policies": {
+          "none": {
+            "mismatch": 80,
+            "queries": 0,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 1080,
+            "queries": 1152,
+            "successes": 6236,
+            "better": 0,
+            "worse": 328
+          },
+          "leader_reveal_1": {
+            "mismatch": 80,
+            "queries": 1152,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "reveal_2": {
+            "mismatch": 60,
+            "queries": 2304,
+            "successes": 6580,
+            "better": 0,
+            "worse": 16
+          },
+          "leader_reveal_2": {
+            "mismatch": 52,
+            "queries": 1232,
+            "successes": 6516,
+            "better": 0,
+            "worse": 48
+          },
+          "reveal_3": {
+            "mismatch": 4,
+            "queries": 2400,
+            "successes": 6608,
+            "better": 0,
+            "worse": 4
+          },
+          "leader_reveal_3": {
+            "mismatch": 16,
+            "queries": 1284,
+            "successes": 6580,
+            "better": 0,
+            "worse": 16
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2420,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 1304,
+            "successes": 6624,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 1080,
+            "queries": 1152,
+            "successes": 6236,
+            "better": 0,
+            "worse": 328
+          },
+          "leader_rerun_1": {
+            "mismatch": 80,
+            "queries": 1152,
+            "successes": 6480,
+            "better": 0,
+            "worse": 72
+          },
+          "rerun_2": {
+            "mismatch": 80,
+            "queries": 2304,
+            "successes": 6556,
+            "better": 0,
+            "worse": 28
+          },
+          "leader_rerun_2": {
+            "mismatch": 68,
+            "queries": 1216,
+            "successes": 6492,
+            "better": 0,
+            "worse": 60
+          },
+          "rerun_3": {
+            "mismatch": 24,
+            "queries": 2396,
+            "successes": 6584,
+            "better": 0,
+            "worse": 16
+          },
+          "leader_rerun_3": {
+            "mismatch": 36,
+            "queries": 1264,
+            "successes": 6556,
+            "better": 0,
+            "worse": 28
+          },
+          "rerun_9": {
+            "mismatch": 20,
+            "queries": 2416,
+            "successes": 6600,
+            "better": 0,
+            "worse": 12
+          },
+          "leader_rerun_9": {
+            "mismatch": 20,
+            "queries": 1284,
+            "successes": 6600,
+            "better": 0,
+            "worse": 12
+          }
+        }
+      },
+      "qwen3-8b": {
+        "cases": 1152,
+        "different_bits": 864,
+        "policies": {
+          "none": {
+            "mismatch": 125,
+            "queries": 0,
+            "successes": 3262,
+            "better": 9,
+            "worse": 63
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 3393,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 547,
+            "queries": 1152,
+            "successes": 3547,
+            "better": 162,
+            "worse": 24
+          },
+          "leader_reveal_1": {
+            "mismatch": 125,
+            "queries": 1152,
+            "successes": 3262,
+            "better": 9,
+            "worse": 63
+          },
+          "reveal_2": {
+            "mismatch": 32,
+            "queries": 2088,
+            "successes": 3391,
+            "better": 8,
+            "worse": 10
+          },
+          "leader_reveal_2": {
+            "mismatch": 28,
+            "queries": 1756,
+            "successes": 3372,
+            "better": 8,
+            "worse": 16
+          },
+          "reveal_3": {
+            "mismatch": 7,
+            "queries": 2266,
+            "successes": 3405,
+            "better": 5,
+            "worse": 2
+          },
+          "leader_reveal_3": {
+            "mismatch": 16,
+            "queries": 2047,
+            "successes": 3400,
+            "better": 8,
+            "worse": 7
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2419,
+            "successes": 3393,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 2288,
+            "successes": 3393,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 561,
+            "queries": 1152,
+            "successes": 3526,
+            "better": 162,
+            "worse": 31
+          },
+          "leader_rerun_1": {
+            "mismatch": 125,
+            "queries": 1152,
+            "successes": 3262,
+            "better": 9,
+            "worse": 63
+          },
+          "rerun_2": {
+            "mismatch": 121,
+            "queries": 2088,
+            "successes": 3383,
+            "better": 8,
+            "worse": 11
+          },
+          "leader_rerun_2": {
+            "mismatch": 117,
+            "queries": 1750,
+            "successes": 3363,
+            "better": 8,
+            "worse": 17
+          },
+          "rerun_3": {
+            "mismatch": 107,
+            "queries": 2262,
+            "successes": 3418,
+            "better": 11,
+            "worse": 4
+          },
+          "leader_rerun_3": {
+            "mismatch": 112,
+            "queries": 2045,
+            "successes": 3389,
+            "better": 8,
+            "worse": 9
+          },
+          "rerun_9": {
+            "mismatch": 106,
+            "queries": 2413,
+            "successes": 3437,
+            "better": 15,
+            "worse": 3
+          },
+          "leader_rerun_9": {
+            "mismatch": 106,
+            "queries": 2297,
+            "successes": 3437,
+            "better": 15,
+            "worse": 3
+          }
+        }
+      },
+      "glm-4.5-air": {
+        "cases": 1152,
+        "different_bits": 96,
+        "policies": {
+          "none": {
+            "mismatch": 0,
+            "queries": 0,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "full": {
+            "mismatch": 0,
+            "queries": 10368,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_1": {
+            "mismatch": 1104,
+            "queries": 1152,
+            "successes": 6624,
+            "better": 0,
+            "worse": 288
+          },
+          "leader_reveal_1": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_2": {
+            "mismatch": 48,
+            "queries": 2304,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_2": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_3": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_3": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "reveal_9": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_reveal_9": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_1": {
+            "mismatch": 1104,
+            "queries": 1152,
+            "successes": 6624,
+            "better": 0,
+            "worse": 288
+          },
+          "leader_rerun_1": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_2": {
+            "mismatch": 48,
+            "queries": 2304,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_2": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_3": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_3": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "rerun_9": {
+            "mismatch": 0,
+            "queries": 2352,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          },
+          "leader_rerun_9": {
+            "mismatch": 0,
+            "queries": 1152,
+            "successes": 6912,
+            "better": 0,
+            "worse": 0
+          }
+        }
+      }
+    }
+  }
+}

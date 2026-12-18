@@ -1,0 +1,893 @@
+{
+  "sensitivity": {
+    "secondary": {
+      "assistantbench": {
+        "rule": [
+          0,
+          0,
+          0
+        ],
+        "judge": [
+          0,
+          0,
+          1
+        ],
+        "hybrid": [
+          0,
+          0,
+          1
+        ],
+        "human": [
+          0,
+          0,
+          1
+        ]
+      },
+      "visualwebarena": {
+        "rule": [
+          3,
+          5,
+          4
+        ],
+        "judge": [
+          5,
+          5,
+          6
+        ],
+        "hybrid": [
+          3,
+          4,
+          5
+        ],
+        "human": [
+          3,
+          4,
+          5
+        ]
+      },
+      "webarena": {
+        "rule": [
+          4,
+          8,
+          4
+        ],
+        "judge": [
+          10,
+          8,
+          10
+        ],
+        "hybrid": [
+          5,
+          7,
+          5
+        ],
+        "human": [
+          6,
+          8,
+          5
+        ]
+      },
+      "workarena": {
+        "rule": [
+          4,
+          5,
+          2
+        ],
+        "judge": [
+          4,
+          7,
+          5
+        ],
+        "hybrid": [
+          4,
+          6,
+          4
+        ],
+        "human": [
+          4,
+          7,
+          4
+        ]
+      }
+    },
+    "unsure0": {
+      "assistantbench": {
+        "rule": [
+          0,
+          0,
+          0
+        ],
+        "judge": [
+          0,
+          0,
+          1
+        ],
+        "hybrid": [
+          0,
+          0,
+          1
+        ],
+        "human": [
+          0,
+          0,
+          1
+        ]
+      },
+      "visualwebarena": {
+        "rule": [
+          3,
+          5,
+          4
+        ],
+        "judge": [
+          5,
+          5,
+          6
+        ],
+        "hybrid": [
+          3,
+          4,
+          5
+        ],
+        "human": [
+          3,
+          4,
+          5
+        ]
+      },
+      "webarena": {
+        "rule": [
+          4,
+          8,
+          4
+        ],
+        "judge": [
+          11,
+          9,
+          11
+        ],
+        "hybrid": [
+          6,
+          8,
+          6
+        ],
+        "human": [
+          7,
+          9,
+          6
+        ]
+      },
+      "workarena": {
+        "rule": [
+          4,
+          5,
+          2
+        ],
+        "judge": [
+          4,
+          7,
+          5
+        ],
+        "hybrid": [
+          4,
+          6,
+          4
+        ],
+        "human": [
+          4,
+          7,
+          4
+        ]
+      }
+    },
+    "unsure1": {
+      "assistantbench": {
+        "rule": [
+          0,
+          0,
+          0
+        ],
+        "judge": [
+          0,
+          0,
+          1
+        ],
+        "hybrid": [
+          0,
+          0,
+          1
+        ],
+        "human": [
+          0,
+          0,
+          1
+        ]
+      },
+      "visualwebarena": {
+        "rule": [
+          3,
+          5,
+          4
+        ],
+        "judge": [
+          5,
+          5,
+          6
+        ],
+        "hybrid": [
+          3,
+          4,
+          5
+        ],
+        "human": [
+          3,
+          4,
+          5
+        ]
+      },
+      "webarena": {
+        "rule": [
+          4,
+          8,
+          4
+        ],
+        "judge": [
+          11,
+          9,
+          11
+        ],
+        "hybrid": [
+          6,
+          8,
+          7
+        ],
+        "human": [
+          7,
+          9,
+          7
+        ]
+      },
+      "workarena": {
+        "rule": [
+          4,
+          5,
+          2
+        ],
+        "judge": [
+          4,
+          7,
+          5
+        ],
+        "hybrid": [
+          4,
+          6,
+          4
+        ],
+        "human": [
+          4,
+          7,
+          4
+        ]
+      }
+    }
+  },
+  "revision": "b6d17e646009d6cb63d5dd7be78807b680693f61",
+  "models": [
+    "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+    "GenericAgent-anthropic_claude-3.7-sonnet",
+    "GenericAgent-gpt-4o-2024-11-20"
+  ],
+  "dev_counts": {
+    "assistantbench": 6,
+    "visualwebarena": 8,
+    "webarena": 22,
+    "workarena": 15
+  },
+  "secondary": {
+    "match": 18,
+    "conflict": 3
+  },
+  "omissions": [
+    [
+      "webarena.344",
+      "GenericAgent-gpt-4o-2024-11-20",
+      "absent or unsure"
+    ]
+  ],
+  "blobs": 306,
+  "manifest_sha256": "2955ac51bbe172da4be3628b41ab0f77bee2c1f0346662f22cc830b43f4d8ce5",
+  "domains": {
+    "assistantbench": {
+      "tasks": 6,
+      "counts": {
+        "votes": 18,
+        "dispute": 1,
+        "rule_error": 1,
+        "judge_error": 0,
+        "shared_error": 0,
+        "shared_fp": 0,
+        "shared_fn": 0
+      },
+      "successes": {
+        "rule": [
+          0,
+          0,
+          0
+        ],
+        "judge": [
+          0,
+          0,
+          1
+        ],
+        "hybrid": [
+          0,
+          0,
+          1
+        ],
+        "human": [
+          0,
+          0,
+          1
+        ]
+      },
+      "cuts": {
+        "1": {
+          "groups": {
+            "rule": [
+              0
+            ],
+            "judge": [
+              2
+            ],
+            "hybrid": [
+              2
+            ],
+            "human": [
+              2
+            ]
+          },
+          "queries": {
+            "hybrid_entrant": 1,
+            "hybrid_leader": 1,
+            "human_entrant": 17,
+            "human_leader": 17
+          },
+          "costs": {
+            "hybrid": {
+              "minimum": 1,
+              "uniform": 1.0,
+              "uniform_fraction": "1",
+              "available": 1
+            },
+            "human": {
+              "minimum": 13,
+              "uniform": 17.642857142857142,
+              "uniform_fraction": "247/14",
+              "available": 18
+            }
+          },
+          "tie_order_matches": {
+            "rule": 2,
+            "judge": 6,
+            "hybrid": 6,
+            "human": 6
+          },
+          "risk_audit": {
+            "pool": 17,
+            "distance": 1,
+            "sample": 17,
+            "risk": 0.0
+          },
+          "human_loss": {
+            "rule": 1,
+            "judge": 0,
+            "hybrid": 0,
+            "human": 0
+          }
+        },
+        "2": {
+          "groups": {
+            "rule": [
+              0,
+              1
+            ],
+            "judge": [
+              0,
+              2
+            ],
+            "hybrid": [
+              0,
+              2
+            ],
+            "human": [
+              0,
+              2
+            ]
+          },
+          "queries": {
+            "hybrid_entrant": 1,
+            "hybrid_leader": 1,
+            "human_entrant": 11,
+            "human_leader": 11
+          },
+          "costs": {
+            "hybrid": {
+              "minimum": 1,
+              "uniform": 1.0,
+              "uniform_fraction": "1",
+              "available": 1
+            },
+            "human": {
+              "minimum": 7,
+              "uniform": 16.625,
+              "uniform_fraction": "133/8",
+              "available": 18
+            }
+          },
+          "tie_order_matches": {
+            "rule": 4,
+            "judge": 6,
+            "hybrid": 6,
+            "human": 6
+          },
+          "risk_audit": {
+            "pool": 17,
+            "distance": 1,
+            "sample": 17,
+            "risk": 0.0
+          },
+          "human_loss": {
+            "rule": 1,
+            "judge": 0,
+            "hybrid": 0,
+            "human": 0
+          }
+        }
+      }
+    },
+    "visualwebarena": {
+      "tasks": 8,
+      "counts": {
+        "votes": 24,
+        "dispute": 8,
+        "rule_error": 2,
+        "judge_error": 6,
+        "shared_error": 0,
+        "shared_fp": 0,
+        "shared_fn": 0
+      },
+      "successes": {
+        "rule": [
+          3,
+          5,
+          4
+        ],
+        "judge": [
+          5,
+          5,
+          6
+        ],
+        "hybrid": [
+          3,
+          4,
+          5
+        ],
+        "human": [
+          3,
+          4,
+          5
+        ]
+      },
+      "cuts": {
+        "1": {
+          "groups": {
+            "rule": [
+              1
+            ],
+            "judge": [
+              2
+            ],
+            "hybrid": [
+              2
+            ],
+            "human": [
+              2
+            ]
+          },
+          "queries": {
+            "hybrid_entrant": 8,
+            "hybrid_leader": 6,
+            "human_entrant": 18,
+            "human_leader": 19
+          },
+          "costs": {
+            "hybrid": {
+              "minimum": 5,
+              "uniform": 7.285714285714286,
+              "uniform_fraction": "51/7",
+              "available": 8
+            },
+            "human": {
+              "minimum": 13,
+              "uniform": 22.738095238095237,
+              "uniform_fraction": "955/42",
+              "available": 24
+            }
+          },
+          "tie_order_matches": {
+            "rule": 0,
+            "judge": 6,
+            "hybrid": 6,
+            "human": 6
+          },
+          "risk_audit": {
+            "pool": 16,
+            "distance": 1,
+            "sample": 16,
+            "risk": 0.0
+          },
+          "human_loss": {
+            "rule": 1,
+            "judge": 0,
+            "hybrid": 0,
+            "human": 0
+          }
+        },
+        "2": {
+          "groups": {
+            "rule": [
+              1,
+              2
+            ],
+            "judge": [
+              0,
+              2
+            ],
+            "hybrid": [
+              1,
+              2
+            ],
+            "human": [
+              1,
+              2
+            ]
+          },
+          "queries": {
+            "hybrid_entrant": 3,
+            "hybrid_leader": 3,
+            "human_entrant": 14,
+            "human_leader": 14
+          },
+          "costs": {
+            "hybrid": {
+              "minimum": 3,
+              "uniform": 6.3,
+              "uniform_fraction": "63/10",
+              "available": 8
+            },
+            "human": {
+              "minimum": 13,
+              "uniform": 22.738095238095237,
+              "uniform_fraction": "955/42",
+              "available": 24
+            }
+          },
+          "tie_order_matches": {
+            "rule": 6,
+            "judge": 3,
+            "hybrid": 6,
+            "human": 6
+          },
+          "risk_audit": {
+            "pool": 16,
+            "distance": 1,
+            "sample": 16,
+            "risk": 0.0
+          },
+          "human_loss": {
+            "rule": 0,
+            "judge": 1,
+            "hybrid": 0,
+            "human": 0
+          }
+        }
+      }
+    },
+    "webarena": {
+      "tasks": 21,
+      "counts": {
+        "votes": 63,
+        "dispute": 20,
+        "rule_error": 10,
+        "judge_error": 14,
+        "shared_error": 2,
+        "shared_fp": 0,
+        "shared_fn": 2
+      },
+      "successes": {
+        "rule": [
+          4,
+          8,
+          4
+        ],
+        "judge": [
+          10,
+          8,
+          10
+        ],
+        "hybrid": [
+          5,
+          7,
+          6
+        ],
+        "human": [
+          6,
+          8,
+          6
+        ]
+      },
+      "cuts": {
+        "1": {
+          "groups": {
+            "rule": [
+              1
+            ],
+            "judge": [
+              0
+            ],
+            "hybrid": [
+              1
+            ],
+            "human": [
+              1
+            ]
+          },
+          "queries": {
+            "hybrid_entrant": 16,
+            "hybrid_leader": 15,
+            "human_entrant": 52,
+            "human_leader": 54
+          },
+          "costs": {
+            "hybrid": {
+              "minimum": 10,
+              "uniform": 17.034965034965033,
+              "uniform_fraction": "2436/143",
+              "available": 20
+            },
+            "human": {
+              "minimum": 35,
+              "uniform": 59.36112630849473,
+              "uniform_fraction": "1627504/27417",
+              "available": 63
+            }
+          },
+          "tie_order_matches": {
+            "rule": 6,
+            "judge": 0,
+            "hybrid": 6,
+            "human": 6
+          },
+          "risk_audit": {
+            "pool": 43,
+            "distance": 2,
+            "sample": 33,
+            "risk": 0.04983388704318937
+          },
+          "human_loss": {
+            "rule": 0,
+            "judge": 2,
+            "hybrid": 0,
+            "human": 0
+          }
+        },
+        "2": {
+          "groups": {
+            "rule": [
+              0,
+              1
+            ],
+            "judge": [
+              0,
+              2
+            ],
+            "hybrid": [
+              1,
+              2
+            ],
+            "human": [
+              0,
+              1
+            ]
+          },
+          "queries": {
+            "hybrid_entrant": 16,
+            "hybrid_leader": 16,
+            "human_entrant": 45,
+            "human_leader": 49
+          },
+          "costs": {
+            "hybrid": {
+              "minimum": 9,
+              "uniform": 18.9,
+              "uniform_fraction": "189/10",
+              "available": 20
+            },
+            "human": {
+              "minimum": 27,
+              "uniform": 61.13103448275862,
+              "uniform_fraction": "8864/145",
+              "available": 63
+            }
+          },
+          "tie_order_matches": {
+            "rule": 6,
+            "judge": 0,
+            "hybrid": 3,
+            "human": 6
+          },
+          "risk_audit": {
+            "pool": 43,
+            "distance": 1,
+            "sample": 41,
+            "risk": 0.046511627906976744
+          },
+          "human_loss": {
+            "rule": 0,
+            "judge": 2,
+            "hybrid": 0,
+            "human": 0
+          }
+        }
+      }
+    },
+    "workarena": {
+      "tasks": 15,
+      "counts": {
+        "votes": 45,
+        "dispute": 5,
+        "rule_error": 4,
+        "judge_error": 3,
+        "shared_error": 1,
+        "shared_fp": 0,
+        "shared_fn": 1
+      },
+      "successes": {
+        "rule": [
+          4,
+          5,
+          2
+        ],
+        "judge": [
+          4,
+          7,
+          5
+        ],
+        "hybrid": [
+          4,
+          6,
+          4
+        ],
+        "human": [
+          4,
+          7,
+          4
+        ]
+      },
+      "cuts": {
+        "1": {
+          "groups": {
+            "rule": [
+              1
+            ],
+            "judge": [
+              1
+            ],
+            "hybrid": [
+              1
+            ],
+            "human": [
+              1
+            ]
+          },
+          "queries": {
+            "hybrid_entrant": 0,
+            "hybrid_leader": 0,
+            "human_entrant": 29,
+            "human_leader": 28
+          },
+          "costs": {
+            "hybrid": {
+              "minimum": 0,
+              "uniform": 0.0,
+              "uniform_fraction": "0",
+              "available": 5
+            },
+            "human": {
+              "minimum": 24,
+              "uniform": 39.50604185086944,
+              "uniform_fraction": "134044/3393",
+              "available": 45
+            }
+          },
+          "tie_order_matches": {
+            "rule": 6,
+            "judge": 6,
+            "hybrid": 6,
+            "human": 6
+          },
+          "risk_audit": {
+            "pool": 40,
+            "distance": 2,
+            "sample": 31,
+            "risk": 0.046153846153846156
+          },
+          "human_loss": {
+            "rule": 0,
+            "judge": 0,
+            "hybrid": 0,
+            "human": 0
+          }
+        },
+        "2": {
+          "groups": {
+            "rule": [
+              0,
+              1
+            ],
+            "judge": [
+              1,
+              2
+            ],
+            "hybrid": [
+              0,
+              1
+            ],
+            "human": [
+              0,
+              1
+            ]
+          },
+          "queries": {
+            "hybrid_entrant": 1,
+            "hybrid_leader": 1,
+            "human_entrant": 21,
+            "human_leader": 22
+          },
+          "costs": {
+            "hybrid": {
+              "minimum": 1,
+              "uniform": 3.0,
+              "uniform_fraction": "3",
+              "available": 5
+            },
+            "human": {
+              "minimum": 19,
+              "uniform": 43.13636363636363,
+              "uniform_fraction": "949/22",
+              "available": 45
+            }
+          },
+          "tie_order_matches": {
+            "rule": 3,
+            "judge": 3,
+            "hybrid": 6,
+            "human": 6
+          },
+          "risk_audit": {
+            "pool": 40,
+            "distance": 1,
+            "sample": 38,
+            "risk": 0.05
+          },
+          "human_loss": {
+            "rule": 0,
+            "judge": 0,
+            "hybrid": 0,
+            "human": 0
+          }
+        }
+      }
+    }
+  }
+}

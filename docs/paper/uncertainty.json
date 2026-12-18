@@ -1,0 +1,58 @@
+{
+  "revision": "b6d17e646009d6cb63d5dd7be78807b680693f61",
+  "source": "2955ac51bbe172da4be3628b41ab0f77bee2c1f0346662f22cc830b43f4d8ce5",
+  "draws": 20000,
+  "seed": 1217,
+  "unit": "task within fixed domain",
+  "tasks": 50,
+  "metrics": {
+    "rule_error_pct": {
+      "estimate": 11.333333333333334,
+      "percentile_95": [
+        6.0,
+        17.333333333333332
+      ],
+      "undefined": 0
+    },
+    "judge_error_pct": {
+      "estimate": 15.333333333333334,
+      "percentile_95": [
+        9.333333333333334,
+        21.333333333333332
+      ],
+      "undefined": 0
+    },
+    "hybrid_error_pct": {
+      "estimate": 2.0,
+      "percentile_95": [
+        0.0,
+        4.666666666666667
+      ],
+      "undefined": 0
+    },
+    "rule_minus_hybrid_error_pp": {
+      "estimate": 9.333333333333334,
+      "percentile_95": [
+        4.0,
+        15.333333333333334
+      ],
+      "undefined": 0
+    },
+    "rule_minus_judge_error_pp": {
+      "estimate": -4.0,
+      "percentile_95": [
+        -12.666666666666666,
+        4.666666666666667
+      ],
+      "undefined": 0
+    },
+    "screen_recall_pct": {
+      "estimate": 82.3529411764706,
+      "percentile_95": [
+        57.142857142857146,
+        100.0
+      ],
+      "undefined": 0
+    }
+  }
+}

@@ -1,0 +1,828 @@
+{
+  "counts": {
+    "pass": 416,
+    "format_error": 18,
+    "task_failure": 177,
+    "sandbox_error": 31,
+    "insufficient_evidence": 6
+  },
+  "repairs": 62,
+  "results": [
+    {
+      "base": "deepseek-v3",
+      "binary": false,
+      "seed": 0,
+      "schedules": 216,
+      "bounds": {
+        "random": 281.5833333333333,
+        "minimum": 157
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 63,
+          "winnerMismatch": 9,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 82,
+          "winnerMismatch": 37,
+          "reviews": 141,
+          "changed": 37,
+          "introduced": 32,
+          "repaired": 4
+        },
+        "random": {
+          "pathMismatch": 69.16666666666667,
+          "winnerMismatch": 16,
+          "reviews": 125.5,
+          "changed": 17.75,
+          "introduced": 10.75,
+          "repaired": 3.75
+        },
+        "first": {
+          "pathMismatch": 92,
+          "winnerMismatch": 30,
+          "reviews": 432,
+          "changed": 27,
+          "introduced": 22,
+          "repaired": 1
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 991,
+          "changed": 9,
+          "introduced": 0,
+          "repaired": 9
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 208,
+          "changed": 9,
+          "introduced": 0,
+          "repaired": 9
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 391,
+          "changed": 9,
+          "introduced": 0,
+          "repaired": 9
+        }
+      }
+    },
+    {
+      "base": "deepseek-v3",
+      "binary": false,
+      "seed": 1,
+      "schedules": 216,
+      "bounds": {
+        "random": 432.41666666666663,
+        "minimum": 249
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 100,
+          "winnerMismatch": 4,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 110,
+          "winnerMismatch": 33,
+          "reviews": 183,
+          "changed": 37,
+          "introduced": 33,
+          "repaired": 4
+        },
+        "random": {
+          "pathMismatch": 99.91666666666663,
+          "winnerMismatch": 15.5,
+          "reviews": 179.50000000000017,
+          "changed": 14.25,
+          "introduced": 12.75,
+          "repaired": 1.25
+        },
+        "first": {
+          "pathMismatch": 86,
+          "winnerMismatch": 26,
+          "reviews": 432,
+          "changed": 22,
+          "introduced": 22,
+          "repaired": 0
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 1116,
+          "changed": 4,
+          "introduced": 0,
+          "repaired": 4
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 343,
+          "changed": 4,
+          "introduced": 0,
+          "repaired": 4
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 595,
+          "changed": 4,
+          "introduced": 0,
+          "repaired": 4
+        }
+      }
+    },
+    {
+      "base": "deepseek-v3",
+      "binary": true,
+      "seed": 0,
+      "schedules": 216,
+      "bounds": {
+        "random": 479.4999999999997,
+        "minimum": 288
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 99,
+          "winnerMismatch": 45,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 147,
+          "winnerMismatch": 84,
+          "reviews": 225,
+          "changed": 108,
+          "introduced": 72,
+          "repaired": 33
+        },
+        "random": {
+          "pathMismatch": 117.74999999999997,
+          "winnerMismatch": 68.25,
+          "reviews": 219.75000000000014,
+          "changed": 60.75,
+          "introduced": 37.5,
+          "repaired": 14.25
+        },
+        "first": {
+          "pathMismatch": 159,
+          "winnerMismatch": 90,
+          "reviews": 426,
+          "changed": 57,
+          "introduced": 51,
+          "repaired": 6
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 960,
+          "changed": 45,
+          "introduced": 0,
+          "repaired": 45
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 396,
+          "changed": 45,
+          "introduced": 0,
+          "repaired": 45
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 633,
+          "changed": 45,
+          "introduced": 0,
+          "repaired": 45
+        }
+      }
+    },
+    {
+      "base": "deepseek-v3",
+      "binary": true,
+      "seed": 1,
+      "schedules": 216,
+      "bounds": {
+        "random": 564.9999999999999,
+        "minimum": 360
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 120,
+          "winnerMismatch": 99,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 165,
+          "winnerMismatch": 63,
+          "reviews": 255,
+          "changed": 78,
+          "introduced": 21,
+          "repaired": 57
+        },
+        "random": {
+          "pathMismatch": 130.87499999999991,
+          "winnerMismatch": 52.12499999999999,
+          "reviews": 262.5000000000007,
+          "changed": 66.75,
+          "introduced": 9.375000000000004,
+          "repaired": 56.25
+        },
+        "first": {
+          "pathMismatch": 150,
+          "winnerMismatch": 75,
+          "reviews": 426,
+          "changed": 51,
+          "introduced": 9,
+          "repaired": 33
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 1089,
+          "changed": 99,
+          "introduced": 0,
+          "repaired": 99
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 480,
+          "changed": 99,
+          "introduced": 0,
+          "repaired": 99
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 723,
+          "changed": 99,
+          "introduced": 0,
+          "repaired": 99
+        }
+      }
+    },
+    {
+      "base": "qwen3-8b",
+      "binary": false,
+      "seed": 0,
+      "schedules": 216,
+      "bounds": {
+        "random": 0,
+        "minimum": 0
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "random": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "first": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        }
+      }
+    },
+    {
+      "base": "qwen3-8b",
+      "binary": false,
+      "seed": 1,
+      "schedules": 216,
+      "bounds": {
+        "random": 0,
+        "minimum": 0
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "random": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "first": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        }
+      }
+    },
+    {
+      "base": "qwen3-8b",
+      "binary": true,
+      "seed": 0,
+      "schedules": 216,
+      "bounds": {
+        "random": 0,
+        "minimum": 0
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "random": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "first": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        }
+      }
+    },
+    {
+      "base": "qwen3-8b",
+      "binary": true,
+      "seed": 1,
+      "schedules": 216,
+      "bounds": {
+        "random": 0,
+        "minimum": 0
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "random": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "first": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        }
+      }
+    },
+    {
+      "base": "glm-4.5-air",
+      "binary": false,
+      "seed": 0,
+      "schedules": 216,
+      "bounds": {
+        "random": 0,
+        "minimum": 0
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "random": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "first": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 108,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 216,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        }
+      }
+    },
+    {
+      "base": "glm-4.5-air",
+      "binary": false,
+      "seed": 1,
+      "schedules": 216,
+      "bounds": {
+        "random": 0,
+        "minimum": 0
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "random": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "first": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 108,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 216,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        }
+      }
+    },
+    {
+      "base": "glm-4.5-air",
+      "binary": true,
+      "seed": 0,
+      "schedules": 216,
+      "bounds": {
+        "random": 0,
+        "minimum": 0
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "random": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "first": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 108,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 216,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        }
+      }
+    },
+    {
+      "base": "glm-4.5-air",
+      "binary": true,
+      "seed": 1,
+      "schedules": 216,
+      "bounds": {
+        "random": 0,
+        "minimum": 0
+      },
+      "stats": {
+        "none": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "pivotal": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "random": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "first": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 108,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "all": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 216,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "certified": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        },
+        "batch": {
+          "pathMismatch": 0,
+          "winnerMismatch": 0,
+          "reviews": 0,
+          "changed": 0,
+          "introduced": 0,
+          "repaired": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "revision": "b6d17e646009d6cb63d5dd7be78807b680693f61",
+  "seed": 1729,
+  "source": "2955ac51bbe172da4be3628b41ab0f77bee2c1f0346662f22cc830b43f4d8ce5",
+  "domains": {
+    "assistantbench": {
+      "tasks": 6,
+      "folds": {
+        "rule": {
+          "winners": {
+            "0": 6
+          },
+          "matches": 1,
+          "successes": 0,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 0
+        },
+        "judge": {
+          "winners": {
+            "2": 5,
+            "0": 1
+          },
+          "matches": 6,
+          "successes": 0,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 0
+        },
+        "human": {
+          "winners": {
+            "2": 5,
+            "0": 1
+          },
+          "matches": 6,
+          "successes": 0,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 0
+        },
+        "hybrid": {
+          "winners": {
+            "2": 5,
+            "0": 1
+          },
+          "matches": 6,
+          "successes": 0,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 0
+        }
+      },
+      "order": {
+        "entrant": {
+          "mean": 14.038333333333334,
+          "low": 12,
+          "high": 18,
+          "permutations": 1200
+        },
+        "incumbent": {
+          "mean": 14.038333333333334,
+          "low": 12,
+          "high": 18,
+          "permutations": 1200
+        },
+        "dispute_entrant": {
+          "mean": 12.333333333333334,
+          "low": 12,
+          "high": 13,
+          "permutations": 1200
+        },
+        "dispute_incumbent": {
+          "mean": 12.333333333333334,
+          "low": 12,
+          "high": 13,
+          "permutations": 1200
+        }
+      }
+    },
+    "visualwebarena": {
+      "tasks": 8,
+      "folds": {
+        "rule": {
+          "winners": {
+            "1": 8
+          },
+          "matches": 2,
+          "successes": 4,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 0
+        },
+        "judge": {
+          "winners": {
+            "2": 4,
+            "0": 3,
+            "1": 1
+          },
+          "matches": 3,
+          "successes": 3,
+          "wins_vs_rule": 1,
+          "losses_vs_rule": 2
+        },
+        "human": {
+          "winners": {
+            "2": 6,
+            "1": 2
+          },
+          "matches": 8,
+          "successes": 3,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 1
+        },
+        "hybrid": {
+          "winners": {
+            "2": 6,
+            "1": 2
+          },
+          "matches": 8,
+          "successes": 3,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 1
+        }
+      },
+      "order": {
+        "entrant": {
+          "mean": 15.7525,
+          "low": 11,
+          "high": 21,
+          "permutations": 1200
+        },
+        "incumbent": {
+          "mean": 16.261666666666667,
+          "low": 12,
+          "high": 20,
+          "permutations": 1200
+        },
+        "dispute_entrant": {
+          "mean": 14.518333333333333,
+          "low": 11,
+          "high": 17,
+          "permutations": 1200
+        },
+        "dispute_incumbent": {
+          "mean": 15,
+          "low": 12,
+          "high": 19,
+          "permutations": 1200
+        }
+      }
+    },
+    "webarena": {
+      "tasks": 21,
+      "folds": {
+        "rule": {
+          "winners": {
+            "1": 21
+          },
+          "matches": 21,
+          "successes": 8,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 0
+        },
+        "judge": {
+          "winners": {
+            "0": 18,
+            "2": 3
+          },
+          "matches": 0,
+          "successes": 5,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 3
+        },
+        "human": {
+          "winners": {
+            "1": 21
+          },
+          "matches": 21,
+          "successes": 8,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 0
+        },
+        "hybrid": {
+          "winners": {
+            "1": 21
+          },
+          "matches": 21,
+          "successes": 8,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 0
+        }
+      },
+      "order": {
+        "entrant": {
+          "mean": 48.29416666666667,
+          "low": 41,
+          "high": 55,
+          "permutations": 1200
+        },
+        "incumbent": {
+          "mean": 49.12,
+          "low": 42,
+          "high": 61,
+          "permutations": 1200
+        },
+        "dispute_entrant": {
+          "mean": 46.30833333333333,
+          "low": 42,
+          "high": 55,
+          "permutations": 1200
+        },
+        "dispute_incumbent": {
+          "mean": 46.145833333333336,
+          "low": 43,
+          "high": 49,
+          "permutations": 1200
+        }
+      }
+    },
+    "workarena": {
+      "tasks": 15,
+      "folds": {
+        "rule": {
+          "winners": {
+            "1": 13,
+            "0": 2
+          },
+          "matches": 13,
+          "successes": 5,
+          "wins_vs_rule": 0,
+          "losses_vs_rule": 0
+        },
+        "judge": {
+          "winners": {
+            "1": 15
+          },
+          "matches": 15,
+          "successes": 7,
+          "wins_vs_rule": 2,
+          "losses_vs_rule": 0
+        },
+        "human": {
+          "winners": {
+            "1": 15
+          },
+          "matches": 15,
+          "successes": 7,
+          "wins_vs_rule": 2,
+          "losses_vs_rule": 0
+        },
+        "hybrid": {
+          "winners": {
+            "1": 15
+          },
+          "matches": 15,
+          "successes": 7,
+          "wins_vs_rule": 2,
+          "losses_vs_rule": 0
+        }
+      },
+      "order": {
+        "entrant": {
+          "mean": 28.591666666666665,
+          "low": 26,
+          "high": 29,
+          "permutations": 1200
+        },
+        "incumbent": {
+          "mean": 27.77166666666667,
+          "low": 25,
+          "high": 29,
+          "permutations": 1200
+        },
+        "dispute_entrant": {
+          "mean": 28.666666666666668,
+          "low": 28,
+          "high": 29,
+          "permutations": 1200
+        },
+        "dispute_incumbent": {
+          "mean": 28,
+          "low": 27,
+          "high": 29,
+          "permutations": 1200
+        }
+      }
+    }
+  }
+}

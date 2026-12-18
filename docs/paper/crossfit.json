@@ -1,0 +1,331 @@
+{
+  "missing": [
+    [
+      "qwen3-8b",
+      "constrained-p1-roff",
+      "g0-code-04",
+      1
+    ],
+    [
+      "qwen3-8b",
+      "constrained-p3-roff",
+      "g0-code-04",
+      1
+    ]
+  ],
+  "scenarios": {
+    "00": {
+      "scores": {
+        "fixed": {
+          "deepseek-v3": 0.8333333333333334,
+          "qwen3-8b": 0.25,
+          "glm-4.5-air": 1.0,
+          "macro": 0.6944444444444444
+        },
+        "per_base": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5338541666666666,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8307291666666666
+        },
+        "shared": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5625,
+          "glm-4.5-air": 0.9166666666666666,
+          "macro": 0.8125
+        },
+        "repeat_top2": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5416666666666666,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8333333333333334
+        },
+        "repeat_all": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5416666666666666,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8333333333333334
+        },
+        "prompt_only": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.47135416666666663,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8098958333333334
+        },
+        "cap_only": {
+          "deepseek-v3": 0.7708333333333334,
+          "qwen3-8b": 0.29166666666666663,
+          "glm-4.5-air": 1.0,
+          "macro": 0.6875
+        },
+        "uniform": {
+          "deepseek-v3": 0.8472222222222222,
+          "qwen3-8b": 0.36574074074074076,
+          "glm-4.5-air": 0.9861111111111112,
+          "macro": 0.7330246913580247
+        },
+        "random_pair": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5355902777777778,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8313078703703703
+        },
+        "diagnostic_oracle": {
+          "deepseek-v3": 1.0,
+          "qwen3-8b": 0.59375,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8645833333333334
+        }
+      },
+      "first_choices": {
+        "deepseek-v3": {
+          "step_by_step-p1-roff": 120,
+          "concise-p3-roff": 8
+        },
+        "qwen3-8b": {
+          "step_by_step-p2-roff": 48,
+          "step_by_step-p1-roff": 79,
+          "constrained-p3-roff": 1
+        },
+        "glm-4.5-air": {
+          "concise-p1-roff": 128
+        }
+      }
+    },
+    "01": {
+      "scores": {
+        "fixed": {
+          "deepseek-v3": 0.8333333333333334,
+          "qwen3-8b": 0.25,
+          "glm-4.5-air": 1.0,
+          "macro": 0.6944444444444444
+        },
+        "per_base": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.4921875,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8168402777777778
+        },
+        "shared": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5625,
+          "glm-4.5-air": 0.9166666666666666,
+          "macro": 0.8125
+        },
+        "repeat_top2": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5338541666666666,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8307291666666666
+        },
+        "repeat_all": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5260416666666666,
+          "glm-4.5-air": 1.0,
+          "macro": 0.828125
+        },
+        "prompt_only": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.43619791666666663,
+          "glm-4.5-air": 1.0,
+          "macro": 0.7981770833333334
+        },
+        "cap_only": {
+          "deepseek-v3": 0.7708333333333334,
+          "qwen3-8b": 0.29166666666666663,
+          "glm-4.5-air": 1.0,
+          "macro": 0.6875
+        },
+        "uniform": {
+          "deepseek-v3": 0.8472222222222222,
+          "qwen3-8b": 0.37037037037037035,
+          "glm-4.5-air": 0.9861111111111112,
+          "macro": 0.7345679012345679
+        },
+        "random_pair": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.49971064814814814,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8193479938271605
+        },
+        "diagnostic_oracle": {
+          "deepseek-v3": 1.0,
+          "qwen3-8b": 0.609375,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8697916666666666
+        }
+      },
+      "first_choices": {
+        "deepseek-v3": {
+          "step_by_step-p1-roff": 120,
+          "concise-p3-roff": 8
+        },
+        "qwen3-8b": {
+          "step_by_step-p2-roff": 48,
+          "constrained-p3-roff": 9,
+          "step_by_step-p1-roff": 71
+        },
+        "glm-4.5-air": {
+          "concise-p1-roff": 128
+        }
+      }
+    },
+    "10": {
+      "scores": {
+        "fixed": {
+          "deepseek-v3": 0.8333333333333334,
+          "qwen3-8b": 0.25,
+          "glm-4.5-air": 1.0,
+          "macro": 0.6944444444444444
+        },
+        "per_base": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.52734375,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8285590277777778
+        },
+        "shared": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5625,
+          "glm-4.5-air": 0.9166666666666666,
+          "macro": 0.8125
+        },
+        "repeat_top2": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5416666666666666,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8333333333333334
+        },
+        "repeat_all": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5416666666666666,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8333333333333334
+        },
+        "prompt_only": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.47135416666666663,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8098958333333334
+        },
+        "cap_only": {
+          "deepseek-v3": 0.7708333333333334,
+          "qwen3-8b": 0.29166666666666663,
+          "glm-4.5-air": 1.0,
+          "macro": 0.6875
+        },
+        "uniform": {
+          "deepseek-v3": 0.8472222222222222,
+          "qwen3-8b": 0.37037037037037035,
+          "glm-4.5-air": 0.9861111111111112,
+          "macro": 0.7345679012345679
+        },
+        "random_pair": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5290075231481481,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8291136188271605
+        },
+        "diagnostic_oracle": {
+          "deepseek-v3": 1.0,
+          "qwen3-8b": 0.609375,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8697916666666666
+        }
+      },
+      "first_choices": {
+        "deepseek-v3": {
+          "step_by_step-p1-roff": 120,
+          "concise-p3-roff": 8
+        },
+        "qwen3-8b": {
+          "step_by_step-p2-roff": 48,
+          "step_by_step-p1-roff": 78,
+          "constrained-p1-roff": 2
+        },
+        "glm-4.5-air": {
+          "concise-p1-roff": 128
+        }
+      }
+    },
+    "11": {
+      "scores": {
+        "fixed": {
+          "deepseek-v3": 0.8333333333333334,
+          "qwen3-8b": 0.25,
+          "glm-4.5-air": 1.0,
+          "macro": 0.6944444444444444
+        },
+        "per_base": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.49088541666666663,
+          "glm-4.5-air": 1.0,
+          "macro": 0.81640625
+        },
+        "shared": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5625,
+          "glm-4.5-air": 0.9166666666666666,
+          "macro": 0.8125
+        },
+        "repeat_top2": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5338541666666666,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8307291666666666
+        },
+        "repeat_all": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.5260416666666666,
+          "glm-4.5-air": 1.0,
+          "macro": 0.828125
+        },
+        "prompt_only": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.43619791666666663,
+          "glm-4.5-air": 1.0,
+          "macro": 0.7981770833333334
+        },
+        "cap_only": {
+          "deepseek-v3": 0.7708333333333334,
+          "qwen3-8b": 0.29166666666666663,
+          "glm-4.5-air": 1.0,
+          "macro": 0.6875
+        },
+        "uniform": {
+          "deepseek-v3": 0.8472222222222222,
+          "qwen3-8b": 0.375,
+          "glm-4.5-air": 0.9861111111111112,
+          "macro": 0.7361111111111112
+        },
+        "random_pair": {
+          "deepseek-v3": 0.9583333333333334,
+          "qwen3-8b": 0.4976851851851852,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8186728395061729
+        },
+        "diagnostic_oracle": {
+          "deepseek-v3": 1.0,
+          "qwen3-8b": 0.609375,
+          "glm-4.5-air": 1.0,
+          "macro": 0.8697916666666666
+        }
+      },
+      "first_choices": {
+        "deepseek-v3": {
+          "step_by_step-p1-roff": 120,
+          "concise-p3-roff": 8
+        },
+        "qwen3-8b": {
+          "step_by_step-p2-roff": 48,
+          "constrained-p3-roff": 8,
+          "step_by_step-p1-roff": 71,
+          "constrained-p1-roff": 1
+        },
+        "glm-4.5-air": {
+          "concise-p1-roff": 128
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2977 @@
+{
+  "source": "WesleyWzq/MobileJudgeBench",
+  "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+  "sha256": {
+    "tasks.csv": "bc4c5c0f6fffe66f9cfc5d4c86acdaa0c42c0b8dabd4e57e90867d8555d3d9b5",
+    "annotations.csv": "bfa396037ec7509de285c8e9cf93f49833d61298b0e606a06ecc01b94f8c7886"
+  },
+  "agents": [
+    "gpt-5-mini",
+    "llama-3.3-70b",
+    "qwen2.5-vl-72b",
+    "ui-tars-72b"
+  ],
+  "domains": {
+    "a3": {
+      "tasks": 58,
+      "observed": 154,
+      "complete": 14,
+      "missing_agents": {
+        "CNN_task4": [
+          "llama-3.3-70b"
+        ],
+        "CNN_task5": [
+          "llama-3.3-70b"
+        ],
+        "Gmail_task7": [
+          "llama-3.3-70b"
+        ],
+        "GooglePlayBooks_task7": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "GooglePlayBooks_task8": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "GooglePlayBooks_task9": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "GoogleTasks_task8": [
+          "gpt-5-mini",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "YTmusic_task14": [
+          "qwen2.5-vl-72b"
+        ],
+        "bluecoins_task10": [
+          "llama-3.3-70b"
+        ],
+        "bluecoins_task11": [
+          "llama-3.3-70b"
+        ],
+        "bluecoins_task9": [
+          "llama-3.3-70b"
+        ],
+        "booking_task10": [
+          "gpt-5-mini",
+          "llama-3.3-70b"
+        ],
+        "booking_task11": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "booking_task12": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "coursera_task11": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "coursera_task12": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "fitbit_task10": [
+          "llama-3.3-70b"
+        ],
+        "fitbit_task11": [
+          "llama-3.3-70b"
+        ],
+        "fitbit_task12": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "google_calendar_task10": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "google_calendar_task8": [
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "google_maps_task7": [
+          "gpt-5-mini"
+        ],
+        "google_maps_task8": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "google_play_task7": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "google_play_task8": [
+          "ui-tars-72b"
+        ],
+        "instagram_task6": [
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "instagram_task7": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "quora_task5": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "quora_task6": [
+          "gpt-5-mini"
+        ],
+        "quora_task7": [
+          "gpt-5-mini",
+          "ui-tars-72b"
+        ],
+        "quora_task8": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "smart_news_task7": [
+          "gpt-5-mini"
+        ],
+        "smart_news_task8": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "target_task6": [
+          "gpt-5-mini",
+          "qwen2.5-vl-72b"
+        ],
+        "target_task7": [
+          "gpt-5-mini",
+          "llama-3.3-70b"
+        ],
+        "target_task8": [
+          "llama-3.3-70b"
+        ],
+        "target_task9": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "wish_task6": [
+          "llama-3.3-70b"
+        ],
+        "wish_task8": [
+          "qwen2.5-vl-72b"
+        ],
+        "wish_task9": [
+          "gpt-5-mini"
+        ],
+        "yelp_task4": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "yelp_task5": [
+          "qwen2.5-vl-72b"
+        ],
+        "yelp_task6": [
+          "ui-tars-72b"
+        ],
+        "youtube_task8": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ]
+      },
+      "varying_goals": [],
+      "calibration": {
+        "source_labels": 777,
+        "excluded_goal_matches": 0,
+        "bins": {
+          "gpt-5-mini/0": [
+            32,
+            35
+          ],
+          "gpt-5-mini/1": [
+            68,
+            71
+          ],
+          "gpt-5-mini/2": [
+            52,
+            77
+          ],
+          "gpt-5-mini/3": [
+            15,
+            31
+          ],
+          "llama-3.3-70b/0": [
+            21,
+            28
+          ],
+          "llama-3.3-70b/1": [
+            20,
+            49
+          ],
+          "llama-3.3-70b/2": [
+            27,
+            79
+          ],
+          "llama-3.3-70b/3": [
+            5,
+            28
+          ],
+          "qwen2.5-vl-72b/0": [
+            26,
+            37
+          ],
+          "qwen2.5-vl-72b/1": [
+            19,
+            42
+          ],
+          "qwen2.5-vl-72b/2": [
+            13,
+            75
+          ],
+          "qwen2.5-vl-72b/3": [
+            2,
+            30
+          ],
+          "ui-tars-72b/0": [
+            30,
+            40
+          ],
+          "ui-tars-72b/1": [
+            41,
+            61
+          ],
+          "ui-tars-72b/2": [
+            24,
+            71
+          ],
+          "ui-tars-72b/3": [
+            2,
+            23
+          ]
+        }
+      },
+      "cuts": {
+        "1": {
+          "successes": [
+            10,
+            6,
+            6,
+            8
+          ],
+          "retained": [
+            0
+          ],
+          "costs": {
+            "minimum": 22,
+            "uniform": 47.59670699277025,
+            "uniform_fraction": "703672334/14784055",
+            "available": 56
+          },
+          "calibrated": {
+            "successes": [
+              14,
+              2,
+              9,
+              11
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 16,
+            "methods": {
+              "entrant": {
+                "calls": 35,
+                "opened": 14,
+                "trace_sha256": "520f6b8aaf7b1753acea61fce6df82f2b7430195d09454cf6afb2d7b9111b8c0",
+                "excess": 13,
+                "opposite_to_reference": 11,
+                "excess_support": 2
+              },
+              "leader": {
+                "calls": 33,
+                "opened": 14,
+                "trace_sha256": "0c01a773828bba322b160802641f11402db8ae09640b213686de6885271b15ed",
+                "excess": 11,
+                "opposite_to_reference": 11,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 32,
+                "opened": 14,
+                "trace_sha256": "87d67f66cf6b655f53b3fb2914b18c274e62aac4743fbc794a328f03941a75a5",
+                "excess": 10,
+                "opposite_to_reference": 10,
+                "excess_support": 0
+              },
+              "plan_no_confidence": {
+                "calls": 33,
+                "opened": 14,
+                "trace_sha256": "9213b647425b13dffa5d58f387bbb00645ac610a1fa9924b6818a1d71ee4f178",
+                "excess": 11,
+                "opposite_to_reference": 11,
+                "excess_support": 0
+              },
+              "cycle": {
+                "calls": 45,
+                "opened": 12,
+                "trace_sha256": "d152046da972ddc94f4261583bf9c60c569af8361aaceb4b45052ac829db9487",
+                "excess": 23,
+                "opposite_to_reference": 18,
+                "excess_support": 5
+              },
+              "rows": {
+                "calls": 48,
+                "opened": 12,
+                "trace_sha256": "d476c253fd4a8084c5430c727e4f2e38e3ca3e7582a399319a49e0257e5e8822",
+                "excess": 26,
+                "opposite_to_reference": 18,
+                "excess_support": 8
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 30,
+            "methods": {
+              "entrant": {
+                "calls": 47,
+                "opened": 14,
+                "trace_sha256": "d94027dcdcb80b4ffde829461143920e74b789896dfae6d37666665abf033d12",
+                "excess": 25,
+                "opposite_to_reference": 19,
+                "excess_support": 6
+              },
+              "leader": {
+                "calls": 47,
+                "opened": 14,
+                "trace_sha256": "d94027dcdcb80b4ffde829461143920e74b789896dfae6d37666665abf033d12",
+                "excess": 25,
+                "opposite_to_reference": 19,
+                "excess_support": 6
+              },
+              "plan": {
+                "calls": 51,
+                "opened": 14,
+                "trace_sha256": "02dafd7337e69cdd536c3fcc08617c789deda4190a90bc72c71bddc6ed517d4a",
+                "excess": 29,
+                "opposite_to_reference": 21,
+                "excess_support": 8
+              },
+              "plan_no_confidence": {
+                "calls": 51,
+                "opened": 14,
+                "trace_sha256": "02dafd7337e69cdd536c3fcc08617c789deda4190a90bc72c71bddc6ed517d4a",
+                "excess": 29,
+                "opposite_to_reference": 21,
+                "excess_support": 8
+              },
+              "cycle": {
+                "calls": 45,
+                "opened": 12,
+                "trace_sha256": "d152046da972ddc94f4261583bf9c60c569af8361aaceb4b45052ac829db9487",
+                "excess": 23,
+                "opposite_to_reference": 18,
+                "excess_support": 5
+              },
+              "rows": {
+                "calls": 48,
+                "opened": 12,
+                "trace_sha256": "d476c253fd4a8084c5430c727e4f2e38e3ca3e7582a399319a49e0257e5e8822",
+                "excess": 26,
+                "opposite_to_reference": 18,
+                "excess_support": 8
+              }
+            }
+          }
+        },
+        "2": {
+          "successes": [
+            10,
+            6,
+            6,
+            8
+          ],
+          "retained": [
+            0,
+            3
+          ],
+          "costs": {
+            "minimum": 29,
+            "uniform": 51.964524754183195,
+            "uniform_fraction": "6024767/115940",
+            "available": 56
+          },
+          "calibrated": {
+            "successes": [
+              14,
+              2,
+              9,
+              11
+            ],
+            "provisional": [
+              0,
+              3
+            ],
+            "wrong": 16,
+            "methods": {
+              "entrant": {
+                "calls": 45,
+                "opened": 14,
+                "trace_sha256": "5be4c00b7ad66d9afe940b6453cb1a2bf1a75279103a405c8dda06e4553cc4e6",
+                "excess": 16,
+                "opposite_to_reference": 16,
+                "excess_support": 0
+              },
+              "leader": {
+                "calls": 46,
+                "opened": 14,
+                "trace_sha256": "138fd3d2925f15abb2d768b110f38bbdb3805afd26cb83c2e67efcbb0b965b35",
+                "excess": 17,
+                "opposite_to_reference": 14,
+                "excess_support": 3
+              },
+              "plan": {
+                "calls": 44,
+                "opened": 13,
+                "trace_sha256": "d2a9b67e7147761fc6d08accd4479b96a98fbcd2578fe3984422876eb9c6956a",
+                "excess": 15,
+                "opposite_to_reference": 13,
+                "excess_support": 2
+              },
+              "plan_no_confidence": {
+                "calls": 44,
+                "opened": 14,
+                "trace_sha256": "1d858687fd8bf90e5c006f10a5487038b550789c286fc64e200a3dbbc9f0e656",
+                "excess": 15,
+                "opposite_to_reference": 13,
+                "excess_support": 2
+              },
+              "cycle": {
+                "calls": 54,
+                "opened": 14,
+                "trace_sha256": "d5b95a6711fed7a0fcecb460710eae108bb99f2dd5acc0b2c2b7d5b6acd34268",
+                "excess": 25,
+                "opposite_to_reference": 21,
+                "excess_support": 4
+              },
+              "rows": {
+                "calls": 56,
+                "opened": 14,
+                "trace_sha256": "6ddd3fe1946e7b9cc4db12af98ff3fcdce8e75f075e626f187bd6698e427d15a",
+                "excess": 27,
+                "opposite_to_reference": 22,
+                "excess_support": 5
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0,
+              1
+            ],
+            "wrong": 30,
+            "methods": {
+              "entrant": {
+                "calls": 48,
+                "opened": 14,
+                "trace_sha256": "7e514023413982bd21adb62f5332416ffb9da285558fcc53d9aa8465e360e937",
+                "excess": 19,
+                "opposite_to_reference": 19,
+                "excess_support": 0
+              },
+              "leader": {
+                "calls": 48,
+                "opened": 14,
+                "trace_sha256": "7e514023413982bd21adb62f5332416ffb9da285558fcc53d9aa8465e360e937",
+                "excess": 19,
+                "opposite_to_reference": 19,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 50,
+                "opened": 14,
+                "trace_sha256": "5531ab218324251844e740cad348bc3b077c689a2e632153493fa588873a3ad2",
+                "excess": 21,
+                "opposite_to_reference": 21,
+                "excess_support": 0
+              },
+              "plan_no_confidence": {
+                "calls": 50,
+                "opened": 14,
+                "trace_sha256": "5531ab218324251844e740cad348bc3b077c689a2e632153493fa588873a3ad2",
+                "excess": 21,
+                "opposite_to_reference": 21,
+                "excess_support": 0
+              },
+              "cycle": {
+                "calls": 54,
+                "opened": 14,
+                "trace_sha256": "d5b95a6711fed7a0fcecb460710eae108bb99f2dd5acc0b2c2b7d5b6acd34268",
+                "excess": 25,
+                "opposite_to_reference": 21,
+                "excess_support": 4
+              },
+              "rows": {
+                "calls": 56,
+                "opened": 14,
+                "trace_sha256": "6ddd3fe1946e7b9cc4db12af98ff3fcdce8e75f075e626f187bd6698e427d15a",
+                "excess": 27,
+                "opposite_to_reference": 22,
+                "excess_support": 5
+              }
+            }
+          }
+        }
+      },
+      "exact_goal_only": null
+    },
+    "android_arena": {
+      "tasks": 51,
+      "observed": 151,
+      "complete": 22,
+      "missing_agents": {
+        "calendar_3": [
+          "ui-tars-72b"
+        ],
+        "calendar_4": [
+          "gpt-5-mini",
+          "ui-tars-72b"
+        ],
+        "clock_11": [
+          "llama-3.3-70b"
+        ],
+        "clock_12": [
+          "llama-3.3-70b"
+        ],
+        "clock_13": [
+          "llama-3.3-70b"
+        ],
+        "clock_14": [
+          "llama-3.3-70b"
+        ],
+        "contacts_10": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "contacts_11": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "contacts_8": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "contacts_9": [
+          "qwen2.5-vl-72b"
+        ],
+        "cross_app_13": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "cross_app_14": [
+          "gpt-5-mini",
+          "llama-3.3-70b"
+        ],
+        "cross_app_15": [
+          "gpt-5-mini",
+          "llama-3.3-70b"
+        ],
+        "google_drive_10": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "google_maps_11": [
+          "qwen2.5-vl-72b"
+        ],
+        "messages_11": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "messages_12": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "photos_3": [
+          "gpt-5-mini",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "photos_4": [
+          "gpt-5-mini",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "photos_6": [
+          "llama-3.3-70b"
+        ],
+        "settings_17": [
+          "qwen2.5-vl-72b"
+        ],
+        "settings_18": [
+          "qwen2.5-vl-72b"
+        ],
+        "settings_19": [
+          "qwen2.5-vl-72b"
+        ],
+        "weather_12": [
+          "qwen2.5-vl-72b"
+        ],
+        "weather_13": [
+          "qwen2.5-vl-72b"
+        ],
+        "weather_14": [
+          "qwen2.5-vl-72b"
+        ],
+        "youtube_10": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "youtube_11": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "youtube_12": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ]
+      },
+      "varying_goals": [],
+      "calibration": {
+        "source_labels": 780,
+        "excluded_goal_matches": 0,
+        "bins": {
+          "gpt-5-mini/0": [
+            31,
+            35
+          ],
+          "gpt-5-mini/1": [
+            64,
+            67
+          ],
+          "gpt-5-mini/2": [
+            54,
+            81
+          ],
+          "gpt-5-mini/3": [
+            15,
+            32
+          ],
+          "llama-3.3-70b/0": [
+            17,
+            25
+          ],
+          "llama-3.3-70b/1": [
+            18,
+            55
+          ],
+          "llama-3.3-70b/2": [
+            22,
+            70
+          ],
+          "llama-3.3-70b/3": [
+            5,
+            28
+          ],
+          "qwen2.5-vl-72b/0": [
+            33,
+            47
+          ],
+          "qwen2.5-vl-72b/1": [
+            22,
+            53
+          ],
+          "qwen2.5-vl-72b/2": [
+            8,
+            63
+          ],
+          "qwen2.5-vl-72b/3": [
+            2,
+            30
+          ],
+          "ui-tars-72b/0": [
+            34,
+            43
+          ],
+          "ui-tars-72b/1": [
+            36,
+            60
+          ],
+          "ui-tars-72b/2": [
+            24,
+            68
+          ],
+          "ui-tars-72b/3": [
+            2,
+            23
+          ]
+        }
+      },
+      "cuts": {
+        "1": {
+          "successes": [
+            20,
+            17,
+            10,
+            15
+          ],
+          "retained": [
+            0
+          ],
+          "costs": {
+            "minimum": 26,
+            "uniform": 75.52724327556582,
+            "uniform_fraction": "1031065980326825617/13651577041742640",
+            "available": 88
+          },
+          "calibrated": {
+            "successes": [
+              22,
+              4,
+              6,
+              17
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 29,
+            "methods": {
+              "entrant": {
+                "calls": 47,
+                "opened": 22,
+                "trace_sha256": "daecbdd74d14b2816ed770d623389cbdd856937bf3f21987dc56b37e13df1b9a",
+                "excess": 21,
+                "opposite_to_reference": 17,
+                "excess_support": 4
+              },
+              "leader": {
+                "calls": 30,
+                "opened": 22,
+                "trace_sha256": "a157a33fefb265db804e01447ce57d32ce645dd855ae96428e81fa879956ad57",
+                "excess": 4,
+                "opposite_to_reference": 4,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 30,
+                "opened": 22,
+                "trace_sha256": "98fd9fcadded037c3ddc6d981c1e3625300fe78a2f9743dd22c75ad9df45a5fe",
+                "excess": 4,
+                "opposite_to_reference": 4,
+                "excess_support": 0
+              },
+              "plan_no_confidence": {
+                "calls": 30,
+                "opened": 22,
+                "trace_sha256": "97b3fdbe09d9ceabb4b0a139f8ab812adadfd013c4d53433aadb7bfcae417eb7",
+                "excess": 4,
+                "opposite_to_reference": 4,
+                "excess_support": 0
+              },
+              "cycle": {
+                "calls": 77,
+                "opened": 20,
+                "trace_sha256": "785413c9764f5bb8f2587b5758ed4fbcac517a45093bb676fe9d6ca87f436623",
+                "excess": 51,
+                "opposite_to_reference": 38,
+                "excess_support": 13
+              },
+              "rows": {
+                "calls": 80,
+                "opened": 20,
+                "trace_sha256": "8213072d5b66b318ccb7cfca8f4cd7c07581e7dc4969ac4431450a2965ab4f70",
+                "excess": 54,
+                "opposite_to_reference": 38,
+                "excess_support": 16
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 62,
+            "methods": {
+              "entrant": {
+                "calls": 67,
+                "opened": 22,
+                "trace_sha256": "bbf0b7703a0cde663071ea27ba8f97b54b466c81092cb2b48faaf2881f561fc6",
+                "excess": 41,
+                "opposite_to_reference": 35,
+                "excess_support": 6
+              },
+              "leader": {
+                "calls": 67,
+                "opened": 22,
+                "trace_sha256": "bbf0b7703a0cde663071ea27ba8f97b54b466c81092cb2b48faaf2881f561fc6",
+                "excess": 41,
+                "opposite_to_reference": 35,
+                "excess_support": 6
+              },
+              "plan": {
+                "calls": 67,
+                "opened": 22,
+                "trace_sha256": "d23f844c3428baae8470c7e105a904828010964ab341f81d729fc30807c28946",
+                "excess": 41,
+                "opposite_to_reference": 35,
+                "excess_support": 6
+              },
+              "plan_no_confidence": {
+                "calls": 67,
+                "opened": 22,
+                "trace_sha256": "d23f844c3428baae8470c7e105a904828010964ab341f81d729fc30807c28946",
+                "excess": 41,
+                "opposite_to_reference": 35,
+                "excess_support": 6
+              },
+              "cycle": {
+                "calls": 77,
+                "opened": 20,
+                "trace_sha256": "785413c9764f5bb8f2587b5758ed4fbcac517a45093bb676fe9d6ca87f436623",
+                "excess": 51,
+                "opposite_to_reference": 38,
+                "excess_support": 13
+              },
+              "rows": {
+                "calls": 80,
+                "opened": 20,
+                "trace_sha256": "8213072d5b66b318ccb7cfca8f4cd7c07581e7dc4969ac4431450a2965ab4f70",
+                "excess": 54,
+                "opposite_to_reference": 38,
+                "excess_support": 16
+              }
+            }
+          }
+        },
+        "2": {
+          "successes": [
+            20,
+            17,
+            10,
+            15
+          ],
+          "retained": [
+            0,
+            1
+          ],
+          "costs": {
+            "minimum": 44,
+            "uniform": 78.82762555177406,
+            "uniform_fraction": "15370677234421/194990996200",
+            "available": 88
+          },
+          "calibrated": {
+            "successes": [
+              22,
+              4,
+              6,
+              17
+            ],
+            "provisional": [
+              0,
+              3
+            ],
+            "wrong": 29,
+            "methods": {
+              "entrant": {
+                "calls": 70,
+                "opened": 22,
+                "trace_sha256": "e223a244e384c8ac82dd763422727fef382dc19d39babf67d3d0987281b85288",
+                "excess": 26,
+                "opposite_to_reference": 23,
+                "excess_support": 3
+              },
+              "leader": {
+                "calls": 72,
+                "opened": 22,
+                "trace_sha256": "907cdbe6c74620d78b4a47c90b4447af74f011584e2b1bed407f1dcab706e88a",
+                "excess": 28,
+                "opposite_to_reference": 23,
+                "excess_support": 5
+              },
+              "plan": {
+                "calls": 63,
+                "opened": 21,
+                "trace_sha256": "fb77eef4cb409476a48f176c0a267360bc131938310980c4a2cf20081cfe0803",
+                "excess": 19,
+                "opposite_to_reference": 16,
+                "excess_support": 3
+              },
+              "plan_no_confidence": {
+                "calls": 64,
+                "opened": 22,
+                "trace_sha256": "2b21568a25864aa6435c7f7fedc0b8c0226b74aeeeaf2e973fe2b5be02f85627",
+                "excess": 20,
+                "opposite_to_reference": 20,
+                "excess_support": 0
+              },
+              "cycle": {
+                "calls": 80,
+                "opened": 20,
+                "trace_sha256": "8213072d5b66b318ccb7cfca8f4cd7c07581e7dc4969ac4431450a2965ab4f70",
+                "excess": 36,
+                "opposite_to_reference": 28,
+                "excess_support": 8
+              },
+              "rows": {
+                "calls": 80,
+                "opened": 20,
+                "trace_sha256": "8213072d5b66b318ccb7cfca8f4cd7c07581e7dc4969ac4431450a2965ab4f70",
+                "excess": 36,
+                "opposite_to_reference": 28,
+                "excess_support": 8
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0,
+              1
+            ],
+            "wrong": 62,
+            "methods": {
+              "entrant": {
+                "calls": 70,
+                "opened": 22,
+                "trace_sha256": "da90a19d14db74e27f9ca1248930d551d436e6d986b6ab64d0fa96a6d898798f",
+                "excess": 26,
+                "opposite_to_reference": 25,
+                "excess_support": 1
+              },
+              "leader": {
+                "calls": 70,
+                "opened": 22,
+                "trace_sha256": "da90a19d14db74e27f9ca1248930d551d436e6d986b6ab64d0fa96a6d898798f",
+                "excess": 26,
+                "opposite_to_reference": 25,
+                "excess_support": 1
+              },
+              "plan": {
+                "calls": 79,
+                "opened": 22,
+                "trace_sha256": "083210a66d78cd582320eeeb4830ccbac3bfe8906956a03d214ef7e9e279f782",
+                "excess": 35,
+                "opposite_to_reference": 30,
+                "excess_support": 5
+              },
+              "plan_no_confidence": {
+                "calls": 79,
+                "opened": 22,
+                "trace_sha256": "083210a66d78cd582320eeeb4830ccbac3bfe8906956a03d214ef7e9e279f782",
+                "excess": 35,
+                "opposite_to_reference": 30,
+                "excess_support": 5
+              },
+              "cycle": {
+                "calls": 80,
+                "opened": 20,
+                "trace_sha256": "8213072d5b66b318ccb7cfca8f4cd7c07581e7dc4969ac4431450a2965ab4f70",
+                "excess": 36,
+                "opposite_to_reference": 28,
+                "excess_support": 8
+              },
+              "rows": {
+                "calls": 80,
+                "opened": 20,
+                "trace_sha256": "8213072d5b66b318ccb7cfca8f4cd7c07581e7dc4969ac4431450a2965ab4f70",
+                "excess": 36,
+                "opposite_to_reference": 28,
+                "excess_support": 8
+              }
+            }
+          }
+        }
+      },
+      "exact_goal_only": null
+    },
+    "android_lab": {
+      "tasks": 24,
+      "observed": 78,
+      "complete": 15,
+      "missing_agents": {
+        "bluecoins_11": [
+          "gpt-5-mini",
+          "qwen2.5-vl-72b"
+        ],
+        "bluecoins_8": [
+          "qwen2.5-vl-72b"
+        ],
+        "bluecoins_9": [
+          "qwen2.5-vl-72b"
+        ],
+        "calendar_12": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "calendar_13": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "calendar_14": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "clock_25": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "clock_27": [
+          "qwen2.5-vl-72b"
+        ],
+        "setting_22": [
+          "gpt-5-mini",
+          "llama-3.3-70b"
+        ]
+      },
+      "varying_goals": [],
+      "calibration": {
+        "source_labels": 853,
+        "excluded_goal_matches": 0,
+        "bins": {
+          "gpt-5-mini/0": [
+            39,
+            44
+          ],
+          "gpt-5-mini/1": [
+            74,
+            76
+          ],
+          "gpt-5-mini/2": [
+            58,
+            86
+          ],
+          "gpt-5-mini/3": [
+            16,
+            33
+          ],
+          "llama-3.3-70b/0": [
+            23,
+            30
+          ],
+          "llama-3.3-70b/1": [
+            22,
+            56
+          ],
+          "llama-3.3-70b/2": [
+            28,
+            79
+          ],
+          "llama-3.3-70b/3": [
+            5,
+            28
+          ],
+          "qwen2.5-vl-72b/0": [
+            37,
+            53
+          ],
+          "qwen2.5-vl-72b/1": [
+            25,
+            57
+          ],
+          "qwen2.5-vl-72b/2": [
+            11,
+            66
+          ],
+          "qwen2.5-vl-72b/3": [
+            2,
+            30
+          ],
+          "ui-tars-72b/0": [
+            46,
+            57
+          ],
+          "ui-tars-72b/1": [
+            42,
+            67
+          ],
+          "ui-tars-72b/2": [
+            24,
+            68
+          ],
+          "ui-tars-72b/3": [
+            2,
+            23
+          ]
+        }
+      },
+      "cuts": {
+        "1": {
+          "successes": [
+            12,
+            5,
+            5,
+            9
+          ],
+          "retained": [
+            0
+          ],
+          "costs": {
+            "minimum": 21,
+            "uniform": 48.36701161913588,
+            "uniform_fraction": "11963964252964/247357937827",
+            "available": 60
+          },
+          "calibrated": {
+            "successes": [
+              15,
+              2,
+              0,
+              8
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 18,
+            "methods": {
+              "entrant": {
+                "calls": 38,
+                "opened": 13,
+                "trace_sha256": "bc3738f35c21f949e56189c5dc0a8244c878835efb47fd00626ec42dfea93c38",
+                "excess": 17,
+                "opposite_to_reference": 11,
+                "excess_support": 6
+              },
+              "leader": {
+                "calls": 29,
+                "opened": 15,
+                "trace_sha256": "a0ca608a0ed1a4b6e001f33455fbaf1bbf4da97fd307b4117c6cd1a5baa1ea1f",
+                "excess": 8,
+                "opposite_to_reference": 8,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 28,
+                "opened": 15,
+                "trace_sha256": "113da4ca830b9d0f8849f8673ea5fe0f781a1f34d8d242533f342fa7ca1ff589",
+                "excess": 7,
+                "opposite_to_reference": 7,
+                "excess_support": 0
+              },
+              "plan_no_confidence": {
+                "calls": 29,
+                "opened": 15,
+                "trace_sha256": "33b7d493f5231e1eda596c7b3fe2c26a5c6f5e363d9fe85f4dcc7ec59ad764f1",
+                "excess": 8,
+                "opposite_to_reference": 8,
+                "excess_support": 0
+              },
+              "cycle": {
+                "calls": 49,
+                "opened": 13,
+                "trace_sha256": "3148264ed8b5d602fc48dbe23beffb9eb4f9251ca981113a16ac51a00f51fff5",
+                "excess": 28,
+                "opposite_to_reference": 18,
+                "excess_support": 10
+              },
+              "rows": {
+                "calls": 52,
+                "opened": 13,
+                "trace_sha256": "63b9c0cb011fc69a1438ec494a62f2870ea32673f6d7ba797cbc5a294f57b3de",
+                "excess": 31,
+                "opposite_to_reference": 20,
+                "excess_support": 11
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 31,
+            "methods": {
+              "entrant": {
+                "calls": 45,
+                "opened": 15,
+                "trace_sha256": "f8309b69f2dd1e26f1f1de199b39678330b5a8c9e954de0f45c60e4e4a7f1856",
+                "excess": 24,
+                "opposite_to_reference": 18,
+                "excess_support": 6
+              },
+              "leader": {
+                "calls": 45,
+                "opened": 15,
+                "trace_sha256": "f8309b69f2dd1e26f1f1de199b39678330b5a8c9e954de0f45c60e4e4a7f1856",
+                "excess": 24,
+                "opposite_to_reference": 18,
+                "excess_support": 6
+              },
+              "plan": {
+                "calls": 56,
+                "opened": 15,
+                "trace_sha256": "e2800b3d83b16460ebefcdd09c609601f48052de157ffb9c424ead786c1929af",
+                "excess": 35,
+                "opposite_to_reference": 21,
+                "excess_support": 14
+              },
+              "plan_no_confidence": {
+                "calls": 56,
+                "opened": 15,
+                "trace_sha256": "e2800b3d83b16460ebefcdd09c609601f48052de157ffb9c424ead786c1929af",
+                "excess": 35,
+                "opposite_to_reference": 21,
+                "excess_support": 14
+              },
+              "cycle": {
+                "calls": 49,
+                "opened": 13,
+                "trace_sha256": "3148264ed8b5d602fc48dbe23beffb9eb4f9251ca981113a16ac51a00f51fff5",
+                "excess": 28,
+                "opposite_to_reference": 18,
+                "excess_support": 10
+              },
+              "rows": {
+                "calls": 52,
+                "opened": 13,
+                "trace_sha256": "63b9c0cb011fc69a1438ec494a62f2870ea32673f6d7ba797cbc5a294f57b3de",
+                "excess": 31,
+                "opposite_to_reference": 20,
+                "excess_support": 11
+              }
+            }
+          }
+        },
+        "2": {
+          "successes": [
+            12,
+            5,
+            5,
+            9
+          ],
+          "retained": [
+            0,
+            3
+          ],
+          "costs": {
+            "minimum": 31,
+            "uniform": 51.01441306393734,
+            "uniform_fraction": "136481453863/2675350860",
+            "available": 60
+          },
+          "calibrated": {
+            "successes": [
+              15,
+              2,
+              0,
+              8
+            ],
+            "provisional": [
+              0,
+              3
+            ],
+            "wrong": 18,
+            "methods": {
+              "entrant": {
+                "calls": 47,
+                "opened": 15,
+                "trace_sha256": "55e8f7562d01bbfb82c8529566f42823efa2bb2e6b2c7b2ed77a20b339b835d8",
+                "excess": 16,
+                "opposite_to_reference": 14,
+                "excess_support": 2
+              },
+              "leader": {
+                "calls": 51,
+                "opened": 15,
+                "trace_sha256": "578e3ef4f8e6757839d694c6410b68b2e99f05a83ab1260a66af6166be6b259a",
+                "excess": 20,
+                "opposite_to_reference": 14,
+                "excess_support": 6
+              },
+              "plan": {
+                "calls": 40,
+                "opened": 15,
+                "trace_sha256": "48b9220feec4dd8a5a9cb38642eb5cf0819e6249d7b47d93b81bfadbe5f78376",
+                "excess": 9,
+                "opposite_to_reference": 8,
+                "excess_support": 1
+              },
+              "plan_no_confidence": {
+                "calls": 45,
+                "opened": 15,
+                "trace_sha256": "48ec380884fa0d88860b54de1c115cb065e37b1d8072bfd352ac260fdd73008b",
+                "excess": 14,
+                "opposite_to_reference": 13,
+                "excess_support": 1
+              },
+              "cycle": {
+                "calls": 47,
+                "opened": 12,
+                "trace_sha256": "8682e2fa2cb779a5807753e9bb66a956b0df9f771e2a489af9b25ac985f36d4f",
+                "excess": 16,
+                "opposite_to_reference": 13,
+                "excess_support": 3
+              },
+              "rows": {
+                "calls": 48,
+                "opened": 12,
+                "trace_sha256": "155336055297133622f3dc04b63eb402282b3b13eda824fc773fbf25bbcae304",
+                "excess": 17,
+                "opposite_to_reference": 14,
+                "excess_support": 3
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0,
+              1
+            ],
+            "wrong": 31,
+            "methods": {
+              "entrant": {
+                "calls": 46,
+                "opened": 15,
+                "trace_sha256": "9f38200cb727457a14912f4e1a1d2cee7bbbfba20b35843a9a458d362c23d1d4",
+                "excess": 15,
+                "opposite_to_reference": 15,
+                "excess_support": 0
+              },
+              "leader": {
+                "calls": 46,
+                "opened": 15,
+                "trace_sha256": "9f38200cb727457a14912f4e1a1d2cee7bbbfba20b35843a9a458d362c23d1d4",
+                "excess": 15,
+                "opposite_to_reference": 15,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 46,
+                "opened": 15,
+                "trace_sha256": "28e61a2d2008d5f47fcbb9d6b97ad22be0451d06d2fb3e0cb925f51d623d2a09",
+                "excess": 15,
+                "opposite_to_reference": 15,
+                "excess_support": 0
+              },
+              "plan_no_confidence": {
+                "calls": 46,
+                "opened": 15,
+                "trace_sha256": "28e61a2d2008d5f47fcbb9d6b97ad22be0451d06d2fb3e0cb925f51d623d2a09",
+                "excess": 15,
+                "opposite_to_reference": 15,
+                "excess_support": 0
+              },
+              "cycle": {
+                "calls": 47,
+                "opened": 12,
+                "trace_sha256": "8682e2fa2cb779a5807753e9bb66a956b0df9f771e2a489af9b25ac985f36d4f",
+                "excess": 16,
+                "opposite_to_reference": 13,
+                "excess_support": 3
+              },
+              "rows": {
+                "calls": 48,
+                "opened": 12,
+                "trace_sha256": "155336055297133622f3dc04b63eb402282b3b13eda824fc773fbf25bbcae304",
+                "excess": 17,
+                "opposite_to_reference": 14,
+                "excess_support": 3
+              }
+            }
+          }
+        }
+      },
+      "exact_goal_only": null
+    },
+    "android_world": {
+      "tasks": 52,
+      "observed": 205,
+      "complete": 49,
+      "missing_agents": {
+        "MarkorDeleteAllNotes": [
+          "qwen2.5-vl-72b"
+        ],
+        "OsmAndMarker": [
+          "ui-tars-72b"
+        ],
+        "RecipeDeleteMultipleRecipesWithConstraint": [
+          "ui-tars-72b"
+        ]
+      },
+      "varying_goals": [
+        "MarkorCreateFolder"
+      ],
+      "calibration": {
+        "source_labels": 726,
+        "excluded_goal_matches": 0,
+        "bins": {
+          "gpt-5-mini/0": [
+            34,
+            39
+          ],
+          "gpt-5-mini/1": [
+            70,
+            72
+          ],
+          "gpt-5-mini/2": [
+            54,
+            76
+          ],
+          "gpt-5-mini/3": [
+            9,
+            20
+          ],
+          "llama-3.3-70b/0": [
+            19,
+            27
+          ],
+          "llama-3.3-70b/1": [
+            20,
+            46
+          ],
+          "llama-3.3-70b/2": [
+            23,
+            68
+          ],
+          "llama-3.3-70b/3": [
+            3,
+            19
+          ],
+          "qwen2.5-vl-72b/0": [
+            38,
+            54
+          ],
+          "qwen2.5-vl-72b/1": [
+            25,
+            44
+          ],
+          "qwen2.5-vl-72b/2": [
+            11,
+            56
+          ],
+          "qwen2.5-vl-72b/3": [
+            1,
+            20
+          ],
+          "ui-tars-72b/0": [
+            42,
+            54
+          ],
+          "ui-tars-72b/1": [
+            43,
+            60
+          ],
+          "ui-tars-72b/2": [
+            20,
+            58
+          ],
+          "ui-tars-72b/3": [
+            2,
+            13
+          ]
+        }
+      },
+      "cuts": {
+        "1": {
+          "successes": [
+            34,
+            17,
+            7,
+            17
+          ],
+          "retained": [
+            0
+          ],
+          "costs": {
+            "minimum": 79,
+            "uniform": 148.25005279159723,
+            "uniform_fraction": "808343331741587265115816508803557955170426370741/5452566906521897235203068829516702600680706550",
+            "available": 196
+          },
+          "calibrated": {
+            "successes": [
+              36,
+              5,
+              18,
+              20
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 62,
+            "methods": {
+              "entrant": {
+                "calls": 122,
+                "opened": 48,
+                "trace_sha256": "0e9e75aca49dd6f82396024a46e5aa19007a5590654f2c9aea5693b09e44fd57",
+                "excess": 43,
+                "opposite_to_reference": 25,
+                "excess_support": 18
+              },
+              "leader": {
+                "calls": 116,
+                "opened": 48,
+                "trace_sha256": "5ecc15915ea102a4f42a51d914a4ee44dd0a969bed088fc65d928307ebc2434a",
+                "excess": 37,
+                "opposite_to_reference": 23,
+                "excess_support": 14
+              },
+              "plan": {
+                "calls": 118,
+                "opened": 49,
+                "trace_sha256": "7c04773b7161fbc846af3a926720d6684b67a359024bc65ad260fd6842cd8e95",
+                "excess": 39,
+                "opposite_to_reference": 25,
+                "excess_support": 14
+              },
+              "plan_no_confidence": {
+                "calls": 116,
+                "opened": 48,
+                "trace_sha256": "b17710f583dfacdc02d50cdfb7af686e7acf7ea9e9605bade76052f35c4a4825",
+                "excess": 37,
+                "opposite_to_reference": 23,
+                "excess_support": 14
+              },
+              "cycle": {
+                "calls": 145,
+                "opened": 37,
+                "trace_sha256": "4558524433e217b603d457e5dee62ddc6d00e4084bb17777c3dbe1c5bc46c5da",
+                "excess": 66,
+                "opposite_to_reference": 40,
+                "excess_support": 26
+              },
+              "rows": {
+                "calls": 148,
+                "opened": 37,
+                "trace_sha256": "39a54b982962f1a09a493d52ee5f72309637e0727e76eeba35d3ef175d736a07",
+                "excess": 69,
+                "opposite_to_reference": 40,
+                "excess_support": 29
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 75,
+            "methods": {
+              "entrant": {
+                "calls": 157,
+                "opened": 49,
+                "trace_sha256": "3e57cabd0b523f45181ee44384892b614dbfb2421801e9b2dc4047d8d7b4e21c",
+                "excess": 78,
+                "opposite_to_reference": 44,
+                "excess_support": 34
+              },
+              "leader": {
+                "calls": 157,
+                "opened": 49,
+                "trace_sha256": "3e57cabd0b523f45181ee44384892b614dbfb2421801e9b2dc4047d8d7b4e21c",
+                "excess": 78,
+                "opposite_to_reference": 44,
+                "excess_support": 34
+              },
+              "plan": {
+                "calls": 157,
+                "opened": 49,
+                "trace_sha256": "a9318ce84307977f770634d9bf1c6e8de6b8130038601e0ecb817e33a29f9630",
+                "excess": 78,
+                "opposite_to_reference": 44,
+                "excess_support": 34
+              },
+              "plan_no_confidence": {
+                "calls": 157,
+                "opened": 49,
+                "trace_sha256": "a9318ce84307977f770634d9bf1c6e8de6b8130038601e0ecb817e33a29f9630",
+                "excess": 78,
+                "opposite_to_reference": 44,
+                "excess_support": 34
+              },
+              "cycle": {
+                "calls": 145,
+                "opened": 37,
+                "trace_sha256": "4558524433e217b603d457e5dee62ddc6d00e4084bb17777c3dbe1c5bc46c5da",
+                "excess": 66,
+                "opposite_to_reference": 40,
+                "excess_support": 26
+              },
+              "rows": {
+                "calls": 148,
+                "opened": 37,
+                "trace_sha256": "39a54b982962f1a09a493d52ee5f72309637e0727e76eeba35d3ef175d736a07",
+                "excess": 69,
+                "opposite_to_reference": 40,
+                "excess_support": 29
+              }
+            }
+          }
+        },
+        "2": {
+          "successes": [
+            34,
+            17,
+            7,
+            17
+          ],
+          "retained": [
+            0,
+            1
+          ],
+          "costs": {
+            "minimum": 98,
+            "uniform": 193.06031376780984,
+            "uniform_fraction": "983422612471445987982382876/5093862085266216850435925",
+            "available": 196
+          },
+          "calibrated": {
+            "successes": [
+              36,
+              5,
+              18,
+              20
+            ],
+            "provisional": [
+              0,
+              3
+            ],
+            "wrong": 62,
+            "methods": {
+              "entrant": {
+                "calls": 157,
+                "opened": 49,
+                "trace_sha256": "e3f675caa421a3bb0c4f37ca54631c668961274a239ee8179a591300d4f2b5b0",
+                "excess": 59,
+                "opposite_to_reference": 59,
+                "excess_support": 0
+              },
+              "leader": {
+                "calls": 169,
+                "opened": 49,
+                "trace_sha256": "c3fb90d3fe35c6255adda921f44345c9a3566d12673897e4154f751af81cbae1",
+                "excess": 71,
+                "opposite_to_reference": 61,
+                "excess_support": 10
+              },
+              "plan": {
+                "calls": 158,
+                "opened": 49,
+                "trace_sha256": "991b89606ea8ed01e63931d7254f1c903bd71b3cfcbc15796fcf376d056356bb",
+                "excess": 60,
+                "opposite_to_reference": 55,
+                "excess_support": 5
+              },
+              "plan_no_confidence": {
+                "calls": 161,
+                "opened": 49,
+                "trace_sha256": "ee731ae573671fd31c65a5765a3adecbb92470c381c388defbf97de544ccd2de",
+                "excess": 63,
+                "opposite_to_reference": 60,
+                "excess_support": 3
+              },
+              "cycle": {
+                "calls": 196,
+                "opened": 49,
+                "trace_sha256": "848b8b004ec7e6cd1b9dd42311da276814573b56f947cbdf70c3615c9bdce02c",
+                "excess": 98,
+                "opposite_to_reference": 71,
+                "excess_support": 27
+              },
+              "rows": {
+                "calls": 196,
+                "opened": 49,
+                "trace_sha256": "848b8b004ec7e6cd1b9dd42311da276814573b56f947cbdf70c3615c9bdce02c",
+                "excess": 98,
+                "opposite_to_reference": 71,
+                "excess_support": 27
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0,
+              1
+            ],
+            "wrong": 75,
+            "methods": {
+              "entrant": {
+                "calls": 155,
+                "opened": 49,
+                "trace_sha256": "c9e0da67039c296e9d82fcb84d7e24a22cd2d6ce4b22a6221ba441a8394b1625",
+                "excess": 57,
+                "opposite_to_reference": 57,
+                "excess_support": 0
+              },
+              "leader": {
+                "calls": 155,
+                "opened": 49,
+                "trace_sha256": "c9e0da67039c296e9d82fcb84d7e24a22cd2d6ce4b22a6221ba441a8394b1625",
+                "excess": 57,
+                "opposite_to_reference": 57,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 168,
+                "opened": 49,
+                "trace_sha256": "ab366584f79d4a4d571480faefae8ccc5bd8b61c3a030da1822ece8e9d40a92d",
+                "excess": 70,
+                "opposite_to_reference": 60,
+                "excess_support": 10
+              },
+              "plan_no_confidence": {
+                "calls": 168,
+                "opened": 49,
+                "trace_sha256": "ab366584f79d4a4d571480faefae8ccc5bd8b61c3a030da1822ece8e9d40a92d",
+                "excess": 70,
+                "opposite_to_reference": 60,
+                "excess_support": 10
+              },
+              "cycle": {
+                "calls": 196,
+                "opened": 49,
+                "trace_sha256": "848b8b004ec7e6cd1b9dd42311da276814573b56f947cbdf70c3615c9bdce02c",
+                "excess": 98,
+                "opposite_to_reference": 71,
+                "excess_support": 27
+              },
+              "rows": {
+                "calls": 196,
+                "opened": 49,
+                "trace_sha256": "848b8b004ec7e6cd1b9dd42311da276814573b56f947cbdf70c3615c9bdce02c",
+                "excess": 98,
+                "opposite_to_reference": 71,
+                "excess_support": 27
+              }
+            }
+          }
+        }
+      },
+      "exact_goal_only": {
+        "1": {
+          "successes": [
+            33,
+            16,
+            7,
+            17
+          ],
+          "retained": [
+            0
+          ],
+          "costs": {
+            "minimum": 78,
+            "uniform": 145.68348057063696,
+            "uniform_fraction": "156263657407490005957572162527951740956664836556603/1072624410093792990494759896945525011312079001000",
+            "available": 192
+          },
+          "calibrated": {
+            "successes": [
+              35,
+              4,
+              17,
+              19
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 60,
+            "methods": {
+              "entrant": {
+                "calls": 121,
+                "opened": 47,
+                "trace_sha256": "a72591fa15d7162f938ddbad654d3996626348b47b338bbae39ea5da980b0545",
+                "excess": 43,
+                "opposite_to_reference": 25,
+                "excess_support": 18
+              },
+              "leader": {
+                "calls": 115,
+                "opened": 47,
+                "trace_sha256": "b93dae56bf60943131390f621b9e3c1dce59cec138bd60ab77763492e4a2eec3",
+                "excess": 37,
+                "opposite_to_reference": 23,
+                "excess_support": 14
+              },
+              "plan": {
+                "calls": 117,
+                "opened": 48,
+                "trace_sha256": "fe71bf901eade682c48b28489f93b09b41d9735c5e86f14ec80e043e1f728e01",
+                "excess": 39,
+                "opposite_to_reference": 25,
+                "excess_support": 14
+              },
+              "plan_no_confidence": {
+                "calls": 115,
+                "opened": 47,
+                "trace_sha256": "57a9e87dc7e74e9d3b3ccbdb7fb7edc24a2b0dea41abfcdce45c03ede627f6ed",
+                "excess": 37,
+                "opposite_to_reference": 23,
+                "excess_support": 14
+              },
+              "cycle": {
+                "calls": 144,
+                "opened": 36,
+                "trace_sha256": "500ad6cef88b9fbad127313519ab4f686f64fe0ac88148194179823327de48dc",
+                "excess": 66,
+                "opposite_to_reference": 39,
+                "excess_support": 27
+              },
+              "rows": {
+                "calls": 144,
+                "opened": 36,
+                "trace_sha256": "500ad6cef88b9fbad127313519ab4f686f64fe0ac88148194179823327de48dc",
+                "excess": 66,
+                "opposite_to_reference": 39,
+                "excess_support": 27
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 73,
+            "methods": {
+              "entrant": {
+                "calls": 155,
+                "opened": 48,
+                "trace_sha256": "8222376b6669ab75021dc2a41a6f676562b43e7afbb2c25edd662beb5ed26a1e",
+                "excess": 77,
+                "opposite_to_reference": 45,
+                "excess_support": 32
+              },
+              "leader": {
+                "calls": 155,
+                "opened": 48,
+                "trace_sha256": "8222376b6669ab75021dc2a41a6f676562b43e7afbb2c25edd662beb5ed26a1e",
+                "excess": 77,
+                "opposite_to_reference": 45,
+                "excess_support": 32
+              },
+              "plan": {
+                "calls": 157,
+                "opened": 48,
+                "trace_sha256": "064cdafdc26f4218d018142db10fbf708853253f7702db76a3ede0ffe69925a9",
+                "excess": 79,
+                "opposite_to_reference": 45,
+                "excess_support": 34
+              },
+              "plan_no_confidence": {
+                "calls": 157,
+                "opened": 48,
+                "trace_sha256": "064cdafdc26f4218d018142db10fbf708853253f7702db76a3ede0ffe69925a9",
+                "excess": 79,
+                "opposite_to_reference": 45,
+                "excess_support": 34
+              },
+              "cycle": {
+                "calls": 144,
+                "opened": 36,
+                "trace_sha256": "500ad6cef88b9fbad127313519ab4f686f64fe0ac88148194179823327de48dc",
+                "excess": 66,
+                "opposite_to_reference": 39,
+                "excess_support": 27
+              },
+              "rows": {
+                "calls": 144,
+                "opened": 36,
+                "trace_sha256": "500ad6cef88b9fbad127313519ab4f686f64fe0ac88148194179823327de48dc",
+                "excess": 66,
+                "opposite_to_reference": 39,
+                "excess_support": 27
+              }
+            }
+          }
+        },
+        "2": {
+          "successes": [
+            33,
+            16,
+            7,
+            17
+          ],
+          "retained": [
+            0,
+            3
+          ],
+          "costs": {
+            "minimum": 97,
+            "uniform": 189.14067333603677,
+            "uniform_fraction": "23458071418494343780699877/124024468163003540706266",
+            "available": 192
+          },
+          "calibrated": {
+            "successes": [
+              35,
+              4,
+              17,
+              19
+            ],
+            "provisional": [
+              0,
+              3
+            ],
+            "wrong": 60,
+            "methods": {
+              "entrant": {
+                "calls": 156,
+                "opened": 48,
+                "trace_sha256": "837b591d4a81aba2c4e08ca0ac5deb8c1a6eb54e83076cdb2533cd1af6e59e61",
+                "excess": 59,
+                "opposite_to_reference": 59,
+                "excess_support": 0
+              },
+              "leader": {
+                "calls": 165,
+                "opened": 48,
+                "trace_sha256": "060079589bce2a32df4b5a98a3129ae2af4788f306dbf56f9933c9c07ad96632",
+                "excess": 68,
+                "opposite_to_reference": 58,
+                "excess_support": 10
+              },
+              "plan": {
+                "calls": 155,
+                "opened": 48,
+                "trace_sha256": "a7543f0fec8923297c61e716ab4c4ad4229e93dc1ef012d8e9fdb1bf31bbc58f",
+                "excess": 58,
+                "opposite_to_reference": 54,
+                "excess_support": 4
+              },
+              "plan_no_confidence": {
+                "calls": 157,
+                "opened": 48,
+                "trace_sha256": "79b5f33d2a556dcafa1335358d1186ec30318f5b0c36aebde84c8f5d8ddf3bd4",
+                "excess": 60,
+                "opposite_to_reference": 57,
+                "excess_support": 3
+              },
+              "cycle": {
+                "calls": 190,
+                "opened": 48,
+                "trace_sha256": "2b4c3d5418f567327ff63c00bb74d48fff92289d0e90e9328e2740aa6e91f8d0",
+                "excess": 93,
+                "opposite_to_reference": 68,
+                "excess_support": 25
+              },
+              "rows": {
+                "calls": 192,
+                "opened": 48,
+                "trace_sha256": "b359d721357186a7a3c81b7b1276fcfbef5b68d4f451f234234bae7b6b3d94ac",
+                "excess": 95,
+                "opposite_to_reference": 69,
+                "excess_support": 26
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0,
+              1
+            ],
+            "wrong": 73,
+            "methods": {
+              "entrant": {
+                "calls": 152,
+                "opened": 48,
+                "trace_sha256": "57070489e3aec818e66d5237a695a05621ed6b4e6740bdd3068218256b099f97",
+                "excess": 55,
+                "opposite_to_reference": 55,
+                "excess_support": 0
+              },
+              "leader": {
+                "calls": 152,
+                "opened": 48,
+                "trace_sha256": "57070489e3aec818e66d5237a695a05621ed6b4e6740bdd3068218256b099f97",
+                "excess": 55,
+                "opposite_to_reference": 55,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 164,
+                "opened": 48,
+                "trace_sha256": "f8408a67ecd71cb81f0883de593fd389099ce3b6222d846e305724ae9e101e83",
+                "excess": 67,
+                "opposite_to_reference": 58,
+                "excess_support": 9
+              },
+              "plan_no_confidence": {
+                "calls": 164,
+                "opened": 48,
+                "trace_sha256": "f8408a67ecd71cb81f0883de593fd389099ce3b6222d846e305724ae9e101e83",
+                "excess": 67,
+                "opposite_to_reference": 58,
+                "excess_support": 9
+              },
+              "cycle": {
+                "calls": 190,
+                "opened": 48,
+                "trace_sha256": "2b4c3d5418f567327ff63c00bb74d48fff92289d0e90e9328e2740aa6e91f8d0",
+                "excess": 93,
+                "opposite_to_reference": 68,
+                "excess_support": 25
+              },
+              "rows": {
+                "calls": 192,
+                "opened": 48,
+                "trace_sha256": "b359d721357186a7a3c81b7b1276fcfbef5b68d4f451f234234bae7b6b3d94ac",
+                "excess": 95,
+                "opposite_to_reference": 69,
+                "excess_support": 26
+              }
+            }
+          }
+        }
+      }
+    },
+    "bmoca": {
+      "tasks": 35,
+      "observed": 123,
+      "complete": 27,
+      "missing_agents": {
+        "calculator_16": [
+          "llama-3.3-70b"
+        ],
+        "instagram_2": [
+          "llama-3.3-70b"
+        ],
+        "settings_12": [
+          "gpt-5-mini"
+        ],
+        "settings_14": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "snapseed_8": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "walmart_4": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "walmart_5": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "walmart_6": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ]
+      },
+      "varying_goals": [],
+      "calibration": {
+        "source_labels": 808,
+        "excluded_goal_matches": 0,
+        "bins": {
+          "gpt-5-mini/0": [
+            26,
+            31
+          ],
+          "gpt-5-mini/1": [
+            79,
+            82
+          ],
+          "gpt-5-mini/2": [
+            57,
+            82
+          ],
+          "gpt-5-mini/3": [
+            16,
+            33
+          ],
+          "llama-3.3-70b/0": [
+            13,
+            21
+          ],
+          "llama-3.3-70b/1": [
+            21,
+            53
+          ],
+          "llama-3.3-70b/2": [
+            30,
+            82
+          ],
+          "llama-3.3-70b/3": [
+            5,
+            28
+          ],
+          "qwen2.5-vl-72b/0": [
+            26,
+            37
+          ],
+          "qwen2.5-vl-72b/1": [
+            26,
+            53
+          ],
+          "qwen2.5-vl-72b/2": [
+            11,
+            72
+          ],
+          "qwen2.5-vl-72b/3": [
+            2,
+            30
+          ],
+          "ui-tars-72b/0": [
+            33,
+            41
+          ],
+          "ui-tars-72b/1": [
+            47,
+            72
+          ],
+          "ui-tars-72b/2": [
+            26,
+            68
+          ],
+          "ui-tars-72b/3": [
+            2,
+            23
+          ]
+        }
+      },
+      "cuts": {
+        "1": {
+          "successes": [
+            21,
+            14,
+            12,
+            14
+          ],
+          "retained": [
+            0
+          ],
+          "costs": {
+            "minimum": 39,
+            "uniform": 87.09847248861237,
+            "uniform_fraction": "2973366819104502656133679/34137990416459409433800",
+            "available": 108
+          },
+          "calibrated": {
+            "successes": [
+              27,
+              11,
+              13,
+              18
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 24,
+            "methods": {
+              "entrant": {
+                "calls": 57,
+                "opened": 25,
+                "trace_sha256": "3d95e98b8fb3e7ef1e6b1e1a6f54a1c06921b8e51883cc68e1cbf51cc3fac050",
+                "excess": 18,
+                "opposite_to_reference": 10,
+                "excess_support": 8
+              },
+              "leader": {
+                "calls": 48,
+                "opened": 27,
+                "trace_sha256": "caecabb458fca0d6b474f6855132b78a320de639f747854ba1fd50fe824a0c8b",
+                "excess": 9,
+                "opposite_to_reference": 9,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 47,
+                "opened": 27,
+                "trace_sha256": "4b8dd79962283cd2a01db7b45170745b22981fd5d3668b7837149e01ed6d5079",
+                "excess": 8,
+                "opposite_to_reference": 8,
+                "excess_support": 0
+              },
+              "plan_no_confidence": {
+                "calls": 48,
+                "opened": 27,
+                "trace_sha256": "322ac3eb7496635b8c20ec130ee85b0f5e60c9b34cc0cbd3bdad78de7ab0b370",
+                "excess": 9,
+                "opposite_to_reference": 9,
+                "excess_support": 0
+              },
+              "cycle": {
+                "calls": 77,
+                "opened": 20,
+                "trace_sha256": "65c51317ff319a4e518938346c2afc09b71658f475de745ed79842d5d244f606",
+                "excess": 38,
+                "opposite_to_reference": 28,
+                "excess_support": 10
+              },
+              "rows": {
+                "calls": 80,
+                "opened": 20,
+                "trace_sha256": "01cdd64e56a2d9eb760a7e34394a52aed457cce95197e5ae05e9db2dab576b71",
+                "excess": 41,
+                "opposite_to_reference": 31,
+                "excess_support": 10
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 61,
+            "methods": {
+              "entrant": {
+                "calls": 93,
+                "opened": 27,
+                "trace_sha256": "885aa3baece0bdc2df81027c0b1d302a71eb5ae9dcd698d87539c629f1eab463",
+                "excess": 54,
+                "opposite_to_reference": 40,
+                "excess_support": 14
+              },
+              "leader": {
+                "calls": 93,
+                "opened": 27,
+                "trace_sha256": "885aa3baece0bdc2df81027c0b1d302a71eb5ae9dcd698d87539c629f1eab463",
+                "excess": 54,
+                "opposite_to_reference": 40,
+                "excess_support": 14
+              },
+              "plan": {
+                "calls": 93,
+                "opened": 27,
+                "trace_sha256": "0ba45121f48f22530e93396c40dd52b36e8333b591342b9409bf7a097fc75569",
+                "excess": 54,
+                "opposite_to_reference": 40,
+                "excess_support": 14
+              },
+              "plan_no_confidence": {
+                "calls": 93,
+                "opened": 27,
+                "trace_sha256": "0ba45121f48f22530e93396c40dd52b36e8333b591342b9409bf7a097fc75569",
+                "excess": 54,
+                "opposite_to_reference": 40,
+                "excess_support": 14
+              },
+              "cycle": {
+                "calls": 77,
+                "opened": 20,
+                "trace_sha256": "65c51317ff319a4e518938346c2afc09b71658f475de745ed79842d5d244f606",
+                "excess": 38,
+                "opposite_to_reference": 28,
+                "excess_support": 10
+              },
+              "rows": {
+                "calls": 80,
+                "opened": 20,
+                "trace_sha256": "01cdd64e56a2d9eb760a7e34394a52aed457cce95197e5ae05e9db2dab576b71",
+                "excess": 41,
+                "opposite_to_reference": 31,
+                "excess_support": 10
+              }
+            }
+          }
+        },
+        "2": {
+          "successes": [
+            21,
+            14,
+            12,
+            14
+          ],
+          "retained": [
+            0,
+            1
+          ],
+          "costs": {
+            "minimum": 54,
+            "uniform": 105.25148385859687,
+            "uniform_fraction": "104886714633/996534308",
+            "available": 108
+          },
+          "calibrated": {
+            "successes": [
+              27,
+              11,
+              13,
+              18
+            ],
+            "provisional": [
+              0,
+              3
+            ],
+            "wrong": 24,
+            "methods": {
+              "entrant": {
+                "calls": 81,
+                "opened": 27,
+                "trace_sha256": "43698d5f26daa094c5f027d66a3952b9393317b0edce43b67f89c381b517de18",
+                "excess": 27,
+                "opposite_to_reference": 27,
+                "excess_support": 0
+              },
+              "leader": {
+                "calls": 96,
+                "opened": 27,
+                "trace_sha256": "ec32163f89a5359999418d4d12954ff3d03da87de5dd2429c0ae97ccc2a6af72",
+                "excess": 42,
+                "opposite_to_reference": 35,
+                "excess_support": 7
+              },
+              "plan": {
+                "calls": 87,
+                "opened": 27,
+                "trace_sha256": "0e73be70a42469c862e7c3e1fd56b89be1ab93d2ee67a3ca705af861c6759e18",
+                "excess": 33,
+                "opposite_to_reference": 32,
+                "excess_support": 1
+              },
+              "plan_no_confidence": {
+                "calls": 84,
+                "opened": 27,
+                "trace_sha256": "fd5b55c3e80851b486005d4039a3a50e0551fb13772d300079874fc631675ca6",
+                "excess": 30,
+                "opposite_to_reference": 27,
+                "excess_support": 3
+              },
+              "cycle": {
+                "calls": 108,
+                "opened": 27,
+                "trace_sha256": "51e7ef54ed8c742abf7cfce367b33ad7963452ea01d93d65b13856d94e25ec92",
+                "excess": 54,
+                "opposite_to_reference": 45,
+                "excess_support": 9
+              },
+              "rows": {
+                "calls": 108,
+                "opened": 27,
+                "trace_sha256": "51e7ef54ed8c742abf7cfce367b33ad7963452ea01d93d65b13856d94e25ec92",
+                "excess": 54,
+                "opposite_to_reference": 45,
+                "excess_support": 9
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0,
+              1
+            ],
+            "wrong": 61,
+            "methods": {
+              "entrant": {
+                "calls": 92,
+                "opened": 27,
+                "trace_sha256": "150b894504300e36d6b55b9842253c305954f74945fd29b8bbcec1240d1f3bd9",
+                "excess": 38,
+                "opposite_to_reference": 38,
+                "excess_support": 0
+              },
+              "leader": {
+                "calls": 92,
+                "opened": 27,
+                "trace_sha256": "150b894504300e36d6b55b9842253c305954f74945fd29b8bbcec1240d1f3bd9",
+                "excess": 38,
+                "opposite_to_reference": 38,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 96,
+                "opened": 27,
+                "trace_sha256": "f68ad69b35d3563da79be6095a4ac2622243a1994d8ae5b87d7fd82797e899ab",
+                "excess": 42,
+                "opposite_to_reference": 40,
+                "excess_support": 2
+              },
+              "plan_no_confidence": {
+                "calls": 96,
+                "opened": 27,
+                "trace_sha256": "f68ad69b35d3563da79be6095a4ac2622243a1994d8ae5b87d7fd82797e899ab",
+                "excess": 42,
+                "opposite_to_reference": 40,
+                "excess_support": 2
+              },
+              "cycle": {
+                "calls": 108,
+                "opened": 27,
+                "trace_sha256": "51e7ef54ed8c742abf7cfce367b33ad7963452ea01d93d65b13856d94e25ec92",
+                "excess": 54,
+                "opposite_to_reference": 45,
+                "excess_support": 9
+              },
+              "rows": {
+                "calls": 108,
+                "opened": 27,
+                "trace_sha256": "51e7ef54ed8c742abf7cfce367b33ad7963452ea01d93d65b13856d94e25ec92",
+                "excess": 54,
+                "opposite_to_reference": 45,
+                "excess_support": 9
+              }
+            }
+          }
+        }
+      },
+      "exact_goal_only": null
+    },
+    "spa_bench": {
+      "tasks": 69,
+      "observed": 220,
+      "complete": 36,
+      "missing_agents": {
+        "Information_Management_2_ENG": [
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "Multi_Apps_4_ENG": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "Web_Shopping_2_ENG": [
+          "gpt-5-mini",
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "bbc_2": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "booking.com_4": [
+          "qwen2.5-vl-72b"
+        ],
+        "booking.com_5": [
+          "qwen2.5-vl-72b"
+        ],
+        "chrome_2": [
+          "ui-tars-72b"
+        ],
+        "espn_1": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "espn_2": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "evernote_4": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "evernote_5": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "expedia_4": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "expedia_5": [
+          "qwen2.5-vl-72b"
+        ],
+        "gmail_4": [
+          "llama-3.3-70b"
+        ],
+        "google_play_4": [
+          "llama-3.3-70b"
+        ],
+        "google_tasks_2": [
+          "gpt-5-mini"
+        ],
+        "instagram_4": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "instagram_5": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "linkedin_4": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "linkedin_5": [
+          "llama-3.3-70b",
+          "ui-tars-72b"
+        ],
+        "onenote_1": [
+          "llama-3.3-70b"
+        ],
+        "quora_4": [
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "quora_5": [
+          "qwen2.5-vl-72b"
+        ],
+        "reddit_1": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "spotify_1": [
+          "ui-tars-72b"
+        ],
+        "spotify_2": [
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "tiktok_2": [
+          "qwen2.5-vl-72b"
+        ],
+        "x_5": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b"
+        ],
+        "yelp_2": [
+          "llama-3.3-70b",
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "youtube_4": [
+          "ui-tars-72b"
+        ],
+        "youtube_5": [
+          "qwen2.5-vl-72b",
+          "ui-tars-72b"
+        ],
+        "zoom_1": [
+          "qwen2.5-vl-72b"
+        ],
+        "zoom_2": [
+          "qwen2.5-vl-72b"
+        ]
+      },
+      "varying_goals": [],
+      "calibration": {
+        "source_labels": 711,
+        "excluded_goal_matches": 0,
+        "bins": {
+          "gpt-5-mini/0": [
+            38,
+            41
+          ],
+          "gpt-5-mini/1": [
+            65,
+            67
+          ],
+          "gpt-5-mini/2": [
+            40,
+            68
+          ],
+          "gpt-5-mini/3": [
+            9,
+            16
+          ],
+          "llama-3.3-70b/0": [
+            22,
+            29
+          ],
+          "llama-3.3-70b/1": [
+            24,
+            56
+          ],
+          "llama-3.3-70b/2": [
+            20,
+            67
+          ],
+          "llama-3.3-70b/3": [
+            2,
+            9
+          ],
+          "qwen2.5-vl-72b/0": [
+            35,
+            47
+          ],
+          "qwen2.5-vl-72b/1": [
+            23,
+            56
+          ],
+          "qwen2.5-vl-72b/2": [
+            11,
+            63
+          ],
+          "qwen2.5-vl-72b/3": [
+            1,
+            10
+          ],
+          "ui-tars-72b/0": [
+            45,
+            55
+          ],
+          "ui-tars-72b/1": [
+            41,
+            60
+          ],
+          "ui-tars-72b/2": [
+            12,
+            57
+          ],
+          "ui-tars-72b/3": [
+            0,
+            10
+          ]
+        }
+      },
+      "cuts": {
+        "1": {
+          "successes": [
+            24,
+            8,
+            6,
+            18
+          ],
+          "retained": [
+            0
+          ],
+          "costs": {
+            "minimum": 60,
+            "uniform": 121.41175916772637,
+            "uniform_fraction": "90250759240349024231236985651/743344465635083578823070514",
+            "available": 144
+          },
+          "calibrated": {
+            "successes": [
+              36,
+              3,
+              3,
+              12
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 44,
+            "methods": {
+              "entrant": {
+                "calls": 89,
+                "opened": 35,
+                "trace_sha256": "f058a388d5be3ed2055b4ec08eae549e715e3f927c01fe811dc448dbbbb6a8eb",
+                "excess": 29,
+                "opposite_to_reference": 25,
+                "excess_support": 4
+              },
+              "leader": {
+                "calls": 86,
+                "opened": 36,
+                "trace_sha256": "11b6fc0446678988c1b55de3f197139d9f0c81d6fe2538cbabb196fd91c3922b",
+                "excess": 26,
+                "opposite_to_reference": 26,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 82,
+                "opened": 36,
+                "trace_sha256": "246530c84e3b9f06d2c49488cd9087a9e92f040573429c3a9ec3738cb50df777",
+                "excess": 22,
+                "opposite_to_reference": 22,
+                "excess_support": 0
+              },
+              "plan_no_confidence": {
+                "calls": 86,
+                "opened": 36,
+                "trace_sha256": "957a783c06daaa40c4de829e3ae5564ba564858edc046979c82533b92226dcba",
+                "excess": 26,
+                "opposite_to_reference": 26,
+                "excess_support": 0
+              },
+              "cycle": {
+                "calls": 124,
+                "opened": 31,
+                "trace_sha256": "a771b5b8f76b6e157dae1489d4da6151bb18872805dfe15a9ad3d4cd4170f730",
+                "excess": 64,
+                "opposite_to_reference": 37,
+                "excess_support": 27
+              },
+              "rows": {
+                "calls": 124,
+                "opened": 31,
+                "trace_sha256": "a771b5b8f76b6e157dae1489d4da6151bb18872805dfe15a9ad3d4cd4170f730",
+                "excess": 64,
+                "opposite_to_reference": 37,
+                "excess_support": 27
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0
+            ],
+            "wrong": 56,
+            "methods": {
+              "entrant": {
+                "calls": 107,
+                "opened": 36,
+                "trace_sha256": "eb71c2fb880b5d87c151b2e4d7c097415ce252743c63e6175fa2063d7ebfdaa4",
+                "excess": 47,
+                "opposite_to_reference": 33,
+                "excess_support": 14
+              },
+              "leader": {
+                "calls": 107,
+                "opened": 36,
+                "trace_sha256": "eb71c2fb880b5d87c151b2e4d7c097415ce252743c63e6175fa2063d7ebfdaa4",
+                "excess": 47,
+                "opposite_to_reference": 33,
+                "excess_support": 14
+              },
+              "plan": {
+                "calls": 134,
+                "opened": 36,
+                "trace_sha256": "049a51314f6db360aeee621b03a9bebe52b35d33fb33a9121b213e0b9206d770",
+                "excess": 74,
+                "opposite_to_reference": 42,
+                "excess_support": 32
+              },
+              "plan_no_confidence": {
+                "calls": 134,
+                "opened": 36,
+                "trace_sha256": "049a51314f6db360aeee621b03a9bebe52b35d33fb33a9121b213e0b9206d770",
+                "excess": 74,
+                "opposite_to_reference": 42,
+                "excess_support": 32
+              },
+              "cycle": {
+                "calls": 124,
+                "opened": 31,
+                "trace_sha256": "a771b5b8f76b6e157dae1489d4da6151bb18872805dfe15a9ad3d4cd4170f730",
+                "excess": 64,
+                "opposite_to_reference": 37,
+                "excess_support": 27
+              },
+              "rows": {
+                "calls": 124,
+                "opened": 31,
+                "trace_sha256": "a771b5b8f76b6e157dae1489d4da6151bb18872805dfe15a9ad3d4cd4170f730",
+                "excess": 64,
+                "opposite_to_reference": 37,
+                "excess_support": 27
+              }
+            }
+          }
+        },
+        "2": {
+          "successes": [
+            24,
+            8,
+            6,
+            18
+          ],
+          "retained": [
+            0,
+            3
+          ],
+          "costs": {
+            "minimum": 73,
+            "uniform": 116.16601698515518,
+            "uniform_fraction": "13916404262617800375502960229/119797550297314344186227496",
+            "available": 144
+          },
+          "calibrated": {
+            "successes": [
+              36,
+              3,
+              3,
+              12
+            ],
+            "provisional": [
+              0,
+              3
+            ],
+            "wrong": 44,
+            "methods": {
+              "entrant": {
+                "calls": 103,
+                "opened": 36,
+                "trace_sha256": "8d88bd58f7ee3e03214a3d66af6f2d6c25e6b8093da3bab475b3f8373fe5566a",
+                "excess": 30,
+                "opposite_to_reference": 28,
+                "excess_support": 2
+              },
+              "leader": {
+                "calls": 120,
+                "opened": 36,
+                "trace_sha256": "940b22b527c1d9907a8a841e2a4709f3a0c8542759a226b3fe97bd791a3529f1",
+                "excess": 47,
+                "opposite_to_reference": 31,
+                "excess_support": 16
+              },
+              "plan": {
+                "calls": 101,
+                "opened": 36,
+                "trace_sha256": "670a7b7334325465834d77267d4d445af5621d9b6f1f18564191dd783973a196",
+                "excess": 28,
+                "opposite_to_reference": 26,
+                "excess_support": 2
+              },
+              "plan_no_confidence": {
+                "calls": 102,
+                "opened": 36,
+                "trace_sha256": "32a7ae9a6803a8b4528328263cd1f219b63f951c40cc120ee1a862b776f43ad1",
+                "excess": 29,
+                "opposite_to_reference": 27,
+                "excess_support": 2
+              },
+              "cycle": {
+                "calls": 114,
+                "opened": 29,
+                "trace_sha256": "017bdba95148f35fad39a0030a2f658aa27ecc96d8c409d24d1d0318fe17216d",
+                "excess": 41,
+                "opposite_to_reference": 33,
+                "excess_support": 8
+              },
+              "rows": {
+                "calls": 116,
+                "opened": 29,
+                "trace_sha256": "72efb99ddb284e4dc36c211b20b6e76eab5c1faf68e0840875526f3241f8d9ed",
+                "excess": 43,
+                "opposite_to_reference": 35,
+                "excess_support": 8
+              }
+            }
+          },
+          "no_signal": {
+            "successes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "provisional": [
+              0,
+              1
+            ],
+            "wrong": 56,
+            "methods": {
+              "entrant": {
+                "calls": 102,
+                "opened": 36,
+                "trace_sha256": "940d24fe7f9d81966628ec8f0fffeb170faf4fff06f7bd98b109be1c64457373",
+                "excess": 29,
+                "opposite_to_reference": 29,
+                "excess_support": 0
+              },
+              "leader": {
+                "calls": 102,
+                "opened": 36,
+                "trace_sha256": "940d24fe7f9d81966628ec8f0fffeb170faf4fff06f7bd98b109be1c64457373",
+                "excess": 29,
+                "opposite_to_reference": 29,
+                "excess_support": 0
+              },
+              "plan": {
+                "calls": 104,
+                "opened": 36,
+                "trace_sha256": "c8d22e37e51a03b530b06b2796dbebe0db93125395be4bcc92e241beb19c531e",
+                "excess": 31,
+                "opposite_to_reference": 29,
+                "excess_support": 2
+              },
+              "plan_no_confidence": {
+                "calls": 104,
+                "opened": 36,
+                "trace_sha256": "c8d22e37e51a03b530b06b2796dbebe0db93125395be4bcc92e241beb19c531e",
+                "excess": 31,
+                "opposite_to_reference": 29,
+                "excess_support": 2
+              },
+              "cycle": {
+                "calls": 114,
+                "opened": 29,
+                "trace_sha256": "017bdba95148f35fad39a0030a2f658aa27ecc96d8c409d24d1d0318fe17216d",
+                "excess": 41,
+                "opposite_to_reference": 33,
+                "excess_support": 8
+              },
+              "rows": {
+                "calls": 116,
+                "opened": 29,
+                "trace_sha256": "72efb99ddb284e4dc36c211b20b6e76eab5c1faf68e0840875526f3241f8d9ed",
+                "excess": 43,
+                "opposite_to_reference": 35,
+                "excess_support": 8
+              }
+            }
+          }
+        }
+      },
+      "exact_goal_only": null
+    }
+  }
+}

@@ -1,0 +1,662 @@
+{
+  "revision": "b6d17e646009d6cb63d5dd7be78807b680693f61",
+  "manifest_sha256": "2955ac51bbe172da4be3628b41ab0f77bee2c1f0346662f22cc830b43f4d8ce5",
+  "domains": {
+    "assistantbench": {
+      "1": {
+        "oracle": {
+          "min_tasks": 6,
+          "uniform_tasks": 6.0,
+          "uniform_tasks_fraction": "6",
+          "frontier_tasks_labels": [
+            [
+              6,
+              13
+            ]
+          ],
+          "mixed_optimum": {
+            "0": 13,
+            "1": 19,
+            "3": 31,
+            "10": 73
+          }
+        },
+        "policies": {
+          "individual": {
+            "tasks": 6,
+            "labels": 17,
+            "costs": {
+              "0": 17,
+              "1": 23,
+              "3": 35,
+              "10": 77
+            }
+          },
+          "by_id": {
+            "tasks": 6,
+            "labels": 18,
+            "costs": {
+              "0": 18,
+              "1": 24,
+              "3": 36,
+              "10": 78
+            }
+          },
+          "disagreement": {
+            "tasks": 6,
+            "labels": 18,
+            "costs": {
+              "0": 18,
+              "1": 24,
+              "3": 36,
+              "10": 78
+            }
+          },
+          "boundary": {
+            "tasks": 6,
+            "labels": 18,
+            "costs": {
+              "0": 18,
+              "1": 24,
+              "3": 36,
+              "10": 78
+            }
+          },
+          "reuse": {
+            "tasks": 6,
+            "labels": 17,
+            "costs": {
+              "0": 17,
+              "1": 23,
+              "3": 35,
+              "10": 77
+            }
+          },
+          "reuse_dispute": {
+            "tasks": 6,
+            "labels": 17,
+            "costs": {
+              "0": 17,
+              "1": 23,
+              "3": 35,
+              "10": 77
+            }
+          }
+        }
+      },
+      "2": {
+        "oracle": {
+          "min_tasks": 6,
+          "uniform_tasks": 6.0,
+          "uniform_tasks_fraction": "6",
+          "frontier_tasks_labels": [
+            [
+              6,
+              7
+            ]
+          ],
+          "mixed_optimum": {
+            "0": 7,
+            "1": 13,
+            "3": 25,
+            "10": 67
+          }
+        },
+        "policies": {
+          "individual": {
+            "tasks": 6,
+            "labels": 11,
+            "costs": {
+              "0": 11,
+              "1": 17,
+              "3": 29,
+              "10": 71
+            }
+          },
+          "by_id": {
+            "tasks": 6,
+            "labels": 18,
+            "costs": {
+              "0": 18,
+              "1": 24,
+              "3": 36,
+              "10": 78
+            }
+          },
+          "disagreement": {
+            "tasks": 6,
+            "labels": 18,
+            "costs": {
+              "0": 18,
+              "1": 24,
+              "3": 36,
+              "10": 78
+            }
+          },
+          "boundary": {
+            "tasks": 6,
+            "labels": 18,
+            "costs": {
+              "0": 18,
+              "1": 24,
+              "3": 36,
+              "10": 78
+            }
+          },
+          "reuse": {
+            "tasks": 6,
+            "labels": 11,
+            "costs": {
+              "0": 11,
+              "1": 17,
+              "3": 29,
+              "10": 71
+            }
+          },
+          "reuse_dispute": {
+            "tasks": 6,
+            "labels": 7,
+            "costs": {
+              "0": 7,
+              "1": 13,
+              "3": 25,
+              "10": 67
+            }
+          }
+        }
+      }
+    },
+    "visualwebarena": {
+      "1": {
+        "oracle": {
+          "min_tasks": 7,
+          "uniform_tasks": 7.875,
+          "uniform_tasks_fraction": "63/8",
+          "frontier_tasks_labels": [
+            [
+              7,
+              13
+            ]
+          ],
+          "mixed_optimum": {
+            "0": 13,
+            "1": 20,
+            "3": 34,
+            "10": 83
+          }
+        },
+        "policies": {
+          "individual": {
+            "tasks": 8,
+            "labels": 18,
+            "costs": {
+              "0": 18,
+              "1": 26,
+              "3": 42,
+              "10": 98
+            }
+          },
+          "by_id": {
+            "tasks": 8,
+            "labels": 24,
+            "costs": {
+              "0": 24,
+              "1": 32,
+              "3": 48,
+              "10": 104
+            }
+          },
+          "disagreement": {
+            "tasks": 8,
+            "labels": 24,
+            "costs": {
+              "0": 24,
+              "1": 32,
+              "3": 48,
+              "10": 104
+            }
+          },
+          "boundary": {
+            "tasks": 8,
+            "labels": 24,
+            "costs": {
+              "0": 24,
+              "1": 32,
+              "3": 48,
+              "10": 104
+            }
+          },
+          "reuse": {
+            "tasks": 8,
+            "labels": 17,
+            "costs": {
+              "0": 17,
+              "1": 25,
+              "3": 41,
+              "10": 97
+            }
+          },
+          "reuse_dispute": {
+            "tasks": 7,
+            "labels": 15,
+            "costs": {
+              "0": 15,
+              "1": 22,
+              "3": 36,
+              "10": 85
+            }
+          }
+        }
+      },
+      "2": {
+        "oracle": {
+          "min_tasks": 8,
+          "uniform_tasks": 8.0,
+          "uniform_tasks_fraction": "8",
+          "frontier_tasks_labels": [
+            [
+              8,
+              13
+            ]
+          ],
+          "mixed_optimum": {
+            "0": 13,
+            "1": 21,
+            "3": 37,
+            "10": 93
+          }
+        },
+        "policies": {
+          "individual": {
+            "tasks": 8,
+            "labels": 14,
+            "costs": {
+              "0": 14,
+              "1": 22,
+              "3": 38,
+              "10": 94
+            }
+          },
+          "by_id": {
+            "tasks": 8,
+            "labels": 24,
+            "costs": {
+              "0": 24,
+              "1": 32,
+              "3": 48,
+              "10": 104
+            }
+          },
+          "disagreement": {
+            "tasks": 8,
+            "labels": 24,
+            "costs": {
+              "0": 24,
+              "1": 32,
+              "3": 48,
+              "10": 104
+            }
+          },
+          "boundary": {
+            "tasks": 8,
+            "labels": 24,
+            "costs": {
+              "0": 24,
+              "1": 32,
+              "3": 48,
+              "10": 104
+            }
+          },
+          "reuse": {
+            "tasks": 8,
+            "labels": 14,
+            "costs": {
+              "0": 14,
+              "1": 22,
+              "3": 38,
+              "10": 94
+            }
+          },
+          "reuse_dispute": {
+            "tasks": 8,
+            "labels": 14,
+            "costs": {
+              "0": 14,
+              "1": 22,
+              "3": 38,
+              "10": 94
+            }
+          }
+        }
+      }
+    },
+    "webarena": {
+      "1": {
+        "oracle": {
+          "min_tasks": 20,
+          "uniform_tasks": 20.095238095238095,
+          "uniform_tasks_fraction": "422/21",
+          "frontier_tasks_labels": [
+            [
+              20,
+              35
+            ]
+          ],
+          "mixed_optimum": {
+            "0": 35,
+            "1": 55,
+            "3": 95,
+            "10": 235
+          }
+        },
+        "policies": {
+          "individual": {
+            "tasks": 21,
+            "labels": 52,
+            "costs": {
+              "0": 52,
+              "1": 73,
+              "3": 115,
+              "10": 262
+            }
+          },
+          "by_id": {
+            "tasks": 20,
+            "labels": 60,
+            "costs": {
+              "0": 60,
+              "1": 80,
+              "3": 120,
+              "10": 260
+            }
+          },
+          "disagreement": {
+            "tasks": 20,
+            "labels": 60,
+            "costs": {
+              "0": 60,
+              "1": 80,
+              "3": 120,
+              "10": 260
+            }
+          },
+          "boundary": {
+            "tasks": 20,
+            "labels": 60,
+            "costs": {
+              "0": 60,
+              "1": 80,
+              "3": 120,
+              "10": 260
+            }
+          },
+          "reuse": {
+            "tasks": 21,
+            "labels": 55,
+            "costs": {
+              "0": 55,
+              "1": 76,
+              "3": 118,
+              "10": 265
+            }
+          },
+          "reuse_dispute": {
+            "tasks": 21,
+            "labels": 44,
+            "costs": {
+              "0": 44,
+              "1": 65,
+              "3": 107,
+              "10": 254
+            }
+          }
+        }
+      },
+      "2": {
+        "oracle": {
+          "min_tasks": 19,
+          "uniform_tasks": 20.9,
+          "uniform_tasks_fraction": "209/10",
+          "frontier_tasks_labels": [
+            [
+              19,
+              27
+            ]
+          ],
+          "mixed_optimum": {
+            "0": 27,
+            "1": 46,
+            "3": 84,
+            "10": 217
+          }
+        },
+        "policies": {
+          "individual": {
+            "tasks": 21,
+            "labels": 45,
+            "costs": {
+              "0": 45,
+              "1": 66,
+              "3": 108,
+              "10": 255
+            }
+          },
+          "by_id": {
+            "tasks": 21,
+            "labels": 63,
+            "costs": {
+              "0": 63,
+              "1": 84,
+              "3": 126,
+              "10": 273
+            }
+          },
+          "disagreement": {
+            "tasks": 21,
+            "labels": 63,
+            "costs": {
+              "0": 63,
+              "1": 84,
+              "3": 126,
+              "10": 273
+            }
+          },
+          "boundary": {
+            "tasks": 20,
+            "labels": 60,
+            "costs": {
+              "0": 60,
+              "1": 80,
+              "3": 120,
+              "10": 260
+            }
+          },
+          "reuse": {
+            "tasks": 21,
+            "labels": 45,
+            "costs": {
+              "0": 45,
+              "1": 66,
+              "3": 108,
+              "10": 255
+            }
+          },
+          "reuse_dispute": {
+            "tasks": 21,
+            "labels": 36,
+            "costs": {
+              "0": 36,
+              "1": 57,
+              "3": 99,
+              "10": 246
+            }
+          }
+        }
+      }
+    },
+    "workarena": {
+      "1": {
+        "oracle": {
+          "min_tasks": 12,
+          "uniform_tasks": 13.33919413919414,
+          "uniform_tasks_fraction": "18208/1365",
+          "frontier_tasks_labels": [
+            [
+              12,
+              24
+            ]
+          ],
+          "mixed_optimum": {
+            "0": 24,
+            "1": 36,
+            "3": 60,
+            "10": 144
+          }
+        },
+        "policies": {
+          "individual": {
+            "tasks": 15,
+            "labels": 29,
+            "costs": {
+              "0": 29,
+              "1": 44,
+              "3": 74,
+              "10": 179
+            }
+          },
+          "by_id": {
+            "tasks": 13,
+            "labels": 39,
+            "costs": {
+              "0": 39,
+              "1": 52,
+              "3": 78,
+              "10": 169
+            }
+          },
+          "disagreement": {
+            "tasks": 13,
+            "labels": 39,
+            "costs": {
+              "0": 39,
+              "1": 52,
+              "3": 78,
+              "10": 169
+            }
+          },
+          "boundary": {
+            "tasks": 13,
+            "labels": 39,
+            "costs": {
+              "0": 39,
+              "1": 52,
+              "3": 78,
+              "10": 169
+            }
+          },
+          "reuse": {
+            "tasks": 15,
+            "labels": 28,
+            "costs": {
+              "0": 28,
+              "1": 43,
+              "3": 73,
+              "10": 178
+            }
+          },
+          "reuse_dispute": {
+            "tasks": 15,
+            "labels": 28,
+            "costs": {
+              "0": 28,
+              "1": 43,
+              "3": 73,
+              "10": 178
+            }
+          }
+        }
+      },
+      "2": {
+        "oracle": {
+          "min_tasks": 14,
+          "uniform_tasks": 14.933333333333334,
+          "uniform_tasks_fraction": "224/15",
+          "frontier_tasks_labels": [
+            [
+              14,
+              19
+            ]
+          ],
+          "mixed_optimum": {
+            "0": 19,
+            "1": 33,
+            "3": 61,
+            "10": 159
+          }
+        },
+        "policies": {
+          "individual": {
+            "tasks": 15,
+            "labels": 21,
+            "costs": {
+              "0": 21,
+              "1": 36,
+              "3": 66,
+              "10": 171
+            }
+          },
+          "by_id": {
+            "tasks": 15,
+            "labels": 45,
+            "costs": {
+              "0": 45,
+              "1": 60,
+              "3": 90,
+              "10": 195
+            }
+          },
+          "disagreement": {
+            "tasks": 15,
+            "labels": 45,
+            "costs": {
+              "0": 45,
+              "1": 60,
+              "3": 90,
+              "10": 195
+            }
+          },
+          "boundary": {
+            "tasks": 15,
+            "labels": 45,
+            "costs": {
+              "0": 45,
+              "1": 60,
+              "3": 90,
+              "10": 195
+            }
+          },
+          "reuse": {
+            "tasks": 15,
+            "labels": 21,
+            "costs": {
+              "0": 21,
+              "1": 36,
+              "3": 66,
+              "10": 171
+            }
+          },
+          "reuse_dispute": {
+            "tasks": 15,
+            "labels": 21,
+            "costs": {
+              "0": 21,
+              "1": 36,
+              "3": 66,
+              "10": 171
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1901 @@
+{
+  "revision": "989d3285ae669e49503324bdb9981bf14fccedeb",
+  "source_files_sha256": "832d61d7869b8c510fe24d29c0fb0bce1316dfbfaaca57951dbc4c34025167aa",
+  "excluded_task_count": 3,
+  "panels": {
+    "default": {
+      "all": {
+        "rule_set": {
+          "assert_data_refueling_amount": {
+            "tasks": 30,
+            "records": 480,
+            "primary": 73,
+            "joint": 69,
+            "changed": 4,
+            "pairs": 720,
+            "primary_discordant": 123,
+            "joint_discordant": 113
+          },
+          "assert_data_refueling_amount+assert_internet_speed": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 154,
+            "joint": 144,
+            "changed": 10,
+            "pairs": 480,
+            "primary_discordant": 118,
+            "joint_discordant": 114
+          },
+          "assert_internet_speed": {
+            "tasks": 16,
+            "records": 256,
+            "primary": 153,
+            "joint": 150,
+            "changed": 3,
+            "pairs": 384,
+            "primary_discordant": 109,
+            "joint_discordant": 114
+          },
+          "assert_no_overdue_bill": {
+            "tasks": 9,
+            "records": 144,
+            "primary": 119,
+            "joint": 115,
+            "changed": 4,
+            "pairs": 216,
+            "primary_discordant": 37,
+            "joint_discordant": 43
+          },
+          "none": {
+            "tasks": 19,
+            "records": 304,
+            "primary": 102,
+            "joint": 102,
+            "changed": 0,
+            "pairs": 456,
+            "primary_discordant": 86,
+            "joint_discordant": 86
+          },
+          "transfer_to_human_agents": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 306,
+            "joint": 275,
+            "changed": 31,
+            "pairs": 480,
+            "primary_discordant": 4,
+            "joint_discordant": 55
+          }
+        },
+        "has_action": {
+          "False": {
+            "tasks": 94,
+            "records": 1504,
+            "primary": 601,
+            "joint": 580,
+            "changed": 21,
+            "pairs": 2256,
+            "primary_discordant": 473,
+            "joint_discordant": 470
+          },
+          "True": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 306,
+            "joint": 275,
+            "changed": 31,
+            "pairs": 480,
+            "primary_discordant": 4,
+            "joint_discordant": 55
+          }
+        },
+        "failed_sets": {
+          "assert_data_refueling_amount": 4,
+          "assert_internet_speed": 13,
+          "assert_no_overdue_bill": 4,
+          "transfer_to_human_agents": 31
+        },
+        "all_changed": 52,
+        "isolated": 52,
+        "multiple": 0,
+        "omissions": {
+          "assert_internet_speed": {
+            "changed": 13,
+            "eligible": 576,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 1,
+                "eligible": 144,
+                "records": 456
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 1,
+                "eligible": 144,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 10,
+                "eligible": 144,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 1,
+                "eligible": 144,
+                "records": 456
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              }
+            }
+          },
+          "assert_data_refueling_amount": {
+            "changed": 4,
+            "eligible": 800,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 456
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 4,
+                "eligible": 200,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 456
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              }
+            }
+          },
+          "assert_no_overdue_bill": {
+            "changed": 4,
+            "eligible": 144,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 456
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 4,
+                "eligible": 36,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 456
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              }
+            }
+          },
+          "transfer_to_human_agents": {
+            "changed": 31,
+            "eligible": 320,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 25,
+                "eligible": 80,
+                "records": 456
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 6,
+                "eligible": 80,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 0,
+                "eligible": 80,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 0,
+                "eligible": 80,
+                "records": 456
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 3042,
+                    "possible": 5472,
+                    "success_pct": 55.59210526
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              }
+            }
+          }
+        }
+      },
+      "complete": {
+        "rule_set": {
+          "assert_data_refueling_amount": {
+            "tasks": 30,
+            "records": 480,
+            "primary": 73,
+            "joint": 69,
+            "changed": 4,
+            "pairs": 720,
+            "primary_discordant": 123,
+            "joint_discordant": 113
+          },
+          "assert_data_refueling_amount+assert_internet_speed": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 154,
+            "joint": 144,
+            "changed": 10,
+            "pairs": 480,
+            "primary_discordant": 118,
+            "joint_discordant": 114
+          },
+          "assert_internet_speed": {
+            "tasks": 14,
+            "records": 224,
+            "primary": 143,
+            "joint": 140,
+            "changed": 3,
+            "pairs": 336,
+            "primary_discordant": 89,
+            "joint_discordant": 94
+          },
+          "assert_no_overdue_bill": {
+            "tasks": 9,
+            "records": 144,
+            "primary": 119,
+            "joint": 115,
+            "changed": 4,
+            "pairs": 216,
+            "primary_discordant": 37,
+            "joint_discordant": 43
+          },
+          "none": {
+            "tasks": 18,
+            "records": 288,
+            "primary": 101,
+            "joint": 101,
+            "changed": 0,
+            "pairs": 432,
+            "primary_discordant": 83,
+            "joint_discordant": 83
+          },
+          "transfer_to_human_agents": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 306,
+            "joint": 275,
+            "changed": 31,
+            "pairs": 480,
+            "primary_discordant": 4,
+            "joint_discordant": 55
+          }
+        },
+        "has_action": {
+          "False": {
+            "tasks": 91,
+            "records": 1456,
+            "primary": 590,
+            "joint": 569,
+            "changed": 21,
+            "pairs": 2184,
+            "primary_discordant": 450,
+            "joint_discordant": 447
+          },
+          "True": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 306,
+            "joint": 275,
+            "changed": 31,
+            "pairs": 480,
+            "primary_discordant": 4,
+            "joint_discordant": 55
+          }
+        },
+        "failed_sets": {
+          "assert_data_refueling_amount": 4,
+          "assert_internet_speed": 13,
+          "assert_no_overdue_bill": 4,
+          "transfer_to_human_agents": 31
+        },
+        "all_changed": 52,
+        "isolated": 52,
+        "multiple": 0,
+        "omissions": {
+          "assert_internet_speed": {
+            "changed": 13,
+            "eligible": 544,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 1,
+                "eligible": 136,
+                "records": 444
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 1,
+                "eligible": 136,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 10,
+                "eligible": 136,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 1,
+                "eligible": 136,
+                "records": 444
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              }
+            }
+          },
+          "assert_data_refueling_amount": {
+            "changed": 4,
+            "eligible": 800,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 444
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 4,
+                "eligible": 200,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 444
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              }
+            }
+          },
+          "assert_no_overdue_bill": {
+            "changed": 4,
+            "eligible": 144,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 444
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 4,
+                "eligible": 36,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 444
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              }
+            }
+          },
+          "transfer_to_human_agents": {
+            "changed": 31,
+            "eligible": 320,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 25,
+                "eligible": 80,
+                "records": 444
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 6,
+                "eligible": 80,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 0,
+                "eligible": 80,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 0,
+                "eligible": 80,
+                "records": 444
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_once": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "ablated_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  },
+                  "full_twice": {
+                    "workflow": 72,
+                    "disagree_review": 0,
+                    "earned": 2988,
+                    "possible": 5328,
+                    "success_pct": 56.08108108
+                  }
+                },
+                "review_minus_rerun_pp": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "op": {
+      "all": {
+        "rule_set": {
+          "assert_data_refueling_amount": {
+            "tasks": 30,
+            "records": 480,
+            "primary": 249,
+            "joint": 246,
+            "changed": 3,
+            "pairs": 720,
+            "primary_discordant": 151,
+            "joint_discordant": 150
+          },
+          "assert_data_refueling_amount+assert_internet_speed": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 277,
+            "joint": 276,
+            "changed": 1,
+            "pairs": 480,
+            "primary_discordant": 57,
+            "joint_discordant": 60
+          },
+          "assert_internet_speed": {
+            "tasks": 16,
+            "records": 256,
+            "primary": 244,
+            "joint": 242,
+            "changed": 2,
+            "pairs": 384,
+            "primary_discordant": 32,
+            "joint_discordant": 38
+          },
+          "assert_no_overdue_bill": {
+            "tasks": 9,
+            "records": 144,
+            "primary": 143,
+            "joint": 143,
+            "changed": 0,
+            "pairs": 216,
+            "primary_discordant": 3,
+            "joint_discordant": 3
+          },
+          "none": {
+            "tasks": 19,
+            "records": 304,
+            "primary": 232,
+            "joint": 232,
+            "changed": 0,
+            "pairs": 456,
+            "primary_discordant": 64,
+            "joint_discordant": 64
+          },
+          "transfer_to_human_agents": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 308,
+            "joint": 291,
+            "changed": 17,
+            "pairs": 480,
+            "primary_discordant": 6,
+            "joint_discordant": 47
+          }
+        },
+        "has_action": {
+          "False": {
+            "tasks": 94,
+            "records": 1504,
+            "primary": 1145,
+            "joint": 1139,
+            "changed": 6,
+            "pairs": 2256,
+            "primary_discordant": 307,
+            "joint_discordant": 315
+          },
+          "True": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 308,
+            "joint": 291,
+            "changed": 17,
+            "pairs": 480,
+            "primary_discordant": 6,
+            "joint_discordant": 47
+          }
+        },
+        "failed_sets": {
+          "assert_data_refueling_amount": 3,
+          "assert_internet_speed": 3,
+          "transfer_to_human_agents": 17
+        },
+        "all_changed": 23,
+        "isolated": 23,
+        "multiple": 0,
+        "omissions": {
+          "assert_internet_speed": {
+            "changed": 3,
+            "eligible": 576,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 0,
+                "eligible": 144,
+                "records": 456
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 0,
+                "eligible": 144,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 1,
+                "eligible": 144,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 2,
+                "eligible": 144,
+                "records": 456
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4576,
+                    "possible": 5472,
+                    "success_pct": 83.62573099
+                  },
+                  "ablated_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4576,
+                    "possible": 5472,
+                    "success_pct": 83.62573099
+                  },
+                  "ablated_twice": {
+                    "workflow": 4,
+                    "disagree_review": 3,
+                    "earned": 4556,
+                    "possible": 5472,
+                    "success_pct": 83.26023392
+                  },
+                  "full_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4584,
+                    "possible": 5472,
+                    "success_pct": 83.77192982
+                  }
+                },
+                "review_minus_rerun_pp": 0.36549708
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4510,
+                    "possible": 5472,
+                    "success_pct": 82.41959064
+                  },
+                  "ablated_once": {
+                    "workflow": 9,
+                    "disagree_review": 3,
+                    "earned": 4458,
+                    "possible": 5472,
+                    "success_pct": 81.46929825
+                  },
+                  "ablated_twice": {
+                    "workflow": 8,
+                    "disagree_review": 4,
+                    "earned": 4482,
+                    "possible": 5472,
+                    "success_pct": 81.90789474
+                  },
+                  "full_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4526,
+                    "possible": 5472,
+                    "success_pct": 82.7119883
+                  }
+                },
+                "review_minus_rerun_pp": 0.51169591
+              }
+            }
+          },
+          "assert_data_refueling_amount": {
+            "changed": 3,
+            "eligible": 800,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 456
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 3,
+                "eligible": 200,
+                "records": 456
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4576,
+                    "possible": 5472,
+                    "success_pct": 83.62573099
+                  },
+                  "ablated_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4576,
+                    "possible": 5472,
+                    "success_pct": 83.62573099
+                  },
+                  "ablated_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4584,
+                    "possible": 5472,
+                    "success_pct": 83.77192982
+                  },
+                  "full_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4584,
+                    "possible": 5472,
+                    "success_pct": 83.77192982
+                  }
+                },
+                "review_minus_rerun_pp": -0.14619883
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4510,
+                    "possible": 5472,
+                    "success_pct": 82.41959064
+                  },
+                  "ablated_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4510,
+                    "possible": 5472,
+                    "success_pct": 82.41959064
+                  },
+                  "ablated_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4526,
+                    "possible": 5472,
+                    "success_pct": 82.7119883
+                  },
+                  "full_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4526,
+                    "possible": 5472,
+                    "success_pct": 82.7119883
+                  }
+                },
+                "review_minus_rerun_pp": -0.29239766
+              }
+            }
+          },
+          "assert_no_overdue_bill": {
+            "changed": 0,
+            "eligible": 144,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 456
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 456
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4576,
+                    "possible": 5472,
+                    "success_pct": 83.62573099
+                  },
+                  "ablated_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4576,
+                    "possible": 5472,
+                    "success_pct": 83.62573099
+                  },
+                  "ablated_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4584,
+                    "possible": 5472,
+                    "success_pct": 83.77192982
+                  },
+                  "full_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4584,
+                    "possible": 5472,
+                    "success_pct": 83.77192982
+                  }
+                },
+                "review_minus_rerun_pp": -0.14619883
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4510,
+                    "possible": 5472,
+                    "success_pct": 82.41959064
+                  },
+                  "ablated_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4510,
+                    "possible": 5472,
+                    "success_pct": 82.41959064
+                  },
+                  "ablated_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4526,
+                    "possible": 5472,
+                    "success_pct": 82.7119883
+                  },
+                  "full_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4526,
+                    "possible": 5472,
+                    "success_pct": 82.7119883
+                  }
+                },
+                "review_minus_rerun_pp": -0.29239766
+              }
+            }
+          },
+          "transfer_to_human_agents": {
+            "changed": 17,
+            "eligible": 320,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 2,
+                "eligible": 80,
+                "records": 456
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 15,
+                "eligible": 80,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 0,
+                "eligible": 80,
+                "records": 456
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 0,
+                "eligible": 80,
+                "records": 456
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4576,
+                    "possible": 5472,
+                    "success_pct": 83.62573099
+                  },
+                  "ablated_once": {
+                    "workflow": 6,
+                    "disagree_review": 3,
+                    "earned": 4496,
+                    "possible": 5472,
+                    "success_pct": 82.16374269
+                  },
+                  "ablated_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4584,
+                    "possible": 5472,
+                    "success_pct": 83.77192982
+                  },
+                  "full_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4584,
+                    "possible": 5472,
+                    "success_pct": 83.77192982
+                  }
+                },
+                "review_minus_rerun_pp": -0.14619883
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4510,
+                    "possible": 5472,
+                    "success_pct": 82.41959064
+                  },
+                  "ablated_once": {
+                    "workflow": 9,
+                    "disagree_review": 3,
+                    "earned": 4430,
+                    "possible": 5472,
+                    "success_pct": 80.95760234
+                  },
+                  "ablated_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4526,
+                    "possible": 5472,
+                    "success_pct": 82.7119883
+                  },
+                  "full_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4526,
+                    "possible": 5472,
+                    "success_pct": 82.7119883
+                  }
+                },
+                "review_minus_rerun_pp": -0.29239766
+              }
+            }
+          }
+        }
+      },
+      "complete": {
+        "rule_set": {
+          "assert_data_refueling_amount": {
+            "tasks": 30,
+            "records": 480,
+            "primary": 249,
+            "joint": 246,
+            "changed": 3,
+            "pairs": 720,
+            "primary_discordant": 151,
+            "joint_discordant": 150
+          },
+          "assert_data_refueling_amount+assert_internet_speed": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 277,
+            "joint": 276,
+            "changed": 1,
+            "pairs": 480,
+            "primary_discordant": 57,
+            "joint_discordant": 60
+          },
+          "assert_internet_speed": {
+            "tasks": 14,
+            "records": 224,
+            "primary": 214,
+            "joint": 212,
+            "changed": 2,
+            "pairs": 336,
+            "primary_discordant": 26,
+            "joint_discordant": 32
+          },
+          "assert_no_overdue_bill": {
+            "tasks": 9,
+            "records": 144,
+            "primary": 143,
+            "joint": 143,
+            "changed": 0,
+            "pairs": 216,
+            "primary_discordant": 3,
+            "joint_discordant": 3
+          },
+          "none": {
+            "tasks": 18,
+            "records": 288,
+            "primary": 220,
+            "joint": 220,
+            "changed": 0,
+            "pairs": 432,
+            "primary_discordant": 58,
+            "joint_discordant": 58
+          },
+          "transfer_to_human_agents": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 308,
+            "joint": 291,
+            "changed": 17,
+            "pairs": 480,
+            "primary_discordant": 6,
+            "joint_discordant": 47
+          }
+        },
+        "has_action": {
+          "False": {
+            "tasks": 91,
+            "records": 1456,
+            "primary": 1103,
+            "joint": 1097,
+            "changed": 6,
+            "pairs": 2184,
+            "primary_discordant": 295,
+            "joint_discordant": 303
+          },
+          "True": {
+            "tasks": 20,
+            "records": 320,
+            "primary": 308,
+            "joint": 291,
+            "changed": 17,
+            "pairs": 480,
+            "primary_discordant": 6,
+            "joint_discordant": 47
+          }
+        },
+        "failed_sets": {
+          "assert_data_refueling_amount": 3,
+          "assert_internet_speed": 3,
+          "transfer_to_human_agents": 17
+        },
+        "all_changed": 23,
+        "isolated": 23,
+        "multiple": 0,
+        "omissions": {
+          "assert_internet_speed": {
+            "changed": 3,
+            "eligible": 544,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 0,
+                "eligible": 136,
+                "records": 444
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 0,
+                "eligible": 136,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 1,
+                "eligible": 136,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 2,
+                "eligible": 136,
+                "records": 444
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4438,
+                    "possible": 5328,
+                    "success_pct": 83.2957958
+                  },
+                  "ablated_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4438,
+                    "possible": 5328,
+                    "success_pct": 83.2957958
+                  },
+                  "ablated_twice": {
+                    "workflow": 4,
+                    "disagree_review": 3,
+                    "earned": 4418,
+                    "possible": 5328,
+                    "success_pct": 82.92042042
+                  },
+                  "full_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4446,
+                    "possible": 5328,
+                    "success_pct": 83.44594595
+                  }
+                },
+                "review_minus_rerun_pp": 0.37537538
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4372,
+                    "possible": 5328,
+                    "success_pct": 82.05705706
+                  },
+                  "ablated_once": {
+                    "workflow": 9,
+                    "disagree_review": 3,
+                    "earned": 4320,
+                    "possible": 5328,
+                    "success_pct": 81.08108108
+                  },
+                  "ablated_twice": {
+                    "workflow": 8,
+                    "disagree_review": 4,
+                    "earned": 4344,
+                    "possible": 5328,
+                    "success_pct": 81.53153153
+                  },
+                  "full_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4388,
+                    "possible": 5328,
+                    "success_pct": 82.35735736
+                  }
+                },
+                "review_minus_rerun_pp": 0.52552553
+              }
+            }
+          },
+          "assert_data_refueling_amount": {
+            "changed": 3,
+            "eligible": 800,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 444
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 0,
+                "eligible": 200,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 3,
+                "eligible": 200,
+                "records": 444
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4438,
+                    "possible": 5328,
+                    "success_pct": 83.2957958
+                  },
+                  "ablated_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4438,
+                    "possible": 5328,
+                    "success_pct": 83.2957958
+                  },
+                  "ablated_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4446,
+                    "possible": 5328,
+                    "success_pct": 83.44594595
+                  },
+                  "full_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4446,
+                    "possible": 5328,
+                    "success_pct": 83.44594595
+                  }
+                },
+                "review_minus_rerun_pp": -0.15015015
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4372,
+                    "possible": 5328,
+                    "success_pct": 82.05705706
+                  },
+                  "ablated_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4372,
+                    "possible": 5328,
+                    "success_pct": 82.05705706
+                  },
+                  "ablated_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4388,
+                    "possible": 5328,
+                    "success_pct": 82.35735736
+                  },
+                  "full_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4388,
+                    "possible": 5328,
+                    "success_pct": 82.35735736
+                  }
+                },
+                "review_minus_rerun_pp": -0.3003003
+              }
+            }
+          },
+          "assert_no_overdue_bill": {
+            "changed": 0,
+            "eligible": 144,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 444
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 0,
+                "eligible": 36,
+                "records": 444
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4438,
+                    "possible": 5328,
+                    "success_pct": 83.2957958
+                  },
+                  "ablated_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4438,
+                    "possible": 5328,
+                    "success_pct": 83.2957958
+                  },
+                  "ablated_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4446,
+                    "possible": 5328,
+                    "success_pct": 83.44594595
+                  },
+                  "full_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4446,
+                    "possible": 5328,
+                    "success_pct": 83.44594595
+                  }
+                },
+                "review_minus_rerun_pp": -0.15015015
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4372,
+                    "possible": 5328,
+                    "success_pct": 82.05705706
+                  },
+                  "ablated_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4372,
+                    "possible": 5328,
+                    "success_pct": 82.05705706
+                  },
+                  "ablated_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4388,
+                    "possible": 5328,
+                    "success_pct": 82.35735736
+                  },
+                  "full_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4388,
+                    "possible": 5328,
+                    "success_pct": 82.35735736
+                  }
+                },
+                "review_minus_rerun_pp": -0.3003003
+              }
+            }
+          },
+          "transfer_to_human_agents": {
+            "changed": 17,
+            "eligible": 320,
+            "by_model_policy": {
+              "gpt-4.1-2025-04-14/telecom": {
+                "changed": 2,
+                "eligible": 80,
+                "records": 444
+              },
+              "gpt-4.1-2025-04-14/telecom-workflow": {
+                "changed": 15,
+                "eligible": 80,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom": {
+                "changed": 0,
+                "eligible": 80,
+                "records": 444
+              },
+              "o4-mini-2025-04-16/telecom-workflow": {
+                "changed": 0,
+                "eligible": 80,
+                "records": 444
+              }
+            },
+            "selection": {
+              "original": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 3,
+                    "disagree_review": 0,
+                    "earned": 4438,
+                    "possible": 5328,
+                    "success_pct": 83.2957958
+                  },
+                  "ablated_once": {
+                    "workflow": 6,
+                    "disagree_review": 3,
+                    "earned": 4360,
+                    "possible": 5328,
+                    "success_pct": 81.83183183
+                  },
+                  "ablated_twice": {
+                    "workflow": 4,
+                    "disagree_review": 5,
+                    "earned": 4396,
+                    "possible": 5328,
+                    "success_pct": 82.50750751
+                  },
+                  "full_twice": {
+                    "workflow": 2,
+                    "disagree_review": 3,
+                    "earned": 4446,
+                    "possible": 5328,
+                    "success_pct": 83.44594595
+                  }
+                },
+                "review_minus_rerun_pp": 0.78828829
+              },
+              "workflow": {
+                "methods": {
+                  "full_once": {
+                    "workflow": 6,
+                    "disagree_review": 0,
+                    "earned": 4372,
+                    "possible": 5328,
+                    "success_pct": 82.05705706
+                  },
+                  "ablated_once": {
+                    "workflow": 12,
+                    "disagree_review": 6,
+                    "earned": 4220,
+                    "possible": 5328,
+                    "success_pct": 79.2042042
+                  },
+                  "ablated_twice": {
+                    "workflow": 8,
+                    "disagree_review": 6,
+                    "earned": 4338,
+                    "possible": 5328,
+                    "success_pct": 81.41891892
+                  },
+                  "full_twice": {
+                    "workflow": 6,
+                    "disagree_review": 4,
+                    "earned": 4388,
+                    "possible": 5328,
+                    "success_pct": 82.35735736
+                  }
+                },
+                "review_minus_rerun_pp": 0.63813814
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

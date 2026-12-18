@@ -1,0 +1,3378 @@
+{
+  "revision": "989d3285ae669e49503324bdb9981bf14fccedeb",
+  "source_commit": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+  "tasks_sha256": "6b4f3342994822c70f2b0dba3a5c06a768f552edadfefc335e2715d0964ce3ed",
+  "user_sha256": "f814e3108ea8740d979bff62545759738582c8d00cdd371c1b25b89cb2110fc9",
+  "models": [
+    "gpt-4.1-2025-04-14",
+    "o4-mini-2025-04-16"
+  ],
+  "policies": [
+    "telecom",
+    "telecom-workflow"
+  ],
+  "seeds": [
+    626729,
+    373753,
+    361454,
+    1567
+  ],
+  "files": {
+    "gpt-4.1-2025-04-14_telecom_default_gpt-4.1-2025-04-14_4trials.json": {
+      "blob": "bce33ce98057cb58d22815d328396d41bf9ef1ba",
+      "sha256": "8e1793f57a9e216514dbce1f93b44b0592d5904f1c5b97ab711906782107a1f2",
+      "coordinates_sha256": "a54a41b085039bba75ccedb5e53c691fe52b86f47bf54ef9a4f3f3e5f0d58003",
+      "count": 456,
+      "terminations": {
+        "user_stop": 453,
+        "max_steps": 3
+      }
+    },
+    "gpt-4.1-2025-04-14_telecom_op_gpt-4.1-2025-04-14_4trials.json": {
+      "blob": "9f1d32c27e551cdd601950990eb8f5d828489da8",
+      "sha256": "16c0bcb5fa4ad621b50141f5f93d73c46557adca86d1894d1686a57603c34f29",
+      "coordinates_sha256": "7eaff8c4fdeca41917212723cc8cf17e4063b0716ddd92fd4c27cac84086087d",
+      "count": 456,
+      "terminations": {
+        "user_stop": 456
+      }
+    },
+    "gpt-4.1-2025-04-14_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json": {
+      "blob": "8d04499576a660637f15dfbaf90e90106da6c014",
+      "sha256": "edf9d65e122c850966615488e181a51a7c9ff1d7244e6f908aced9dbc5e56960",
+      "coordinates_sha256": "8f38b264ac64d7335a571208e5a57f37eedc8e4e397ab264440a1e13b765dbb1",
+      "count": 456,
+      "terminations": {
+        "user_stop": 456
+      }
+    },
+    "gpt-4.1-2025-04-14_telecom-workflow_op_gpt-4.1-2025-04-14_4trials.json": {
+      "blob": "ca729ab0e575fb4a85ddbebab49762407017a801",
+      "sha256": "3d6a5b58e89dc13fd71829ba53000c80768ea36da1851b6ea96a212a116ba7a0",
+      "coordinates_sha256": "27c950a16efbcfaf40f50d1ef90546481ebea4daf521ccbdf0ff681753a7f71a",
+      "count": 456,
+      "terminations": {
+        "user_stop": 456
+      }
+    },
+    "o4-mini-2025-04-16_telecom_default_gpt-4.1-2025-04-14_4trials.json": {
+      "blob": "17d091253fb096b00dfa62a1e8858cdbdae1e007",
+      "sha256": "1f46a6f296694bdb3ae203e6b379cdada0b8f17b648a4cf90d6343de1f1fb070",
+      "coordinates_sha256": "04b6f6e157b3b4625173eff9ca9309e6190a1c9201d6299a164b171141dd6336",
+      "count": 456,
+      "terminations": {
+        "user_stop": 456
+      }
+    },
+    "o4-mini-2025-04-16_telecom_op_gpt-4.1-2025-04-14_4trials.json": {
+      "blob": "491fe17d71a2dd511071d80f8c5dce74f2ed28ee",
+      "sha256": "b7291c709a0ac3636306355656bcd5f81646b49dc1099454fc392937981a0380",
+      "coordinates_sha256": "ab0d9966c70ad138fb2d65b45e8e22d2ef1929ae5d7da4d2ee3605c5eedaf7d0",
+      "count": 456,
+      "terminations": {
+        "user_stop": 456
+      }
+    },
+    "o4-mini-2025-04-16_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json": {
+      "blob": "502833b9fac89307a5d2d151bf4377b0cb215082",
+      "sha256": "918bea6c28adb6be4ce308d2897a6549ff06b6852fa2c784143a28c511c7b97f",
+      "coordinates_sha256": "1b15ac474f7c6a452a82a2cea9c0107586a4c43eafb6143e018a2fc8ca132d34",
+      "count": 456,
+      "terminations": {
+        "user_stop": 456
+      }
+    },
+    "o4-mini-2025-04-16_telecom-workflow_op_gpt-4.1-2025-04-14_4trials.json": {
+      "blob": "16bf36840afd8bd3bea253124c93991bc2513090",
+      "sha256": "c6fc8f601d0bf398d2e06f21aa0b4d832dbfc0998d2b193cd27331578790177d",
+      "coordinates_sha256": "ec109a3f172cc728019a44abfd42e5248cca69925da05cb4c6579a463829825a",
+      "count": 456,
+      "terminations": {
+        "user_stop": 456
+      }
+    }
+  },
+  "capped_task_ids": [
+    "[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+    "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+    "[mobile_data_issue]bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Hard]"
+  ],
+  "panels": {
+    "default": {
+      "counts": {
+        "total": {
+          "records": 1824,
+          "primary": 907,
+          "joint": 855,
+          "changed": 52,
+          "pairs": 2736,
+          "primary_discordant": 477,
+          "joint_discordant": 525
+        },
+        "by_model_policy": {
+          "gpt-4.1-2025-04-14/telecom": {
+            "records": 456,
+            "primary": 182,
+            "joint": 156,
+            "changed": 26,
+            "pairs": 684,
+            "primary_discordant": 82,
+            "joint_discordant": 114
+          },
+          "gpt-4.1-2025-04-14/telecom-workflow": {
+            "records": 456,
+            "primary": 243,
+            "joint": 236,
+            "changed": 7,
+            "pairs": 684,
+            "primary_discordant": 129,
+            "joint_discordant": 144
+          },
+          "o4-mini-2025-04-16/telecom": {
+            "records": 456,
+            "primary": 210,
+            "joint": 192,
+            "changed": 18,
+            "pairs": 684,
+            "primary_discordant": 126,
+            "joint_discordant": 126
+          },
+          "o4-mini-2025-04-16/telecom-workflow": {
+            "records": 456,
+            "primary": 272,
+            "joint": 271,
+            "changed": 1,
+            "pairs": 684,
+            "primary_discordant": 140,
+            "joint_discordant": 141
+          }
+        },
+        "by_intent": {
+          "mms_issue": {
+            "records": 784,
+            "primary": 175,
+            "joint": 171,
+            "changed": 4,
+            "pairs": 1176,
+            "primary_discordant": 209,
+            "joint_discordant": 199
+          },
+          "mobile_data_issue": {
+            "records": 576,
+            "primary": 307,
+            "joint": 294,
+            "changed": 13,
+            "pairs": 864,
+            "primary_discordant": 227,
+            "joint_discordant": 228
+          },
+          "service_issue": {
+            "records": 464,
+            "primary": 425,
+            "joint": 390,
+            "changed": 35,
+            "pairs": 696,
+            "primary_discordant": 41,
+            "joint_discordant": 98
+          }
+        },
+        "by_extra_checks": {
+          "0": {
+            "records": 304,
+            "primary": 102,
+            "joint": 102,
+            "changed": 0,
+            "pairs": 456,
+            "primary_discordant": 86,
+            "joint_discordant": 86
+          },
+          "1": {
+            "records": 1200,
+            "primary": 651,
+            "joint": 609,
+            "changed": 42,
+            "pairs": 1800,
+            "primary_discordant": 273,
+            "joint_discordant": 325
+          },
+          "2": {
+            "records": 320,
+            "primary": 154,
+            "joint": 144,
+            "changed": 10,
+            "pairs": 480,
+            "primary_discordant": 118,
+            "joint_discordant": 114
+          }
+        }
+      },
+      "primary": {
+        "decisions": 72,
+        "methods": {
+          "fixed_original": {
+            "workflow": 0,
+            "disagree_review": 72,
+            "earned": 2088,
+            "possible": 5472,
+            "success_pct": 38.15789474
+          },
+          "fixed_workflow": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "primary": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "alternate": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "rerun": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "mixed": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "full_pair": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "capped_directed": {
+            "workflow": 21,
+            "disagree_review": 51,
+            "earned": 2296,
+            "possible": 5472,
+            "success_pct": 41.95906433
+          },
+          "capped_random": {
+            "workflow": 9,
+            "disagree_review": 63,
+            "earned": 2200,
+            "possible": 5472,
+            "success_pct": 40.20467836
+          },
+          "capped_rerun": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          }
+        },
+        "groups": {
+          "mms_issue": {
+            "tasks": 49,
+            "test_hash": "4fdd238af1220bbe4c833f460d0022dc247e60fbec7adfb2677dda64d5c9fafc",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 360,
+                "possible": 2352
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 360,
+                "possible": 2352
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 360,
+                "possible": 2352
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              }
+            }
+          },
+          "mobile_data_issue": {
+            "tasks": 36,
+            "test_hash": "7051a20379d92a61817a60b831e07f86cfcd1f51b584be2718257b755ba38854",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 672,
+                "possible": 1728
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 672,
+                "possible": 1728
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 672,
+                "possible": 1728
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              }
+            }
+          },
+          "service_issue": {
+            "tasks": 29,
+            "test_hash": "9880aaa3902717765aeb1bda3081df87f2bfd0764ebefccb0261dfb82a006f99",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 1056,
+                "possible": 1392
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "capped_directed": {
+                "workflow": 21,
+                "disagree_review": 3,
+                "earned": 1264,
+                "possible": 1392
+              },
+              "capped_random": {
+                "workflow": 9,
+                "disagree_review": 15,
+                "earned": 1168,
+                "possible": 1392
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              }
+            }
+          }
+        },
+        "workload": {
+          "distinct_initial_searches": 24,
+          "initial_cells": 3648,
+          "eligible": 1610,
+          "limit": 432,
+          "hindsight": 676,
+          "uniform_expected": 1119.4154360013968,
+          "directed_reads": 697,
+          "directed_capped_reads": 401,
+          "directed_uncertified": 17,
+          "random_reads": 1109,
+          "random_capped_reads": 425,
+          "random_uncertified": 21
+        },
+        "review_minus_rerun_pp": 0.0
+      },
+      "workflow_priority": {
+        "decisions": 72,
+        "methods": {
+          "fixed_original": {
+            "workflow": 0,
+            "disagree_review": 72,
+            "earned": 2088,
+            "possible": 5472,
+            "success_pct": 38.15789474
+          },
+          "fixed_workflow": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "primary": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "alternate": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "rerun": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "mixed": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "full_pair": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "capped_directed": {
+            "workflow": 24,
+            "disagree_review": 48,
+            "earned": 2316,
+            "possible": 5472,
+            "success_pct": 42.3245614
+          },
+          "capped_random": {
+            "workflow": 9,
+            "disagree_review": 63,
+            "earned": 2200,
+            "possible": 5472,
+            "success_pct": 40.20467836
+          },
+          "capped_rerun": {
+            "workflow": 72,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          }
+        },
+        "groups": {
+          "mms_issue": {
+            "tasks": 49,
+            "test_hash": "4fdd238af1220bbe4c833f460d0022dc247e60fbec7adfb2677dda64d5c9fafc",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 360,
+                "possible": 2352
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 360,
+                "possible": 2352
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 360,
+                "possible": 2352
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 666,
+                "possible": 2352
+              }
+            }
+          },
+          "mobile_data_issue": {
+            "tasks": 36,
+            "test_hash": "7051a20379d92a61817a60b831e07f86cfcd1f51b584be2718257b755ba38854",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 672,
+                "possible": 1728
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 672,
+                "possible": 1728
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 672,
+                "possible": 1728
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1092,
+                "possible": 1728
+              }
+            }
+          },
+          "service_issue": {
+            "tasks": 29,
+            "test_hash": "9880aaa3902717765aeb1bda3081df87f2bfd0764ebefccb0261dfb82a006f99",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 1056,
+                "possible": 1392
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "capped_directed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              },
+              "capped_random": {
+                "workflow": 9,
+                "disagree_review": 15,
+                "earned": 1168,
+                "possible": 1392
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 1284,
+                "possible": 1392
+              }
+            }
+          }
+        },
+        "workload": {
+          "distinct_initial_searches": 24,
+          "initial_cells": 3648,
+          "eligible": 1610,
+          "limit": 432,
+          "hindsight": 652,
+          "uniform_expected": 1080.1030439494184,
+          "directed_reads": 665,
+          "directed_capped_reads": 394,
+          "directed_uncertified": 16,
+          "random_reads": 1072,
+          "random_capped_reads": 421,
+          "random_uncertified": 21
+        },
+        "review_minus_rerun_pp": 0.0
+      },
+      "within_intent": {
+        "decisions": 120,
+        "methods": {
+          "fixed_original": {
+            "workflow": 0,
+            "disagree_review": 120,
+            "earned": 2088,
+            "possible": 5472,
+            "success_pct": 38.15789474
+          },
+          "fixed_workflow": {
+            "workflow": 120,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "primary": {
+            "workflow": 120,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "review": {
+            "workflow": 120,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "alternate": {
+            "workflow": 120,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "rerun": {
+            "workflow": 120,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "mixed": {
+            "workflow": 120,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "full_pair": {
+            "workflow": 120,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          },
+          "capped_directed": {
+            "workflow": 0,
+            "disagree_review": 120,
+            "earned": 2088,
+            "possible": 5472,
+            "success_pct": 38.15789474
+          },
+          "capped_random": {
+            "workflow": 0,
+            "disagree_review": 120,
+            "earned": 2088,
+            "possible": 5472,
+            "success_pct": 38.15789474
+          },
+          "capped_rerun": {
+            "workflow": 120,
+            "disagree_review": 0,
+            "earned": 3042,
+            "possible": 5472,
+            "success_pct": 55.59210526
+          }
+        },
+        "groups": {
+          "0": {
+            "tasks": 24,
+            "test_hash": "6b33a1c42329a8153b50313f0cf6d2dd798d543e14aaaf0153f044df7109c695",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 528,
+                "possible": 1152
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 744,
+                "possible": 1152
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 744,
+                "possible": 1152
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 744,
+                "possible": 1152
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 744,
+                "possible": 1152
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 744,
+                "possible": 1152
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 744,
+                "possible": 1152
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 744,
+                "possible": 1152
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 528,
+                "possible": 1152
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 528,
+                "possible": 1152
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 744,
+                "possible": 1152
+              }
+            }
+          },
+          "1": {
+            "tasks": 23,
+            "test_hash": "4bb568b107c48033442f9d955e8f5b94a86dbec0be50085ff3605cbfd6ad805d",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 342,
+                "possible": 1104
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 516,
+                "possible": 1104
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 516,
+                "possible": 1104
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 516,
+                "possible": 1104
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 516,
+                "possible": 1104
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 516,
+                "possible": 1104
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 516,
+                "possible": 1104
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 516,
+                "possible": 1104
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 342,
+                "possible": 1104
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 342,
+                "possible": 1104
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 516,
+                "possible": 1104
+              }
+            }
+          },
+          "2": {
+            "tasks": 23,
+            "test_hash": "fbfea7a7540e0348e9ce9cc0a87873f69cdb422bce863390497e6c0810df0b3a",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 450,
+                "possible": 1104
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 588,
+                "possible": 1104
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 588,
+                "possible": 1104
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 588,
+                "possible": 1104
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 588,
+                "possible": 1104
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 588,
+                "possible": 1104
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 588,
+                "possible": 1104
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 588,
+                "possible": 1104
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 450,
+                "possible": 1104
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 450,
+                "possible": 1104
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 588,
+                "possible": 1104
+              }
+            }
+          },
+          "3": {
+            "tasks": 23,
+            "test_hash": "bd4162c1b802d581bf64c5b163d826e0e6be76b27dd0c95d19ebdf70554a5bc5",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 366,
+                "possible": 1104
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 546,
+                "possible": 1104
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 546,
+                "possible": 1104
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 546,
+                "possible": 1104
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 546,
+                "possible": 1104
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 546,
+                "possible": 1104
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 546,
+                "possible": 1104
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 546,
+                "possible": 1104
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 366,
+                "possible": 1104
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 366,
+                "possible": 1104
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 546,
+                "possible": 1104
+              }
+            }
+          },
+          "4": {
+            "tasks": 21,
+            "test_hash": "ba1e9c406334689be117a235b5fd6d135ca260d4e974dd6b045af49ca8950f7c",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 402,
+                "possible": 1008
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 648,
+                "possible": 1008
+              },
+              "primary": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 648,
+                "possible": 1008
+              },
+              "review": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 648,
+                "possible": 1008
+              },
+              "alternate": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 648,
+                "possible": 1008
+              },
+              "rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 648,
+                "possible": 1008
+              },
+              "mixed": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 648,
+                "possible": 1008
+              },
+              "full_pair": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 648,
+                "possible": 1008
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 402,
+                "possible": 1008
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 24,
+                "earned": 402,
+                "possible": 1008
+              },
+              "capped_rerun": {
+                "workflow": 24,
+                "disagree_review": 0,
+                "earned": 648,
+                "possible": 1008
+              }
+            }
+          }
+        },
+        "workload": {
+          "distinct_initial_searches": 40,
+          "initial_cells": 7296,
+          "eligible": 3220,
+          "limit": 880,
+          "hindsight": 1344,
+          "uniform_expected": 2218.191332373253,
+          "directed_reads": 1362,
+          "directed_capped_reads": 880,
+          "directed_uncertified": 40,
+          "random_reads": 2192,
+          "random_capped_reads": 880,
+          "random_uncertified": 40
+        },
+        "review_minus_rerun_pp": 0.0
+      },
+      "complete_tasks": {
+        "counts": {
+          "total": {
+            "records": 1776,
+            "primary": 896,
+            "joint": 844,
+            "changed": 52,
+            "pairs": 2664,
+            "primary_discordant": 454,
+            "joint_discordant": 502
+          },
+          "by_model_policy": {
+            "gpt-4.1-2025-04-14/telecom": {
+              "records": 444,
+              "primary": 182,
+              "joint": 156,
+              "changed": 26,
+              "pairs": 666,
+              "primary_discordant": 82,
+              "joint_discordant": 114
+            },
+            "gpt-4.1-2025-04-14/telecom-workflow": {
+              "records": 444,
+              "primary": 239,
+              "joint": 232,
+              "changed": 7,
+              "pairs": 666,
+              "primary_discordant": 119,
+              "joint_discordant": 134
+            },
+            "o4-mini-2025-04-16/telecom": {
+              "records": 444,
+              "primary": 208,
+              "joint": 190,
+              "changed": 18,
+              "pairs": 666,
+              "primary_discordant": 120,
+              "joint_discordant": 120
+            },
+            "o4-mini-2025-04-16/telecom-workflow": {
+              "records": 444,
+              "primary": 267,
+              "joint": 266,
+              "changed": 1,
+              "pairs": 666,
+              "primary_discordant": 133,
+              "joint_discordant": 134
+            }
+          },
+          "by_intent": {
+            "mms_issue": {
+              "records": 768,
+              "primary": 174,
+              "joint": 170,
+              "changed": 4,
+              "pairs": 1152,
+              "primary_discordant": 206,
+              "joint_discordant": 196
+            },
+            "mobile_data_issue": {
+              "records": 544,
+              "primary": 297,
+              "joint": 284,
+              "changed": 13,
+              "pairs": 816,
+              "primary_discordant": 207,
+              "joint_discordant": 208
+            },
+            "service_issue": {
+              "records": 464,
+              "primary": 425,
+              "joint": 390,
+              "changed": 35,
+              "pairs": 696,
+              "primary_discordant": 41,
+              "joint_discordant": 98
+            }
+          },
+          "by_extra_checks": {
+            "0": {
+              "records": 288,
+              "primary": 101,
+              "joint": 101,
+              "changed": 0,
+              "pairs": 432,
+              "primary_discordant": 83,
+              "joint_discordant": 83
+            },
+            "1": {
+              "records": 1168,
+              "primary": 641,
+              "joint": 599,
+              "changed": 42,
+              "pairs": 1752,
+              "primary_discordant": 253,
+              "joint_discordant": 305
+            },
+            "2": {
+              "records": 320,
+              "primary": 154,
+              "joint": 144,
+              "changed": 10,
+              "pairs": 480,
+              "primary_discordant": 118,
+              "joint_discordant": 114
+            }
+          }
+        },
+        "primary": {
+          "decisions": 72,
+          "methods": {
+            "fixed_original": {
+              "workflow": 0,
+              "disagree_review": 72,
+              "earned": 2076,
+              "possible": 5328,
+              "success_pct": 38.96396396
+            },
+            "fixed_workflow": {
+              "workflow": 72,
+              "disagree_review": 0,
+              "earned": 2988,
+              "possible": 5328,
+              "success_pct": 56.08108108
+            },
+            "primary": {
+              "workflow": 72,
+              "disagree_review": 0,
+              "earned": 2988,
+              "possible": 5328,
+              "success_pct": 56.08108108
+            },
+            "review": {
+              "workflow": 72,
+              "disagree_review": 0,
+              "earned": 2988,
+              "possible": 5328,
+              "success_pct": 56.08108108
+            },
+            "alternate": {
+              "workflow": 72,
+              "disagree_review": 0,
+              "earned": 2988,
+              "possible": 5328,
+              "success_pct": 56.08108108
+            },
+            "rerun": {
+              "workflow": 72,
+              "disagree_review": 0,
+              "earned": 2988,
+              "possible": 5328,
+              "success_pct": 56.08108108
+            },
+            "mixed": {
+              "workflow": 72,
+              "disagree_review": 0,
+              "earned": 2988,
+              "possible": 5328,
+              "success_pct": 56.08108108
+            },
+            "full_pair": {
+              "workflow": 72,
+              "disagree_review": 0,
+              "earned": 2988,
+              "possible": 5328,
+              "success_pct": 56.08108108
+            },
+            "capped_directed": {
+              "workflow": 21,
+              "disagree_review": 51,
+              "earned": 2284,
+              "possible": 5328,
+              "success_pct": 42.86786787
+            },
+            "capped_random": {
+              "workflow": 9,
+              "disagree_review": 63,
+              "earned": 2188,
+              "possible": 5328,
+              "success_pct": 41.06606607
+            },
+            "capped_rerun": {
+              "workflow": 72,
+              "disagree_review": 0,
+              "earned": 2988,
+              "possible": 5328,
+              "success_pct": 56.08108108
+            }
+          },
+          "groups": {
+            "mms_issue": {
+              "tasks": 48,
+              "test_hash": "77e0fdd7d4d80a859ea1cc9ba903fedaea8c2e4780f3ee42dfdc4f914ead62fe",
+              "methods": {
+                "fixed_original": {
+                  "workflow": 0,
+                  "disagree_review": 24,
+                  "earned": 360,
+                  "possible": 2304
+                },
+                "fixed_workflow": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 660,
+                  "possible": 2304
+                },
+                "primary": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 660,
+                  "possible": 2304
+                },
+                "review": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 660,
+                  "possible": 2304
+                },
+                "alternate": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 660,
+                  "possible": 2304
+                },
+                "rerun": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 660,
+                  "possible": 2304
+                },
+                "mixed": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 660,
+                  "possible": 2304
+                },
+                "full_pair": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 660,
+                  "possible": 2304
+                },
+                "capped_directed": {
+                  "workflow": 0,
+                  "disagree_review": 24,
+                  "earned": 360,
+                  "possible": 2304
+                },
+                "capped_random": {
+                  "workflow": 0,
+                  "disagree_review": 24,
+                  "earned": 360,
+                  "possible": 2304
+                },
+                "capped_rerun": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 660,
+                  "possible": 2304
+                }
+              }
+            },
+            "mobile_data_issue": {
+              "tasks": 34,
+              "test_hash": "064c6830a4b72e906c857cf34997205791fd58f687d8dcf9f42c93be7fe1e158",
+              "methods": {
+                "fixed_original": {
+                  "workflow": 0,
+                  "disagree_review": 24,
+                  "earned": 660,
+                  "possible": 1632
+                },
+                "fixed_workflow": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1044,
+                  "possible": 1632
+                },
+                "primary": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1044,
+                  "possible": 1632
+                },
+                "review": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1044,
+                  "possible": 1632
+                },
+                "alternate": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1044,
+                  "possible": 1632
+                },
+                "rerun": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1044,
+                  "possible": 1632
+                },
+                "mixed": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1044,
+                  "possible": 1632
+                },
+                "full_pair": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1044,
+                  "possible": 1632
+                },
+                "capped_directed": {
+                  "workflow": 0,
+                  "disagree_review": 24,
+                  "earned": 660,
+                  "possible": 1632
+                },
+                "capped_random": {
+                  "workflow": 0,
+                  "disagree_review": 24,
+                  "earned": 660,
+                  "possible": 1632
+                },
+                "capped_rerun": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1044,
+                  "possible": 1632
+                }
+              }
+            },
+            "service_issue": {
+              "tasks": 29,
+              "test_hash": "9880aaa3902717765aeb1bda3081df87f2bfd0764ebefccb0261dfb82a006f99",
+              "methods": {
+                "fixed_original": {
+                  "workflow": 0,
+                  "disagree_review": 24,
+                  "earned": 1056,
+                  "possible": 1392
+                },
+                "fixed_workflow": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1284,
+                  "possible": 1392
+                },
+                "primary": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1284,
+                  "possible": 1392
+                },
+                "review": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1284,
+                  "possible": 1392
+                },
+                "alternate": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1284,
+                  "possible": 1392
+                },
+                "rerun": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1284,
+                  "possible": 1392
+                },
+                "mixed": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1284,
+                  "possible": 1392
+                },
+                "full_pair": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1284,
+                  "possible": 1392
+                },
+                "capped_directed": {
+                  "workflow": 21,
+                  "disagree_review": 3,
+                  "earned": 1264,
+                  "possible": 1392
+                },
+                "capped_random": {
+                  "workflow": 9,
+                  "disagree_review": 15,
+                  "earned": 1168,
+                  "possible": 1392
+                },
+                "capped_rerun": {
+                  "workflow": 24,
+                  "disagree_review": 0,
+                  "earned": 1284,
+                  "possible": 1392
+                }
+              }
+            }
+          },
+          "workload": {
+            "distinct_initial_searches": 24,
+            "initial_cells": 3552,
+            "eligible": 1590,
+            "limit": 416,
+            "hindsight": 674,
+            "uniform_expected": 1119.6794280309107,
+            "directed_reads": 696,
+            "directed_capped_reads": 384,
+            "directed_uncertified": 17,
+            "random_reads": 1112,
+            "random_capped_reads": 410,
+            "random_uncertified": 21
+          },
+          "review_minus_rerun_pp": 0.0
+        }
+      },
+      "bootstrap": {
+        "seed": 20261218,
+        "draws": 10000,
+        "primary_changed_pct": [
+          1.91885965,
+          3.8377193
+        ],
+        "joint_discordant_pct": [
+          16.59356725,
+          21.82017544
+        ],
+        "review_minus_rerun_pp": [
+          -1.20614035,
+          0.65789474
+        ]
+      }
+    },
+    "op": {
+      "counts": {
+        "total": {
+          "records": 1824,
+          "primary": 1453,
+          "joint": 1430,
+          "changed": 23,
+          "pairs": 2736,
+          "primary_discordant": 313,
+          "joint_discordant": 362
+        },
+        "by_model_policy": {
+          "gpt-4.1-2025-04-14/telecom": {
+            "records": 456,
+            "primary": 334,
+            "joint": 332,
+            "changed": 2,
+            "pairs": 684,
+            "primary_discordant": 94,
+            "joint_discordant": 100
+          },
+          "gpt-4.1-2025-04-14/telecom-workflow": {
+            "records": 456,
+            "primary": 273,
+            "joint": 258,
+            "changed": 15,
+            "pairs": 684,
+            "primary_discordant": 81,
+            "joint_discordant": 116
+          },
+          "o4-mini-2025-04-16/telecom": {
+            "records": 456,
+            "primary": 440,
+            "joint": 439,
+            "changed": 1,
+            "pairs": 684,
+            "primary_discordant": 40,
+            "joint_discordant": 43
+          },
+          "o4-mini-2025-04-16/telecom-workflow": {
+            "records": 456,
+            "primary": 406,
+            "joint": 401,
+            "changed": 5,
+            "pairs": 684,
+            "primary_discordant": 98,
+            "joint_discordant": 103
+          }
+        },
+        "by_intent": {
+          "mms_issue": {
+            "records": 784,
+            "primary": 481,
+            "joint": 478,
+            "changed": 3,
+            "pairs": 1176,
+            "primary_discordant": 215,
+            "joint_discordant": 214
+          },
+          "mobile_data_issue": {
+            "records": 576,
+            "primary": 521,
+            "joint": 518,
+            "changed": 3,
+            "pairs": 864,
+            "primary_discordant": 89,
+            "joint_discordant": 98
+          },
+          "service_issue": {
+            "records": 464,
+            "primary": 451,
+            "joint": 434,
+            "changed": 17,
+            "pairs": 696,
+            "primary_discordant": 9,
+            "joint_discordant": 50
+          }
+        },
+        "by_extra_checks": {
+          "0": {
+            "records": 304,
+            "primary": 232,
+            "joint": 232,
+            "changed": 0,
+            "pairs": 456,
+            "primary_discordant": 64,
+            "joint_discordant": 64
+          },
+          "1": {
+            "records": 1200,
+            "primary": 944,
+            "joint": 922,
+            "changed": 22,
+            "pairs": 1800,
+            "primary_discordant": 192,
+            "joint_discordant": 238
+          },
+          "2": {
+            "records": 320,
+            "primary": 277,
+            "joint": 276,
+            "changed": 1,
+            "pairs": 480,
+            "primary_discordant": 57,
+            "joint_discordant": 60
+          }
+        }
+      },
+      "primary": {
+        "decisions": 72,
+        "methods": {
+          "fixed_original": {
+            "workflow": 0,
+            "disagree_review": 3,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "fixed_workflow": {
+            "workflow": 72,
+            "disagree_review": 69,
+            "earned": 3954,
+            "possible": 5472,
+            "success_pct": 72.25877193
+          },
+          "primary": {
+            "workflow": 6,
+            "disagree_review": 3,
+            "earned": 4496,
+            "possible": 5472,
+            "success_pct": 82.16374269
+          },
+          "review": {
+            "workflow": 3,
+            "disagree_review": 0,
+            "earned": 4576,
+            "possible": 5472,
+            "success_pct": 83.62573099
+          },
+          "alternate": {
+            "workflow": 3,
+            "disagree_review": 6,
+            "earned": 4576,
+            "possible": 5472,
+            "success_pct": 83.62573099
+          },
+          "rerun": {
+            "workflow": 4,
+            "disagree_review": 3,
+            "earned": 4556,
+            "possible": 5472,
+            "success_pct": 83.26023392
+          },
+          "mixed": {
+            "workflow": 3,
+            "disagree_review": 4,
+            "earned": 4570,
+            "possible": 5472,
+            "success_pct": 83.51608187
+          },
+          "full_pair": {
+            "workflow": 2,
+            "disagree_review": 3,
+            "earned": 4584,
+            "possible": 5472,
+            "success_pct": 83.77192982
+          },
+          "capped_directed": {
+            "workflow": 0,
+            "disagree_review": 3,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "capped_random": {
+            "workflow": 0,
+            "disagree_review": 3,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "capped_rerun": {
+            "workflow": 7,
+            "disagree_review": 4,
+            "earned": 4474,
+            "possible": 5472,
+            "success_pct": 81.76169591
+          }
+        },
+        "groups": {
+          "mms_issue": {
+            "tasks": 49,
+            "test_hash": "4fdd238af1220bbe4c833f460d0022dc247e60fbec7adfb2677dda64d5c9fafc",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 3,
+                "earned": 1704,
+                "possible": 2352
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 21,
+                "earned": 1164,
+                "possible": 2352
+              },
+              "primary": {
+                "workflow": 6,
+                "disagree_review": 3,
+                "earned": 1574,
+                "possible": 2352
+              },
+              "review": {
+                "workflow": 3,
+                "disagree_review": 0,
+                "earned": 1654,
+                "possible": 2352
+              },
+              "alternate": {
+                "workflow": 3,
+                "disagree_review": 6,
+                "earned": 1654,
+                "possible": 2352
+              },
+              "rerun": {
+                "workflow": 4,
+                "disagree_review": 3,
+                "earned": 1634,
+                "possible": 2352
+              },
+              "mixed": {
+                "workflow": 3,
+                "disagree_review": 4,
+                "earned": 1648,
+                "possible": 2352
+              },
+              "full_pair": {
+                "workflow": 2,
+                "disagree_review": 3,
+                "earned": 1662,
+                "possible": 2352
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 3,
+                "earned": 1704,
+                "possible": 2352
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 3,
+                "earned": 1704,
+                "possible": 2352
+              },
+              "capped_rerun": {
+                "workflow": 7,
+                "disagree_review": 4,
+                "earned": 1552,
+                "possible": 2352
+              }
+            }
+          },
+          "mobile_data_issue": {
+            "tasks": 36,
+            "test_hash": "7051a20379d92a61817a60b831e07f86cfcd1f51b584be2718257b755ba38854",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 24,
+                "earned": 1536,
+                "possible": 1728
+              },
+              "primary": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "review": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "alternate": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "mixed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "full_pair": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "capped_rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              }
+            }
+          },
+          "service_issue": {
+            "tasks": 29,
+            "test_hash": "9880aaa3902717765aeb1bda3081df87f2bfd0764ebefccb0261dfb82a006f99",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 24,
+                "earned": 1254,
+                "possible": 1392
+              },
+              "primary": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "review": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "alternate": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "mixed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "full_pair": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "capped_rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              }
+            }
+          }
+        },
+        "workload": {
+          "distinct_initial_searches": 24,
+          "initial_cells": 3648,
+          "eligible": 2442,
+          "limit": 432,
+          "hindsight": 1088,
+          "uniform_expected": 2022.29211379792,
+          "directed_reads": 1124,
+          "directed_capped_reads": 432,
+          "directed_uncertified": 24,
+          "random_reads": 2015,
+          "random_capped_reads": 432,
+          "random_uncertified": 24
+        },
+        "review_minus_rerun_pp": 0.36549708
+      },
+      "workflow_priority": {
+        "decisions": 72,
+        "methods": {
+          "fixed_original": {
+            "workflow": 0,
+            "disagree_review": 6,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "fixed_workflow": {
+            "workflow": 72,
+            "disagree_review": 66,
+            "earned": 3954,
+            "possible": 5472,
+            "success_pct": 72.25877193
+          },
+          "primary": {
+            "workflow": 12,
+            "disagree_review": 6,
+            "earned": 4378,
+            "possible": 5472,
+            "success_pct": 80.00730994
+          },
+          "review": {
+            "workflow": 6,
+            "disagree_review": 0,
+            "earned": 4510,
+            "possible": 5472,
+            "success_pct": 82.41959064
+          },
+          "alternate": {
+            "workflow": 6,
+            "disagree_review": 8,
+            "earned": 4510,
+            "possible": 5472,
+            "success_pct": 82.41959064
+          },
+          "rerun": {
+            "workflow": 8,
+            "disagree_review": 4,
+            "earned": 4482,
+            "possible": 5472,
+            "success_pct": 81.90789474
+          },
+          "mixed": {
+            "workflow": 7,
+            "disagree_review": 5,
+            "earned": 4504,
+            "possible": 5472,
+            "success_pct": 82.30994152
+          },
+          "full_pair": {
+            "workflow": 6,
+            "disagree_review": 4,
+            "earned": 4526,
+            "possible": 5472,
+            "success_pct": 82.7119883
+          },
+          "capped_directed": {
+            "workflow": 0,
+            "disagree_review": 6,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "capped_random": {
+            "workflow": 0,
+            "disagree_review": 6,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "capped_rerun": {
+            "workflow": 12,
+            "disagree_review": 6,
+            "earned": 4378,
+            "possible": 5472,
+            "success_pct": 80.00730994
+          }
+        },
+        "groups": {
+          "mms_issue": {
+            "tasks": 49,
+            "test_hash": "4fdd238af1220bbe4c833f460d0022dc247e60fbec7adfb2677dda64d5c9fafc",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 6,
+                "earned": 1704,
+                "possible": 2352
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 18,
+                "earned": 1164,
+                "possible": 2352
+              },
+              "primary": {
+                "workflow": 12,
+                "disagree_review": 6,
+                "earned": 1456,
+                "possible": 2352
+              },
+              "review": {
+                "workflow": 6,
+                "disagree_review": 0,
+                "earned": 1588,
+                "possible": 2352
+              },
+              "alternate": {
+                "workflow": 6,
+                "disagree_review": 8,
+                "earned": 1588,
+                "possible": 2352
+              },
+              "rerun": {
+                "workflow": 8,
+                "disagree_review": 4,
+                "earned": 1560,
+                "possible": 2352
+              },
+              "mixed": {
+                "workflow": 7,
+                "disagree_review": 5,
+                "earned": 1582,
+                "possible": 2352
+              },
+              "full_pair": {
+                "workflow": 6,
+                "disagree_review": 4,
+                "earned": 1604,
+                "possible": 2352
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 6,
+                "earned": 1704,
+                "possible": 2352
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 6,
+                "earned": 1704,
+                "possible": 2352
+              },
+              "capped_rerun": {
+                "workflow": 12,
+                "disagree_review": 6,
+                "earned": 1456,
+                "possible": 2352
+              }
+            }
+          },
+          "mobile_data_issue": {
+            "tasks": 36,
+            "test_hash": "7051a20379d92a61817a60b831e07f86cfcd1f51b584be2718257b755ba38854",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 24,
+                "earned": 1536,
+                "possible": 1728
+              },
+              "primary": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "review": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "alternate": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "mixed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "full_pair": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              },
+              "capped_rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1572,
+                "possible": 1728
+              }
+            }
+          },
+          "service_issue": {
+            "tasks": 29,
+            "test_hash": "9880aaa3902717765aeb1bda3081df87f2bfd0764ebefccb0261dfb82a006f99",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 24,
+                "earned": 1254,
+                "possible": 1392
+              },
+              "primary": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "review": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "alternate": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "mixed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "full_pair": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              },
+              "capped_rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1350,
+                "possible": 1392
+              }
+            }
+          }
+        },
+        "workload": {
+          "distinct_initial_searches": 24,
+          "initial_cells": 3648,
+          "eligible": 2442,
+          "limit": 432,
+          "hindsight": 1109,
+          "uniform_expected": 2060.337439932297,
+          "directed_reads": 1220,
+          "directed_capped_reads": 432,
+          "directed_uncertified": 24,
+          "random_reads": 2049,
+          "random_capped_reads": 432,
+          "random_uncertified": 24
+        },
+        "review_minus_rerun_pp": 0.51169591
+      },
+      "within_intent": {
+        "decisions": 120,
+        "methods": {
+          "fixed_original": {
+            "workflow": 0,
+            "disagree_review": 0,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "fixed_workflow": {
+            "workflow": 120,
+            "disagree_review": 120,
+            "earned": 3954,
+            "possible": 5472,
+            "success_pct": 72.25877193
+          },
+          "primary": {
+            "workflow": 0,
+            "disagree_review": 0,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "review": {
+            "workflow": 0,
+            "disagree_review": 0,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "alternate": {
+            "workflow": 0,
+            "disagree_review": 0,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "rerun": {
+            "workflow": 0,
+            "disagree_review": 0,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "mixed": {
+            "workflow": 0,
+            "disagree_review": 0,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "full_pair": {
+            "workflow": 0,
+            "disagree_review": 0,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "capped_directed": {
+            "workflow": 0,
+            "disagree_review": 0,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "capped_random": {
+            "workflow": 0,
+            "disagree_review": 0,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          },
+          "capped_rerun": {
+            "workflow": 0,
+            "disagree_review": 0,
+            "earned": 4626,
+            "possible": 5472,
+            "success_pct": 84.53947368
+          }
+        },
+        "groups": {
+          "0": {
+            "tasks": 24,
+            "test_hash": "6b33a1c42329a8153b50313f0cf6d2dd798d543e14aaaf0153f044df7109c695",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1038,
+                "possible": 1152
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 24,
+                "earned": 936,
+                "possible": 1152
+              },
+              "primary": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1038,
+                "possible": 1152
+              },
+              "review": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1038,
+                "possible": 1152
+              },
+              "alternate": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1038,
+                "possible": 1152
+              },
+              "rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1038,
+                "possible": 1152
+              },
+              "mixed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1038,
+                "possible": 1152
+              },
+              "full_pair": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1038,
+                "possible": 1152
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1038,
+                "possible": 1152
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1038,
+                "possible": 1152
+              },
+              "capped_rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 1038,
+                "possible": 1152
+              }
+            }
+          },
+          "1": {
+            "tasks": 23,
+            "test_hash": "4bb568b107c48033442f9d955e8f5b94a86dbec0be50085ff3605cbfd6ad805d",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 858,
+                "possible": 1104
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 24,
+                "earned": 708,
+                "possible": 1104
+              },
+              "primary": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 858,
+                "possible": 1104
+              },
+              "review": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 858,
+                "possible": 1104
+              },
+              "alternate": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 858,
+                "possible": 1104
+              },
+              "rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 858,
+                "possible": 1104
+              },
+              "mixed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 858,
+                "possible": 1104
+              },
+              "full_pair": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 858,
+                "possible": 1104
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 858,
+                "possible": 1104
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 858,
+                "possible": 1104
+              },
+              "capped_rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 858,
+                "possible": 1104
+              }
+            }
+          },
+          "2": {
+            "tasks": 23,
+            "test_hash": "fbfea7a7540e0348e9ce9cc0a87873f69cdb422bce863390497e6c0810df0b3a",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 948,
+                "possible": 1104
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 24,
+                "earned": 774,
+                "possible": 1104
+              },
+              "primary": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 948,
+                "possible": 1104
+              },
+              "review": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 948,
+                "possible": 1104
+              },
+              "alternate": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 948,
+                "possible": 1104
+              },
+              "rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 948,
+                "possible": 1104
+              },
+              "mixed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 948,
+                "possible": 1104
+              },
+              "full_pair": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 948,
+                "possible": 1104
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 948,
+                "possible": 1104
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 948,
+                "possible": 1104
+              },
+              "capped_rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 948,
+                "possible": 1104
+              }
+            }
+          },
+          "3": {
+            "tasks": 23,
+            "test_hash": "bd4162c1b802d581bf64c5b163d826e0e6be76b27dd0c95d19ebdf70554a5bc5",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 918,
+                "possible": 1104
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 24,
+                "earned": 756,
+                "possible": 1104
+              },
+              "primary": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 918,
+                "possible": 1104
+              },
+              "review": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 918,
+                "possible": 1104
+              },
+              "alternate": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 918,
+                "possible": 1104
+              },
+              "rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 918,
+                "possible": 1104
+              },
+              "mixed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 918,
+                "possible": 1104
+              },
+              "full_pair": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 918,
+                "possible": 1104
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 918,
+                "possible": 1104
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 918,
+                "possible": 1104
+              },
+              "capped_rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 918,
+                "possible": 1104
+              }
+            }
+          },
+          "4": {
+            "tasks": 21,
+            "test_hash": "ba1e9c406334689be117a235b5fd6d135ca260d4e974dd6b045af49ca8950f7c",
+            "methods": {
+              "fixed_original": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 864,
+                "possible": 1008
+              },
+              "fixed_workflow": {
+                "workflow": 24,
+                "disagree_review": 24,
+                "earned": 780,
+                "possible": 1008
+              },
+              "primary": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 864,
+                "possible": 1008
+              },
+              "review": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 864,
+                "possible": 1008
+              },
+              "alternate": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 864,
+                "possible": 1008
+              },
+              "rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 864,
+                "possible": 1008
+              },
+              "mixed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 864,
+                "possible": 1008
+              },
+              "full_pair": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 864,
+                "possible": 1008
+              },
+              "capped_directed": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 864,
+                "possible": 1008
+              },
+              "capped_random": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 864,
+                "possible": 1008
+              },
+              "capped_rerun": {
+                "workflow": 0,
+                "disagree_review": 0,
+                "earned": 864,
+                "possible": 1008
+              }
+            }
+          }
+        },
+        "workload": {
+          "distinct_initial_searches": 40,
+          "initial_cells": 7296,
+          "eligible": 4884,
+          "limit": 880,
+          "hindsight": 2176,
+          "uniform_expected": 4035.7478931604196,
+          "directed_reads": 2181,
+          "directed_capped_reads": 880,
+          "directed_uncertified": 40,
+          "random_reads": 4028,
+          "random_capped_reads": 880,
+          "random_uncertified": 40
+        },
+        "review_minus_rerun_pp": 0.0
+      },
+      "complete_tasks": {
+        "counts": {
+          "total": {
+            "records": 1776,
+            "primary": 1411,
+            "joint": 1388,
+            "changed": 23,
+            "pairs": 2664,
+            "primary_discordant": 301,
+            "joint_discordant": 350
+          },
+          "by_model_policy": {
+            "gpt-4.1-2025-04-14/telecom": {
+              "records": 444,
+              "primary": 323,
+              "joint": 321,
+              "changed": 2,
+              "pairs": 666,
+              "primary_discordant": 91,
+              "joint_discordant": 97
+            },
+            "gpt-4.1-2025-04-14/telecom-workflow": {
+              "records": 444,
+              "primary": 266,
+              "joint": 251,
+              "changed": 15,
+              "pairs": 666,
+              "primary_discordant": 72,
+              "joint_discordant": 107
+            },
+            "o4-mini-2025-04-16/telecom": {
+              "records": 444,
+              "primary": 428,
+              "joint": 427,
+              "changed": 1,
+              "pairs": 666,
+              "primary_discordant": 40,
+              "joint_discordant": 43
+            },
+            "o4-mini-2025-04-16/telecom-workflow": {
+              "records": 444,
+              "primary": 394,
+              "joint": 389,
+              "changed": 5,
+              "pairs": 666,
+              "primary_discordant": 98,
+              "joint_discordant": 103
+            }
+          },
+          "by_intent": {
+            "mms_issue": {
+              "records": 768,
+              "primary": 469,
+              "joint": 466,
+              "changed": 3,
+              "pairs": 1152,
+              "primary_discordant": 209,
+              "joint_discordant": 208
+            },
+            "mobile_data_issue": {
+              "records": 544,
+              "primary": 491,
+              "joint": 488,
+              "changed": 3,
+              "pairs": 816,
+              "primary_discordant": 83,
+              "joint_discordant": 92
+            },
+            "service_issue": {
+              "records": 464,
+              "primary": 451,
+              "joint": 434,
+              "changed": 17,
+              "pairs": 696,
+              "primary_discordant": 9,
+              "joint_discordant": 50
+            }
+          },
+          "by_extra_checks": {
+            "0": {
+              "records": 288,
+              "primary": 220,
+              "joint": 220,
+              "changed": 0,
+              "pairs": 432,
+              "primary_discordant": 58,
+              "joint_discordant": 58
+            },
+            "1": {
+              "records": 1168,
+              "primary": 914,
+              "joint": 892,
+              "changed": 22,
+              "pairs": 1752,
+              "primary_discordant": 186,
+              "joint_discordant": 232
+            },
+            "2": {
+              "records": 320,
+              "primary": 277,
+              "joint": 276,
+              "changed": 1,
+              "pairs": 480,
+              "primary_discordant": 57,
+              "joint_discordant": 60
+            }
+          }
+        },
+        "primary": {
+          "decisions": 72,
+          "methods": {
+            "fixed_original": {
+              "workflow": 0,
+              "disagree_review": 3,
+              "earned": 4488,
+              "possible": 5328,
+              "success_pct": 84.23423423
+            },
+            "fixed_workflow": {
+              "workflow": 72,
+              "disagree_review": 69,
+              "earned": 3840,
+              "possible": 5328,
+              "success_pct": 72.07207207
+            },
+            "primary": {
+              "workflow": 6,
+              "disagree_review": 3,
+              "earned": 4360,
+              "possible": 5328,
+              "success_pct": 81.83183183
+            },
+            "review": {
+              "workflow": 3,
+              "disagree_review": 0,
+              "earned": 4438,
+              "possible": 5328,
+              "success_pct": 83.2957958
+            },
+            "alternate": {
+              "workflow": 3,
+              "disagree_review": 6,
+              "earned": 4438,
+              "possible": 5328,
+              "success_pct": 83.2957958
+            },
+            "rerun": {
+              "workflow": 6,
+              "disagree_review": 5,
+              "earned": 4368,
+              "possible": 5328,
+              "success_pct": 81.98198198
+            },
+            "mixed": {
+              "workflow": 3,
+              "disagree_review": 4,
+              "earned": 4432,
+              "possible": 5328,
+              "success_pct": 83.18318318
+            },
+            "full_pair": {
+              "workflow": 2,
+              "disagree_review": 3,
+              "earned": 4446,
+              "possible": 5328,
+              "success_pct": 83.44594595
+            },
+            "capped_directed": {
+              "workflow": 0,
+              "disagree_review": 3,
+              "earned": 4488,
+              "possible": 5328,
+              "success_pct": 84.23423423
+            },
+            "capped_random": {
+              "workflow": 0,
+              "disagree_review": 3,
+              "earned": 4488,
+              "possible": 5328,
+              "success_pct": 84.23423423
+            },
+            "capped_rerun": {
+              "workflow": 7,
+              "disagree_review": 4,
+              "earned": 4338,
+              "possible": 5328,
+              "success_pct": 81.41891892
+            }
+          },
+          "groups": {
+            "mms_issue": {
+              "tasks": 48,
+              "test_hash": "77e0fdd7d4d80a859ea1cc9ba903fedaea8c2e4780f3ee42dfdc4f914ead62fe",
+              "methods": {
+                "fixed_original": {
+                  "workflow": 0,
+                  "disagree_review": 3,
+                  "earned": 1662,
+                  "possible": 2304
+                },
+                "fixed_workflow": {
+                  "workflow": 24,
+                  "disagree_review": 21,
+                  "earned": 1134,
+                  "possible": 2304
+                },
+                "primary": {
+                  "workflow": 6,
+                  "disagree_review": 3,
+                  "earned": 1534,
+                  "possible": 2304
+                },
+                "review": {
+                  "workflow": 3,
+                  "disagree_review": 0,
+                  "earned": 1612,
+                  "possible": 2304
+                },
+                "alternate": {
+                  "workflow": 3,
+                  "disagree_review": 6,
+                  "earned": 1612,
+                  "possible": 2304
+                },
+                "rerun": {
+                  "workflow": 6,
+                  "disagree_review": 5,
+                  "earned": 1542,
+                  "possible": 2304
+                },
+                "mixed": {
+                  "workflow": 3,
+                  "disagree_review": 4,
+                  "earned": 1606,
+                  "possible": 2304
+                },
+                "full_pair": {
+                  "workflow": 2,
+                  "disagree_review": 3,
+                  "earned": 1620,
+                  "possible": 2304
+                },
+                "capped_directed": {
+                  "workflow": 0,
+                  "disagree_review": 3,
+                  "earned": 1662,
+                  "possible": 2304
+                },
+                "capped_random": {
+                  "workflow": 0,
+                  "disagree_review": 3,
+                  "earned": 1662,
+                  "possible": 2304
+                },
+                "capped_rerun": {
+                  "workflow": 7,
+                  "disagree_review": 4,
+                  "earned": 1512,
+                  "possible": 2304
+                }
+              }
+            },
+            "mobile_data_issue": {
+              "tasks": 34,
+              "test_hash": "064c6830a4b72e906c857cf34997205791fd58f687d8dcf9f42c93be7fe1e158",
+              "methods": {
+                "fixed_original": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1476,
+                  "possible": 1632
+                },
+                "fixed_workflow": {
+                  "workflow": 24,
+                  "disagree_review": 24,
+                  "earned": 1452,
+                  "possible": 1632
+                },
+                "primary": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1476,
+                  "possible": 1632
+                },
+                "review": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1476,
+                  "possible": 1632
+                },
+                "alternate": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1476,
+                  "possible": 1632
+                },
+                "rerun": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1476,
+                  "possible": 1632
+                },
+                "mixed": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1476,
+                  "possible": 1632
+                },
+                "full_pair": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1476,
+                  "possible": 1632
+                },
+                "capped_directed": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1476,
+                  "possible": 1632
+                },
+                "capped_random": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1476,
+                  "possible": 1632
+                },
+                "capped_rerun": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1476,
+                  "possible": 1632
+                }
+              }
+            },
+            "service_issue": {
+              "tasks": 29,
+              "test_hash": "9880aaa3902717765aeb1bda3081df87f2bfd0764ebefccb0261dfb82a006f99",
+              "methods": {
+                "fixed_original": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1350,
+                  "possible": 1392
+                },
+                "fixed_workflow": {
+                  "workflow": 24,
+                  "disagree_review": 24,
+                  "earned": 1254,
+                  "possible": 1392
+                },
+                "primary": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1350,
+                  "possible": 1392
+                },
+                "review": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1350,
+                  "possible": 1392
+                },
+                "alternate": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1350,
+                  "possible": 1392
+                },
+                "rerun": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1350,
+                  "possible": 1392
+                },
+                "mixed": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1350,
+                  "possible": 1392
+                },
+                "full_pair": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1350,
+                  "possible": 1392
+                },
+                "capped_directed": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1350,
+                  "possible": 1392
+                },
+                "capped_random": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1350,
+                  "possible": 1392
+                },
+                "capped_rerun": {
+                  "workflow": 0,
+                  "disagree_review": 0,
+                  "earned": 1350,
+                  "possible": 1392
+                }
+              }
+            }
+          },
+          "workload": {
+            "distinct_initial_searches": 24,
+            "initial_cells": 3552,
+            "eligible": 2382,
+            "limit": 416,
+            "hindsight": 1064,
+            "uniform_expected": 1976.5512627055057,
+            "directed_reads": 1099,
+            "directed_capped_reads": 416,
+            "directed_uncertified": 24,
+            "random_reads": 1969,
+            "random_capped_reads": 416,
+            "random_uncertified": 24
+          },
+          "review_minus_rerun_pp": 1.31381381
+        }
+      },
+      "bootstrap": {
+        "seed": 20261218,
+        "draws": 10000,
+        "primary_changed_pct": [
+          0.76754386,
+          1.80921053
+        ],
+        "joint_discordant_pct": [
+          11.25730994,
+          15.24122807
+        ],
+        "review_minus_rerun_pp": [
+          -0.51169591,
+          4.93421053
+        ]
+      }
+    }
+  }
+}
