@@ -44,6 +44,29 @@ def budget_csv():
     return out.getvalue()
 
 
+def coverage_csv():
+    """Long-form hypothetical laws, including all comparisons and null cases."""
+    coverage = read('crossed-coverage')['scenarios']
+    power = read('direction-power')['scenarios']
+    stream = StringIO()
+    out = csv.writer(stream, lineterminator='\n')
+    methods = ('percentile', 'known_support', 'ternary')
+    metrics = ('coverage_pct', 'positive_pct', 'negative_pct', 'zero_interval_pct')
+    out.writerow(['hypothetical_law','s_low','s_probability_plus','y_low','y_probability_plus',
+                  'searches','families','effect_pp','all_zero_axis_pct','coverage_ceiling_pct',
+                  *[m+'_'+k for m in methods for k in metrics], 'direction_positive_pct','direction_negative_pct'])
+    for name, setting in coverage.items():
+        axes = [value for axis in ('search','family') for value in
+                (setting[axis]['support'][0], str(float(Fraction(setting[axis]['positive_probability']))))]
+        for ci, test in zip(setting['grid'], power[name]['grid'], strict=True):
+            if any(ci[k]!=test[k] for k in ('families','searches')):
+                raise ValueError('Direction and coverage designs disagree')
+            out.writerow([name,*axes,ci['searches'],ci['families'],ci['effect_pp'],ci['all_zero_axis_pct'],
+                          ci['coverage_ceiling_pct'],*[ci[m][k] for m in methods for k in metrics],
+                          test['positive_pct'],test['negative_pct']])
+    return stream.getvalue()
+
+
 def supplement():
     out = ['# 补充结果与分析计划对照',
            '以下表格从固定结果文件生成。各分析计划说明抽样范围和缺失处理。次级比较复用同一批任务，不能合并为独立重复。',
@@ -177,9 +200,33 @@ def supplement():
               [[t,f"{v['initial']['success_pct']:.5f}",*[f"{x['success_pct']:.5f}" for x in v['rerun'].values()]]
                for t,v in cases.items()])
     out.append('额外参考计划面板在 t=1/8 时全部未核定。改动回退项便会改变相对重跑的方向，见[核定率与回退图](figures/budget.png)。[所有上限、单价、平局及回退条件 CSV](resource-grid.csv)共 308 行，价格和费用全部为假设单位。空项表示该量对对应方法不适用。[原始计数及精确分数](telecom-budget.json) · [分析记录](telecom-budget-plan.md)')
+    out.append('## 8　独立搜索与终评族的诊断情景')
+    out.append('本节只计算假设概率律，不使用真实模型或任务。先读[区间计划](crossed-coverage-plan.md)，另有已知区间结果后提出的[方向检验计划](direction-plan.md)。[全 175 行 CSV](coverage-grid.csv)与[图](figures/coverage.png)保留两个轴各自的样本量。以下概率均用百分数。')
+    coverage = read('crossed-coverage')['scenarios']
+    power = read('direction-power')['scenarios']
+    rows, designs = [], []
+    for name, setting in coverage.items():
+        grid = setting['grid']
+        c = next(u for u in grid if u['searches']==u['families']==24)
+        rows.append([name, f"{c['effect_pp']:.2f}", f"{c['all_zero_axis_pct']:.4f}",
+                     *[f"{c[m]['coverage_pct']:.4f}" for m in ('percentile','known_support','ternary')],
+                     f"{c['ternary']['positive_pct']:.6f}", sum(v['percentile']['coverage_pct'] < 97.5 for v in grid)])
+        choice = power[name]['planning']
+        if choice:
+            first, nxt, best = (choice[m] for m in ('first_equal','next_equal','minimum_count_sum'))
+            designs.append([name, first['searches'], f"{first['positive_pct']:.4f}", nxt['searches'],
+                            f"{nxt['positive_pct']:.4f}", best['searches'], best['families'],
+                            f"{best['positive_pct']:.4f}"])
+    table(['情景','真差 pp','至少一轴全零','百分位覆盖','已知支持覆盖','三值覆盖','三值判正','低于标称格数'], rows)
+    out.append('除末列外均为 24×24 的情景，末列为每个情景 25 格中百分位覆盖低于 97.5% 的格数。格数只概括所列设计。将三值区间下端严格大于零记作三值判正。已知支持法假定事先排除了某种结果，不能看到数据再缩小支持。')
+    out.append('单个轴 X 取 −1、0、1，均值等于非零概率乘以非零时正负概率之差。对两个轴的四个概率分别作错误率 0.00625 的双侧二项区间 [52](https://academic.oup.com/biomet/article-abstract/26/4/404/291538)，对正号比例作 2p−1 变换，用端点乘积的极值包住总差。零分歧时正号概率保留 [0,1]。每个符号区间对给定的非零次数均有效，四个区间的并集误差不超过 0.025。若事先确知各轴恰有两个可能值，改用两个 0.0125 错误率的区间。保守覆盖会降低检出率。')
+    table(['情景','等大首次','正确判正','等大下点','正确判正','最少合计时 N','对应 M','正确判正'], designs)
+    out.append('此处只检验方向，两轴各做双侧 0.025 符号检验，取两者 p 值的较大者。若某一轴观测到的非零差全都同向，6 个仍不足以拒绝该轴的零假设，7 个可以。非零效应行均为正。两条零效应行不做功效反推，其错误判定率为正判与负判概率之和。若无独立先导证据，不能按表中任一行承诺真实效能。')
+    out.append('[区间完整结果](crossed-coverage.json) · [方向完整结果](direction-power.json) · [二元计数枚举](../../analysis/crossed_coverage.py) · [方向阈值和样本规划](../../analysis/crossed_direction.py)')
     return '\n\n'.join(out)+'\n'
 
 
 if __name__=='__main__':
     (ROOT/'data-tables.md').write_text(supplement(),encoding='utf8',newline='\n')
     (ROOT/'resource-grid.csv').write_text(budget_csv(),encoding='utf8',newline='\n')
+    (ROOT/'coverage-grid.csv').write_text(coverage_csv(),encoding='utf8',newline='\n')

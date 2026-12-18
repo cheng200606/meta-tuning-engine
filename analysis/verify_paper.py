@@ -12,7 +12,7 @@ from fractions import Fraction
 
 from render_english_refs import bibliography
 from render_bibliography import library
-from render_evidence import supplement, budget_csv
+from render_evidence import supplement, budget_csv, coverage_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / 'docs/paper'
@@ -55,6 +55,8 @@ def checksums():
         'english_figure.py', 'render_english_refs.py', 'render_bibliography.py', 'build-english.ps1', 'check_paper_pdf.py',
         'plan_retail_panel.py', 'test_retail_panel.py',
         'paired_search_blocks.py', 'test_paired_search_blocks.py',
+        'crossed_coverage.py', 'crossed_direction.py', 'coverage_figure.py',
+        'test_crossed_coverage.py', 'test_crossed_direction.py',
         'test_selection_audit.py', 'test_shared_audit.py', 'test_forecast_audit.py', 'test_paired_holdout.py',
         'verify_retail_evidence.py', 'export-retail-calibration-review.py', 'retail-calibration-annotations.json',
         'summarize-retail-calibration.py', 'paper_figures.py', 'render_paper.py', 'verify_paper.py',
@@ -77,9 +79,9 @@ def check_english(tables):
     require(bib == bibliography(), 'Stale English references')
     bodies = re.findall(r'\\begin\{tabular\}.*?\n(.*?)\\end\{tabular\}',tex,re.S)
     selected = [tables[0],tables[2],tables[5]+tables[6],tables[8],
-                [tables[10][i][:-1] for i in (0,1,6,7,8,9)],tables[11]]
+                [tables[10][i][:-1] for i in (0,1,6,7,8,9)],tables[11],tables[12]]
     def numeric(values):
-        return [[float(x.replace(',','')) for x in value.replace('\\','').rstrip('%').split('/')]
+        return [None if value in ('--','—') else [float(x.replace(',','')) for x in value.replace('\\','').rstrip('%').split('/')]
                 for value in values[1:]]
     for body,expected in zip(bodies,selected,strict=True):
         rows = [[v.strip() for v in line.rstrip()[:-2].split('&')] for line in body.splitlines()
@@ -208,6 +210,50 @@ def check_budgets(rows):
             'Missing resource rows')
 
 
+def check_crossed(rows):
+    """No numeric dependencies for the quick check. Recompute uses the analytic programs."""
+    coverage, direction = read('crossed-coverage'), read('direction-power')
+    require(coverage['alpha']==direction['alpha']=='1/40', 'Crossed error rates')
+    require(coverage['type'].startswith('hypothetical_') and direction['type'].startswith('hypothetical_'),
+            'Analytic planning labels')
+    require((PAPER / 'coverage-grid.csv').read_text(encoding='utf8')==coverage_csv(), 'Stale planning grid')
+    below = 0
+    for row, (key, info) in zip(rows, coverage['scenarios'].items(), strict=True):
+        test = direction['scenarios'][key]
+        laws = [info[k] for k in ['search', 'family']]
+        probabilities = [Fraction(v['positive_probability']) for v in laws]
+        expected = math.prod(v['support'][0]*(1-p)+p for v, p in zip(laws, probabilities, strict=True))
+        require(test['effect_pp']==float(expected*100), 'Target gap')
+        coords = [(n,m) for n in [12,24,48,96,192] for m in [12,24,48,96,192]]
+        cells = {}
+        for coord, c, d in zip(coords, info['grid'], test['grid'], strict=True):
+            require(all((r['searches'],r['families'])==coord for r in (c,d)), 'Count axes')
+            require(c['effect_pp']==test['effect_pp'],'Planning truth')
+            mass = 1-math.prod(1-(1-p)**n if v['support'][0]==0 else 1
+                               for v,p,n in zip(laws, probabilities, coord, strict=True))
+            require(abs(c['all_zero_axis_pct']-100*float(mass))<1e-8, 'No disagreement probability')
+            rate = c['percentile']['coverage_pct']
+            if expected:
+                require(rate <= 100*(1-float(mass))+1e-8, 'Percentile impossibility bound')
+            else:
+                require(abs(rate+c['percentile']['positive_pct']+c['percentile']['negative_pct']-100)<1e-8,
+                        'Null false positive rate')
+            require(min(c[k]['coverage_pct'] for k in ('known_support','ternary'))>=97.5-1e-8, 'Exact coverage')
+            require(d['negative_pct']+(0 if expected else d['positive_pct']) <= 2.5+1e-8, 'Directional error')
+            below += rate < 97.5
+            cells[coord]=rate
+        fields = ['%.2f'%test['effect_pp']]+['%.2f'%cells[c] for c in [(24,24),(96,24),(24,96),(96,96)]]
+        if test['planning']:
+            equal, best = (test['planning'][k] for k in ('first_equal','minimum_count_sum'))
+            require(min(equal['positive_pct'],best['positive_pct'])>=80, 'Planned directional power')
+            fields += [str(equal['searches']),f"{best['searches']}/{best['families']}"]
+        else:
+            require(not expected, 'Unplanned alternative')
+            fields += ['—','—']
+        require(row[1:]==fields,'Planning table '+key)
+    require(below==123, 'Coverage diagnostic count')
+
+
 def check_manuscript():
     doc = (PAPER / 'manuscript.md').read_text(encoding='utf8')
     lit = (PAPER / 'literature.md').read_text(encoding='utf8')
@@ -235,10 +281,11 @@ def check_manuscript():
                 require((PAPER / path.split('#')[0]).is_file(), f'{md.name}: {path}')
     tables = re.findall(r'(?m)(?:^\|.*\|\n)+', doc)
     tables = [[[v.strip() for v in line.strip('|').split('|')] for line in t.splitlines()[2:]] for t in tables]
-    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10, 6], 'Unexpected table structure')
+    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10, 6, 7], 'Unexpected table structure')
     cited = check_english(tables)
     check_telecom(tables)
     check_budgets(tables[11])
+    check_crossed(tables[12])
     require((PAPER/'data-tables.md').read_text(encoding='utf8')==supplement(),'Stale secondary results')
     from plan_retail_panel import build, SPLIT
     require(build(json.loads(SPLIT.read_bytes()))==read('retail-design'),'Changed development plan')
@@ -336,7 +383,7 @@ def check_manuscript():
                 if 2*sum(math.comb(d,j) for j in range(min(i,d-i)+1)) / 2**d <= .025:
                     result += mass * math.comb(d,i)*p**i*(1-p)**(d-i)
         require(abs(result-r['power']['24']) < 1e-9, 'Exact planning calculation')
-    print(f'Validated 12 Chinese and 6 English tables, 308 budget rows, 54 references ({cited} cited in English), '
+    print(f'Validated 13 Chinese and 7 English tables, 308 budget rows, 175 analytic designs, 54 references ({cited} cited in English), '
           'Telecom counts, masked effect range and 8 planning scenarios.')
 
 
@@ -346,6 +393,7 @@ def regenerate(include_external, include_local):
     run('node','--import','tsx/esm','analysis/v11_recompute.ts')
     outputs = {'schedules': ['node','--import','tsx/esm','analysis/audit-schedules.ts']}
     for key, file in [('crossfit','g0_crossfit'),('masked','masked_replay'),('power','paired_design'),
+                      ('crossed-coverage','crossed_coverage'),('direction-power','crossed_direction'),
                       ('external','arb_audit'),('transfer','arb_transfer'),('grouped','arb_grouped'),('uncertainty','arb_uncertainty'),('variants','arb_variants')]:
         if key in ('external','transfer','grouped','uncertainty','variants') and not include_external:
             continue

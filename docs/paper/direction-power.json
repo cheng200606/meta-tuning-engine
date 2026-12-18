@@ -1,0 +1,1195 @@
+{
+  "type": "hypothetical_direction_test_no_agent_data",
+  "alpha": "1/40",
+  "target": "4/5",
+  "max_per_axis": 1024,
+  "scenarios": {
+    "sparse": {
+      "effect_pp": 2.5,
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "positive_pct": 7.8383e-06,
+          "negative_pct": 1e-10
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "positive_pct": 3.00609e-05,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "positive_pct": 4.3394e-05,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "positive_pct": 4.93747e-05,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "positive_pct": 4.949e-05,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "positive_pct": 0.002011208,
+          "negative_pct": 2.8e-08
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "positive_pct": 0.0077132148,
+          "negative_pct": 4.9e-09
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "positive_pct": 0.0111343117,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "positive_pct": 0.012668894,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "positive_pct": 0.0126984783,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "positive_pct": 0.1499998462,
+          "negative_pct": 2.0887e-06
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "positive_pct": 0.5752667305,
+          "negative_pct": 3.68e-07
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "positive_pct": 0.8304188601,
+          "negative_pct": 2e-10
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "positive_pct": 0.9448710303,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "positive_pct": 0.9470774804,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "positive_pct": 3.2438385256,
+          "negative_pct": 4.51685e-05
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "positive_pct": 12.4404953067,
+          "negative_pct": 7.9579e-06
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "positive_pct": 17.958316349,
+          "negative_pct": 4.7e-09
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "positive_pct": 20.4334146133,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "positive_pct": 20.4811304476,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "positive_pct": 13.4513405948,
+          "negative_pct": 0.0001873019
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "positive_pct": 51.5874443872,
+          "negative_pct": 3.29994e-05
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "positive_pct": 74.4683891682,
+          "negative_pct": 1.97e-08
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "positive_pct": 84.7319671779,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "positive_pct": 84.9298321252,
+          "negative_pct": 0.0
+        }
+      ],
+      "planning": {
+        "first_equal": {
+          "searches": 180,
+          "families": 180,
+          "positive_pct": 80.0202756531,
+          "negative_pct": 0.0
+        },
+        "next_equal": {
+          "searches": 181,
+          "families": 181,
+          "positive_pct": 80.4715261032,
+          "negative_pct": 0.0
+        },
+        "minimum_count_sum": {
+          "searches": 188,
+          "families": 58,
+          "positive_pct": 80.2342525871,
+          "negative_pct": 7.8e-09
+        }
+      }
+    },
+    "regular": {
+      "effect_pp": 10.0,
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "positive_pct": 0.061818486,
+          "negative_pct": 8.608e-07
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "positive_pct": 0.237081032,
+          "negative_pct": 1.517e-07
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "positive_pct": 0.3422352623,
+          "negative_pct": 1e-10
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "positive_pct": 0.3894037098,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "positive_pct": 0.3903130401,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "positive_pct": 2.9922898828,
+          "negative_pct": 4.16659e-05
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "positive_pct": 11.4757772158,
+          "negative_pct": 7.3408e-06
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "positive_pct": 16.5657100068,
+          "negative_pct": 4.4e-09
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "positive_pct": 18.8488728205,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "positive_pct": 18.8928884541,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "positive_pct": 13.795964496,
+          "negative_pct": 0.0001921006
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "positive_pct": 52.9091168415,
+          "negative_pct": 3.38449e-05
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "positive_pct": 76.3762723722,
+          "negative_pct": 2.02e-08
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "positive_pct": 86.9028036741,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "positive_pct": 87.1057379295,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "positive_pct": 15.8358008699,
+          "negative_pct": 0.0002205041
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "positive_pct": 60.7321248722,
+          "negative_pct": 3.88491e-05
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "positive_pct": 87.6690745922,
+          "negative_pct": 2.31e-08
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "positive_pct": 99.7520321554,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "positive_pct": 99.9849717558,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "positive_pct": 15.838176012,
+          "negative_pct": 0.0002205372
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "positive_pct": 60.7412338164,
+          "negative_pct": 3.88549e-05
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "positive_pct": 87.6822236908,
+          "negative_pct": 2.32e-08
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "positive_pct": 99.7669935237,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "positive_pct": 99.9999680617,
+          "negative_pct": 0.0
+        }
+      ],
+      "planning": {
+        "first_equal": {
+          "searches": 49,
+          "families": 49,
+          "positive_pct": 81.0460713,
+          "negative_pct": 4.76e-08
+        },
+        "next_equal": {
+          "searches": 50,
+          "families": 50,
+          "positive_pct": 80.845925089,
+          "negative_pct": 1.76e-08
+        },
+        "minimum_count_sum": {
+          "searches": 51,
+          "families": 44,
+          "positive_pct": 80.4619097932,
+          "negative_pct": 1.893e-07
+        }
+      }
+    },
+    "weak": {
+      "effect_pp": 4.0,
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "positive_pct": 0.0076466412,
+          "negative_pct": 0.000124419
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "positive_pct": 0.0374550256,
+          "negative_pct": 0.0002106279
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "positive_pct": 0.0535947469,
+          "negative_pct": 2.06735e-05
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "positive_pct": 0.1359866105,
+          "negative_pct": 2.7804e-06
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "positive_pct": 0.2560699407,
+          "negative_pct": 4.08e-08
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "positive_pct": 0.370131471,
+          "negative_pct": 0.0060224333
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "positive_pct": 1.8129899535,
+          "negative_pct": 0.0101953298
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "positive_pct": 2.5942243063,
+          "negative_pct": 0.0010006878
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "positive_pct": 6.5823572347,
+          "negative_pct": 0.0001345839
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "positive_pct": 12.3949249174,
+          "negative_pct": 1.977e-06
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "positive_pct": 1.7064926302,
+          "negative_pct": 0.0277664527
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "positive_pct": 8.358797446,
+          "negative_pct": 0.047005609
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "positive_pct": 11.9606815603,
+          "negative_pct": 0.004613675
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "positive_pct": 30.347984409,
+          "negative_pct": 0.0006204997
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "positive_pct": 57.1468510032,
+          "negative_pct": 9.1151e-06
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "positive_pct": 1.9588103091,
+          "negative_pct": 0.0318719301
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "positive_pct": 9.5947080689,
+          "negative_pct": 0.0539557393
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "positive_pct": 13.7291576469,
+          "negative_pct": 0.0052958413
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "positive_pct": 34.8351605314,
+          "negative_pct": 0.0007122452
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "positive_pct": 65.5964396755,
+          "negative_pct": 1.04628e-05
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "positive_pct": 1.9591041024,
+          "negative_pct": 0.0318767104
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "positive_pct": 9.5961471369,
+          "negative_pct": 0.0539638319
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "positive_pct": 13.7312168229,
+          "negative_pct": 0.0052966356
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "positive_pct": 34.8403853038,
+          "negative_pct": 0.000712352
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "positive_pct": 65.6062781968,
+          "negative_pct": 1.04644e-05
+        }
+      ],
+      "planning": {
+        "first_equal": {
+          "searches": 240,
+          "families": 240,
+          "positive_pct": 80.4432289474,
+          "negative_pct": 3.3706e-06
+        },
+        "next_equal": {
+          "searches": 241,
+          "families": 241,
+          "positive_pct": 78.9173221335,
+          "negative_pct": 2.3227e-06
+        },
+        "minimum_count_sum": {
+          "searches": 64,
+          "families": 244,
+          "positive_pct": 80.1712945972,
+          "negative_pct": 3.1775e-06
+        }
+      }
+    },
+    "neutral": {
+      "effect_pp": 0.0,
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "positive_pct": 0.0012387869,
+          "negative_pct": 0.0012387869
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "positive_pct": 0.0044214372,
+          "negative_pct": 0.0044214372
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "positive_pct": 0.0025923198,
+          "negative_pct": 0.0025923198
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "positive_pct": 0.0035973902,
+          "negative_pct": 0.0035973902
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "positive_pct": 0.0033200162,
+          "negative_pct": 0.0033200162
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "positive_pct": 0.0599627999,
+          "negative_pct": 0.0599627999
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "positive_pct": 0.2140172416,
+          "negative_pct": 0.2140172416
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "positive_pct": 0.1254798185,
+          "negative_pct": 0.1254798185
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "positive_pct": 0.174129696,
+          "negative_pct": 0.174129696
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "positive_pct": 0.1607035611,
+          "negative_pct": 0.1607035611
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "positive_pct": 0.2764587292,
+          "negative_pct": 0.2764587292
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "positive_pct": 0.9867273501,
+          "negative_pct": 0.9867273501
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "positive_pct": 0.5785252061,
+          "negative_pct": 0.5785252061
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "positive_pct": 0.8028256612,
+          "negative_pct": 0.8028256612
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "positive_pct": 0.7409244127,
+          "negative_pct": 0.7409244127
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "positive_pct": 0.3173352168,
+          "negative_pct": 0.3173352168
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "positive_pct": 1.1326223574,
+          "negative_pct": 1.1326223574
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "positive_pct": 0.664064478,
+          "negative_pct": 0.664064478
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "positive_pct": 0.9215294304,
+          "negative_pct": 0.9215294304
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "positive_pct": 0.85047562,
+          "negative_pct": 0.85047562
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "positive_pct": 0.3173828125,
+          "negative_pct": 0.3173828125
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "positive_pct": 1.1327922344,
+          "negative_pct": 1.1327922344
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "positive_pct": 0.6641640781,
+          "negative_pct": 0.6641640781
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "positive_pct": 0.9216676466,
+          "negative_pct": 0.9216676466
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "positive_pct": 0.8506031791,
+          "negative_pct": 0.8506031791
+        }
+      ],
+      "planning": null
+    },
+    "reversed": {
+      "effect_pp": 10.0,
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "positive_pct": 0.3102864263,
+          "negative_pct": 0.0050530101
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "positive_pct": 1.1899840159,
+          "negative_pct": 0.0193630684
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "positive_pct": 1.7177860414,
+          "negative_pct": 0.027950209
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "positive_pct": 1.954539263,
+          "negative_pct": 0.0318024356
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "positive_pct": 1.9591034767,
+          "negative_pct": 0.0318767002
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "positive_pct": 1.5198547929,
+          "negative_pct": 0.0085680498
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "positive_pct": 5.8288181908,
+          "negative_pct": 0.0327820259
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "positive_pct": 8.4141151984,
+          "negative_pct": 0.04731669
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "positive_pct": 9.5737874927,
+          "negative_pct": 0.0538380927
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "positive_pct": 9.5961440721,
+          "negative_pct": 0.0539638147
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "positive_pct": 2.1747743007,
+          "negative_pct": 0.0008691729
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "positive_pct": 8.3405105183,
+          "negative_pct": 0.0032225771
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "positive_pct": 12.0398362502,
+          "negative_pct": 0.0046442111
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "positive_pct": 13.6992221985,
+          "negative_pct": 0.0052842941
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "positive_pct": 13.7312124375,
+          "negative_pct": 0.005296634
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "positive_pct": 5.5180815493,
+          "negative_pct": 0.0001896596
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "positive_pct": 21.1624799004,
+          "negative_pct": 0.0004462286
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "positive_pct": 30.5488245771,
+          "negative_pct": 0.0006246141
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "positive_pct": 34.75920495,
+          "negative_pct": 0.0007106922
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "positive_pct": 34.8403741767,
+          "negative_pct": 0.0007123518
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "positive_pct": 10.3908378158,
+          "negative_pct": 0.0001463436
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "positive_pct": 39.8500628381,
+          "negative_pct": 3.18475e-05
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "positive_pct": 57.5250436043,
+          "negative_pct": 9.1906e-06
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "positive_pct": 65.4534113203,
+          "negative_pct": 1.044e-05
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "positive_pct": 65.6062572439,
+          "negative_pct": 1.04644e-05
+        }
+      ],
+      "planning": {
+        "first_equal": {
+          "searches": 240,
+          "families": 240,
+          "positive_pct": 80.4432288608,
+          "negative_pct": 3.3706e-06
+        },
+        "next_equal": {
+          "searches": 241,
+          "families": 241,
+          "positive_pct": 78.9173220217,
+          "negative_pct": 2.3227e-06
+        },
+        "minimum_count_sum": {
+          "searches": 242,
+          "families": 72,
+          "positive_pct": 80.0319097105,
+          "negative_pct": 3.2619e-06
+        }
+      }
+    },
+    "double-null": {
+      "effect_pp": 0.0,
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "positive_pct": 0.002014637,
+          "negative_pct": 0.002014637
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "positive_pct": 0.0071905757,
+          "negative_pct": 0.0071905757
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "positive_pct": 0.0042158853,
+          "negative_pct": 0.0042158853
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "positive_pct": 0.0058504294,
+          "negative_pct": 0.0058504294
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "positive_pct": 0.0053993366,
+          "negative_pct": 0.0053993366
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "positive_pct": 0.0071905757,
+          "negative_pct": 0.0071905757
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "positive_pct": 0.0256643649,
+          "negative_pct": 0.0256643649
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "positive_pct": 0.0150471982,
+          "negative_pct": 0.0150471982
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "positive_pct": 0.0208811591,
+          "negative_pct": 0.0208811591
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "positive_pct": 0.0192711335,
+          "negative_pct": 0.0192711335
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "positive_pct": 0.0042158853,
+          "negative_pct": 0.0042158853
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "positive_pct": 0.0150471982,
+          "negative_pct": 0.0150471982
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "positive_pct": 0.0088222785,
+          "negative_pct": 0.0088222785
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "positive_pct": 0.0122427709,
+          "negative_pct": 0.0122427709
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "positive_pct": 0.0112988015,
+          "negative_pct": 0.0112988015
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "positive_pct": 0.0058504294,
+          "negative_pct": 0.0058504294
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "positive_pct": 0.0208811591,
+          "negative_pct": 0.0208811591
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "positive_pct": 0.0122427709,
+          "negative_pct": 0.0122427709
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "positive_pct": 0.016989425,
+          "negative_pct": 0.016989425
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "positive_pct": 0.0156794686,
+          "negative_pct": 0.0156794686
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "positive_pct": 0.0053993366,
+          "negative_pct": 0.0053993366
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "positive_pct": 0.0192711335,
+          "negative_pct": 0.0192711335
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "positive_pct": 0.0112988015,
+          "negative_pct": 0.0112988015
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "positive_pct": 0.0156794686,
+          "negative_pct": 0.0156794686
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "positive_pct": 0.0144705154,
+          "negative_pct": 0.0144705154
+        }
+      ],
+      "planning": null
+    },
+    "rare-both": {
+      "effect_pp": 0.25,
+      "grid": [
+        {
+          "searches": 12,
+          "families": 12,
+          "positive_pct": 0.0,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 12,
+          "families": 24,
+          "positive_pct": 6.3e-09,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 12,
+          "families": 48,
+          "positive_pct": 4.687e-07,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 12,
+          "families": 96,
+          "positive_pct": 1.01361e-05,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 12,
+          "families": 192,
+          "positive_pct": 4.20318e-05,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 24,
+          "families": 12,
+          "positive_pct": 6.3e-09,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 24,
+          "families": 24,
+          "positive_pct": 1.6125e-06,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 24,
+          "families": 48,
+          "positive_pct": 0.0001202645,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 24,
+          "families": 96,
+          "positive_pct": 0.0026007936,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 24,
+          "families": 192,
+          "positive_pct": 0.0107848032,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 48,
+          "families": 12,
+          "positive_pct": 4.687e-07,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 48,
+          "families": 24,
+          "positive_pct": 0.0001202645,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 48,
+          "families": 48,
+          "positive_pct": 0.0089695633,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 48,
+          "families": 96,
+          "positive_pct": 0.1939722981,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 48,
+          "families": 192,
+          "positive_pct": 0.8043518279,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 96,
+          "families": 12,
+          "positive_pct": 1.01361e-05,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 96,
+          "families": 24,
+          "positive_pct": 0.0026007936,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 96,
+          "families": 48,
+          "positive_pct": 0.1939722981,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 96,
+          "families": 96,
+          "positive_pct": 4.1947697235,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 96,
+          "families": 192,
+          "positive_pct": 17.3946008174,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 192,
+          "families": 12,
+          "positive_pct": 4.20318e-05,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 192,
+          "families": 24,
+          "positive_pct": 0.0107848032,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 192,
+          "families": 48,
+          "positive_pct": 0.8043518279,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 192,
+          "families": 96,
+          "positive_pct": 17.3946008174,
+          "negative_pct": 0.0
+        },
+        {
+          "searches": 192,
+          "families": 192,
+          "positive_pct": 72.1308099222,
+          "negative_pct": 0.0
+        }
+      ],
+      "planning": {
+        "first_equal": {
+          "searches": 207,
+          "families": 207,
+          "positive_pct": 80.360283089,
+          "negative_pct": 0.0
+        },
+        "next_equal": {
+          "searches": 208,
+          "families": 208,
+          "positive_pct": 80.8347014499,
+          "negative_pct": 0.0
+        },
+        "minimum_count_sum": {
+          "searches": 203,
+          "families": 210,
+          "positive_pct": 80.0461746298,
+          "negative_pct": 0.0
+        }
+      }
+    }
+  }
+}

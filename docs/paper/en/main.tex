@@ -439,4 +439,42 @@ Only the first term is a gain from a certified change. In the oracle-plan panel 
 \paragraph{Exact expectations.}
 For pool sampling, convolve the supporting-subset polynomial of Appendix~\ref{app:counts} with the binomial counts of nonsupporting cells. Divide the coefficient at each budget by the number of equally sized subsets. For leader sampling, convolve the independent positions of required hits within columns. The $h$th hit among $s$ in $u$ positions falls at $j$ with probability $\binom{j-1}{h-1}\binom{u-j}{s-h}/\binom{u}{s}$ for $h>0$. For reruns, start at twice the initial total margin and count subsets by the sum of second-trial margins minus first-trial margins. The release contains every cap, price, priority and fallback, including unused capacity.
 
+\clearpage
+\section{Coverage and power with shared evaluation}
+\label{app:coverage}
+
+\paragraph{A diagnostic with known truth.}
+For one base and two configurations, let $S$ be the difference in the two methods' indicators of choosing A. Let $Y$ be A's binary success minus B's on one task from each equally weighted family. With $N$ independent search pairs and $M$ independent families, independent across axes, the shared estimate is $\bar S\bar Y$. If $S$ equals one with probability $p$ and zero otherwise, every resample yields zero with probability at least $(1-p)^N$ over the original samples. For a nonzero true effect, percentile coverage cannot exceed $1-(1-p)^N$, regardless of $M$. We enumerated both binomial counts and their conditional resampling laws, using inverse-CDF quantiles at 0.0125 and 0.9875. All numbers here are hypothetical.
+
+\begin{table}[!htb]
+\centering
+\caption{True gap in points, coverage (\%) at four designs $N\times M$ and two plans for 80\% correct directional declarations. The last columns give the first equal size on both axes and the pair with smallest $N+M$ for $1\leq N,M\leq 1024$. Neither plan estimates a requirement for the archived tasks.}
+\label{tab:coverage}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Law & Gap & $24\times24$ & $96\times24$ & $24\times96$ & $96\times96$ & Equal & $N/M$\\
+\midrule
+Sparse & 2.50 & 70.68 & 95.11 & 70.68 & 94.64 & 180 & 188/58\\
+Regular & 10.00 & 95.71 & 96.98 & 95.33 & 97.18 & 49 & 51/44\\
+Weak & 4.00 & 96.80 & 96.89 & 96.09 & 97.33 & 240 & 64/244\\
+Neutral & 0.00 & 98.78 & 97.73 & 99.00 & 98.16 & -- & --\\
+Reversed & 10.00 & 98.11 & 97.32 & 96.86 & 97.52 & 240 & 242/72\\
+Double-null & 0.00 & 99.97 & 99.97 & 99.97 & 99.98 & -- & --\\
+Rare-both & 0.25 & 50.12 & 70.21 & 70.21 & 94.21 & 207 & 203/210\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first four rows have $S\in\{0,1\}$ and $Y\in\{-1,1\}$, with probabilities of a positive value $(.05,.75)$, $(.20,.75)$, $(.20,.60)$ and $(.20,.50)$. The next two rows use $\{-1,1\}$ on both axes with $(.60,.75)$ and $(.50,.50)$. The final row uses $\{0,1\}$ on both axes with $(.05,.05)$.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{coverage.png}
+\caption{The sparse law. At the outlined design, the probability of zero search disagreements is 29.20\%. Additional families cannot repair this source of undercoverage. The right panel concerns a separate directional test.}
+\label{fig:crossed}
+\end{figure}
+
+\paragraph{Direction alone.}
+Condition on nonzero observations on each axis and run two-sided exact sign tests. Declare the product of their signs only when both $p$-values are at most 0.025. Under a zero product at least one null is true, so any declaration has probability at most 0.025. For a nonzero product, a wrong sign requires a wrong tail on at least one axis, each with probability at most 0.0125. This does not bound the magnitude. Power need not be monotone. Under the weak law it falls from 80.44\% to 78.92\% when increasing both sizes from 240 to 241. The companion tables include conservative product intervals using four binomial limits. The main analysis retains the multi-configuration bound.
+
 \end{document}
