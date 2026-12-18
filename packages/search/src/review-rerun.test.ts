@@ -215,3 +215,121 @@ it('enforces one shared Luna cap across all three methods even at zero API cost'
     rmdirSync(dir)
   }
 })
+
+it('certifies joint changes even without individual pivots and stops both review arms early', async () => {
+  const cells = [
+    cell('a1', 'a', true), cell('a2', 'a', false),
+    cell('b1', 'b', false), cell('b2', 'b', false),
+  ]
+  for (const method of ['targeted_review', 'random_review'] as const) {
+    for (const success of [true, false]) {
+      const result = await runReviewRerunRound({
+        method, initial: cells, keep: 1, seed: 0, reviewStopping: 'certificate',
+        reviewSources: ['b1', 'b2'], rerunSources: [], targetedFallback: 'stop',
+        async dispatch(action) {
+          expect(action.kind).toBe('review')
+          return { status: 'reviewed', success }
+        },
+      })
+      expect(result.certificate?.stable).toBe(true)
+      expect(result.actions.length).toBe(success ? 2 : 1)
+      expect(result.final.kept).toEqual([success ? 'b' : 'a'])
+      expect(result.certificate?.unresolved).toHaveLength(success ? 0 : 1)
+    }
+  }
+})
+
+it('retains unresolved labels and withholds selection if a certificate is blocked', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'meta-tuning-certificate-'))
+  const files = ['extra_rerun', 'random_review', 'targeted_review'].map(name => path.join(dir, name + '.jsonl'))
+  try {
+    const results = await compareReviewRerunSearch({
+      journalDirectory: dir, sharedCosts: [], reviewStopping: 'certificate',
+      limits: { cnyMicros: 1, humanSeconds: 0 },
+      shared: { initial, reviewSources: ['a1'], rerunSources: ['z1'] },
+      rounds: [{
+        keep: 1, seed: 0, observationsPerConfig: 2, targetedFallback: 'stop',
+        ceiling: { cnyMicros: 1, humanSeconds: 0 },
+      }],
+      async prepareRound() { throw Error('Unexpected later round') },
+      async dispatch(method, _round, action, ledger) {
+        if (method === 'targeted_review') return { status: 'unavailable', reason: 'insufficient_evidence' }
+        const admitted = ledger.reserve({ id: 'cost', upperBound: method === 'random_review' ? 2 : 1, kind: 'agent' })
+        if (!admitted) return { status: 'budget_exhausted' }
+        admitted.settle(1)
+        return { status: 'reran', episode: cell('z3', action.configId, true) }
+      },
+    })
+    expect(results.map(r => r.selectedConfigId)).toEqual(['z', null, null])
+    expect(results.map(r => r.stopped?.reason)).toEqual([undefined, 'budget_exhausted', 'unavailable'])
+    for (const arm of results.slice(1)) {
+      expect(arm.rounds[0].certificate).toEqual({ stable: false, scope: ['a1'], unresolved: ['a1'] })
+    }
+  } finally {
+    for (const file of files) rmSync(file, { force: true })
+    rmdirSync(dir)
+  }
+})
+
+it('rejects adaptive switching in a fixed-evidence review', async () => {
+  await expect(runReviewRerunRound({
+    method: 'targeted_review', initial, keep: 1, seed: 0, reviewStopping: 'certificate',
+    reviewSources: ['a1'], rerunSources: ['a1'], targetedFallback: 'rerun',
+    async dispatch() { throw Error('Unexpected dispatch') },
+  })).rejects.toThrow('fixed evidence')
+})
+
+it('refuses contradictory verdicts when two orders reveal the same cell', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'meta-tuning-reference-conflict-'))
+  try {
+    await expect(compareReviewRerunRound({
+      journalDirectory: dir, limits: { cnyMicros: 0, humanSeconds: 0 }, sharedCosts: [],
+      initial, keep: 1, seed: 5, reviewSources: ['a1'], rerunSources: [],
+      reviewStopping: 'certificate', targetedFallback: 'stop',
+      async dispatch(method) { return { status: 'reviewed', success: method === 'targeted_review' } },
+    })).rejects.toThrow('Conflicting reference')
+  } finally {
+    for (const arm of ['extra_rerun', 'random_review', 'targeted_review']) {
+      rmSync(path.join(dir, arm + '.jsonl'), { force: true })
+    }
+    rmdirSync(dir)
+  }
+})
+
+it.each(['same', 'metrics', 'scope'])('uses only membership and checks the next round (%s)', async (change) => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'meta-tuning-fixed-inputs-'))
+  const limits = { cnyMicros: 0, humanSeconds: 0 }
+  const orders: string[][] = []
+  try {
+    const arms = compareReviewRerunSearch({
+      journalDirectory: dir, limits, sharedCosts: [], reviewStopping: 'certificate',
+      shared: { initial: [cell('z1', 'z', true), cell('a1', 'a', false), cell('b1', 'b', false)],
+        reviewSources: [], rerunSources: [] },
+      rounds: [2, 1].map(keep => ({ keep, seed: 3, observationsPerConfig: 1,
+        targetedFallback: 'stop' as const, ceiling: limits })),
+      async prepareRound(method, _round, active) {
+        orders.push([...active])
+        const target = method === 'targeted_review'
+        const values = [cell('z2', 'z', target && change === 'metrics'), cell('a2', 'a', true)]
+        return { status: 'ready', input: {
+          initial: target ? values.reverse() : values,
+          reviewSources: target && change === 'scope' ? ['z2'] : [], rerunSources: [],
+        } }
+      },
+      async dispatch() { throw Error('Unexpected dispatch') },
+    })
+    if (change === 'same') {
+      const results = await arms
+      expect(results.map(r => r.selectedConfigId)).toEqual(['a', 'a', 'a'])
+      expect(results[1].rounds[0].final.kept).toEqual(['z', 'a'])
+    } else {
+      await expect(arms).rejects.toThrow('Different review inputs')
+    }
+    expect(orders).toEqual([['a', 'z'], ['a', 'z'], ['a', 'z']])
+  } finally {
+    for (const arm of ['extra_rerun', 'random_review', 'targeted_review']) {
+      rmSync(path.join(dir, arm + '.jsonl'), { force: true })
+    }
+    rmdirSync(dir)
+  }
+})

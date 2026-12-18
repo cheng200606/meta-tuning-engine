@@ -67,3 +67,4 @@ export {
 export { executeMeteredRequest, priceUsage, type MeteredUsage, type TokenTariff } from './metered-request.js'
 export { ChatRequestError, executeMeteredChat } from './metered-chat.js'
 export { measureDevelopmentRetention } from './development-retention.js'
+export { certifyRetention } from './review-certificate.js'
