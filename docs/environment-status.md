@@ -2,7 +2,7 @@
 
 ## 选择稳定性与外部核验（2026-12-18）
 
-[研究入口与复现命令](paper/README.md) · [28 页中文稿](paper/manuscript.pdf) · [英文稿](paper/en/main.pdf) · [补充表](paper/data-tables.md) · [文献对照](paper/literature.md) · [方案与待补证据](paper/protocol.md)
+[研究入口与复现命令](paper/README.md) · [28 页中文稿](paper/manuscript.pdf) · [英文稿](paper/en/main.pdf) · [补充表](paper/data-tables.md) · [文献对照](paper/literature.md) · [方案与待补证据](paper/protocol.md) · [投稿核查与复算资源](paper/submission-review.md)
 
 - 原 G0 决议保持 DOWNGRADE。v1.0 仅作缺陷审计。DeepSeek 的 432 种均衡排程下，原判与全量格式核验的冠军不一致 13 次，单条关键复核后 70 次，持续核验为 0 次。定向持续读取 551 项，同条件随机顺序期望 714 项。均为同档案枚举。
 - G0 v1.1 的 646 条有效记录及 2 条基础设施缺失均保留。按题交叉验证、标签遮蔽和四种缺失补全不能证明复核比重跑有普遍题外优势。

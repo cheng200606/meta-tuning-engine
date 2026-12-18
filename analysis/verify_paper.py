@@ -51,7 +51,7 @@ def checksums():
         'mobile_audit.py', 'mobile_sensitivity.py', 'forecast_audit.py', 'fetch-mobile-labels.ps1', 'shared_audit.py',
         'telecom_replay.py', 'telecom_size.py', 'test_telecom_replay.py', 'telecom_figures.py', 'fetch-telecom.ps1',
         'telecom_components.py', 'telecom_budget.py', 'budget_figures.py', 'test_telecom_budget.py',
-        'render_evidence.py', 'export_paper_bundle.py',
+        'render_evidence.py', 'export_paper_bundle.py', 'profile_replays.py',
         'english_figure.py', 'render_english_refs.py', 'render_bibliography.py', 'build-english.ps1', 'check_paper_pdf.py',
         'plan_retail_panel.py', 'test_retail_panel.py',
         'paired_search_blocks.py', 'test_paired_search_blocks.py',
@@ -254,6 +254,33 @@ def check_crossed(rows):
     require(below==123, 'Coverage diagnostic count')
 
 
+def check_resources():
+    from statistics import median
+    info = read('runtime')
+    review = (PAPER/'submission-review.md').read_text(encoding='utf8')
+    commands = result_commands(True, False)
+    passes = info['passes']
+    require(len(commands)==18 and len(passes)==3, 'Expected three timing passes')
+    for seq, p in enumerate(passes, 1):
+        require(p['repetition']==seq and [v['report'] for v in p['runs']]==list(commands),
+                'Timed outputs')
+        require(all(v['program']==commands[v['report']][-1] and v['samples']>0 and v['seconds']>0
+                    and v['largest_process_group']>=1 for v in p['runs']), 'Timed commands')
+        require(round(sum(v['seconds'] for v in p['runs']), 4)==p['total_seconds'] and
+                p['largest_sampled_rss_bytes']==max(v['sampled_peak_rss_bytes'] for v in p['runs']),
+                'Timing summary')
+    require(median(v['total_seconds'] for v in passes)==info['median_seconds'] and
+            max(v['largest_sampled_rss_bytes'] for v in passes)==info['largest_sampled_rss_bytes'],
+            'Timing aggregation')
+    for i, key in enumerate(commands):
+        values = [p['runs'][i] for p in passes]
+        seconds = [v['seconds'] for v in values]
+        peak = max(v['sampled_peak_rss_bytes'] for v in values)/2**20
+        line = (f"| [{key}]({key}.json) | {median(seconds):.2f} | "
+                f"{min(seconds):.2f}–{max(seconds):.2f} | {peak:.1f} |")
+        require(line in review, 'Timing table '+key)
+
+
 def check_manuscript():
     doc = (PAPER / 'manuscript.md').read_text(encoding='utf8')
     lit = (PAPER / 'literature.md').read_text(encoding='utf8')
@@ -286,6 +313,7 @@ def check_manuscript():
     check_telecom(tables)
     check_budgets(tables[11])
     check_crossed(tables[12])
+    check_resources()
     require((PAPER/'data-tables.md').read_text(encoding='utf8')==supplement(),'Stale secondary results')
     from plan_retail_panel import build, SPLIT
     require(build(json.loads(SPLIT.read_bytes()))==read('retail-design'),'Changed development plan')
@@ -387,10 +415,7 @@ def check_manuscript():
           'Telecom counts, masked effect range and 8 planning scenarios.')
 
 
-def regenerate(include_external, include_local):
-    def run(*args):
-        return check_output(args, cwd=ROOT, env={**os.environ,'PYTHONUTF8':'1'})
-    run('node','--import','tsx/esm','analysis/v11_recompute.ts')
+def result_commands(include_external, include_local):
     outputs = {'schedules': ['node','--import','tsx/esm','analysis/audit-schedules.ts']}
     for key, file in [('crossfit','g0_crossfit'),('masked','masked_replay'),('power','paired_design'),
                       ('crossed-coverage','crossed_coverage'),('direction-power','crossed_direction'),
@@ -406,7 +431,14 @@ def regenerate(include_external, include_local):
     if include_local:
         outputs['retail'] = [str(SCRIPTS / 'out/tau2-bench-v2.0.0/.venv/Scripts/python.exe'),
                              'analysis/verify_retail_evidence.py']
-    for key, args in outputs.items():
+    return outputs
+
+
+def regenerate(include_external, include_local):
+    def run(*args):
+        return check_output(args, cwd=ROOT, env={**os.environ,'PYTHONUTF8':'1'})
+    run('node','--import','tsx/esm','analysis/v11_recompute.ts')
+    for key, args in result_commands(include_external, include_local).items():
         require(json.loads(run(*args)) == read(key), 'Changed source results: ' + key)
         print('Reproduced', key, flush=True)
 

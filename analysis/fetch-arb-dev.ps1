@@ -23,6 +23,17 @@ if (!(git -C $repo rev-parse -q --verify "$rev^{commit}")) {
 if ((git -C $repo rev-parse "$rev^{tree}") -ne '9c7a681205a9ad8bb4b5016b7517f0c9cb0cb89e') {
   throw 'Unexpected public archive tree'
 }
+# Retain the source card and its terms next to the pinned inputs, including on a cached replay.
+$card = Join-Path $dir 'README.md'
+$cardId = 'd98445588c00263120e2be23c237d4258889a5e3'
+if ((git -C $repo rev-parse "$rev^{}:README.md") -ne $cardId) { throw 'Unexpected dataset card in source tree' }
+if (!(Test-Path -LiteralPath $card)) {
+  Invoke-WebRequest @httpOptions "$origin/raw/$rev/README.md" -OutFile "$card.partial" -TimeoutSec 60 -MaximumRetryCount 3
+  if ((git hash-object --no-filters "$card.partial") -ne $cardId) { throw 'Dataset card mismatch' }
+  Move-Item -LiteralPath "$card.partial" -Destination $card
+}
+if ((git hash-object --no-filters $card) -ne $cardId) { throw 'Dataset card mismatch' }
+Write-Output "AgentRewardBench terms of use are in $card"
 git -C $repo ls-tree -r $rev judgments data | Select-String '/(functional|gpt-4o-mini|(gpt-4o(-mini)?|qwen-2.5-vl|claude-3.7-sonnet|llama-3.3-70b)-(noaxtree|noscreen))/|data/(annotations|splits).csv' |
   ForEach-Object { $_.Line } | Set-Content "$dir/tree.txt"
 if ($LASTEXITCODE -ne 0) { throw 'Missing archive tree' }

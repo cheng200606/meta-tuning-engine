@@ -2,7 +2,7 @@
 
 [中文论文 PDF](manuscript.pdf) · [中文源稿](manuscript.md) · [English preprint](en/main.pdf) · [LaTeX](en/main.tex) · [补充结果表](data-tables.md)
 
-[54 项文献与先行工作比较](literature.md) · [BibTeX](references.bib) · [完整书目](references.json) · [前瞻设计与投稿验收表](protocol.md) · [开发排程](retail-design.json) · [校验清单](checksums.json)
+[54 项文献与先行工作比较](literature.md) · [BibTeX](references.bib) · [完整书目](references.json) · [前瞻设计与投稿验收表](protocol.md) · [开发排程](retail-design.json) · [校验清单](checksums.json) · [投稿核查与离线资源](submission-review.md)
 
 **研究结论的边界。** 对固定轨迹的评分做局部纠错，可能增加相对于全面复核的选型偏差。只有先指定哪些判定可以变化，才能证明某个晋级集合已经不受这些变化影响。确定同一名单的查询量、新任务表现和供应商费用需要各自的证据。尚未证实复核普遍胜过重跑，也没有实付节省结论。
 
@@ -72,7 +72,7 @@ uv pip install --python $py --native-tls --index-url https://mirrors.aliyun.com/
 
 三个脚本均可追加 `-Proxy 'http://127.0.0.1:7892'`。只获取缺失文件。已存在文件如不匹配会报错。此层含上一步，共重算 18 份结果 JSON。
 
-- [AgentRewardBench 固定快照](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench/tree/b6d17e646009d6cb63d5dd7be78807b680693f61)只需要 Git 树、划分与标注 CSV 和三种 Agent 的 1,683 份开发判定文件。CSV 原件含公开划分信息，先取 dev，再做标签分析。逐个核对实际使用文件的 Git 对象。
+- [AgentRewardBench 固定快照](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench/tree/b6d17e646009d6cb63d5dd7be78807b680693f61)保留[上游使用条款](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench#terms-of-use)和数据卡，读取 Git 树、划分与标注 CSV 和三种 Agent 的 1,683 份开发判定文件。CSV 原件含公开划分信息，先取 dev，再做标签分析。逐个核对实际使用文件的 Git 对象。
 - [MobileJudgeBench 固定快照](https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/tree/2170e51c79ba52d8c8d1e0e224c8f7f42b004324)只取作者公布的校验文件和两个 CSV。按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)注明来源，二次分析做对齐、分层和聚合。
 - [τ²-bench 固定提交](https://github.com/sierra-research/tau2-bench/tree/989d3285ae669e49503324bdb9981bf14fccedeb)只用作者已发布的八份电信结果。优先校验本机对应上游副本，否则写入 analysis/out/telecom-public。按 Git 对象、SHA-256、任务哈希和执行元数据复核。无需在本机重跑原作者的模型或使用 Retail 留出题。
 
@@ -111,7 +111,7 @@ uv pip install --python $pdfpy --native-tls --index-url https://mirrors.aliyun.c
 
 ## 4　从已提交版本导出复算包
 
-在仓库执行 `analysis/.venv/Scripts/python.exe -X utf8 analysis/export_paper_bundle.py`。脚本只读取 Git 的 HEAD 提交，按文件清单生成本地 ZIP 并再次校验各项哈希。解压后进入 meta-tuning-engine 子目录即可执行第 2.1 至 2.3 节。压缩包不含密钥文件、原始模拟对话、上游大型数据、第三方代码副本或项目 test 任务目录。G0 原始归档、开发任务和 Retail 划分元数据在包内。精简包中的 147 项 TypeScript 测试少于完整项目的 237 项。没有 .git 目录时，零调用自测读取包内的 PAPER-SOURCE-REVISION 作为原提交号。真实执行仍走原门禁。对外分发前仍需核对许可、匿名性与研究数据使用条件。
+在仓库执行 `analysis/.venv/Scripts/python.exe -X utf8 analysis/export_paper_bundle.py`。脚本只读取 Git 的 HEAD 提交，按文件清单生成本地 ZIP 并再次校验各项哈希。解压后进入 meta-tuning-engine 子目录即可执行第 2.1 至 2.3 节。压缩包不含密钥文件、原始模拟对话、上游大型数据、第三方代码副本或项目 test 任务目录。G0 原始归档、开发任务和 Retail 划分元数据在包内。精简包中的 147 项 TypeScript 测试少于完整项目的 237 项。没有 .git 目录时，零调用自测读取包内的 PAPER-SOURCE-REVISION 作为原提交号。真实执行仍走原门禁。[内部核查记录](submission-review.md)给出三轮复算资源、材料使用限制和 16 项检查。包中保留署名等信息，发布与匿名投稿前需另行核验。
 
 ## 5　实现入口与使用条件
 

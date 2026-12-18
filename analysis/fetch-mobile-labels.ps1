@@ -17,7 +17,15 @@ foreach ($file in $sha.Keys) {
     $path = Join-Path $directory $file
     if (!(Test-Path -LiteralPath $path)) {
         $part = "$path.partial"
-        Invoke-WebRequest @opts -Uri "$uri/$file" -OutFile $part
+        # Network EOFs can precede any HTTP response. Retry those without accepting a partial file.
+        for ($attempt = 1; $attempt -le 3; $attempt++) {
+            try {
+                Invoke-WebRequest @opts -Uri "$uri/$file" -OutFile $part
+                break
+            } catch {
+                if ($attempt -eq 3 -or $_.Exception.Response) { throw }
+            }
+        }
         if ((Get-FileHash -LiteralPath $part).Hash -ne $sha[$file]) { throw "Wrong download hash for $file" }
         Move-Item -LiteralPath $part -Destination $path
     }
