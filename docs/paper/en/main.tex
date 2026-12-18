@@ -1,0 +1,400 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\ind}[1]{\mathbf{1}\{#1\}}
+\newcommand{\rank}{\mathrm{Top}_k}
+\newcommand{\proofend}{\hfill$\square$}
+\title{When Correcting a Label Picks the Wrong Agent\\
+Verifying Agent Selection with Imperfect Evaluators}
+\author{Research draft\\Author information pending}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A correct change to a single verdict can move an agent search farther from the decision obtained by reviewing every disputed trajectory. In a retired configuration study, 13 of 432 balanced schedules selected a different winner from full format review. Correcting one pivotal verdict per round raised this count to 70. We study which labels suffice to reproduce the retained sets of a fixed search. For binary outcomes we derive a minimum certificate, the exact cost of random querying, and the asymptotically tight deterministic worst-case ratio for equal-length columns. A policy that plans using provisional labels achieves the minimum under perfect forecasts. Our analysis separates failures of the query order from errors excluded by the screening rule. In 150 web trajectories, two automatic evaluators jointly missed three expert positives. On 652 mobile trajectories, certifying six winners consumed 391--496 labels when calibration included every label in one complete source panel, compared with 528.25 in expectation under random querying. Simpler forecasts sometimes cost less. In an independent archive of 1,824 Telecom interactions, extended checks reversed 52 primary verdicts. Both review and rerunning selected the same policy in all 72 default comparisons. We find no reliable advantage on new tasks.
+\end{abstract}
+
+\section{Introduction}
+Two configurations give correct answers with the same unexpected punctuation. A strict parser rejects both. The configurations stay tied and the first advances. An auditor looks for a consequential mistake, fixes the second answer, and sends the second configuration through. Correcting the first answer as well would have preserved the original decision. The auditor increased label accuracy at the very moment the selection became wrong relative to comprehensive review.
+
+This example matters when a search progressively eliminates candidates. An early change determines who gets the next tasks. A later return to accurate grading need never bring the excluded candidate back. A second complication is that a common screening rule, such as disagreement between a program and a language model, can exclude precisely the error that would change the final result.
+
+We distinguish three quantities. A \emph{review} reveals a specified reference verdict for an existing execution. A \emph{rerun} samples another interaction. A \emph{selection certificate} establishes that every permitted assignment of remaining verdicts gives the same retained set. Certificates address a finite decision. The value of that decision on fresh tasks is a separate empirical question.
+
+We make three contributions. First, we isolate the mechanism behind harmful partial correction using exhaustive schedule replay and an observed case in which reviewing every disagreement still loses two expert successes. Second, we derive exact cost benchmarks and an online query policy, with a lower bound that holds even for highly accurate forecasts. Third, we test the assumptions behind the cost comparisons. Calibration, shared reading costs, and the distinction between selecting an agent and selecting its evaluator all change which audits are economical.
+
+\section{Related work and scope}
+\paragraph{Search and measurement.}
+Successive resource allocation in Hyperband \cite{r26} and multi-fidelity best-arm identification \cite{r27} give principled reasons to compare extra measurements with more executions. Agent harness optimization now directly studies fixed-model search and held-out gains \cite{r25,r6,r7,r8}. Empirical work on agent evaluation has documented failures of benchmark oracles, trajectory-dependent judge error, and cost confounds \cite{r1,r2,r5,r9}. Our unit of analysis is the decision induced by a particular table of executions and a specified reference. We keep the candidates fixed.
+
+\paragraph{Active comparison and certification.}
+Active testing, active comparison and prediction-powered inference target risks or rankings with limited labels \cite{r28,r29,r30,r42,r43,r44}. Related work considers adaptive ranking, correlated outcomes, and joint acquisition of executions and human judgments \cite{r3,r12,r13}. Some of our deterministic policies assign zero acquisition probability to many labels. Estimating judge accuracy from that sample would be biased. We use fully labeled panels to measure screening errors. Unlike a statistical audit with a specified risk of erroneous release \cite{r17,r18,r19}, our stopping condition permits no alternative retained set in the allowed finite completions.
+
+\paragraph{What is specific to the problem.}
+Threshold aggregation, verification of uncertain choices and query complexity already compare partial information with a complete answer \cite{r22,r34,r35,r39,r40}. Cheapest-set problems admit uncertain weights in open sets or singletons \cite{r41}, and stochastic set selection exploits distributional structure \cite{r14}. Necessary winning committees under partial approval are a direct precedent \cite{r53}. A task may approve several candidates, unlike single-choice vote inspection \cite{r54}. We fix tie priority and query one approval at a time. Following work on learning-augmented queries \cite{r38}, we distinguish perfect prediction from adversarial error. Our bounds apply to a particular matrix problem. We make no priority claim for interval dominance or the notion of a certificate.
+
+\section{Which trajectories can still change the decision?}
+\label{sec:method}
+Fix a cohort of $C$ candidates, a quota $0<k<C$, and a total priority order indexed so smaller wins ties. In a round, candidate $i$ has score
+\[
+ S_i=a_i+\sum_t w_{it} y_{it},\qquad w_{it}\geq 0,\quad y_{it}\in\{0,1\}.
+\]
+The terms $a_i$ and weights are fixed across reviews. Each cell has an automatic verdict and a reference verdict. A declared pool $U$ of unreviewed cells can change. Everything outside that pool stays fixed. A review reveals one reference verdict and removes the cell from $U$. An unresolved cell can take either value independently of other unresolved cells. This is a statement about permitted completions, with no statistical independence assumption on the observed data.
+
+\paragraph{Proposition 1 (exact stopping).}
+Let $K$ be the current top $k$. Set all unresolved outcomes of candidates in $K$ to zero and all others to one, obtaining the adverse set $K'$. The set $K$ is invariant over all completions if and only if $K'=K$.
+
+\emph{Proof.} This completion simultaneously minimizes each internal score and maximizes each external score. If the weakest internal candidate still precedes the strongest external candidate under the fixed tie rule, all cross-boundary orders hold in every completion. If the sets differ, the adverse assignment is itself a feasible counterexample. \proofend
+
+When the sets differ, our entrant-first policy queries an unresolved provisional failure of a newly entering candidate. If necessary, it queries a provisional success of a displaced candidate. We break within-column ties by task identifier. At least one such change exists. The incumbent-first variant reverses side priority. Both recompute after every response. An unavailable verdict or exhausted allowance before stability yields an uncertified decision.
+
+For a fixed round schedule whose future data depend on the retained \emph{set} alone, induction gives agreement with full review along the entire path. This argument does not identify the order within the retained set, its exact scores, or a path whose next tasks depend on those scores. A new execution changes the table and may change the denominator. It requires a new analysis.
+
+\section{What is the least evidence a decision can require?}
+\label{sec:theory}
+We now specialize to rankings by success count over equal numbers of tasks. Each individual read costs one. Write $f_i$ for known successes, $u_i$ for the number of unresolved cells, and $W$ for the top $k$ after complete review. Only observed successes raise the lower bound of a winner. Only observed failures lower the upper bound of a loser. Call these outcomes supporting evidence and let $b_i$ be their available counts in column $i$.
+
+\paragraph{Proposition 2 (minimum certificate).}
+Enumerate a weakest retained candidate $w\in W$ with lower bound $z\in\{f_w,\ldots,f_w+b_w\}$. For this separator define
+\begin{equation}
+ q_i(z,w)=
+ \begin{cases}
+ [z+\ind{i>w}-f_i]_+ & i\in W,\\
+ [f_i+u_i-z+\ind{i<w}]_+ & i\notin W.
+ \end{cases}
+ \label{eq:quota}
+\end{equation}
+Here $[s]_+=\max(0,s)$. The smallest certificate size $\opt$ is $\min_{z,w}\sum_i q_i(z,w)$ over separators with $q_i\leq b_i$ for all $i$.
+
+\emph{Proof.} Every certificate has a weakest retained lower bound $(z,-w)$ under lexicographic comparison. No retained lower bound can fall below it, and every excluded upper bound must fall strictly below it. Counting required successes or failures gives exactly the inequalities in~\eqref{eq:quota}. Conversely, choosing the indicated number of supporting cells in each column establishes these inequalities. The chosen pivot attains the separator. \proofend
+
+The value depends on the complete reference. We use it as a retrospective lower bound. It can be evaluated by sorting the columns, scanning at most $\sum_{w\in W}(b_w+1)$ candidate thresholds, and spending $O(C)$ work per threshold.
+
+\paragraph{An exact random baseline.}
+Let $M=\sum_i u_i$ and $B=\sum_i b_i$. In a uniformly random permutation without replacement, let $p_r$ be the probability that after the first $r$ supporting cells the decision is still unresolved. For $\sum_i x_i=r$, a vector of supporting counts has probability $\prod_i {b_i\choose x_i}/{B\choose r}$. Stability depends only on these counts. Hence
+\begin{equation}
+ \mathbb E[T]=\frac{M+1}{B+1}\sum_{r=0}^{B-1}p_r .
+ \label{eq:random}
+\end{equation}
+To see this, sum the tail probabilities for the number of supporting cells needed. Their relative order is independent of their uniformly chosen positions among $M$ cells. The expected position of the $j$th supporting cell is $j(M+1)/(B+1)$ by exchangeability of the $B+1$ gaps. If no evidence is needed, the cost is zero. Appendix~\ref{app:counts} gives a polynomial counting implementation. Composite scores in the archive use a separate exact subset recursion.
+
+\paragraph{Planning with provisional labels.}
+Replace unseen outcomes by forecasts, retain all confirmed values, and compute a minimum certificate of this provisional table. Break equal minima by smaller $z$ and then smaller $w$. Among columns with positive quota, query a predicted supporting cell with the highest predicted probability of providing that evidence. Break ties by column and task identifier. Repeat until Proposition~1 holds. The policy sees no future reference labels.
+
+\paragraph{Proposition 3 (perfect forecasts).}
+Planning attains $\opt$ when every predicted binary outcome is correct. Under arbitrary forecasts, it returns the reference set if allowed to complete.
+
+\emph{Proof.} With correct forecasts, the chosen cell belongs to some optimal remaining certificate. Revealing it reduces the residual optimum by at least one. A decrease greater than one would provide a shorter original certificate by appending this one cell. Thus every query reduces the optimum by exactly one until stability. Even with inaccurate forecasts the provisional table is a feasible completion. Every nonterminal step resolves a new cell and the stopping check is exact. \proofend
+
+\paragraph{Theorem 4 (deterministic worst case).}
+Assume $n$ initially unknown, independently variable bits per column, equal cell costs and fixed tie priority. Let $m=\min(k,C-k)$. For every always-correct deterministic policy without repeated reads, its worst-case ratio $R$ of reads to the instance-specific optimum satisfies
+\begin{equation}
+  \frac{Cn-m}{mn+C-m} \ \leq\ R\ \leq\ \frac{C}{m}.
+  \label{eq:ratio}
+\end{equation}
+Thus the optimal deterministic worst-case ratio tends to $C/m$ for fixed $C,k$ as $n$ grows. The upper bound is shared by all correct nonrepeating policies.
+
+\emph{Proof.} Pair $m$ winners with distinct losers. For each pair the sum of revealed winner successes and loser failures must be at least $n$ to separate its bounds. These requirements involve disjoint columns. Thus $\opt\geq mn$, while the whole matrix costs $Cn$.
+
+Suppose $k\leq C/2$. Fix any forecast. Answer the first $n-1$ queries to each column with ones. Give the first $C-k$ columns that finish a zero on their last query, and give all other columns a one. While more than $k$ columns remain unfinished, any one of them could uniquely reach $n$ successes while all others reach at most $n-1$. The set cannot yet be certified. Once $C-k$ columns finish, the remaining $k$ columns each need at least $n-1$ known successes to match even the score of an excluded column. The policy therefore spends at least $Cn-k$ reads. A certificate consisting of all winning columns and one zero per loser costs at most $kn+C-k$. Determinism makes this transcript consistent with a fixed input. Complementing outcomes and reversing priority reduces $k>C/2$ to the preceding case. \proofend
+
+\paragraph{One erroneous prediction suffices.}
+For two columns and one winner, predict all successes with the first column winning ties. On an all-success input the policy must read every cell of the first column. Change just the last such cell it reads to zero. The transcript up to that cell is unchanged, and the second column now needs all $n$ successes to beat a rival with priority. The policy pays $2n$, whereas $\opt=n+1$. A forecast error rate of $1/(2n)$ can therefore cost nearly twice the minimum. This construction concerns deterministic policies and arbitrary task order.
+
+\section{How a partial correction propagates}
+\label{sec:replay}
+\paragraph{An archived failure case.}
+Our first dataset is a retired internal experiment. We use it only for defect analysis. The archived grid crosses three base models, nine configurations, twelve tasks and two nominal seeds. Replacing 62 infrastructure failures with their recorded repairs at the same coordinates yields 648 cells. The audit identifies 416 original passes, 18 false negatives due to formatting, 177 supported task failures, 31 sandbox incompatibilities and six unresolved cases. Only the 18 clear formatting errors change. All concern one reasoning task. The sandbox and unresolved cases retain their original values. Successful executions lack full traces for independent relabeling. The reference here is full review of flagged formats.
+
+We consider three prompting styles and per-response tool limits of one or three. Each candidate receives six tasks in round one. The three survivors receive the complementary six. The two finalists receive all twelve under the other seed. Each path consults 78 archived cells. Selecting two of four tasks in each of three categories gives $6^3=216$ balanced first rounds. Swapping seed order gives 432 schedules per base. Reward is $0.6$ times success rate plus $0.2$ times tool accuracy minus $0.1$ each for normalized steps and tokens. All nonlabel terms are fixed within each comparison. A nonempty response rejected on the affected task triggers eligibility. We only know this signal because of a prior audit.
+
+\begin{table}[!htb]
+\centering
+\caption{Historical DeepSeek schedules. Deviations compare retained sets at any round or the final winner with full format review. Counts sum over 432 overlapping schedules. Fractional entries integrate over query order.}
+\label{tab:archive}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Reads & Path changes & Winner changes\\
+\midrule
+Original verdicts & 0 & 163 & 13\\
+First eligible per round & 864 & 178 & 56\\
+One individually pivotal verdict & 324 & 192 & 70\\
+Random verdict on the same trigger & 305 & 169.08 & 31.50\\
+All eligible on the same trigger & 986 & 0 & 0\\
+Uniform until verified & 714 & 0 & 0\\
+Entrant first until verified & 551 & 0 & 0\\
+Full format review & 2,107 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Local influence can be misleading.}
+The single-pivot policy reviews one flagged outcome if its individual reversal would change the retained set. It repairs eight winner deviations and introduces 65 new deviations, giving $13-8+65=70$ (Table~\ref{tab:archive}). Its random comparator draws one eligible verdict whenever the current round has any individually pivotal cell. Subsequent paths can differ, so total reads also differ. The single-pivot trigger succeeds with batch review here, but several changes can jointly cross a boundary that no individual change crosses. For example, an outside candidate one win behind an incumbent with tie priority needs two additional wins.
+
+Exact verification takes 551 reads against a random expectation of 714 for the same eligibility and stopping rule. The pathwise hindsight minimum totals 406. GLM requires zero reads to establish the same paths despite 432 eligible reads under full review. Qwen has no eligible disputes. With success alone, original and pivotal DeepSeek winner deviations become 144 and 147. These are sensitivity analyses of a single defect. Revisiting a label in two schedules counts twice. A parser patch that repairs all affected outputs at once could be substantially cheaper.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{comparison.png}
+\caption{A. Partial review can move selection away from the full format reference. Random flip integrates over all eligible single queries on the pivotal trigger. B. Each row pays for a different complete calibration source and certifies the other five mobile sources. Using step count sometimes increases work. The vertical line marks cyclic verification without calibration.}
+\label{fig:cases}
+\end{figure}
+
+\section{Where the reference itself fails}
+\label{sec:web}
+\paragraph{Expert-labeled web agents.}
+We fixed a development-only analysis before computing domain rankings in AgentRewardBench \cite{r5}. We intersect three published agents, order their full identifiers lexicographically, and use the first expert label in the released data. One uncertain first label removes a complete WebArena task, leaving 50 tasks and 150 trajectories. On 21 comparable repeated annotations, three disagree. Our target is the reproducibility of a specified annotation, subject to its own errors.
+
+A functional reward above $0.5$ gives the first vote. A published GPT-4o-mini assessment supplies the second. A hybrid reference replaces the first vote only on disagreements. A full reference replaces all votes. Table~\ref{tab:web} shows why these targets need separate denominators.
+
+\begin{table}[!htb]
+\centering
+\caption{Web agent success counts in the order Qwen2.5-VL-72B, Claude 3.7 Sonnet and GPT-4o. The last two columns count entrant-first labels to certify the hybrid or full expert winner.}
+\label{tab:web}
+\begin{tabular}{lrrrrrr}
+\toprule
+Domain & Tasks & Functional & Hybrid & Expert & Hybrid reads & Full reads\\
+\midrule
+AssistantBench & 6 & 0/0/0 & 0/0/1 & 0/0/1 & 1 & 17\\
+VisualWebArena & 8 & 3/5/4 & 3/4/5 & 3/4/5 & 8 & 18\\
+WebArena & 21 & 4/8/4 & 5/7/6 & 6/8/6 & 16 & 52\\
+WorkArena & 15 & 4/5/2 & 4/6/4 & 4/7/4 & 0 & 29\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first vote misses 17 labels and the second misses 23. Of 34 disagreements, just 14 are first-vote errors. The two evaluators jointly reject three expert successes. We resample tasks within each domain 20,000 times, keeping the three trajectories together. The 95\% percentile interval for screening recall of $14/17$ is $[57.14\%,100\%]$. For the first minus second error rate the estimate is $-4.00$ percentage points and the interval is $[-12.67,4.67]$. These intervals describe task sensitivity within the observed domains. The four domains do not identify a population distribution over new domains.
+
+The hybrid selects the expert winner in all four domains with 25 reads, versus 25.32 in expectation for random verification of that same hybrid. For unrestricted changes the corresponding costs are 116 and 139.25, with hindsight minimum 85. Comparing 25 with 116 as if they certified the same thing would hide the exclusion of agreeing errors.
+
+\paragraph{When full disagreement review hurts.}
+We next substitute nine released judge and input-view combinations. Requiring all ten second votes to be parseable leaves 49 common tasks. The removed task contains the only expert success in AssistantBench. With Qwen as the second judge and screenshots withheld, WebArena functional counts of $(4,8,4)$ become $(7,7,6)$ after full disagreement review. Tie priority now selects Qwen. Expert counts are $(6,8,6)$, a loss of two successes over 21 tasks. Three of six priority orders reproduce that loss. Querying the discrepancy pool longer cannot recover the missed evidence. The remaining nine views retain all four expert winners on the common panel.
+
+\paragraph{Opening a task has a cost.}
+Charge one unit per verdict and $\lambda$ per distinct task opened. Full entrant-first verification reads 116 labels but opens all 50 tasks. Checking whole tasks in identifier order opens 47 and reads 141. The ranking of these policies reverses at $\lambda=25/3$. An exploratory rule favoring open tasks and then disagreements takes 104 labels and 49 openings. Appendix~\ref{app:shared} distinguishes this shared setup cost from a single reference that scores several judges.
+
+\section{Forecasts and the full price of calibration}
+\label{sec:mobile}
+We next use MobileJudgeBench \cite{r37}. We fixed the cohort, ordering rules and features after examining release documentation and before processing the complete label files. The release contains 931 annotated trajectories for 289 tasks. Only 163 tasks have all four agents, yielding 652 cells. We account separately for the other 279 observed trajectories. Task inclusion ranges from 14/58 to 49/52 by source. Complete cases may favor a different set of agents from the missing cases.
+
+We forecast success in a target source using all labeled rows in the five others, excluding exact task-text matches after case and whitespace normalization. No match occurs. Within each agent and step-count bin (boundaries 5, 10, 20), set $p=(1+\text{successes})/(2+\text{observations})$, and predict success at $p\geq 0.5$. Query selection sees these probabilities, identities, and previously revealed labels. Identifiers break ties. Every policy in this comparison respects the same exact stopping rule.
+
+\begin{table}[!htb]
+\centering
+\caption{Reads to certify one mobile winner per source. Upper panel figures exclude auxiliary labels. Lower panel figures include the full calibration charge. The same 652 cells define the six rankings.}
+\label{tab:mobile}
+\begin{tabular}{lrrrrrr}
+\toprule
+Target & Tasks & $\opt$ & Uniform & Entrant & Incumbent & Plan\\
+\midrule
+A3 & 14 & 22 & 47.60 & 35 & 33 & 32\\
+AndroidArena & 22 & 26 & 75.53 & 47 & 30 & 30\\
+AndroidLab & 15 & 21 & 48.37 & 38 & 29 & 28\\
+AndroidWorld & 49 & 79 & 148.25 & 122 & 116 & 118\\
+BMoCA & 27 & 39 & 87.10 & 57 & 48 & 47\\
+SPA-Bench & 36 & 60 & 121.41 & 89 & 86 & 82\\
+Total & 163 & 247 & 528.25 & 388 & 342 & 337\\
+\midrule
+Calibration source & Paid & ID only & Entrant & Incumbent & No confidence & Plan\\
+\midrule
+A3 & 56 & 381 & 384 & 462 & 394 & 407\\
+AndroidArena & 88 & 415 & 407 & 407 & 407 & 406\\
+AndroidLab & 60 & 389 & 408 & 385 & 385 & 391\\
+AndroidWorld & 196 & 442 & 493 & 428 & 428 & 419\\
+BMoCA & 108 & 409 & 437 & 484 & 449 & 496\\
+SPA-Bench & 144 & 416 & 434 & 427 & 418 & 403\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Conditional cost.}
+Forecasts miss 193/652 cells but guess all six winners. Planning costs 337 target reads, 36.2\% below uniform querying and just five reads below incumbent first (Table~\ref{tab:mobile}). Of the 90 reads above the minimum, 76 are failures of winners or successes of losers. The remaining 14 support the final decision but exceed minimum quotas. Planning opens all 163 tasks. Checking cells cyclically in task order uses 517 labels across 133 tasks, making it cheaper if each opening costs more than six labels.
+
+GPT-5-mini wins every source and comes first by identifier. An all-zero forecast also guesses all six winners, but planning then costs 558 reads. Permuting all 24 priority orders gives a planning range of 337--367 and a mean of 352. Incumbent first averages 354. For the top two, the original order requires 493 planning reads versus 503 entrant-first and 554 incumbent-first reads. Removing one AndroidWorld task with a run-specific folder name changes the runner-up by breaking a tie at 17 successes.
+
+\paragraph{Calibration included.}
+Each target uses 711--853 auxiliary labels. Taken together, the six training folds already cover the entire release. To study acquisition from scratch, we designed a secondary analysis after observing the first panel. We charge for every complete row in a single calibration source, then certify the five others using only that source for forecasts. The \emph{Paid} column reports this initial charge, included in the remaining columns. \emph{ID only} drops step bins. \emph{No confidence} retains the forecasts but queries eligible cells by identifier.
+
+Planning takes 391--496 labels including calibration, below the cyclic cost of 517 and the uniform expectation of 528.25. Agent identity alone is cheaper for three calibration sources and costlier for the other three (Figure~\ref{fig:cases}). With BMoCA as source, adding step count costs 87 more labels. The six comparisons share the same outcomes and provide no independent estimate of transfer to a seventh source.
+
+\section{Reviewing and rerunning the same configuration}
+\label{sec:telecom}
+\paragraph{Archived trials on disjoint intent groups.}
+We examine two base models with two policy documents each in the June 2025 Telecom archives of $\tau^2$-bench \cite{r23}. The original authors studied the workflow policy and its interaction with oracle plans. We use their records to separate omitted checks from repeated execution. Each panel crosses 114 tasks, GPT-4.1 and o4-mini, the original and workflow policies, and four recorded trials. The default panel contains 1,824 trajectories. A separate 1,824 receive privileged plan information. We check all task hashes, user settings, trial identifiers, seeds, and recorded components of the reward. Identical nominal seeds do not imply identical server-side randomness.
+
+Our deliberately simplified criterion $A$ checks only the first environment assertion, corresponding to messaging, data or service status. The archived joint reward $H$ also checks any remaining required assertions and actions, so $H\leq A$. The default panel includes three step-limit stops scored as archived failures. $A$ and $H$ disagree on 52/1,824 trajectories (2.85\%). Under $H$, 525/2,736 within-task pairs of distinct trials disagree (19.19\%). These denominators count different objects. Removing the three affected tasks gives 52/1,776 and 502/2,664. This scoring ablation cannot estimate human error.
+
+We hold out each of the three intents in turn, selecting a policy on the other two. For every ordered pair of trials $a,b$, review uses $H(a)$ and rerunning uses the mean of $A(a)$ and $A(b)$. The two unused trials supply joint scores on the held-out intent. Ties favor the original policy. We average across trials and models with equal task weights. Each panel yields $3\times12\times2=72$ dependent choices. In 10,000 task resamples stratified by intent we keep all models, policies and trials together and reselect each time.
+
+\begin{table}[!htb]
+\centering
+\caption{Telecom policy choices and held-out intent success. WF counts selections of the workflow policy among 72 choices. The oracle-plan panel receives privileged information.}
+\label{tab:telecom}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Default} & \multicolumn{2}{c}{Oracle plan}\\
+Selection rule & WF & Success & WF & Success\\
+\midrule
+Fixed original & 0 & 38.16\% & 0 & 84.54\%\\
+Fixed workflow & 72 & 55.59\% & 72 & 72.26\%\\
+Primary $A(a)$ & 72 & 55.59\% & 6 & 82.16\%\\
+Review $H(a)$ & 72 & 55.59\% & 3 & 83.63\%\\
+Rerun $A(a),A(b)$ & 72 & 55.59\% & 4 & 83.26\%\\
+Mixed $A(a),H(b)$ & 72 & 55.59\% & 3 & 83.52\%\\
+Both complete $H(a),H(b)$ & 72 & 55.59\% & 2 & 83.77\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A stable choice despite execution variability.}
+All 72 default comparisons choose the workflow policy under both methods. Review minus rerun success is 0.00 percentage points, with a 95\% bootstrap sensitivity interval of $[-1.21,0.66]$. With oracle plans the difference is 0.37 points $[-0.51,4.93]$, and the fixed original policy outperforms both methods (Table~\ref{tab:telecom}). Five-fold internal validation stratified by intent gives zero difference in both panels. These comparisons hold execution histories fixed. Their resource requirements differ.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{telecom.png}
+\caption{Exact expected review minus rerun performance over all equal-size selection subsets. Positive values favor review. Changing which policy wins ties can change the sign.}
+\label{fig:size}
+\end{figure}
+
+\paragraph{Sensitivity to task count.}
+Following the full-panel result we examine all common training sizes from one through 65 (Figure~\ref{fig:size}). Prior work has studied task subsampling, system conditions and the target of leaderboard comparisons \cite{r45,r46,r47,r48}. For per-task workflow minus original score gaps $d_t$, coefficients of $\prod_t(1+xy^{d_t})$ count subsets by size and total gap. Dividing the count of winning subsets by the corresponding binomial coefficient gives the exact selection probability. With four tasks in the default panel, review minus rerun is $-1.0846$ points with original priority and $+0.4129$ with workflow priority.
+
+\paragraph{A stronger audit baseline.}
+Here $A=0$ is already final and a single sufficient check also fixes the label. Across 24 distinct initial searches, 1,610 cells remain open. Uniform verification costs 1,119.42 in expectation. Querying only the provisional winner, prioritizing more secondary checks, takes 697 reads. Uniform draws within the provisional winner cost just 693.61 in expectation. Task-identifier order costs 696 and the minimum is 676. Restricting which column to inspect explains the main saving. The more elaborate within-column ordering adds no benefit here. The complete rules are computable, so executing them all may already be the cheapest real option.
+
+\section{Internal validation and the limits of transfer}
+We separate a valid rerun of the internal grid from the retired archive. The rerun contains 646 valid outcomes and two infrastructure failures. The frozen rule required a three-point gain for per-model configuration over a shared configuration. The observed 1.39 points fell short. We keep that decision intact. Concurrent evaluator, sandbox and interaction changes prevent attribution to one fix.
+
+In exploratory validation we hold out one task per category (64 folds) and exchange the two nominal seeds. We enumerate all four binary completions for the missing cells, reselecting for each. On nine selection tasks we mask the results of one entire task for all nine configurations in turn. The original verdict represents ideal review, and the other seed is a proxy rerun. Unknown cells start at zero. There are 3,456 scenarios per completion from the same three models, 64 folds, two directions and nine masks. Revealing original values reconstructs the original winner by design. Replacement disagrees with 116--126 winners. Yet the internal validation success difference for revelation minus replacement ranges from $-0.096$ to $+0.174$ percentage points, depending on missing labels. This is a sensitivity range.
+
+As a separate check, selecting on all but one web task within a domain and scoring the chosen agent on the omitted task gives 18/50 expert successes for either hybrid or full reference, versus 17/50 for functional grading. The difference comprises two gains and one loss. This reuse of development data cannot establish a benefit on new tasks. A live retail pilot exercises the review procedure, with too few matched repeats for a head-to-head test (Appendix~\ref{app:future}).
+
+\section{Limitations and conclusion}
+The historical effect is concentrated in one task. The web and mobile panels compare agents. Telecom and the internal grid compare policies within a model. Human annotations can be wrong. Repeated schedules and training folds share observations. Label reads measure neither paid fees nor reviewer time. An automated batch fix could dominate individual review. Reproducing a biased reference can entrench its errors. An audit should publish its editable pool, retain abstentions, and sample agreements independently before making reliability claims.
+
+\paragraph{Operational assumptions for a fair rerun.}
+The archive contrasts an intentionally abbreviated rule with recorded checks. A new interaction may fix a failed action even if the original grade was accurate. A review can reverse the grade of an existing conversation but cannot execute a missing action. To separate these mechanisms, first compare two verdicts on one frozen trace, including tool results. Then compare independent executions under one fixed evaluator, starting from identical database snapshots. Control the tool schema, turn limits, prompt hash, user simulator, and service version. A nominal seed alone cannot establish equal server-side randomness.
+
+\paragraph{What a selection study would have to show.}
+Report both the chance of reaching a certified decision and the success rate of the selected policy on disjoint task families. If a policy abstains, compare the same fixed fallback and report extreme bounds for unresolved cases. Charge every arm for the reference labels it uses and for each new execution. Distinguish common initialization and shared final evaluation from marginal policy costs. A claim about financial savings additionally requires matched invoices or reconciled account charges. The pilot has neither the sample size nor the receipts to make that claim.
+
+A local correction can break a symmetry that protected a selection. Examining the entire uncertainty boundary can certify the decision and makes the cost of an incomplete screening rule visible. In the public panels, simple query orders are often close to a more elaborate forecast-based policy. A prospective trial should compare blinded reviews and new executions on equal resources, followed by a locked evaluation on new task families.
+
+\newpage
+\input{references.tex}
+\clearpage
+\appendix
+
+\section{Exact counts and implementation checks}
+\label{app:counts}
+\paragraph{A polynomial for random order.}
+For each feasible separator $(z,w)$ in Proposition~2, use the quotas $q_i$ of Eq.~\eqref{eq:quota}. The number of certifying subsets containing exactly $r$ supporting labels is the coefficient of $v^r$ in
+\[
+ \sum_{(z,w)}
+ \binom{b_w}{q_w}v^{q_w}
+ \prod_{i\ne w}\left(\sum_{\ell=q_i}^{b_i}\binom{b_i}{\ell}v^\ell\right).
+\]
+Partition certified subsets by their weakest retained lower bound. Its pivot has precisely $q_w$ successes revealed. Each other column can contribute any number of supporting labels at or above its quota. With fixed priority the pivot is unique. No subset appears twice. Dividing the coefficient by $\binom{B}{r}$ and subtracting from one gives $p_r$ in Eq.~\eqref{eq:random}. For $H$ feasible separators, dense convolution uses $O(HC(B+1)^2)$ arithmetic operations and $O(B+1)$ extra coefficients for the polynomials. Integer bit costs increase with $B$.
+
+\paragraph{Weighted scores.}
+Given the remaining cells in the archive, the original and reference labels determine the state. At a stable state both remaining costs equal zero. Otherwise add one to the minimum or mean, respectively, of the costs after revealing each remaining cell. A recursion over subsets computes the retrospective optimum and the uniform mean. The online policy sees only the provisional table, eligibility and labels already revealed.
+
+\paragraph{Independent checks.}
+For $2\times3$ binary matrices we cross all 64 predictions with all 64 references and both nontrivial quotas. We check that no completion of the unread cells changes the reported set, and that accurate predictions attain the minimum. A separate decision-tree recursion minimizes the worst ratio over all next-cell choices and maximizes it over both answers. For three candidates and three rows the finite optimum is $9/4$ for either quota. This test computes its denominator by enumerating completions without using Eq.~\eqref{eq:quota}.
+
+\paragraph{Audit beyond a disagreement screen.}
+After reviewing every disagreement, suppose $N$ agreements remain and at least $d$ of them must change to overturn the retained set. For insider $i$ and outsider $j$ the necessary number is the observed score gap plus $\ind{i<j}$, provided enough successes of $i$ can fall and failures of $j$ can rise. Minimize over feasible pairs. With one fixed uniform sample of $s$ agreements without replacement and full review on any error, the chance of releasing an incorrect set is at most
+$\binom{N-d}{s}/\binom{N}{s}$.
+This counts samples missing all erroneous agreements and assumes correct references. Across Table~\ref{tab:web}, $d$ equals $1,1,2,2$. A separate 5\% risk limit per domain requires at least $17/17,16/16,33/43,31/40$ initial inspections. With 34 disagreements already checked this totals 131 reads, exceeding the 116 for direct exact verification. The four separate limits do not give a 5\% family guarantee.
+
+\paragraph{Uniform sampling from the current leader.}
+In Telecom, each uncertain verdict initially counts as a success. Suppose there is one winner $w$ with actual score $S$ and each column $i$ has $f_i$ fixed successes, $u_i$ unresolved cells and $s_i$ actual successes among those unresolved. Let $U_i=f_i+u_i$. The current highest upper bound wins and is the only column sampled. A losing column needs exactly $h_i=[U_i-S+\ind{i<w}]_+$ observed failures. Fewer leave a possible reversal, and after that many the column never leads again. Its expected cost is $h_i(u_i+1)/(u_i-s_i+1)$ by uniform order statistics.
+
+If any $h_i>0$, the winner must be fully read. Immediately before the last necessary failure of that loser, an unobserved winner failure would give the winner an upper bound of at least $S+1$, preventing the loser from leading even after tie priority. Once the loser falls to the boundary, every true winner success is also needed for a certificate. Otherwise the winner always leads and needs only $g=[\max_{i\ne w}(U_i+\ind{i<w})-f_w]_+$ observed successes. The expected winner cost is then $g(u_w+1)/(s_w+1)$. Summing the terms gives the exact leader-only baseline. We checked the expression against all within-column permutations of small three-column instances.
+
+For a secondary capped comparison we allowed $2\lfloor n/8\rfloor$ extra units for $n$ selection tasks. A unit is one resolved label or one extra trial of one configuration. The directed and randomly ordered reviews leave 17 and 21 of the 24 default searches uncertified. With a fixed original-policy fallback their held-out success rates are 41.96\% and 40.20\%, versus 55.59\% for an equal-count rerun policy sampling both configurations on a fixed task subset. The count cap does not equalize monetary or time costs.
+
+\section{Shared resources and shared verdicts}
+\label{app:shared}
+\paragraph{Opening costs.}
+Opening a task costs $\lambda\geq0$ and a verdict costs one more. Each task contains one cell per candidate. For separator quotas $q$, let $r(q)$ be the smallest number of tasks whose supporting labels collectively meet each quota. The offline optimum is
+\[
+ \min_{(z,w)} \left\{\sum_i q_i(z,w)+\lambda r(q(z,w))\right\}.
+\]
+Necessity follows by associating a separator with every certificate. For sufficiency, open a minimum collection of covering rows and take exactly the required number of supporting cells in each column. A dynamic program processes each row by including or skipping it, counting subsets by their number of rows and vector of supporting counts. With $n$ rows there are at most $(n+1)^{C+1}$ states per step. Counts by subset size give the random whole-task stopping distribution. On the web panel the joint hindsight optimum uses 45 tasks and 85 labels. This point happens to minimize both quantities.
+
+Minimizing openings alone with some columns already known includes set cover. For a coverable universe, let each set define a row and each element an external column. Give one known candidate score $n-1$ and priority in ties. Each external cell is zero exactly when its row contains the corresponding element. All external cells are initially unknown. One observed zero in every external column is necessary and sufficient to certify the preferred candidate. A minimum row certificate therefore gives a minimum set cover.
+
+\paragraph{Selecting an evaluator.}
+For ten web judges, one expert verdict determines every judge's accuracy on that trajectory. Let $D_{ij}$ be the number of rows on which judges $i$ and $j$ disagree and $x_{ij}$ the number of those disagreements resolved for $i$. An insider $i$ is guaranteed to precede outsider $j$ precisely when
+\[
+    2x_{ij}\geq D_{ij}+\ind{i>j}.
+\]
+Agreements cancel. Assigning all unread disagreements to $j$ attains the smallest margin $2x_{ij}-D_{ij}$. A single violating pair disproves the guarantee even if the adverse assignments for distinct pairs cannot all occur together.
+
+We rank by observed expert agreement, then query the row splitting the most unproved cross-boundary pairs. With all answers known, a binary integer program covers the pairwise quotas $\lceil(D_{ij}+\ind{i>j})/2\rceil$. We independently count certificates by grouping rows with identical contributions and enumerating how many of each group may be omitted without violating any quota. The multiplicity of each choice is its binomial coefficient. The first feasible size checks the integer optimum and counts by size give the mean under random querying.
+
+\begin{table}[h]
+\centering
+\caption{Expert reads to select a judge on the same 147 trajectories. Random is exact over nonconsensus rows. Split favors the most evenly divided votes. Pair uses the cross-boundary rule.}
+\label{tab:judges}
+\begin{tabular}{lrrrrrr}
+\toprule
+Target & Nonconsensus & Minimum & Random & ID order & Split & Pair\\
+\midrule
+Ten settings, top one & 38 & 16 & 33.65 & 31 & 33 & 25\\
+Ten settings, top two & 38 & 18 & 34.48 & 31 & 33 & 25\\
+GPT-4o-mini, three views & 21 & 11 & 17.39 & 17 & 17 & 17\\
+GPT-4o, two views & 8 & 4 & 5.14 & 5 & 5 & 5\\
+Claude 3.7, two views & 11 & 6 & 9.00 & 10 & 10 & 10\\
+Qwen2.5-VL, two views & 14 & 7 & 10.50 & 11 & 11 & 11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the common panel, 109 of 147 trajectories have unanimous votes. The no-screenshot Llama 3.3 judge matches 131 expert verdicts. Two runners-up match 130 each. Twenty thousand permutations with seed 428315 yield a mean of 33.637 reads (Monte Carlo standard error 0.022), close to the exact 33.654. Using independent score bounds after removing unanimous rows requires all 38 reads in the same order. For two views every disagreement splits the same pair, so the adaptive order reduces to identifier order. In two of three such cases it costs more than uniform querying. Evaluator selection has a different target from ranking the agents that produced the trajectories.
+
+\section{Component checks and the development pilot}
+\label{app:future}
+\paragraph{Which omitted requirement changes a verdict?}
+After inspecting the aggregate Telecom results, we dropped each secondary requirement separately. In the default panel the 52 reversals partition into 31 missing transfers to a human, 13 speed checks, four data refills and four overdue bills. The respective requirements apply to 320, 576, 800 and 144 trajectories. No reversal requires dropping two jointly failed checks. All four single omissions leave every full-pool choice unchanged. Under the oracle plan, removing transfer changes 17 verdicts and removing speed changes three. With original priority, review minus rerunning after these deletions is $-0.1462$ and $+0.3655$ points respectively. Comparing one complete trial with two complete trials gives $-0.1462$ points. The number of corrected verdicts alone is a poor guide to the effect of the intervention.
+
+\paragraph{Pilot scope.}
+We use the Retail tools and database replay in the versioned $\tau^2$-bench environment \cite{r23,r24}. A fresh GPT-6 Luna session acts as the user from the scenario and visible turns only. Separate instances assess language requirements after the database check passes. For an evidence review the assessor sees the masked conversation and assertions and must locate supporting agent utterances. These instances share a model family and do not constitute independent human adjudication.
+
+Among 21 closed reports, 15 have binary verdicts, four are truncated and two have infrastructure errors. An unfinished run and four diagnostic directories are tracked separately. All 15 scored database outcomes replayed offline. The five repeat assessments on fixed traces agree in binary outcome, with one known protocol deviation. After excluding deviations and matching collection conditions there are only two comparable pairs of distinct executions. Both pairs agree. These small samples provide little information about disagreement prevalence.
+
+On mixed-action task 103, DeepSeek Flash with a concise prompt, nominal seed 7 and a maximum of three accepted tool calls per reply produced two additional calibration traces. With ceilings of 16 agent requests, 12 simulator attempts and 40 orchestration steps, the trace ended unscored after 16 requests and nine simulated replies. With ceilings of 32, 18 and 64, it reached a user stop after 22 requests and 13 replies. Database replay, the initial assertion check and a separate evidence review passed. Estimated agent charges were CNY 0.037682 and 0.039546. Provider receipts and monetary prices for simulator and grader calls remain unavailable. Multiple limits changed between independently sampled traces, precluding a causal estimate for any one change.
+
+\paragraph{Proposed confirmation.}
+The planned development panel crosses two bases, six configurations, twelve tasks and four executions (576 planned trajectories). A balanced order within each six-task group places every configuration in each position once, and every ordered pair in adjacent positions once \cite{r49}. The design contains no observations. A separately approved study would freeze policies before any one-time held-out use. Independent searches and task families both contribute sampling variability \cite{r20,r21}. We would report infrastructure failures, unresolved decisions, missing-data bounds and separate label, time and fee ledgers.
+
+For scale only, suppose each independent task yields one paired binary observation, with discordance probability $q$ and success gap $\Delta$. Given $D$ discordances among $n$ tasks, the number of positive differences has distribution $\mathrm{Bin}(D,(q+\Delta)/(2q))$. Average the two-sided exact sign test's rejection probability over $D\sim\mathrm{Bin}(n,q)$. For $q=.20$, $\Delta=.05$, and per-comparison level $.025$, power at $n=24$ is about $0.62\%$. It first reaches $80\%$ at $n=789$. This planning example ignores dependence between tasks, bases and searches. Actual sample sizing requires an independent pilot and a simulation of the locked analysis.
+
+\clearpage
+\section{Shared evaluation and uncertainty in a future study}
+\label{app:uncertainty}
+
+\paragraph{Two different comparisons.}
+Directed and random verification of the same search must agree whenever both finish. The proposed first endpoint is the difference in certification rates at a common resource limit. The second is the difference in fresh-task success between directed review and extra executions. Unresolved choices use a common fallback fixed before observing outcomes. We report them separately. We allocate $\alpha=.025$ to each endpoint. An average of $N$ independent block-level differences in certification, bounded in $[-1,1]$, has a two-sided Hoeffding radius $\sqrt{2\log(2/\alpha)/N}$ \cite{r51}.
+
+\paragraph{A common evaluation matrix.}
+Whenever searches select the same configuration on the same base, we reuse the same evaluation. Let $a_{bc}$ be the difference in selection frequencies of configuration $c$ on base $b$, divided by the number of bases. The paired empirical gap is $\sum_{bc}a_{bc}\widehat\mu_{bc}$, with $\widehat\mu_{bc}$ the mean over the identical evaluation panel. A missing evaluation is a single unknown bit. Combine its signed coefficients across blocks before assigning the value zero or one that minimizes or maximizes the gap. When the net coefficient vanishes, that bit has no effect on the point estimate. Resampling can break the cancellation. We resample whole search blocks and evaluation families independently, using common multiplicities across methods \cite{r50}. We treat these percentile intervals as sensitivity estimates.
+
+\paragraph{A conservative alternative when disagreement is rare.}
+Suppose $N$ search pairs are independent and identically distributed. Evaluation families are independent with fixed weights $w_f$ summing to one and independent of searches. Dependence within a family is unrestricted. Let $p$ be the probability of different choices on at least one base and $\mu$ the conditional expected success difference given that event. The population gap is $p\mu$. For the second endpoint, use a two-sided Clopper--Pearson interval for $p$ at error level $\alpha/3$ \cite{r52}. If $r>0$ pairs differ, recompute $a$ on those pairs and put $V=\sum_{bc}|a_{bc}|/2$. Expand the observed conditional bounds on each side by
+\[
+ \sqrt{2\log(6/\alpha)}\left(1/\sqrt{r}+V\sqrt{\textstyle\sum_f w_f^2}\right).
+\]
+Conditional on $r$, the expected evaluation gaps for the differing search pairs are independent in $[-1,1]$. Conditional on those choices, each weighted family contributes a value in $[-Vw_f,Vw_f]$ because the coefficients sum to zero. Apply the bounded-sum inequality to each source at error level $\alpha/3$, then take a union bound with the binomial interval. Clip to $[-1,1]$ and take the extreme products of the two intervals. If $r=0$ we retain all of $[-1,1]$ for $\mu$. Even though a paired bootstrap would always give zero, the absolute gap can still be as large as $1-(\alpha/6)^{1/N}$ under this bound. For $N=24$ it is 20.42 percentage points. It first falls below five points at $N=107$. These are illustrative counts of independent searches. Overlapping replays do not qualify.
+
+\paragraph{Provenance and limitations of release.}
+The historical and valid archives are dated 10 and 19 November 2026. A stale protocol field on the latter says v1.0. We identify the v1.1 rerun by the archived decision and commit 175150c. We use the published development split of \href{https://huggingface.co/datasets/McGill-NLP/agent-reward-bench/tree/b6d17e646009d6cb63d5dd7be78807b680693f61}{AgentRewardBench} and the two released metadata tables of \href{https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/tree/2170e51c79ba52d8c8d1e0e224c8f7f42b004324}{MobileJudgeBench} (CC BY 4.0). The Telecom release contains original paper traces, distinct from our pilot. The retail checkout is pinned to \href{https://github.com/sierra-research/tau2-bench/tree/989d3285ae669e49503324bdb9981bf14fccedeb}{the v2.0.0 source}. The companion materials specify commands, hashes, exploratory decisions and exclusions. Raw simulated conversations and credentials are excluded. The private pilot is not independently reproducible from the shareable files alone.
+
+\paragraph{Research integrity and impact.}
+Treating a biased grader as truth could systematically disadvantage agents whose successful responses differ from its preferred style. Publish the source of each label, inspect disagreements and agreements, allow unresolved cases, and require explicit authorization for new human review. The public records used here were collected by their respective authors. This study recruited no new human participants. AI assistance supported study design, implementation, analysis and drafting. Independent author review of proofs, data permissions, artifact anonymization, research ethics, the disclosure statement and the current venue checklist is pending.
+
+\end{document}

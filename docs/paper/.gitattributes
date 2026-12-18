@@ -1,0 +1,3 @@
+# Preserve rendered files byte-for-byte, including ASCII85-encoded PDF streams.
+*.pdf binary
+*.png binary

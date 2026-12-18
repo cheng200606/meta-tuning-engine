@@ -1,0 +1,318 @@
+"""Validate paper outputs in place. No paid APIs, no one-shot benchmark evaluation."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+from subprocess import check_output
+import sys
+from fractions import Fraction
+
+from render_english_refs import bibliography
+from render_evidence import supplement
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = ROOT / 'docs/paper'
+SCRIPTS = Path(__file__).resolve().parent
+MANIFEST = PAPER / 'checksums.json'
+
+
+def read(key):
+    return json.loads((PAPER / (key + '.json')).read_bytes())
+
+
+def require(ok, description):
+    if not ok:
+        raise ValueError(description)
+
+
+def checksums():
+    files = [ROOT / n for n in ['tasks/g0/tasks.manifest.json', 'configs/retail-calibration-split.json',
+                                'docs/g0-protocol.md', 'pnpm-lock.yaml', 'packages/search/src/halving.ts',
+                                'packages/search/src/index.ts', 'packages/search/src/review-rerun.ts',
+                                'packages/search/src/review-certificate.ts', 'scripts/stratify-tasks.ts',
+                                'packages/search/src/cost-ledger.ts', 'scripts/manifest-hash.ts',
+                                'docs/g0-decision-v11.md', 'docs/review-vs-rerun-preregistration.md',
+                                'package.json', 'pnpm-workspace.yaml', 'packages/search/package.json',
+                                'packages/search/src/review-certificate.test.ts', 'packages/search/src/review-rerun.test.ts']]
+    for date in ['2026-11-10', '2026-11-19']:
+        root = ROOT / 'experiments' / (date + '-m1-g0-full')
+        files.extend(root / name for name in ('episodes.jsonl', 'config.snapshot.json', 'report.json'))
+    files.append(ROOT / 'experiments/2026-11-10-m1-g0-full/repair-episodes.jsonl')
+    files.extend(SCRIPTS / s for s in (
+        'audit-schedules.ts', 'replay-g0-selection.ts', 'v11_recompute.ts', 'g0_crossfit.py', 'masked_replay.py',
+        'arb_audit.py', 'arb_uncertainty.py', 'arb_grouped.py', 'arb_transfer.py', 'arb_variants.py', 'certificate_cost.py', 'paired_design.py',
+        'mobile_audit.py', 'mobile_sensitivity.py', 'forecast_audit.py', 'fetch-mobile-labels.ps1', 'shared_audit.py',
+        'telecom_replay.py', 'telecom_size.py', 'test_telecom_replay.py', 'telecom_figures.py', 'fetch-telecom.ps1',
+        'telecom_components.py', 'render_evidence.py',
+        'english_figure.py', 'render_english_refs.py', 'build-english.ps1', 'check_paper_pdf.py',
+        'plan_retail_panel.py', 'test_retail_panel.py',
+        'paired_search_blocks.py', 'test_paired_search_blocks.py',
+        'test_selection_audit.py', 'test_shared_audit.py', 'test_forecast_audit.py', 'test_paired_holdout.py',
+        'verify_retail_evidence.py', 'export-retail-calibration-review.py', 'retail-calibration-annotations.json',
+        'summarize-retail-calibration.py', 'paper_figures.py', 'render_paper.py', 'verify_paper.py',
+        'retail-calibration-worker.ts', 'run-retail-deepseek-calibration.py', 'fetch-arb-dev.ps1',
+        'retail_agent.py', 'retail_scoring.py', 'luna_retail_protocol.py', 'paired_holdout.py'))
+    files.extend(p for p in PAPER.rglob('*') if p.is_file() and p != MANIFEST)
+    result = {}
+    for file in sorted(files):
+        raw = file.read_bytes()
+        if file.suffix.lower() not in ('.pdf', '.png'):
+            raw = raw.replace(b'\r\n', b'\n')
+        result[file.relative_to(ROOT).as_posix()] = hashlib.sha256(raw).hexdigest()
+    return result
+
+
+def check_english(tables):
+    """Check all printed numeric rows in both languages, including reordered excerpts."""
+    tex = (PAPER/'en/main.tex').read_text(encoding='utf8')
+    bib = (PAPER/'en/references.tex').read_text(encoding='utf8')
+    require(bib == bibliography(), 'Stale English references')
+    bodies = re.findall(r'\\begin\{tabular\}.*?\n(.*?)\\end\{tabular\}',tex,re.S)
+    selected = [tables[0],tables[2],tables[5]+tables[6],tables[8],
+                [tables[10][i][:-1] for i in (0,1,6,7,8,9)]]
+    def numeric(values):
+        return [[float(x.replace(',','')) for x in value.replace('\\','').rstrip('%').split('/')]
+                for value in values[1:]]
+    for body,expected in zip(bodies,selected,strict=True):
+        rows = [[v.strip() for v in line.rstrip()[:-2].split('&')] for line in body.splitlines()
+                if line.rstrip().endswith('\\\\') and re.match(r'^[^&]*&\s*\d',line)]
+        for actual,row in zip(rows,expected,strict=True):
+            require(numeric(actual)==numeric(row), 'English table: '+str(actual))
+    return bib.count(r'\bibitem{')
+
+
+def check_telecom(tables):
+    data, sizes = read('telecom'), read('telecom-size')
+    components = read('telecom-components')
+    require(components['revision']==data['revision'] and components['excluded_task_count']==3, 'Omission data')
+    require(data['revision']==sizes['revision'] and len(data['files'])==8, 'Telecom provenance')
+    panels = data['panels']
+    require(list(panels)==['default','op'], 'Telecom panels')
+    rows = [v for p in panels.values() for v in p['counts']['by_model_policy'].values()]
+    for row,obs in zip(tables[7],rows,strict=True):
+        keys = ['primary','joint','changed','primary_discordant','joint_discordant']
+        require(list(map(int,row[2:]))==[obs[k] for k in keys] and obs['records']==456 and obs['pairs']==684,row)
+        require(obs['primary']-obs['joint']==obs['changed'],'Non-nested proxy')
+    keys = ['fixed_original','fixed_workflow','primary','review','rerun','mixed','full_pair']
+    for row,name in zip(tables[8],keys,strict=True):
+        expected=[]
+        for panel in panels.values():
+            value = panel['primary']['methods'][name]
+            rate = 100*value['earned']/value['possible']
+            require(round(rate,8)==value['success_pct'],'Selection percentage')
+            expected.extend([str(value['workflow']),f'{rate:.2f}%'])
+        require(row[1:]==expected,row)
+    for mode,ref in [('default',[-1.21,.66]),('op',[-.51,4.93])]:
+        panel = panels[mode]
+        for subset,raw in [('all', panel),('complete',panel['complete_tasks'])]:
+            part = components['panels'][mode][subset]
+            for axis in ('has_action','rule_set'):
+                for key,value in raw['counts']['total'].items():
+                    require(sum(cell[key] for cell in part[axis].values())==value,'Rule decomposition: '+key)
+            require(part['multiple']==0 and part['isolated']==raw['counts']['total']['changed'],'Unexplained reversals')
+            for item in part['omissions'].values():
+                for key in ('changed','eligible'):
+                    require(sum(r[key] for r in item['by_model_policy'].values())==item[key],key)
+                for key,source in [('original','primary'),('workflow','workflow_priority')]:
+                    if source in raw:
+                        for ours,theirs in [('full_once','review'),('full_twice','full_pair')]:
+                            require(item['selection'][key]['methods'][ours]==raw[source]['methods'][theirs],
+                                    'Independent selector mismatch')
+        rules=components['panels'][mode]['all']['omissions']
+        require([x['changed'] for x in rules.values()]==([13,4,4,31] if mode=='default' else [3,3,0,17]),
+                'Single-omission counts')
+        extra = sizes['panels'][mode]
+        require([round(x,2) for x in panel['bootstrap']['review_minus_rerun_pp']]==ref,'Task bootstrap')
+        for priority,setting in [('original','primary'),('workflow','workflow_priority')]:
+            curve = extra['curves'][priority]
+            full = panel[setting]
+            require(full['decisions']==72 and [x['size'] for x in curve]==[*range(1,66),'all_available'],
+                    'Telecom selection grid')
+            for method in ('primary','review','rerun','full_pair'):
+                require(curve[-1][method]==full['methods'][method]['success_pct'],'Full pool sanity check')
+            for trial in curve:
+                require(abs(trial['review_minus_rerun_pp']-trial['review']+trial['rerun'])<2e-8,trial)
+        orders = extra['orders']
+        w = panel['primary']['workload']
+        require(len(orders['rows'])==w['distinct_initial_searches']==24, 'Initial searches')
+        for key,value in orders['total'].items():
+            total = sum(Fraction(r[key]) for r in orders['rows'])
+            require(float(total)==value,'Telecom workload: '+key)
+        for x,y in [('over_pool','uniform_expected'),('available','eligible'),('directed','directed_reads'),
+                    ('hindsight','hindsight')]:
+            require(abs(orders['total'][x]-w[y])<1e-9,x)
+    require([round(v[3]['review_minus_rerun_pp'],4) for v in
+             sizes['panels']['default']['curves'].values()]==[-1.0846,.4129],'Small subsets')
+
+
+def check_manuscript():
+    doc = (PAPER / 'manuscript.md').read_text(encoding='utf8')
+    lit = (PAPER / 'literature.md').read_text(encoding='utf8')
+    refs = read('references')
+    require(len({r['url'] for r in refs}) == len(refs) == 54, 'Reference list')
+    for i, ref in enumerate(refs, 1):
+        linked = f"[{ref['title']}]({ref['url']})"
+        require(f"[{i}] {ref['author']} ({ref['year']}). {linked}. {ref['venue']}." in doc and
+                f'| {i} | {linked}' in lit, f'Reference {i}')
+    cited_ids=set()
+    for group in re.findall(r'\[([0-9,–\- ]+)\]',doc.split('### 参考文献\n')[0]):
+        for part in group.split(','):
+            if not re.fullmatch(r'\d+(?:[–\-]\d+)?',part.strip()):
+                continue
+            ends=list(map(int,re.split('[–-]',part)))
+            cited_ids.update(range(ends[0],ends[-1]+1))
+    require(set(range(1,len(refs)+1))<=cited_ids,'Unused Chinese bibliography entries: '+
+            str(sorted(set(range(1,len(refs)+1))-cited_ids)))
+    for md in PAPER.glob('*.md'):
+        for path in re.findall(r'\]\(([^)]+)\)', md.read_text(encoding='utf8')):
+            if path != MANIFEST.name and not path.startswith(('http://', 'https://', '#')):
+                require((PAPER / path.split('#')[0]).is_file(), f'{md.name}: {path}')
+    tables = re.findall(r'(?m)(?:^\|.*\|\n)+', doc)
+    tables = [[[v.strip() for v in line.strip('|').split('|')] for line in t.splitlines()[2:]] for t in tables]
+    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10], 'Unexpected table structure')
+    cited = check_english(tables)
+    check_telecom(tables)
+    require((PAPER/'data-tables.md').read_text(encoding='utf8')==supplement(),'Stale secondary results')
+    from plan_retail_panel import build, SPLIT
+    require(build(json.loads(SPLIT.read_bytes()))==read('retail-design'),'Changed development plan')
+    records = [r for r in read('schedules')['results'] if not r['binary'] and r['base'] == 'deepseek-v3']
+    for line, method in zip(tables[0], ['none','first','pivotal','random','batch','bounds','certified','all'], strict=True):
+        values = [sum(r['bounds']['random'] for r in records), 0, 0] if method == 'bounds' else [
+            sum(r['stats'][method][k] for r in records) for k in ('reviews','pathMismatch','winnerMismatch')]
+        for part, value in zip(line[1:], values, strict=True):
+            require(abs(float(part.replace(',', '')) - value) < .0051, line)
+    for row, method in zip(tables[1], ['fixed','uniform','cap_only','prompt_only','shared','per_base','random_pair',
+                                        'repeat_top2','repeat_all'], strict=True):
+        rates = [r['scores'][method]['macro'] for r in read('crossfit')['scenarios'].values()]
+        expected = '–'.join(f'{x:.2%}' for x in sorted(set([min(rates), max(rates)])))
+        require(row[2] == expected, row)
+    ext = read('external')['domains']
+    metrics = read('uncertainty')['metrics']
+    require(all(m['undefined'] == 0 for m in metrics.values()), 'Unexpected undefined resamples')
+    require([round(x, 2) for x in metrics['rule_minus_judge_error_pp']['percentile_95']] == [-12.67,4.67],
+            'Error sensitivity')
+    require([round(x, 2) for x in metrics['screen_recall_pct']['percentile_95']] == [57.14,100],
+            'Recall sensitivity')
+    for row, v in zip(tables[2], ext.values(), strict=True):
+        numbers = [str(v['tasks'])] + ['/'.join(map(str, v['successes'][m])) for m in ('rule','hybrid','human')]
+        numbers += [str(v['cuts']['1']['queries'][n]) for n in ('hybrid_entrant','human_entrant')]
+        require(row[1:] == numbers, row)
+    for row, variant in zip(tables[3], read('variants')['judges'].values(), strict=True):
+        domains = list(variant['domains'].values())
+        counts = [sum(r['counts'][k] for r in domains) for k in ('dispute','shared_error')]
+        cuts = [r['cuts']['1'] for r in domains]
+        good = sum(c['groups']['hybrid'] == c['groups']['human'] for c in cuts)
+        total = sum(c['queries']['prioritized_leader'] for c in cuts)
+        require(row[2:] == [*map(str, counts), f'{good}/4', str(total)], row)
+    group = [d['1'] for d in read('grouped')['domains'].values()]
+    for row, method in zip(tables[4], ['individual','by_id','reuse','reuse_dispute','oracle'], strict=True):
+        if method == 'oracle':
+            numbers = [sum(d['oracle']['min_tasks'] for d in group)]
+            numbers += [sum(d['oracle']['mixed_optimum'][p] for d in group) for p in ('0','1','3','10')]
+        else:
+            policies = [d['policies'][method] for d in group]
+            numbers = [sum(d['tasks'] for d in policies)]
+            numbers += [sum(d['costs'][p] for d in policies) for p in ('0','1','3','10')]
+        require(list(map(int, row[1:])) == numbers, row)
+    mobile = read('mobile')['domains']
+    require(sum(d['tasks'] for d in mobile.values())==289 and sum(d['observed'] for d in mobile.values())==931,
+            'Mobile source counts')
+    values = []
+    for d in mobile.values():
+        cut = d['cuts']['1']
+        require(d['complete']+len(d['missing_agents'])==d['tasks'], 'Missing mobile tasks')
+        values.append([d['complete'],cut['costs']['minimum'],cut['costs']['uniform']]+
+                      [cut['calibrated']['methods'][m]['calls'] for m in ('entrant','leader','plan')])
+    totals = list(map(sum,zip(*values)))
+    for row, cells in zip(tables[5],values+[totals],strict=True):
+        require(row[1:]==[f'{v:.2f}' if j==2 else str(v) for j,v in enumerate(cells)], row)
+    secondary = read('mobile-cost')
+    sources = secondary['by_anchor']['1']
+    require(list(sources)==list(mobile), 'Source mismatch')
+    for row, source in zip(tables[6], sources.values(), strict=True):
+        expected = [source['calibration'],source['agent']['plan']]+[source['agent_steps'][m] for m in
+                                                                   ('entrant','leader','plan_no_confidence','plan')]
+        require(list(map(int,row[1:]))==expected, row)
+    require(sum(a['agent']['plan']<a['agent_steps']['plan'] for a in sources.values())==3, 'Source comparison')
+    plan = [t['costs']['plan'] for t in secondary['by_order']['1']]
+    require((len(plan),min(plan),max(plan),sum(plan)/len(plan))==(24,337,367,352),'Tie priority sensitivity')
+    runs = [r for r in read('retail')['runs'] if 'agent_responses' in r]
+    for row, r in zip(tables[9], sorted(runs, key=lambda x: x['agent_responses']), strict=True):
+        require(int(row[2]) == r['agent_responses'] and float(row[5])*1e6 == r['estimated_cny_micros']
+                and int(row[3]) == r['luna_calls']-int(r['language_status']=='scored'), row)
+    shared = read('shared')
+    cases = list(shared['pooled'].values()) + list(shared['domains'].values()) + [v['result'] for v in shared['views'].values()]
+    for row, case in zip(tables[10],cases,strict=True):
+        orders = case['orders']
+        exact = case['exact']['shared']
+        vals = [str(case['disagreements']), str(case['minimum']), f"{exact['uniform']:.2f}"]
+        vals += [str(orders[m]['shared']) for m in ('id','split','boundary')]+[str(orders['boundary']['independent'])]
+        require(row[1:]==vals and exact['minimum']==case['minimum'],row)
+        n=case['disagreements']
+        omitted=sum(x/math.comb(n,i) for i,x in enumerate(exact['certified_by_omitted_size']) if i)
+        require(abs(n-omitted-exact['uniform'])<1e-10,'Shared random-order mean')
+    outcomes = []
+    for scenario in read('masked')['scenarios'].values():
+        count = sum(r['cases'] for r in scenario.values())
+        require(count == 3456, 'masked count')
+        diff = sum(r['policies']['reveal_9']['successes']-r['policies']['rerun_9']['successes'] for r in scenario.values())
+        outcomes.append(100*diff/(6*count))
+    require(round(min(outcomes),3) == -.096 and round(max(outcomes),3) == .174, 'masked effect')
+    # Direct binomial expansion, independent of iterative power calculation and scipy.
+    for r in read('power')['rows']:
+        q = r['discordance']
+        p = (q + r['effect']) / (2*q)
+        result = 0
+        for d in range(25):
+            mass = math.comb(24,d)*q**d*(1-q)**(24-d)
+            for i in range(d+1):
+                if 2*sum(math.comb(d,j) for j in range(min(i,d-i)+1)) / 2**d <= .025:
+                    result += mass * math.comb(d,i)*p**i*(1-p)**(d-i)
+        require(abs(result-r['power']['24']) < 1e-9, 'Exact planning calculation')
+    print(f'Validated 11 Chinese and 5 English tables, 54 references ({cited} cited in English), '
+          'Telecom counts, masked effect range and 8 planning scenarios.')
+
+
+def regenerate(include_external, include_local):
+    def run(*args):
+        return check_output(args, cwd=ROOT, env={**os.environ,'PYTHONUTF8':'1'})
+    run('node','--import','tsx/esm','analysis/v11_recompute.ts')
+    outputs = {'schedules': ['node','--import','tsx/esm','analysis/audit-schedules.ts']}
+    for key, file in [('crossfit','g0_crossfit'),('masked','masked_replay'),('power','paired_design'),
+                      ('external','arb_audit'),('transfer','arb_transfer'),('grouped','arb_grouped'),('uncertainty','arb_uncertainty'),('variants','arb_variants')]:
+        if key in ('external','transfer','grouped','uncertainty','variants') and not include_external:
+            continue
+        outputs[key] = [sys.executable, 'analysis/' + file + '.py']
+    if include_external:
+        outputs.update({key:[sys.executable,'analysis/'+filename+'.py'] for key,filename in
+                        [('mobile','mobile_audit'),('mobile-cost','mobile_sensitivity'),('shared','shared_audit'),
+                         ('telecom','telecom_replay'),('telecom-size','telecom_size'),
+                         ('telecom-components','telecom_components')]})
+    if include_local:
+        outputs['retail'] = [str(SCRIPTS / 'out/tau2-bench-v2.0.0/.venv/Scripts/python.exe'),
+                             'analysis/verify_retail_evidence.py']
+    for key, args in outputs.items():
+        require(json.loads(run(*args)) == read(key), 'Changed source results: ' + key)
+        print('Reproduced', key, flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--write-manifest', action='store_true')
+    parser.add_argument('--recompute', action='store_true')
+    parser.add_argument('--external', action='store_true')
+    parser.add_argument('--local-retail', action='store_true')
+    args = parser.parse_args()
+    check_manuscript()
+    if args.recompute or args.external or args.local_retail:
+        regenerate(args.external, args.local_retail)
+    current = checksums()
+    if args.write_manifest:
+        MANIFEST.write_text(json.dumps(current, indent=2)+'\n', encoding='utf8', newline='\n')
+    else:
+        saved = read('checksums')
+        require(saved == current, 'Changed inputs: '+str(sorted(k for k in set(saved)|set(current) if saved.get(k)!=current.get(k))))
+    print('SHA-256 entries:',len(current))

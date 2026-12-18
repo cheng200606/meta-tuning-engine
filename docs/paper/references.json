@@ -1,0 +1,380 @@
+[
+  {
+    "title": "When Agent Evaluation Becomes Unreliable: An Empirical Study of Oracle Failures and Configuration-Dependent Measurement in an LLM Agent Benchmark",
+    "url": "https://arxiv.org/abs/2610.16067",
+    "author": "Junjie Chen",
+    "year": "2026",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Transport-Safe Evaluation of LLM Agents: Trajectory-Dependent Judge Error and Anytime-Valid Auditing",
+    "url": "https://arxiv.org/abs/2611.30742",
+    "author": "Yulliwas Ameur et al.",
+    "year": "2026",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Prediction-Powered LLM Ranking with Adaptively Collected Human Feedback",
+    "url": "https://arxiv.org/abs/2611.13186",
+    "author": "Gabriel Sargent et al.",
+    "year": "2026",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Statistically Reliable LLM-Based Ranking Evaluation via Prediction-Powered Inference",
+    "url": "https://arxiv.org/abs/2606.05308",
+    "author": "Abhishek Divekar",
+    "year": "2026",
+    "venue": "arXiv"
+  },
+  {
+    "title": "AgentRewardBench: Evaluating Automatic Evaluations of Web Agent Trajectories",
+    "url": "https://arxiv.org/abs/2504.08942",
+    "author": "Xing Han Lù et al.",
+    "year": "2025",
+    "venue": "arXiv"
+  },
+  {
+    "title": "HarnessOpt-Bench: Evaluating LLMs at Harness Optimization",
+    "url": "https://arxiv.org/abs/2608.06301",
+    "author": "Varun Ursekar et al.",
+    "year": "2026",
+    "venue": "arXiv"
+  },
+  {
+    "title": "HarnessFlow: MCTS-Guided Harness Optimization for LLM Agents",
+    "url": "https://arxiv.org/abs/2611.06254",
+    "author": "Zhi Hong et al.",
+    "year": "2026",
+    "venue": "arXiv"
+  },
+  {
+    "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2507.19457",
+    "author": "Lakshya A Agrawal et al.",
+    "year": "2025",
+    "venue": "arXiv"
+  },
+  {
+    "title": "AI Agents That Matter",
+    "url": "https://arxiv.org/abs/2407.01502",
+    "author": "Sayash Kapoor et al.",
+    "year": "2024",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences",
+    "url": "https://arxiv.org/abs/2404.12272",
+    "author": "Shreya Shankar et al.",
+    "year": "2024",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "url": "https://arxiv.org/abs/2306.05685",
+    "author": "Lianmin Zheng et al.",
+    "year": "2023",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Dynamically Allocating Evaluation Effort for Model Ranking",
+    "url": "https://arxiv.org/abs/2608.03437",
+    "author": "Vilém Zouhar et al.",
+    "year": "2026",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Designing Service Systems from Textual Evidence",
+    "url": "https://arxiv.org/abs/2601.21471",
+    "author": "Ruicheng Ao et al.",
+    "year": "2026",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Set Selection under Explorable Stochastic Uncertainty via Covering Techniques",
+    "url": "https://arxiv.org/abs/2211.01097",
+    "author": "Nicole Megow & Jens Schlöter",
+    "year": "2022",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Survey on Evaluation of LLM-based Agents",
+    "url": "https://arxiv.org/abs/2503.16416",
+    "author": "Asaf Yehudai et al.",
+    "year": "2025",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Agents Are Systems, Not Models: Rethinking Agentic Evaluation",
+    "url": "https://arxiv.org/abs/2610.01618",
+    "author": "Luis Wiedmann et al.",
+    "year": "2026",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Sets of Half-Average Nulls Generate Risk-Limiting Audits: SHANGRLA",
+    "url": "https://arxiv.org/abs/1911.10035",
+    "author": "Philip B. Stark",
+    "year": "2019",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Confidence sequences for sampling without replacement",
+    "url": "https://arxiv.org/abs/2006.04347",
+    "author": "Ian Waudby-Smith & Aaditya Ramdas",
+    "year": "2020",
+    "venue": "arXiv"
+  },
+  {
+    "title": "RiLACS: Risk-Limiting Audits via Confidence Sequences",
+    "url": "https://arxiv.org/abs/2107.11323",
+    "author": "Ian Waudby-Smith et al.",
+    "year": "2021",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Stochasticity in Agentic Evaluations: Quantifying Inconsistency with Intraclass Correlation",
+    "url": "https://arxiv.org/abs/2512.06710",
+    "author": "Zairah Mustahsan et al.",
+    "year": "2025",
+    "venue": "arXiv"
+  },
+  {
+    "title": "A Hierarchical Statistical Framework for Evaluating Agent Reliability",
+    "url": "https://arxiv.org/abs/2611.19614",
+    "author": "Mirco Milletarì & Tuhin Kundu",
+    "year": "2026",
+    "venue": "arXiv"
+  },
+  {
+    "title": "Optimal Aggregation Algorithms for Middleware",
+    "url": "https://arxiv.org/abs/cs/0204046",
+    "author": "Ron Fagin et al.",
+    "year": "2002",
+    "venue": "arXiv"
+  },
+  {
+    "title": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment",
+    "url": "https://arxiv.org/abs/2506.07982",
+    "author": "Victor Barres et al.",
+    "year": "2025",
+    "venue": "arXiv"
+  },
+  {
+    "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+    "url": "https://arxiv.org/abs/2406.12045",
+    "author": "Shunyu Yao et al.",
+    "year": "2024",
+    "venue": "arXiv"
+  },
+  {
+    "author": "Cen Zhao et al.",
+    "year": 2026,
+    "title": "Beyond Prompts: Measuring and Optimizing LLM Tool-Agent Harnesses",
+    "venue": "Findings of EMNLP",
+    "url": "https://aclanthology.org/2026.findings-emnlp.1455/"
+  },
+  {
+    "author": "Lisha Li et al.",
+    "year": 2018,
+    "title": "Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization",
+    "venue": "JMLR",
+    "url": "https://www.jmlr.org/papers/v18/16-558.html"
+  },
+  {
+    "author": "Riccardo Poiani et al.",
+    "year": 2024,
+    "title": "Optimal Multi-Fidelity Best-Arm Identification",
+    "venue": "NeurIPS",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/dc9e095f668044e7a0909a4ea3926beb-Abstract-Conference.html"
+  },
+  {
+    "author": "Jannik Kossen et al.",
+    "year": 2021,
+    "title": "Active Testing: Sample-Efficient Model Evaluation",
+    "venue": "ICML",
+    "url": "https://proceedings.mlr.press/v139/kossen21a.html"
+  },
+  {
+    "author": "Anastasios N. Angelopoulos et al.",
+    "year": 2023,
+    "title": "Prediction-powered inference",
+    "venue": "Science",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37943906/"
+  },
+  {
+    "author": "Tijana Zrnic & Emmanuel Candes",
+    "year": 2024,
+    "title": "Active Statistical Inference",
+    "venue": "ICML",
+    "url": "https://proceedings.mlr.press/v235/zrnic24a.html"
+  },
+  {
+    "author": "Kehua Feng et al.",
+    "year": 2025,
+    "title": "Sample-Efficient Human Evaluation of Large Language Models via Maximum Discrepancy Competition",
+    "venue": "ACL",
+    "url": "https://aclanthology.org/2025.acl-long.535/"
+  },
+  {
+    "author": "Esma Balkir et al.",
+    "year": 2026,
+    "title": "Confident Rankings with Fewer Items: Adaptive LLM Evaluation with Continuous Scores",
+    "venue": "EMNLP",
+    "url": "https://aclanthology.org/2026.emnlp-main.2068/"
+  },
+  {
+    "author": "Mingyuan Xu et al.",
+    "year": 2026,
+    "title": "A Judge-Aware Ranking Framework for Evaluating Large Language Models without Ground Truth",
+    "venue": "ICML",
+    "url": "https://proceedings.mlr.press/v306/xu26ay.html"
+  },
+  {
+    "author": "Haya Diwan et al.",
+    "year": 2026,
+    "title": "Optimal Verification of a Minimum-Weight Basis in an Uncertainty Matroid",
+    "venue": "STACS",
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2026.32"
+  },
+  {
+    "author": "Magnús M. Halldórsson & Murilo S. de Lima",
+    "year": 2020,
+    "title": "Query-Competitive Sorting with Uncertainty",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2012.09475"
+  },
+  {
+    "author": "赵睿卓等",
+    "year": 2024,
+    "title": "大语言模型评估技术研究进展",
+    "venue": "数据采集与处理",
+    "url": "https://sjcj.nuaa.edu.cn/sjcjycl/article/html/202403002?st=search"
+  },
+  {
+    "author": "Ziqiang Wang et al.",
+    "year": 2026,
+    "title": "Benchmarking LLM Judges for Mobile Agent Evaluation",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2608.11434"
+  },
+  {
+    "author": "Thomas Erlebach et al.",
+    "year": 2023,
+    "title": "Sorting and Hypergraph Orientation under Uncertainty with Predictions",
+    "venue": "IJCAI",
+    "url": "https://www.ijcai.org/proceedings/2023/619"
+  },
+  {
+    "author": "Tomer Grossman et al.",
+    "year": 2020,
+    "title": "Instance Complexity and Unlabeled Certificates in the Decision Tree Model",
+    "venue": "ITCS",
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2020.56"
+  },
+  {
+    "author": "Alison Hsiang-Hsuan Liu & Nikhil S. Mande",
+    "year": 2023,
+    "title": "Instance complexity of Boolean functions",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2309.15026"
+  },
+  {
+    "author": "Thomas Erlebach et al.",
+    "year": 2016,
+    "title": "Query-competitive algorithms for cheapest set problems under uncertainty",
+    "venue": "Theoretical Computer Science",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0304397515010865"
+  },
+  {
+    "author": "Christoph Sawade et al.",
+    "year": 2012,
+    "title": "Active Comparison of Prediction Models",
+    "venue": "NeurIPS",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2012/hash/92fb0c6d1758261f10d052e6e2c1123c-Abstract.html"
+  },
+  {
+    "author": "Patrik Okanovic et al.",
+    "year": 2025,
+    "title": "All models are wrong, some are useful: Model Selection with Limited Labels",
+    "venue": "AISTATS",
+    "url": "https://proceedings.mlr.press/v258/okanovic25a.html"
+  },
+  {
+    "author": "Justin Kay et al.",
+    "year": 2025,
+    "title": "Consensus-Driven Active Model Selection",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2507.23771"
+  },
+  {
+    "author": "Wei-Jung Huang",
+    "year": 2026,
+    "title": "How Many Tasks Are Enough for Agent Benchmark Decisions? A Replay Analysis of Public LLM Agent Benchmarks",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2607.12338"
+  },
+  {
+    "author": "Michael Hardy et al.",
+    "year": 2026,
+    "title": "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2610.00651"
+  },
+  {
+    "author": "Wei-Jung Huang",
+    "year": 2026,
+    "title": "What Does an LLM-Agent Leaderboard Rank Actually Compare?",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2609.07785"
+  },
+  {
+    "author": "Franck Ndzomga",
+    "year": 2026,
+    "title": "Efficient Benchmarking of AI Agents",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2603.23749"
+  },
+  {
+    "author": "E. J. Williams",
+    "year": 1949,
+    "title": "Experimental Designs Balanced for the Estimation of Residual Effects of Treatments",
+    "venue": "Australian Journal of Scientific Research Series A 2, 149–168",
+    "url": "https://connectsci.au/ch/article/2/2/149/614/Experimental-Designs-Balanced-for-the-Estimation"
+  },
+  {
+    "author": "Art B. Owen",
+    "year": 2007,
+    "title": "The pigeonhole bootstrap",
+    "venue": "The Annals of Applied Statistics 1, 386–411",
+    "url": "https://arxiv.org/abs/0712.1111"
+  },
+  {
+    "author": "Wassily Hoeffding",
+    "year": 1963,
+    "title": "Probability Inequalities for Sums of Bounded Random Variables",
+    "venue": "Journal of the American Statistical Association 58, 13–30",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/01621459.1963.10500830"
+  },
+  {
+    "author": "C. J. Clopper & E. S. Pearson",
+    "year": 1934,
+    "title": "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial",
+    "venue": "Biometrika 26, 404–413",
+    "url": "https://academic.oup.com/biomet/article-abstract/26/4/404/291538"
+  },
+  {
+    "title": "Approval-based committee voting under incomplete information",
+    "author": "Aviram Imber et al.",
+    "year": 2025,
+    "venue": "Artificial Intelligence 347, 104381",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0004370225001006"
+  },
+  {
+    "title": "Quickly Determining Who Won an Election",
+    "author": "Lisa Hellerstein et al.",
+    "year": 2024,
+    "venue": "ITCS",
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2024.61"
+  }
+]

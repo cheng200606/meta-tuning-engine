@@ -1,5 +1,11 @@
 # analysis/
 
+## 选择稳定性研究与复现（2026-12-18）
+
+[论文、证据表与复现命令](../docs/paper/README.md)。运行 `analysis/.venv/Scripts/python.exe -X utf8 analysis/verify_paper.py` 只读核对结果和文件哈希。加 `--recompute` 重算两版 G0 的回放与功效。加 `--external` 先执行 fetch-arb-dev.ps1、fetch-mobile-labels.ps1 和 fetch-telecom.ps1，核对三个公开来源。加 `--local-retail` 需本机的原校准记录和固定 τ² 环境。所有复算均不调用付费推理。
+
+[补充结果表](../docs/paper/data-tables.md)涵盖分歧分解、候选前二名、单项判据消融、题量曲线和限额结果。[开发排程](../docs/paper/retail-design.json)由 plan_retail_panel.py 离线生成，未触发请求。paired_search_blocks.py 处理多个独立搜索共用的终评，输入契约见[前瞻方案](../docs/paper/protocol.md)。两者均不改变现有冻结规则或单次终评入口。
+
 ## G0 v1.1 离线核验
 
 安装仓库依赖后，在仓库根目录执行以下命令。默认读取 `experiments/2026-11-19-m1-g0-full`，也可将 G0 v1.1 归档目录作为参数传入。
@@ -17,7 +23,7 @@ node --import tsx/esm analysis/v11_recompute.ts
 Retail 的零 API 验证入口包括 `check-retail-db.py`、`test_retail_agent.py` 和 `check-retail-development.py`。第三个入口在开发题上连通本地 Agent、官方工具状态和两种配对评分。`check-retail-metered.py` 用同一题的本地假回复验证 Agent、模拟用户和语言判据进入同一本费用账。固定版本及环境参数见[外部开发校准](../docs/review-vs-rerun-preregistration.md#第-2-周外部开发校准)。
 
 
-开发校准使用 `--file-bridge` 时，每个请求文件在 Luna 名额预留成功后才发布，文件里的 `attempt_id` 可与费用账本核对。正常回复文件包含 `agent_id` 和字符串 `response`。若已派发的子智能体因读取失败等原因无法完成，回复写入该次的 `agent_id` 和 `"retry": true`。入口结算这次调用，再申请新名额并发布同一份完整提示。默认每条开发轨迹最多六次模拟尝试，模拟与初判合计最多七次调用。较长的开发校准可显式使用 `--simulator-attempts 12`，模拟与初判总额度为十三次，快照记录新上限。报告将 Luna 的已结算与待确认数量和人民币费用分别列出。
+开发校准使用 `--file-bridge` 时，每个请求文件在 Luna 名额预留成功后才发布，文件里的 `attempt_id` 可与费用账本核对。正常回复文件包含 `agent_id` 和字符串 `response`。若已派发的子智能体因读取失败等原因无法完成，回复写入该次的 `agent_id` 和 `"retry": true`。入口结算这次调用，再申请新名额并发布同一份完整提示。默认每条开发轨迹最多六次模拟尝试，模拟与初判合计最多七次调用。混合操作另支持显式 `--agent-attempts 32 --simulator-attempts 18`，对应 64 编排步和至多 19 个 Luna 模拟与初判名额，独立复核另记。较长的开发校准可显式使用 `--simulator-attempts 12`，模拟与初判总额度为十三次，快照记录新上限。报告将 Luna 的已结算与待确认数量和人民币费用分别列出。
 
 可先核算两基座、六配置初始队列的预留和 Luna 上限：
 
@@ -80,7 +86,7 @@ uv run --no-project --python 3.11 --offline python analysis/paired_holdout.py sp
 - `selected.json` 含种子列表 `seeds`，以及按基座和方法索引的 `bases`。每组提供 `config_id`、`search_cny_micros` 和 `search_cap_cny_micros`。三种主方法为 `targeted_review`、`extra_rerun` 和 `random_review`。
 - `judged.jsonl` 每行给出 `base`、`config_id`、`task_id`、`seed` 和布尔 `success`。无法判定时 `success` 为 `null`，并带 `issue`（`infra_error`、`sandbox_error`、`insufficient_evidence` 或 `judge_error`）。
 
-命令输出带输入哈希的 JSON，可以复核实际搜索支出、原始成功数、按任务配对的差值、家族重采样区间及缺失数据的敏感性界限。它不运行模型或读取原始轨迹。
+命令输出带输入哈希的 JSON，可以复核实际搜索支出、原始成功数、按任务配对的差值、家族重采样 95% 与双比较校正后 97.5% 区间及缺失数据的敏感性界限。它不运行模型或读取原始轨迹。
 
 用已有 Matplotlib 的分析环境制图，输入为上述命令输出的报告 JSON。
 
