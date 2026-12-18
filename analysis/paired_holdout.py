@@ -21,7 +21,7 @@ def percentile(sorted_values, probability):
     return sorted_values[left] + (sorted_values[right] - sorted_values[left]) * (position - left)
 
 
-def paired_interval(scores_by_family, samples, seed):
+def paired_interval(scores_by_family, samples, seed, *, alpha=0.05):
     families = list(scores_by_family.values())
     if len(families) < 2:
         return None
@@ -34,7 +34,7 @@ def paired_interval(scores_by_family, samples, seed):
         indices = rng.choices(range(len(families)), k=len(families))
         boot.append(sum(totals[i] for i in indices) / sum(sizes[i] for i in indices))
     boot.sort()
-    return [percentile(boot, 0.025), percentile(boot, 0.975)]
+    return [percentile(boot, alpha / 2), percentile(boot, 1 - alpha / 2)]
 
 
 def analyze_holdout(task_specs, lock, records, *, samples=10_000, bootstrap_seed=17):
@@ -133,6 +133,9 @@ def analyze_holdout(task_specs, lock, records, *, samples=10_000, bootstrap_seed
             "incomplete_tasks": dropped,
             "difference_pp": mean(effects) if effects else None,
             "paired_family_bootstrap_95_pp": paired_interval(paired, samples, bootstrap_seed),
+            "paired_family_bootstrap_bonferroni_pp": paired_interval(
+                paired, samples, bootstrap_seed, alpha=0.05 / len(COMPARATORS)
+            ),
             "full_grid_missing_data_bounds_pp": [100 * lower / denominator, 100 * upper / denominator],
             "targeted_failed_control_succeeded": failures,
         }
@@ -143,7 +146,8 @@ def analyze_holdout(task_specs, lock, records, *, samples=10_000, bootstrap_seed
     return {
         "holdout_tasks": len(families),
         "seeds": seeds,
-        "bootstrap": {"samples": samples, "seed": bootstrap_seed},
+        "bootstrap": {"samples": samples, "seed": bootstrap_seed, "unit": "task_family",
+                      "primary_comparisons": len(COMPARATORS), "bonferroni_alpha_per_comparison": 0.05 / len(COMPARATORS)},
         "planned_unique_evaluations": len(expected),
         "valid_unique_evaluations": len(verdicts),
         "complete_grid": not missing and not unavailable,

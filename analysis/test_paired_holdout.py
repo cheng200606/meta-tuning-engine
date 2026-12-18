@@ -51,6 +51,8 @@ class PairedHoldoutTests(unittest.TestCase):
         self.assertEqual(extra["paired_family_bootstrap_95_pp"], [-50.0, 50.0])
         self.assertEqual(extra["full_grid_missing_data_bounds_pp"], [100 / 6, 100 / 6])
         self.assertEqual(extra["paired_families"], 2)
+        self.assertEqual(report["bootstrap"]["bonferroni_alpha_per_comparison"], .025)
+        self.assertEqual(extra["paired_family_bootstrap_bonferroni_pp"], [-50.0, 50.0])
         self.assertEqual(extra["targeted_failed_control_succeeded"], [{"task_id": "t3", "base": "base-a", "seed": 7}])
         self.assertEqual(random["difference_pp"], extra["difference_pp"])
         self.assertEqual(report["methods"]["targeted_review"]["search_cny_micros"], 170)
@@ -65,6 +67,7 @@ class PairedHoldoutTests(unittest.TestCase):
         self.assertEqual(extra["incomplete_tasks"], ["t1", "t2"])
         self.assertEqual(extra["paired_tasks"], 1)
         self.assertIsNone(extra["paired_family_bootstrap_95_pp"])
+        self.assertIsNone(extra["paired_family_bootstrap_bonferroni_pp"])
         self.assertEqual(extra["full_grid_missing_data_bounds_pp"], [0.0, 100 / 6])
 
     def test_rejects_unselected_results_duplicates_and_unmatched_budget(self):

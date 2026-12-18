@@ -1,0 +1,867 @@
+{
+  "status": "planned_only",
+  "live_execution": false,
+  "salt": "retail-dev-order-20261218-v1",
+  "upstream": "989d3285ae669e49503324bdb9981bf14fccedeb",
+  "tasks_sha256": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8",
+  "development_sha256": "7a0144d653546abc926762341cac18324ad93a91ce75ff1ebe578d7a42f154b7",
+  "candidate_source_sha256": "102718ab3f78201d58f1af80599b714249ce54e6dc14035d848051cbd17dbca8",
+  "models": {
+    "deepseek": "deepseek-flash",
+    "qwen": "Qwen/Qwen3-8B"
+  },
+  "configurations": [
+    "concise-p1",
+    "concise-p3",
+    "step_by_step-p1",
+    "step_by_step-p3",
+    "constrained-p1",
+    "constrained-p3"
+  ],
+  "replicates": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+  ],
+  "planned_trajectories": 576,
+  "observed_trajectories": 0,
+  "selection_task_halves": [
+    [
+      "34",
+      "107",
+      "69",
+      "78",
+      "50",
+      "15"
+    ],
+    [
+      "14",
+      "76",
+      "25",
+      "29",
+      "103",
+      "109"
+    ]
+  ],
+  "order": "window then configuration_order then base_order",
+  "order_sha256": "a9189463c4abceecec59e4538fea1ac698bdfcc9c302b6f02cd67b5c85730520",
+  "windows": [
+    {
+      "window": 1,
+      "task_id": "103",
+      "replicate_id": "r1",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "constrained-p3",
+        "concise-p3",
+        "step_by_step-p1",
+        "concise-p1",
+        "constrained-p1",
+        "step_by_step-p3"
+      ]
+    },
+    {
+      "window": 2,
+      "task_id": "50",
+      "replicate_id": "r1",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "constrained-p1",
+        "step_by_step-p1",
+        "step_by_step-p3",
+        "constrained-p3",
+        "concise-p1",
+        "concise-p3"
+      ]
+    },
+    {
+      "window": 3,
+      "task_id": "69",
+      "replicate_id": "r1",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "step_by_step-p3",
+        "constrained-p1",
+        "concise-p1",
+        "step_by_step-p1",
+        "concise-p3",
+        "constrained-p3"
+      ]
+    },
+    {
+      "window": 4,
+      "task_id": "76",
+      "replicate_id": "r1",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "step_by_step-p1",
+        "constrained-p3",
+        "constrained-p1",
+        "concise-p3",
+        "step_by_step-p3",
+        "concise-p1"
+      ]
+    },
+    {
+      "window": 5,
+      "task_id": "78",
+      "replicate_id": "r1",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "concise-p1",
+        "step_by_step-p3",
+        "concise-p3",
+        "constrained-p1",
+        "constrained-p3",
+        "step_by_step-p1"
+      ]
+    },
+    {
+      "window": 6,
+      "task_id": "29",
+      "replicate_id": "r1",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "concise-p3",
+        "concise-p1",
+        "constrained-p3",
+        "step_by_step-p3",
+        "step_by_step-p1",
+        "constrained-p1"
+      ]
+    },
+    {
+      "window": 7,
+      "task_id": "25",
+      "replicate_id": "r1",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "constrained-p3",
+        "concise-p1",
+        "step_by_step-p3",
+        "step_by_step-p1",
+        "concise-p3",
+        "constrained-p1"
+      ]
+    },
+    {
+      "window": 8,
+      "task_id": "34",
+      "replicate_id": "r1",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "concise-p1",
+        "step_by_step-p1",
+        "constrained-p3",
+        "constrained-p1",
+        "step_by_step-p3",
+        "concise-p3"
+      ]
+    },
+    {
+      "window": 9,
+      "task_id": "107",
+      "replicate_id": "r1",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "step_by_step-p1",
+        "constrained-p1",
+        "concise-p1",
+        "concise-p3",
+        "constrained-p3",
+        "step_by_step-p3"
+      ]
+    },
+    {
+      "window": 10,
+      "task_id": "14",
+      "replicate_id": "r1",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "concise-p3",
+        "step_by_step-p3",
+        "constrained-p1",
+        "constrained-p3",
+        "step_by_step-p1",
+        "concise-p1"
+      ]
+    },
+    {
+      "window": 11,
+      "task_id": "15",
+      "replicate_id": "r1",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "step_by_step-p3",
+        "constrained-p3",
+        "concise-p3",
+        "concise-p1",
+        "constrained-p1",
+        "step_by_step-p1"
+      ]
+    },
+    {
+      "window": 12,
+      "task_id": "109",
+      "replicate_id": "r1",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "constrained-p1",
+        "concise-p3",
+        "step_by_step-p1",
+        "step_by_step-p3",
+        "concise-p1",
+        "constrained-p3"
+      ]
+    },
+    {
+      "window": 13,
+      "task_id": "29",
+      "replicate_id": "r2",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "constrained-p3",
+        "step_by_step-p1",
+        "concise-p1",
+        "constrained-p1",
+        "concise-p3",
+        "step_by_step-p3"
+      ]
+    },
+    {
+      "window": 14,
+      "task_id": "69",
+      "replicate_id": "r2",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "concise-p3",
+        "concise-p1",
+        "step_by_step-p3",
+        "constrained-p3",
+        "constrained-p1",
+        "step_by_step-p1"
+      ]
+    },
+    {
+      "window": 15,
+      "task_id": "34",
+      "replicate_id": "r2",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "concise-p1",
+        "constrained-p3",
+        "concise-p3",
+        "step_by_step-p1",
+        "step_by_step-p3",
+        "constrained-p1"
+      ]
+    },
+    {
+      "window": 16,
+      "task_id": "25",
+      "replicate_id": "r2",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "constrained-p1",
+        "step_by_step-p3",
+        "step_by_step-p1",
+        "concise-p3",
+        "constrained-p3",
+        "concise-p1"
+      ]
+    },
+    {
+      "window": 17,
+      "task_id": "14",
+      "replicate_id": "r2",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "step_by_step-p3",
+        "concise-p3",
+        "constrained-p1",
+        "concise-p1",
+        "step_by_step-p1",
+        "constrained-p3"
+      ]
+    },
+    {
+      "window": 18,
+      "task_id": "107",
+      "replicate_id": "r2",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "step_by_step-p1",
+        "constrained-p1",
+        "constrained-p3",
+        "step_by_step-p3",
+        "concise-p1",
+        "concise-p3"
+      ]
+    },
+    {
+      "window": 19,
+      "task_id": "76",
+      "replicate_id": "r2",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "concise-p3",
+        "constrained-p3",
+        "step_by_step-p1",
+        "concise-p1",
+        "step_by_step-p3",
+        "constrained-p1"
+      ]
+    },
+    {
+      "window": 20,
+      "task_id": "15",
+      "replicate_id": "r2",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "step_by_step-p1",
+        "concise-p3",
+        "step_by_step-p3",
+        "constrained-p3",
+        "constrained-p1",
+        "concise-p1"
+      ]
+    },
+    {
+      "window": 21,
+      "task_id": "50",
+      "replicate_id": "r2",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "step_by_step-p3",
+        "step_by_step-p1",
+        "constrained-p1",
+        "concise-p3",
+        "concise-p1",
+        "constrained-p3"
+      ]
+    },
+    {
+      "window": 22,
+      "task_id": "78",
+      "replicate_id": "r2",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "concise-p1",
+        "constrained-p1",
+        "constrained-p3",
+        "step_by_step-p3",
+        "concise-p3",
+        "step_by_step-p1"
+      ]
+    },
+    {
+      "window": 23,
+      "task_id": "109",
+      "replicate_id": "r2",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "constrained-p1",
+        "step_by_step-p3",
+        "concise-p1",
+        "step_by_step-p1",
+        "constrained-p3",
+        "concise-p3"
+      ]
+    },
+    {
+      "window": 24,
+      "task_id": "103",
+      "replicate_id": "r2",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "constrained-p3",
+        "concise-p1",
+        "concise-p3",
+        "constrained-p1",
+        "step_by_step-p1",
+        "step_by_step-p3"
+      ]
+    },
+    {
+      "window": 25,
+      "task_id": "50",
+      "replicate_id": "r3",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "step_by_step-p3",
+        "step_by_step-p1",
+        "concise-p1",
+        "constrained-p3",
+        "constrained-p1",
+        "concise-p3"
+      ]
+    },
+    {
+      "window": 26,
+      "task_id": "29",
+      "replicate_id": "r3",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "concise-p1",
+        "step_by_step-p3",
+        "constrained-p1",
+        "step_by_step-p1",
+        "concise-p3",
+        "constrained-p3"
+      ]
+    },
+    {
+      "window": 27,
+      "task_id": "78",
+      "replicate_id": "r3",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "constrained-p3",
+        "concise-p3",
+        "step_by_step-p1",
+        "constrained-p1",
+        "step_by_step-p3",
+        "concise-p1"
+      ]
+    },
+    {
+      "window": 28,
+      "task_id": "69",
+      "replicate_id": "r3",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "step_by_step-p1",
+        "constrained-p3",
+        "step_by_step-p3",
+        "concise-p3",
+        "concise-p1",
+        "constrained-p1"
+      ]
+    },
+    {
+      "window": 29,
+      "task_id": "107",
+      "replicate_id": "r3",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "concise-p3",
+        "constrained-p1",
+        "constrained-p3",
+        "concise-p1",
+        "step_by_step-p1",
+        "step_by_step-p3"
+      ]
+    },
+    {
+      "window": 30,
+      "task_id": "25",
+      "replicate_id": "r3",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "constrained-p1",
+        "concise-p1",
+        "concise-p3",
+        "step_by_step-p3",
+        "constrained-p3",
+        "step_by_step-p1"
+      ]
+    },
+    {
+      "window": 31,
+      "task_id": "15",
+      "replicate_id": "r3",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "constrained-p1",
+        "step_by_step-p1",
+        "step_by_step-p3",
+        "constrained-p3",
+        "concise-p1",
+        "concise-p3"
+      ]
+    },
+    {
+      "window": 32,
+      "task_id": "109",
+      "replicate_id": "r3",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "step_by_step-p3",
+        "constrained-p1",
+        "concise-p1",
+        "step_by_step-p1",
+        "concise-p3",
+        "constrained-p3"
+      ]
+    },
+    {
+      "window": 33,
+      "task_id": "76",
+      "replicate_id": "r3",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "constrained-p3",
+        "concise-p3",
+        "step_by_step-p1",
+        "concise-p1",
+        "constrained-p1",
+        "step_by_step-p3"
+      ]
+    },
+    {
+      "window": 34,
+      "task_id": "34",
+      "replicate_id": "r3",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "concise-p1",
+        "step_by_step-p3",
+        "concise-p3",
+        "constrained-p1",
+        "constrained-p3",
+        "step_by_step-p1"
+      ]
+    },
+    {
+      "window": 35,
+      "task_id": "14",
+      "replicate_id": "r3",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "step_by_step-p1",
+        "constrained-p3",
+        "constrained-p1",
+        "concise-p3",
+        "step_by_step-p3",
+        "concise-p1"
+      ]
+    },
+    {
+      "window": 36,
+      "task_id": "103",
+      "replicate_id": "r3",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "concise-p3",
+        "concise-p1",
+        "constrained-p3",
+        "step_by_step-p3",
+        "step_by_step-p1",
+        "constrained-p1"
+      ]
+    },
+    {
+      "window": 37,
+      "task_id": "109",
+      "replicate_id": "r4",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "constrained-p1",
+        "constrained-p3",
+        "step_by_step-p3",
+        "step_by_step-p1",
+        "concise-p1",
+        "concise-p3"
+      ]
+    },
+    {
+      "window": 38,
+      "task_id": "78",
+      "replicate_id": "r4",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "step_by_step-p3",
+        "constrained-p1",
+        "concise-p1",
+        "constrained-p3",
+        "concise-p3",
+        "step_by_step-p1"
+      ]
+    },
+    {
+      "window": 39,
+      "task_id": "29",
+      "replicate_id": "r4",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "concise-p3",
+        "concise-p1",
+        "step_by_step-p1",
+        "step_by_step-p3",
+        "constrained-p3",
+        "constrained-p1"
+      ]
+    },
+    {
+      "window": 40,
+      "task_id": "107",
+      "replicate_id": "r4",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "step_by_step-p1",
+        "concise-p3",
+        "constrained-p3",
+        "concise-p1",
+        "constrained-p1",
+        "step_by_step-p3"
+      ]
+    },
+    {
+      "window": 41,
+      "task_id": "34",
+      "replicate_id": "r4",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "constrained-p3",
+        "step_by_step-p1",
+        "constrained-p1",
+        "concise-p3",
+        "step_by_step-p3",
+        "concise-p1"
+      ]
+    },
+    {
+      "window": 42,
+      "task_id": "76",
+      "replicate_id": "r4",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "concise-p1",
+        "step_by_step-p3",
+        "concise-p3",
+        "constrained-p1",
+        "step_by_step-p1",
+        "constrained-p3"
+      ]
+    },
+    {
+      "window": 43,
+      "task_id": "103",
+      "replicate_id": "r4",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "step_by_step-p3",
+        "constrained-p3",
+        "step_by_step-p1",
+        "constrained-p1",
+        "concise-p3",
+        "concise-p1"
+      ]
+    },
+    {
+      "window": 44,
+      "task_id": "50",
+      "replicate_id": "r4",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "concise-p3",
+        "step_by_step-p1",
+        "concise-p1",
+        "step_by_step-p3",
+        "constrained-p1",
+        "constrained-p3"
+      ]
+    },
+    {
+      "window": 45,
+      "task_id": "69",
+      "replicate_id": "r4",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "concise-p1",
+        "concise-p3",
+        "constrained-p1",
+        "step_by_step-p1",
+        "constrained-p3",
+        "step_by_step-p3"
+      ]
+    },
+    {
+      "window": 46,
+      "task_id": "14",
+      "replicate_id": "r4",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "step_by_step-p1",
+        "step_by_step-p3",
+        "concise-p3",
+        "constrained-p3",
+        "concise-p1",
+        "constrained-p1"
+      ]
+    },
+    {
+      "window": 47,
+      "task_id": "25",
+      "replicate_id": "r4",
+      "base_order": [
+        "deepseek",
+        "qwen"
+      ],
+      "configuration_order": [
+        "constrained-p1",
+        "concise-p1",
+        "constrained-p3",
+        "concise-p3",
+        "step_by_step-p3",
+        "step_by_step-p1"
+      ]
+    },
+    {
+      "window": 48,
+      "task_id": "15",
+      "replicate_id": "r4",
+      "base_order": [
+        "qwen",
+        "deepseek"
+      ],
+      "configuration_order": [
+        "constrained-p3",
+        "constrained-p1",
+        "step_by_step-p3",
+        "concise-p1",
+        "step_by_step-p1",
+        "concise-p3"
+      ]
+    }
+  ]
+}

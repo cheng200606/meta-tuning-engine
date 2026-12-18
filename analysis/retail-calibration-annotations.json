@@ -49,5 +49,16 @@
   },
   "retail-calibration-deepseek-103-seed7-luna12": {
     "protocol_deviation": "The simulator invented an order ID outside its scenario and then repeated the assistant's format example as an actual ID. Both lookups failed."
+  },
+  "retail-calibration-103-long": {
+    "review": {
+      "trace_sha256": "9e4ff1d1bac7efd7af28a791747e1fd07da6b26760d2977f3fec7a034662bbb2",
+      "success": true,
+      "judge_role": "GPT-6 Luna, independent evidence-first prompt",
+      "review_seconds": null,
+      "bridge_elapsed_seconds": 15.9603201,
+      "luna_attempts": 1,
+      "evidence": "The tracking number for your cancelled order **#W1154986** is **286422338955**."
+    }
   }
 }

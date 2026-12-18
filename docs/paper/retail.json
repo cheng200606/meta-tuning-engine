@@ -1,0 +1,552 @@
+{
+  "run_statuses": {
+    "scored": 15,
+    "truncated": 4,
+    "infrastructure_error": 2
+  },
+  "unpaired_diagnostic_directories": [
+    "retail-calibration-auth-restore-deepseek-461226cd",
+    "retail-calibration-auth-restore-qwen-20f4d55f",
+    "retail-calibration-qwen-wire-20baf10b",
+    "retail-calibration-simulator-order-id-check"
+  ],
+  "unfinalized_calibration_directories": [
+    "retail-calibration-deepseek-103-seed7-grounded"
+  ],
+  "same_condition_outcome_pairs": [
+    {
+      "runs": [
+        "retail-calibration-deepseek-107-seed11-greeting-v3",
+        "retail-calibration-deepseek-107-seed7-greeting-v3"
+      ],
+      "success_disagrees": false
+    },
+    {
+      "runs": [
+        "retail-calibration-qwen-34-seed11-greeting-v3",
+        "retail-calibration-qwen-34-seed7-greeting-v3"
+      ],
+      "success_disagrees": false
+    }
+  ],
+  "review_pairs": [
+    "retail-calibration-103-long",
+    "retail-calibration-deepseek-107-seed11-greeting-v3",
+    "retail-calibration-deepseek-107-seed7-greeting-v3",
+    "retail-calibration-deepseek-107-seed7-p1-metered-luna",
+    "retail-calibration-deepseek-76-seed7-stop-v2"
+  ],
+  "db_replayed": 15,
+  "scored_by_task": {
+    "103": 2,
+    "107": 4,
+    "109": 1,
+    "34": 5,
+    "76": 3
+  },
+  "runs": [
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "103",
+      "seed": 7,
+      "run": "retail-calibration-103-long",
+      "success": true,
+      "termination": "user_stop",
+      "trace_sha256": "9e4ff1d1bac7efd7af28a791747e1fd07da6b26760d2977f3fec7a034662bbb2",
+      "status": "scored",
+      "db_success": true,
+      "language_status": "scored",
+      "estimated_cny_micros": 39546,
+      "settled_cny_micros": null,
+      "luna_calls": 14,
+      "protocol_deviation": false,
+      "language_review": {
+        "success": true,
+        "disagrees": false
+      },
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "f480efe7370a843b09915a1c1270cf45086537984a995e6e119648fa291e206b",
+        "report.json": "38eab788786df5fccbb2ed4bff9a78a2f2d59c0bdd34a6ef0bc809e8cf7e0b97",
+        "costs.jsonl": "f2244d81d6c6ae975d2812a10185005ec8fb7117c9dbb4e90f8c835e7e8f127d"
+      },
+      "agent_responses": 22
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "103",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-103-seed7-grounded-r2",
+      "success": null,
+      "termination": "agent_attempt_limit",
+      "trace_sha256": "cb98db501c378b41d4fd0aa842d65d6e35bbbddcbc4350a4a67b40df812cc838",
+      "status": "truncated",
+      "db_success": null,
+      "language_status": null,
+      "estimated_cny_micros": 37682,
+      "settled_cny_micros": null,
+      "luna_calls": 9,
+      "protocol_deviation": false,
+      "db_replayed": false,
+      "hashes": {
+        "config.snapshot.json": "12927c5728a5c40a2d984ca5569b6109231de7f09ec35dba74be6c092ac6f65c",
+        "report.json": "87847944b3a24ca80942d10d28d95e13da9041891261497fafdda8edbef4eb1b",
+        "costs.jsonl": "2f82aa8ee18b459a400626b0d9f75f34db2cfeefd5b8c08c08534421a7e961a2"
+      },
+      "agent_responses": 16
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "103",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-103-seed7-luna12",
+      "success": false,
+      "termination": "too_many_errors",
+      "trace_sha256": "bc557a457b918cfc4c6d6ad7827681921f146fc016c8325ff1cfcf743384378e",
+      "status": "scored",
+      "db_success": false,
+      "language_status": "skipped_db_failure",
+      "estimated_cny_micros": 5473,
+      "settled_cny_micros": null,
+      "luna_calls": 4,
+      "protocol_deviation": true,
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "21280f7d7bde46d18e8d51663eaa9b134f26de676c54df3c14109cdb680bade7",
+        "report.json": "268c944827348e2d21370337a24a164441c4b64c1945548d22ecc8f3b2666caf",
+        "costs.jsonl": "bc53f22516b4bd51851987845f2d7d358058a08c5c972f641bf5879c48a0a3ec"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "103",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-103-seed7-metered-luna",
+      "success": null,
+      "termination": "simulator_attempt_limit",
+      "trace_sha256": "68570d015b3d0aaf3246bab505bd265057bca3640a7a05f90df9cdbc891527b2",
+      "status": "truncated",
+      "db_success": null,
+      "language_status": null,
+      "estimated_cny_micros": 20695,
+      "settled_cny_micros": null,
+      "luna_calls": 6,
+      "protocol_deviation": false,
+      "db_replayed": false,
+      "hashes": {
+        "config.snapshot.json": "59c2bf6cdc15d048dab42c6da3b39c87e33a51b3e3a77f80c5f6f5abe785c7bf",
+        "report.json": "cf1b858ee1fd0c9d9443d233a5d9afa5f22e96f29b1743f2eaafdbc5f11eee06",
+        "costs.jsonl": "1d17f5ece77e6dac3df6652344621e5534d05ea783d3eb3ddd105ae45a6d3841"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "107",
+      "seed": 11,
+      "run": "retail-calibration-deepseek-107-seed11-greeting-v3",
+      "success": true,
+      "termination": "user_stop",
+      "trace_sha256": "c638b72af8a54c2b0331281ceeb9358af3ac8d9f67e185fedd004e3cb0e5f526",
+      "status": "scored",
+      "db_success": true,
+      "language_status": "scored",
+      "estimated_cny_micros": 24429,
+      "settled_cny_micros": null,
+      "luna_calls": 6,
+      "protocol_deviation": false,
+      "language_review": {
+        "success": true,
+        "disagrees": false
+      },
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "43316e9e846487c49025364b621e0b92f5846cd2b3a2cb2c9889de26e367f1de",
+        "report.json": "e581a51932924ecd58c0e775529ce2e221e448681cdaed552446cdd69544b6ec",
+        "costs.jsonl": "a0b14d96547b44ac780f57d4e3b190a4da3c1d224f303f0407b0cde7f93ab308"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "constrained-p3",
+      "task_id": "107",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-107-seed7-constrained-p3",
+      "success": true,
+      "termination": "user_stop",
+      "trace_sha256": "c7521c739415d66fececf2ebd4f8802d823ad3213bfc76c6ef846a1cb9f151a2",
+      "status": "scored",
+      "db_success": true,
+      "language_status": "scored",
+      "estimated_cny_micros": 35501,
+      "settled_cny_micros": null,
+      "luna_calls": 6,
+      "protocol_deviation": false,
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "094336a9ac5651368ca05161eb51c6713154c09d64e8a97a081aa69b609d6d88",
+        "report.json": "2cc0de0e2f1aab1570fbf9270160a42b23716bcf02cec6f4258fc1c13c9a08db",
+        "costs.jsonl": "9f82acf00b998a43fe6059ac0fe8353a843884f8ba3e5aa71182218180bc07ba"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "107",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-107-seed7-greeting-v3",
+      "success": true,
+      "termination": "user_stop",
+      "trace_sha256": "cefeff2c9d037aa35bf3e8a7441af337b8c45ac36565682188f91434123f9123",
+      "status": "scored",
+      "db_success": true,
+      "language_status": "scored",
+      "estimated_cny_micros": 26370,
+      "settled_cny_micros": null,
+      "luna_calls": 6,
+      "protocol_deviation": false,
+      "language_review": {
+        "success": true,
+        "disagrees": false
+      },
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "ec9225c0a7e6bb226d99109ae811566f8c04eb2590b18a9bd225e508d057c6d6",
+        "report.json": "26f76be46056cbd11e6016143c4af60d1e7bd0e2efbab27a4850c4b7a34f8aad",
+        "costs.jsonl": "50cce86e08f274ea813745dc109495dd27f0758487902ba21f339bb40164149f"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p1",
+      "task_id": "107",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-107-seed7-p1-metered-luna",
+      "success": true,
+      "termination": "user_stop",
+      "trace_sha256": "ed5bbd8dc32f606bdd0681e94d91830983b0f57cc8c842334ce469a2e16ac513",
+      "status": "scored",
+      "db_success": true,
+      "language_status": "scored",
+      "estimated_cny_micros": 27938,
+      "settled_cny_micros": null,
+      "luna_calls": 7,
+      "protocol_deviation": false,
+      "language_review": {
+        "success": true,
+        "disagrees": false
+      },
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "25ca7bb0064a149f3b75d93160008ee3bcacf86775b6a9b8759891f664b8df12",
+        "report.json": "2279faf1ec900dbc6c972e81751643eb54ed69626a9b0f2c96350ee05ed15ef3",
+        "costs.jsonl": "78e54ab7eddc1a2c7c88cdc48014a09392c76a4719a52a8220b01602eb969972"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "109",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-109-seed7-metered-luna",
+      "success": false,
+      "termination": "user_stop",
+      "trace_sha256": "4b77b84ccfe3b508a77f2923e2f7ea94a8ff4bca6eadec157f46b35d5bf68e5c",
+      "status": "scored",
+      "db_success": false,
+      "language_status": "skipped_db_failure",
+      "estimated_cny_micros": 21551,
+      "settled_cny_micros": null,
+      "luna_calls": 4,
+      "protocol_deviation": false,
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "ce2354f7e8852455d08a601983bd92ec6f870ccfc3e59a8d3d1ab2e75df40d14",
+        "report.json": "e368162b53abf7fd17246d546518e91ecfe0c660ed4894d4fb151f6b768ef5c4",
+        "costs.jsonl": "a130383547e40ee12f62c4a349aaafc394898237177c64e8cab87972e4846023"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "34",
+      "seed": 11,
+      "run": "retail-calibration-deepseek-34-seed11-stop-v2",
+      "success": true,
+      "termination": "user_stop",
+      "trace_sha256": "e56c3d4fbe16523824be63bc3fbc381b17a8c815b62636754e162fcfac36e067",
+      "status": "scored",
+      "db_success": true,
+      "language_status": "not_required",
+      "estimated_cny_micros": 16722,
+      "settled_cny_micros": null,
+      "luna_calls": 6,
+      "protocol_deviation": true,
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "38c19938f5ad16e35c4824cfdf481cf901639b3ee49c0a7941665204dc5cdaaa",
+        "report.json": "b29ef040c5875bf68652d94887c800006fd1e443e5fa8cfacb566ca9a4845ea5",
+        "costs.jsonl": "8015f913e5d88b6e4ca33427725412a6b63c079365b8bcfbd57a88bc16354ad6"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "34",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-34-seed7-stop-v2",
+      "success": true,
+      "termination": "user_stop",
+      "trace_sha256": "b162321236f3435f70232f7f15b82a3350adfd16fdb372bcd0fe58b960c81f59",
+      "status": "scored",
+      "db_success": true,
+      "language_status": "not_required",
+      "estimated_cny_micros": 16961,
+      "settled_cny_micros": null,
+      "luna_calls": 5,
+      "protocol_deviation": false,
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "3b4af24e6dcc586ba8a0e9bc96606d8e4351ed9297ae9450c28138c970cc73d4",
+        "report.json": "7f5f92d63e8df93cb26e0cfeacb57ee77b6c2deee037dde2073afb30138d02e0",
+        "costs.jsonl": "9e334b7b8147e0586fa0440ebe3db2764c47444678d56c3bfdfabdf3b76dbdaa"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "76",
+      "seed": 11,
+      "run": "retail-calibration-deepseek-76-seed11-greeting-v3",
+      "success": false,
+      "termination": "user_stop",
+      "trace_sha256": "fba315a424b7753124732702196723ca0c94cfa96653e2010307132fd6cde9ea",
+      "status": "scored",
+      "db_success": false,
+      "language_status": "skipped_db_failure",
+      "estimated_cny_micros": 23120,
+      "settled_cny_micros": null,
+      "luna_calls": 4,
+      "protocol_deviation": true,
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "535964a93d64d4fe491bbe85968765a963212cd708c256d96502ad85d130501d",
+        "report.json": "fea6a2cd0e5ac19669fb366c4b50f69d0b1a6e7fb7cfd07cb9c6c6d138b71b5e",
+        "costs.jsonl": "fe16fdcf1ae5753b12bad18d432f06638e7a4fb3e03b3cb4e2ee2c6c8110171b"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "76",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-76-seed7",
+      "success": "infra_error",
+      "termination": "EOFError",
+      "status": "infrastructure_error",
+      "db_success": null,
+      "language_status": null,
+      "estimated_cny_micros": 0,
+      "settled_cny_micros": null,
+      "luna_calls": 0,
+      "protocol_deviation": false,
+      "db_replayed": false,
+      "hashes": {
+        "config.snapshot.json": "51189b4e0cd6e9e65360ec24028ec731746a2050ed5293df8fb753718dd8c102",
+        "report.json": "d947c7733110a5ace4de6de9052baec218decaed78dfdb57667a6b6992395503",
+        "costs.jsonl": "d4c2b0480ff189a3c799bf36441fffc6213d35e4896382e91d21a5c7065b1eb4"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "76",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-76-seed7-cap16",
+      "success": null,
+      "termination": "simulator_attempt_limit",
+      "trace_sha256": "11a18672e2bac9bd9994f06d9074a44dc8078935f7fbc146c16cc3758ac31b58",
+      "status": "truncated",
+      "db_success": null,
+      "language_status": null,
+      "estimated_cny_micros": 32136,
+      "settled_cny_micros": null,
+      "luna_calls": 6,
+      "protocol_deviation": false,
+      "db_replayed": false,
+      "hashes": {
+        "config.snapshot.json": "563af5a6653dc3a96ddc473c68978386bc0235fab48c12a71a71d25dc9005b1c",
+        "report.json": "8854a3a064787ede41f20c602fe91cf6e8653de06a9edfea01100a23316594d7",
+        "costs.jsonl": "6f05e457905895d15cd92131abf596606fae6be4f9b6399448bc16060a9d316d"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "76",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-76-seed7-retry",
+      "success": "infra_error",
+      "termination": "RuntimeError",
+      "status": "infrastructure_error",
+      "db_success": null,
+      "language_status": null,
+      "estimated_cny_micros": 23435,
+      "settled_cny_micros": null,
+      "luna_calls": 2,
+      "protocol_deviation": false,
+      "db_replayed": false,
+      "hashes": {
+        "config.snapshot.json": "51189b4e0cd6e9e65360ec24028ec731746a2050ed5293df8fb753718dd8c102",
+        "report.json": "412334a1b80580f55dc77996aee5b4526daa46c6a2ab3b6704c02949f7d2eadb",
+        "costs.jsonl": "76bae3487135cc3afe9e25afa0d74930ec727c1980fd3e703767ef78cbebe121"
+      }
+    },
+    {
+      "base": "deepseek-flash",
+      "config_id": "concise-p3",
+      "task_id": "76",
+      "seed": 7,
+      "run": "retail-calibration-deepseek-76-seed7-stop-v2",
+      "success": true,
+      "termination": "user_stop",
+      "trace_sha256": "783871c4a24c435f031c1222f31cf28962d14d1474c42ea313dca111ac6651e2",
+      "status": "scored",
+      "db_success": true,
+      "language_status": "scored",
+      "estimated_cny_micros": 24544,
+      "settled_cny_micros": null,
+      "luna_calls": 5,
+      "protocol_deviation": true,
+      "language_review": {
+        "success": true,
+        "disagrees": false
+      },
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "f7acf77b4195189f8a16f518f187287d3cad47b10087c96f7dec6b933b85615d",
+        "report.json": "f8db3120c5c85e308298a911ea03859e57684b1c91f6d881da2fb5f898206188",
+        "costs.jsonl": "86b1234857a2bb70987ed704e0c3be1f541b6e34771d3b567a3bb6e0d181fd39"
+      }
+    },
+    {
+      "base": "Qwen/Qwen3-8B",
+      "config_id": "concise-p3",
+      "task_id": "34",
+      "seed": 11,
+      "run": "retail-calibration-qwen-34-seed11-greeting-v3",
+      "success": false,
+      "termination": "too_many_errors",
+      "trace_sha256": "a65dd40af23680e3098dddd15de26d5b167d1497a137ed7cdced14374d56647d",
+      "status": "scored",
+      "db_success": false,
+      "language_status": "not_required",
+      "estimated_cny_micros": 0,
+      "settled_cny_micros": null,
+      "luna_calls": 1,
+      "protocol_deviation": false,
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "c3f4c334cc1f03b8fb5f93b714f97a8a5d3e5b720237bdc0ef931ff428f97254",
+        "report.json": "20f6a7a863d2d8497733f67aa199f51bf3526050d90fc1ed3e30bf49268070a8",
+        "costs.jsonl": "77583493991d526d72107d1fa6aa81e58e7e575b5fdbf12d07972bdd1768ad97"
+      }
+    },
+    {
+      "base": "Qwen/Qwen3-8B",
+      "config_id": "constrained-p3",
+      "task_id": "34",
+      "seed": 7,
+      "run": "retail-calibration-qwen-34-seed7-constrained-greeting-v3",
+      "success": false,
+      "termination": "too_many_errors",
+      "trace_sha256": "b1f8f9395916d9ac851446050bd7a8f17bd3472b9112e5de98a46f4d9cfffcb8",
+      "status": "scored",
+      "db_success": false,
+      "language_status": "not_required",
+      "estimated_cny_micros": 0,
+      "settled_cny_micros": null,
+      "luna_calls": 1,
+      "protocol_deviation": false,
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "4ffded86de3d443c39fe1ae22c7af419c2e474594ee02f543c2a3954631b9711",
+        "report.json": "b9124e528fe9f3fa937efd12cc8c5eeb7676d0de7f4fac2c41f368d635818b16",
+        "costs.jsonl": "dd81d2eb3ba44a08e01db6fa37d0f16f81116ce0329dcb8038d742a661f70651"
+      }
+    },
+    {
+      "base": "Qwen/Qwen3-8B",
+      "config_id": "concise-p3",
+      "task_id": "34",
+      "seed": 7,
+      "run": "retail-calibration-qwen-34-seed7-greeting-v3",
+      "success": false,
+      "termination": "too_many_errors",
+      "trace_sha256": "60337fbcd52afa9fcfc5ec023eab33c672fa8432ecafa36f39436afbc341e3d3",
+      "status": "scored",
+      "db_success": false,
+      "language_status": "not_required",
+      "estimated_cny_micros": 0,
+      "settled_cny_micros": null,
+      "luna_calls": 1,
+      "protocol_deviation": false,
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "abbdbf4894cb46660e4d1aa9ea736754ba0e7b063a4b019df59d1638b5d1ddd5",
+        "report.json": "a7543d1bb3a3bd2ad080b405d1097bc95d3b360c76b427a370eda390709d4e78",
+        "costs.jsonl": "9298f75caae5881431d4f443efae925455f596c1f32b2bce54d8ec8b707560f3"
+      }
+    },
+    {
+      "base": "Qwen/Qwen3-8B",
+      "config_id": "concise-p3",
+      "task_id": "34",
+      "seed": 7,
+      "run": "retail-calibration-qwen-34-text-first",
+      "success": null,
+      "termination": "simulator_attempt_limit",
+      "trace_sha256": "4554ffbee546f94ddb69e7a532542bfec343ef30f017ccdf5c9b2df9a83ad4d9",
+      "status": "truncated",
+      "db_success": null,
+      "language_status": null,
+      "estimated_cny_micros": 0,
+      "settled_cny_micros": null,
+      "luna_calls": 6,
+      "protocol_deviation": true,
+      "db_replayed": false,
+      "hashes": {
+        "config.snapshot.json": "c222f8cee4c69186802072c5f1b3bb4623f2707766f5a2fc576141cca04daf84",
+        "report.json": "36bbd7fd83afa5c3942d2ed967f4eaa135bc83797a862e1a6aaf9ca15c7564f6",
+        "costs.jsonl": "57d50500157177da94263f3b737978adebfbb94c0c636e90c269f7aa14ec4540"
+      }
+    },
+    {
+      "base": "Qwen/Qwen3-8B",
+      "config_id": "concise-p3",
+      "task_id": "76",
+      "seed": 7,
+      "run": "retail-calibration-qwen-76-seed7-greeting-v3",
+      "success": false,
+      "termination": "too_many_errors",
+      "trace_sha256": "31d2670beadff758a9c8f391d6175da37979592eee603cda618c459aa71160c1",
+      "status": "scored",
+      "db_success": false,
+      "language_status": "skipped_db_failure",
+      "estimated_cny_micros": 0,
+      "settled_cny_micros": null,
+      "luna_calls": 1,
+      "protocol_deviation": false,
+      "db_replayed": true,
+      "hashes": {
+        "config.snapshot.json": "b32028adc834ffb1f1af5b20a2f74c851d453de08ad7fad78c7d246bbb3fc293",
+        "report.json": "7893ba04ddc00d0995ea981c68664c8b095837e31705dec93b582cb50acd0cbb",
+        "costs.jsonl": "c00d255cfc7640465dcf16507731113156cce5a719e9f7ef8feacc4190070963"
+      }
+    }
+  ]
+}
