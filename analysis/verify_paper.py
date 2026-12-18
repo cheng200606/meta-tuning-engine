@@ -34,6 +34,8 @@ def checksums():
                                 'packages/search/src/index.ts', 'packages/search/src/review-rerun.ts',
                                 'packages/search/src/review-certificate.ts', 'scripts/stratify-tasks.ts',
                                 'packages/search/src/cost-ledger.ts', 'scripts/manifest-hash.ts',
+                                'packages/search/src/g0-report.ts', 'packages/action-space/src/index.ts',
+                                'packages/runner/src/answer-normalize.ts', 'packages/search/src/artifacts.ts',
                                 'docs/g0-decision-v11.md', 'docs/review-vs-rerun-preregistration.md',
                                 'package.json', 'pnpm-workspace.yaml', 'packages/search/package.json',
                                 'packages/search/src/review-certificate.test.ts', 'packages/search/src/review-rerun.test.ts']]
@@ -46,7 +48,7 @@ def checksums():
         'arb_audit.py', 'arb_uncertainty.py', 'arb_grouped.py', 'arb_transfer.py', 'arb_variants.py', 'certificate_cost.py', 'paired_design.py',
         'mobile_audit.py', 'mobile_sensitivity.py', 'forecast_audit.py', 'fetch-mobile-labels.ps1', 'shared_audit.py',
         'telecom_replay.py', 'telecom_size.py', 'test_telecom_replay.py', 'telecom_figures.py', 'fetch-telecom.ps1',
-        'telecom_components.py', 'render_evidence.py',
+        'telecom_components.py', 'render_evidence.py', 'export_paper_bundle.py',
         'english_figure.py', 'render_english_refs.py', 'build-english.ps1', 'check_paper_pdf.py',
         'plan_retail_panel.py', 'test_retail_panel.py',
         'paired_search_blocks.py', 'test_paired_search_blocks.py',

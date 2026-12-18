@@ -103,7 +103,11 @@ uv pip install --python $pdfpy --native-tls --index-url https://mirrors.aliyun.c
 
 中文稿使用 Windows 字体宋体、微软雅黑、Times New Roman、Cambria 和 Arial。英文构建使用 Tectonic 0.17.0 与[官方样式包](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip)，先检验压缩文件哈希，再原样提取样式。首次可指定 -Proxy，依赖缓存后可用 -Offline。排版环境与生成时刻可能影响 PDF 哈希。重排前先核验已交付文件，另在副本中重建。
 
-## 4　实现入口与使用条件
+## 4　从已提交版本导出复算包
+
+在仓库执行 `analysis/.venv/Scripts/python.exe -X utf8 analysis/export_paper_bundle.py`。脚本只读取 Git 的 HEAD 提交，按文件清单生成本地 ZIP 并再次校验各项哈希。解压后进入 meta-tuning-engine 子目录即可执行第 2.1 至 2.3 节。压缩包不含密钥文件、原始模拟对话、上游大型数据、第三方代码副本或项目 test 任务目录。G0 原始归档、开发任务和 Retail 划分元数据在包内。精简包中的自动测试范围小于完整项目。对外分发前仍需核对许可、匿名性与研究数据使用条件。
+
+## 5　实现入口与使用条件
 
 [certifyRetention](../../packages/search/src/review-certificate.ts)处理一个固定队列。调用 [runReviewRerunRound 或 compareReviewRerunSearch](../../packages/search/src/review-rerun.ts) 时显式配置 `reviewStopping: 'certificate'` 和 `targetedFallback: 'stop'`。默认策略保持原样。随机与定向复核需共享相同的 reviewSources、任务输入和参考标签。其余记录固定。要复现全表参考结果，必须允许全部未确定标签变化。若费用不足或评审不可得，多轮入口返回未核定，不发布冠军。
 
