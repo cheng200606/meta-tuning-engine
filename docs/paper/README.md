@@ -103,11 +103,11 @@ uv venv --python 3.11 analysis/out/paper-env
 $pdfpy = 'analysis/out/paper-env/Scripts/python.exe'
 uv pip install --python $pdfpy --native-tls --index-url https://mirrors.aliyun.com/pypi/simple/ reportlab==5.1.3 pymupdf==2.2
 & $pdfpy -X utf8 analysis/render_paper.py
-./analysis/build-english.ps1
+./analysis/build-english.ps1 -Reproduce
 & $pdfpy -X utf8 analysis/check_paper_pdf.py
 ```
 
-中文稿使用 Windows 字体宋体、微软雅黑、Times New Roman、Cambria 和 Arial。英文构建使用 Tectonic 0.17.0 与[官方样式包](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip)，先检验压缩文件哈希，再原样提取样式。首次可指定 -Proxy，依赖缓存后可用 -Offline。排版环境与生成时刻可能影响 PDF 哈希。重排前先核验已交付文件，另在副本中重建。
+中文稿使用 Windows 字体宋体、微软雅黑、Times New Roman、Cambria 和 Arial。英文构建使用 Tectonic 0.17.0 与[官方样式包](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip)，先检验压缩文件哈希，再原样提取样式。首次可指定 -Proxy，依赖缓存后可用 -Offline。复算该版稿件时，-Reproduce 仅为排版进程指定首次生成英文稿的 UTC 时刻 2026-12-18 17:19:58，避免文件标识和生成日期变化。新稿不传此开关。字体、排版工具和操作系统仍会影响哈希。重排前先核验已交付文件，另在副本中重建。
 
 ## 4　从已提交版本导出复算包
 
