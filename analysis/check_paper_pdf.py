@@ -43,8 +43,8 @@ def validate(path, expected_links, figures, english=False):
 
 if __name__ == '__main__':
     refs = json.loads((PAPER/'references.json').read_bytes())
-    validate(PAPER/'manuscript.pdf', [r['url'] for r in refs], 6)
+    validate(PAPER/'manuscript.pdf', [r['url'] for r in refs], 7)
     tex = (PAPER/'en/main.tex').read_text(encoding='utf8')
     bib = (PAPER/'en/references.tex').read_text(encoding='utf8')
     urls = re.findall(r'\\href\{(https://[^}]+)\}',tex.replace(r'\input{references.tex}',bib))
-    validate(PAPER/'en/main.pdf', urls, 4, english=True)
+    validate(PAPER/'en/main.pdf', urls, 5, english=True)

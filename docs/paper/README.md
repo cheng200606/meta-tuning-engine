@@ -2,11 +2,11 @@
 
 [中文论文 PDF](manuscript.pdf) · [中文源稿](manuscript.md) · [English preprint](en/main.pdf) · [LaTeX](en/main.tex) · [补充结果表](data-tables.md)
 
-[54 项文献与先行工作比较](literature.md) · [BibTeX](references.bib) · [完整书目](references.json) · [前瞻设计与投稿验收表](protocol.md) · [开发排程](retail-design.json) · [校验清单](checksums.json) · [投稿核查与离线资源](submission-review.md)
+[57 项文献与先行工作比较](literature.md) · [BibTeX](references.bib) · [完整书目](references.json) · [前瞻设计与投稿验收表](protocol.md) · [开发排程](retail-design.json) · [校验清单](checksums.json) · [投稿核查与离线资源](submission-review.md)
 
 **研究结论的边界。** 对固定轨迹的评分做局部纠错，可能增加相对于全面复核的选型偏差。只有先指定哪些判定可以变化，才能证明某个晋级集合已经不受这些变化影响。确定同一名单的查询量、新任务表现和供应商费用需要各自的证据。尚未证实复核普遍胜过重跑，也没有实付节省结论。
 
-本文按 NeurIPS 研究论文组织。中文稿 28 页，英文稿使用 [2026 年官方模板](https://neurips.cc/Conferences/2026/MainTrackHandbook)的 preprint 模式，正文 9 页，含参考文献与附录共 17 页。英文版按首次引用顺序选用 45 项文献，编号与中文稿不同。论文尚未投稿，作者与机构、伦理及许可确认、投稿年度清单、独立评审和真实终评仍待完成。
+本文按 NeurIPS 研究论文组织。中文稿 29 页，英文稿使用 [2026 年官方模板](https://neurips.cc/Conferences/2026/MainTrackHandbook)的 preprint 模式，正文 9 页，含参考文献与附录共 18 页。英文版按首次引用顺序选用 48 项文献，编号与中文稿不同。论文尚未投稿，作者与机构、伦理及许可确认、投稿年度清单、独立评审和真实终评仍待完成。
 
 ## 1　数据、结果与边界
 
@@ -23,9 +23,10 @@
 | 表 11、附录 C | 选择评审时，一份人评可同时核对十位评审 | [共享标签](shared.json) |
 | 表 12、图 5、附录 F | 两个交互面板、两种平局规则、七档上限与四种假设相对单价。区分完成核定和未核定回退 | [精确分布汇总](telecom-budget.json) · [全部 308 行](resource-grid.csv) |
 | 表 13、图 6、附录 G | 七种假设概率律，独立搜索数与独立终评族数分别变化。只用于设计诊断 | [区间](crossed-coverage.json) · [方向](direction-power.json) · [175 格 CSV](coverage-grid.csv) · [区间记录](crossed-coverage-plan.md) · [方向记录](direction-plan.md) |
+| 表 14、图 7、附录 H | 航空归档的四种配置与三次执行。区分判据、全表核验、题外成绩和 60 条既有人评 | [主分析](airline.json) · [分折诊断](airline-sensitivity.json) · [6,144 行 CSV](airline-grid.csv) · [原计划](airline-plan.md) · [补充记录](airline-sensitivity-plan.md) |
 | 图 4、附录 E | 独立二元配对功效，以及未来独立搜索和终评任务族的估计方案 | [功效情景](power.json) · [多块分析](../../analysis/paired_search_blocks.py) |
 
-**图件**　[电信题量](figures/telecom.png) · [排程对比](figures/selection.png) · [公开数据核验](figures/external.png) · [样本规划](figures/power.png) · [上限与回退](figures/budget.png) · [区间覆盖和方向检出](figures/coverage.png)
+**图件**　[电信题量](figures/telecom.png) · [排程对比](figures/selection.png) · [公开数据核验](figures/external.png) · [样本规划](figures/power.png) · [上限与回退](figures/budget.png) · [区间覆盖和方向检出](figures/coverage.png) · [航空筛查与优先级](figures/airline.png)
 
 **分析记录**　[网页主分析](external-plan.md) · [开题费](group-plan.md) · [移动端主分析](mobile-plan.md) · [计入校准](mobile-cost-plan.md) · [共享评审](shared-label-plan.md) · [电信主分析](telecom-plan.md) · [训练题量](telecom-size-plan.md) · [单项消融](telecom-component-plan.md) · [等额上限与回退](telecom-budget-plan.md)。这些是内部记录。推导或分析前已知的信息在各自文件中说明。结果已知后增加的探索不作确认性检验。
 
@@ -61,20 +62,24 @@ uv pip install --python $py --native-tls --index-url https://mirrors.aliyun.com/
 
 仓库沿用仅准许 esbuild 的构建规则，按 [pnpm 11 后的配置语法](https://pnpm.io/blog/releases/11.0)指定 allowBuilds。首次安装需要读取镜像中的包元数据。此层首先执行 v11_recompute.ts。原始快照误标 v1.0，会显示版本提示。正式决议仍为 DOWNGRADE。随后执行排程、按题交叉验证、遮蔽、单轴功效、双轴覆盖和方向功效计算，与六份存档 JSON 比较，不写回实验目录。
 
-### 2.3　增加三个公开来源
+### 2.3　增加四个公开来源
 
 ```powershell
 ./analysis/fetch-arb-dev.ps1
 ./analysis/fetch-mobile-labels.ps1
 ./analysis/fetch-telecom.ps1
+./analysis/fetch-airline.ps1
+& $py -X utf8 -m unittest discover -s analysis -p 'test_airline.py'
 & $py -X utf8 analysis/verify_paper.py --external
 ```
 
-三个脚本均可追加 `-Proxy 'http://127.0.0.1:7892'`。只获取缺失文件。已存在文件如不匹配会报错。此层含上一步，共重算 18 份结果 JSON。
+四个脚本均可追加 `-Proxy 'http://127.0.0.1:7892'`。只获取缺失文件。已存在文件如不匹配会报错。此层含上一步，共重算 20 份结果 JSON。
 
 - [AgentRewardBench 固定快照](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench/tree/b6d17e646009d6cb63d5dd7be78807b680693f61)保留[上游使用条款](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench#terms-of-use)和数据卡，读取 Git 树、划分与标注 CSV 和三种 Agent 的 1,683 份开发判定文件。CSV 原件含公开划分信息，先取 dev，再做标签分析。逐个核对实际使用文件的 Git 对象。
 - [MobileJudgeBench 固定快照](https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/tree/2170e51c79ba52d8c8d1e0e224c8f7f42b004324)只取作者公布的校验文件和两个 CSV。按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)注明来源，二次分析做对齐、分层和聚合。
 - [τ²-bench 固定提交](https://github.com/sierra-research/tau2-bench/tree/989d3285ae669e49503324bdb9981bf14fccedeb)只用作者已发布的八份电信结果。优先校验本机对应上游副本，否则写入 analysis/out/telecom-public。按 Git 对象、SHA-256、任务哈希和执行元数据复核。无需在本机重跑原作者的模型或使用 Retail 留出题。
+
+- [Im 的复算包](https://doi.org/10.5281/zenodo.23683806)由作者作为一个 ZIP 发布，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)使用。下载后保留整包，仅从航空坐标重组门控、评审、重复执行与 60 条人评。既不执行上游代码，也不解压或分析上游 Retail 轨迹。它与 2025 年的电信归档版本不同，分开统计。
 
 ### 2.4　本机增加原始 Retail 校准
 
@@ -85,7 +90,7 @@ $env:TAU2_DATA_DIR = (Resolve-Path "$bench/data").Path
 & $py -X utf8 analysis/verify_paper.py --external --local-retail
 ```
 
-完整 Python 测试使用已有的上游 Python 3.12 环境。最后一条共重算 19 份结果文件。表 10 需要 analysis/out 下的原始模拟轨迹和本地费用账本，不能仅从公开摘要重建。核验会阻止 Python 网络请求，检查 DB、哈希、复核证据和两条新增校准的记账。报告是一个时间截面。新校准改变目录清单后会显示差异。
+完整 Python 测试使用已有的上游 Python 3.12 环境。最后一条共重算 21 份结果文件。表 10 需要 analysis/out 下的原始模拟轨迹和本地费用账本，不能仅从公开摘要重建。核验会阻止 Python 网络请求，检查 DB、哈希、复核证据和两条新增校准的记账。报告是一个时间截面。新校准改变目录清单后会显示差异。
 
 ## 3　生成图表与稿件
 
@@ -95,6 +100,7 @@ $env:TAU2_DATA_DIR = (Resolve-Path "$bench/data").Path
 & $py -X utf8 analysis/telecom_figures.py
 & $py -X utf8 analysis/budget_figures.py
 & $py -X utf8 analysis/coverage_figure.py
+& $py -X utf8 analysis/airline_figure.py
 & $py -X utf8 analysis/english_figure.py
 & $py -X utf8 analysis/render_bibliography.py
 & $py -X utf8 analysis/render_english_refs.py
@@ -107,7 +113,7 @@ uv pip install --python $pdfpy --native-tls --index-url https://mirrors.aliyun.c
 & $pdfpy -X utf8 analysis/check_paper_pdf.py
 ```
 
-中文稿使用 Windows 字体宋体、微软雅黑、Times New Roman、Cambria 和 Arial。英文构建使用 Tectonic 0.17.0 与[官方样式包](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip)，先检验压缩文件哈希，再原样提取样式。首次可指定 -Proxy，依赖缓存后可用 -Offline。复算该版稿件时，-Reproduce 仅为排版进程指定首次生成英文稿的 UTC 时刻 2026-12-18 17:19:58，避免文件标识和生成日期变化。新稿不传此开关。字体、排版工具和操作系统仍会影响哈希。重排前先核验已交付文件，另在副本中重建。
+中文稿使用 Windows 字体宋体、微软雅黑、Times New Roman、Cambria 和 Arial。英文构建使用 Tectonic 0.17.0 与[官方样式包](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip)，先检验压缩文件哈希，再原样提取样式。首次可指定 -Proxy，依赖缓存后可用 -Offline。复算该版稿件时，-Reproduce 仅为排版进程指定首次生成英文稿的 UTC 时刻 2026-12-19 03:48:53，避免文件标识和生成日期变化。新稿不传此开关。字体、排版工具和操作系统仍会影响哈希。重排前先核验已交付文件，另在副本中重建。
 
 ## 4　从已提交版本导出复算包
 

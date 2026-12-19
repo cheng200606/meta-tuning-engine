@@ -1,6 +1,6 @@
 # 评测方法论文的投稿前核查
 
-适用于[中文稿](manuscript.pdf)和[英文稿](en/main.pdf)。研究讨论稿，依据截至 2026-12-18 UTC 可核对的材料。下表是内部准备记录，不替作者作合规承诺，不代表已经投稿或获得评审认可。
+适用于[中文稿](manuscript.pdf)和[英文稿](en/main.pdf)。研究讨论稿，依据截至 2026-12-19 UTC 可核对的材料。下表是内部准备记录，不替作者作合规承诺，不代表已经投稿或获得评审认可。
 
 ## 1　论文应回答什么
 
@@ -15,6 +15,7 @@
 | 筛查器能漏掉改变冠军的错误 | 英文第 6 节与中文表 3、4、11 | 一票人评也会错，公开评审为何能代替真实评审 | 首标是指定参照。保留不确定、复标分歧、共同错判及各数据集的交集筛选 |
 | 节约读取数依赖对照策略和代价 | 英文第 7、8 节及附录 B，中文表 5–9 | 是否只击败了不必要的全池随机 | 单列当前领先者内随机、固定次序和校准成本。697 次超过同列随机的 693.61 次期望，撤回普遍领先 |
 | 完成核验与新任务收益可以脱钩 | 英文第 8、9 节及附录 E，中文表 12 | 是否把回退收益记给复核 | 在有计划面板的指定上限下没有完成核验。两种回退使差值变号，不能将任一方向写成复核效果 |
+| 真实的评审分歧可沿淘汰过程传播 | 英文第 8 节和附录 G，中文表 14、图 7 | 原作者已报告判据分歧，新增证据是什么 | [Im](https://arxiv.org/abs/2611.14581v2)提供原判，本文二次构造两阶段决策，H 与最终人评也有 13/60 条不同。验证差随设计变号，不推出部署优势 |
 | 更多终评题不能替代独立搜索 | 英文附录 D、F，中文附录 E、G | 区间和功效是不是实际检出率 | 175 格均为解析情景。真实多候选实验的覆盖、先导概率和费用待测 |
 
 **优先补证。** 先对自然发生的失败做独立盲评，包含两票一致和不一致的分层样本。再将同一冻结标签表提供给各复核顺序，对照同输入、同上限、同回退的额外执行。锁定多次独立搜索后，按已批准的任务族与共同终评矩阵完成一次终评。若仅交付测量研究，需继续把部署效应定位为待检验问题。不能以同一批记录的不同排列代替独立搜索。
@@ -28,7 +29,7 @@
 | 1 | 主张范围 | 摘要区分全部格式核验、有限标签、首次人评和归档重跑。没有声称跨域部署优越或实付节省。 |
 | 2 | 局限 | 英文第 10 节与附录 C–F 覆盖筛查漏错、退役档案、模拟交互、题量、平局及回退。 |
 | 3 | 理论 | 命题 1–3 与定理 4 已给证明。请独立核对二元等权、独立补全、固定优先级、全未知列、对抗输入等假设，特别是同行工作是否已蕴含同一成本界。 |
-| 4 | 复现实验 | [复算入口](README.md)涵盖 18 个非私有结果文件。Retail 的 1 个汇总另需原始账本和对话，不能从公开包重建。 |
+| 4 | 复现实验 | [复算入口](README.md)涵盖 20 个非私有结果文件。Retail 的 1 个汇总另需原始账本和对话，不能从公开包重建。 |
 | 5 | 数据与代码开放 | 有本地归档与上游固定版本。尚无公开匿名下载地址，不勾选已开放。 |
 | 6 | 实验细节 | [方案](protocol.md)和各分析记录列出比较单位、分割、预算、裁决、缺失与先后关系。没有训练新权重。需在正式实验前锁定模型快照与服务元数据。 |
 | 7 | 统计不确定性 | 完整排程与精确期望采用枚举。任务级重采样只反映特定来源的变化。重叠比较不能据行数作显著性检验，零差不证明等效。 |
@@ -44,28 +45,30 @@
 
 ## 3　离线复算资源
 
-在 Windows 11、Intel Core i9-14900HX、32 个逻辑处理器、31.7 GiB 可见内存的同一台主机上，用 Node 24.16.0、Python 3.11.16、psutil 7.0.0 连续运行三轮。每轮按同一顺序为每个结果启动一个进程。原始数据预先存于本机。18 个 JSON 均与论文归档逐项比较，三轮均一致。各轮累计耗时为 33.5461、33.7286、34.3389 秒，中位数为 33.7286 秒。没有启动本地 GPU 推理。
+在 Windows 11、Intel Core i9-14900HX、32 个逻辑处理器、31.7 GiB 可见内存的同一台主机上，用 Node 24.16.0、Python 3.11.16、psutil 7.0.0 连续运行三轮。每轮按同一顺序为每个结果启动一个进程。原始数据预先存于本机。20 个 JSON 均与论文归档逐项比较，三轮均一致。各轮累计耗时为 35.1427、34.3970、34.9235 秒，中位数为 34.9235 秒。没有启动本地 GPU 推理。
 
 | 结果文件 | 中位秒 | 三轮最小–最大秒 | 最高采样 MiB |
 |---|---:|---:|---:|
-| [schedules](schedules.json) | 1.69 | 1.68–1.74 | 110.3 |
-| [crossfit](crossfit.json) | 0.26 | 0.25–0.27 | 20.8 |
-| [masked](masked.json) | 1.48 | 1.47–1.53 | 20.9 |
-| [power](power.json) | 1.30 | 1.28–1.41 | 97.2 |
-| [crossed-coverage](crossed-coverage.json) | 1.13 | 1.07–1.14 | 46.0 |
-| [direction-power](direction-power.json) | 0.91 | 0.88–0.97 | 46.9 |
-| [external](external.json) | 0.70 | 0.67–0.76 | 35.6 |
-| [transfer](transfer.json) | 3.03 | 3.01–3.21 | 33.1 |
-| [grouped](grouped.json) | 0.27 | 0.26–0.27 | 33.4 |
-| [uncertainty](uncertainty.json) | 0.41 | 0.40–0.41 | 34.9 |
-| [variants](variants.json) | 1.42 | 1.38–1.44 | 42.0 |
-| [mobile](mobile.json) | 0.45 | 0.45–0.48 | 30.9 |
-| [mobile-cost](mobile-cost.json) | 7.02 | 7.01–7.05 | 30.4 |
-| [shared](shared.json) | 2.74 | 2.69–2.78 | 95.3 |
-| [telecom](telecom.json) | 2.37 | 2.33–2.37 | 264.6 |
-| [telecom-size](telecom-size.json) | 2.44 | 2.44–2.47 | 262.7 |
-| [telecom-components](telecom-components.json) | 3.35 | 3.24–3.49 | 262.8 |
-| [telecom-budget](telecom-budget.json) | 2.73 | 2.66–2.95 | 266.6 |
+| [schedules](schedules.json) | 1.68 | 1.64–1.70 | 110.5 |
+| [crossfit](crossfit.json) | 0.27 | 0.25–0.28 | 20.9 |
+| [masked](masked.json) | 1.43 | 1.43–1.47 | 20.7 |
+| [power](power.json) | 1.23 | 1.22–1.30 | 97.5 |
+| [crossed-coverage](crossed-coverage.json) | 1.14 | 1.12–1.15 | 46.5 |
+| [direction-power](direction-power.json) | 0.86 | 0.86–0.88 | 47.1 |
+| [external](external.json) | 0.67 | 0.67–0.70 | 36.8 |
+| [transfer](transfer.json) | 2.96 | 2.92–2.98 | 33.1 |
+| [grouped](grouped.json) | 0.29 | 0.27–0.29 | 33.6 |
+| [uncertainty](uncertainty.json) | 0.40 | 0.40–0.41 | 34.8 |
+| [variants](variants.json) | 1.41 | 1.39–1.42 | 40.7 |
+| [mobile](mobile.json) | 0.45 | 0.42–0.45 | 32.9 |
+| [mobile-cost](mobile-cost.json) | 6.87 | 6.74–6.88 | 33.7 |
+| [shared](shared.json) | 2.75 | 2.64–2.75 | 95.3 |
+| [telecom](telecom.json) | 2.31 | 2.27–2.35 | 263.9 |
+| [telecom-size](telecom-size.json) | 2.44 | 2.39–2.46 | 262.1 |
+| [telecom-components](telecom-components.json) | 3.27 | 3.17–3.31 | 263.0 |
+| [telecom-budget](telecom-budget.json) | 2.70 | 2.64–2.70 | 267.2 |
+| [airline](airline.json) | 1.07 | 1.06–1.08 | 55.0 |
+| [airline-sensitivity](airline-sensitivity.json) | 0.73 | 0.71–0.74 | 53.8 |
 
 [计时原始记录](runtime.json)保留三轮各子程序、采样次数与字节数。[入口](../../analysis/profile_replays.py)的计时包括进程启动、加载、计算与写出。用临时文件接收输出，读回检查不计时。约每 20 毫秒发起一次采样，系统调度可能延长间隔。取当时入口及子孙进程的常驻内存之和，再取最大观测值。共享页可能重复计入，短暂峰值可能遗漏。测量只描述本机复算期间的负载，不能推定最低配置或云端资源。总时间不含联网、安装、编译、渲染、额外的 v1.1 一致性核查和私有校准。首次检查发现只测启动程序会漏掉解释器，故只保留改用完整进程树以后的三轮。
 
@@ -81,5 +84,6 @@ uv run --no-project --python 3.11 --with psutil==7.0.0 --native-tls python -X ut
 - **AgentRewardBench。** 按 Lù 等的[论文](https://arxiv.org/abs/2504.08942)和[数据卡条款](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench#terms-of-use)署名。上游要求合法使用并尊重他人权利，遵守各第三方材料的附加条件，研究者自行核实研究使用是否符合所在法域的合理使用规则。上游还要求衍生成果保留这些条款。下载入口保存[固定版本数据卡](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench/raw/b6d17e646009d6cb63d5dd7be78807b680693f61/README.md)并核对 Git 对象 d98445588c00263120e2be23c237d4258889a5e3。原文见下载后的 analysis/out/arb/README.md。公开前核对派生材料范围并随附适用的完整原文。此处仅为使用记录。
 - **MobileJudgeBench。** 按 Wang 等[论文](https://arxiv.org/abs/2608.11434)和[发布页](https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench)注明来源及 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本文复用元数据和人工标注，重组为交集、校准及评审顺序统计。没有发布上游原始截图。
 - **τ²-bench。** 引用 Barres 等[论文](https://arxiv.org/abs/2506.07982)、[归档](https://github.com/sierra-research/tau2-bench/tree/989d3285ae669e49503324bdb9981bf14fccedeb/data/tau2/results/final)和 Sierra Research 的[仓库许可](https://github.com/sierra-research/tau2-bench/blob/989d3285ae669e49503324bdb9981bf14fccedeb/LICENSE)。仓库列有 MIT 许可。具体对话、上游服务条款和派生结果的适用范围仍需发布者审查。复算包只带定位、校验和统计结果。
+- **航空对照。** 数据和既有标注来自 Sungbin Im 的 [Zenodo v9](https://doi.org/10.5281/zenodo.23683806)，发布记录注明 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本文仅转换航空部分，核对两票和原生判据，重做选择、交叉验证、门槛与设计敏感性统计，未重发原始压缩包。其上游基准版本与电信资料不同。
 - **项目与作者。** 内部包保留原项目 [LICENSE](../../LICENSE)、许可证署名、来源提交及实验标识。盲审前另建独立发行副本，检查许可证署名、作者及 PDF 元数据、仓库地址、致谢、请求标识和外链。保留依法和依约需要的署名，由目标会务的匿名指引处理冲突。当前内部包不可直接当匿名材料上传。
 - **费用与数据保密。** 新增的两次开发校准属于不同上限，DeepSeek 估算合计 0.077228 元。模拟与复判的 Luna 调用没有实付价格，供应商实扣账单不齐。此前所有实验的总成本不能由这两条记录推得。不得在论文中粘贴密钥、未脱敏对话、账单原文或可关联个人的请求信息。

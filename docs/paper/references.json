@@ -846,5 +846,50 @@
       "Naifeng Liu",
       "Kevin Schewior"
     ]
+  },
+  {
+    "title": "When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench",
+    "url": "https://arxiv.org/abs/2611.14581",
+    "author": "Sungbin Im",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Sungbin Im"
+    ],
+    "arxiv_version": 2
+  },
+  {
+    "title": "Auditing Web Agent Evaluation on WebArena-Lite: Human Review of Outcomes and Trajectories",
+    "url": "https://arxiv.org/abs/2610.01491",
+    "author": "Chengguang Gan et al.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Chengguang Gan",
+      "Zimeng He",
+      "Yoshihiro Tsujii",
+      "Ken-ichiro Kobayashi",
+      "Hiroki Itoh",
+      "Kotaro Funakoshi"
+    ],
+    "arxiv_version": 1
+  },
+  {
+    "title": "How Benchmarks Mis-Score Computer-Use Agents",
+    "url": "https://arxiv.org/abs/2607.28367",
+    "author": "Zihan Dong et al.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Zihan Dong",
+      "Zhiyuan Ma",
+      "Zekun Wang",
+      "Yunqing Li",
+      "Zirou Liu",
+      "Ruixuan Deng",
+      "Qishi Zhan",
+      "Rui Qian"
+    ],
+    "arxiv_version": 1
   }
 ]

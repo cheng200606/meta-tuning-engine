@@ -15,15 +15,15 @@
         {
           "report": "schedules",
           "program": "analysis/audit-schedules.ts",
-          "seconds": 1.6753,
-          "samples": 54,
+          "seconds": 1.675,
+          "samples": 53,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 115654656
+          "sampled_peak_rss_bytes": 115851264
         },
         {
           "report": "crossfit",
           "program": "analysis/g0_crossfit.py",
-          "seconds": 0.2543,
+          "seconds": 0.2487,
           "samples": 8,
           "largest_process_group": 2,
           "sampled_peak_rss_bytes": 21831680
@@ -31,134 +31,150 @@
         {
           "report": "masked",
           "program": "analysis/masked_replay.py",
-          "seconds": 1.4813,
-          "samples": 47,
+          "seconds": 1.4345,
+          "samples": 46,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 21688320
+          "sampled_peak_rss_bytes": 21749760
         },
         {
           "report": "power",
           "program": "analysis/paired_design.py",
-          "seconds": 1.3013,
-          "samples": 40,
+          "seconds": 1.3014,
+          "samples": 41,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 101634048
+          "sampled_peak_rss_bytes": 101724160
         },
         {
           "report": "crossed-coverage",
           "program": "analysis/crossed_coverage.py",
-          "seconds": 1.143,
-          "samples": 33,
+          "seconds": 1.1525,
+          "samples": 34,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 47554560
+          "sampled_peak_rss_bytes": 48709632
         },
         {
           "report": "direction-power",
           "program": "analysis/crossed_direction.py",
-          "seconds": 0.8769,
-          "samples": 27,
+          "seconds": 0.8754,
+          "samples": 28,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 49209344
+          "sampled_peak_rss_bytes": 48865280
         },
         {
           "report": "external",
           "program": "analysis/arb_audit.py",
-          "seconds": 0.7568,
-          "samples": 19,
+          "seconds": 0.6972,
+          "samples": 22,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 36290560
+          "sampled_peak_rss_bytes": 38576128
         },
         {
           "report": "transfer",
           "program": "analysis/arb_transfer.py",
-          "seconds": 3.0108,
-          "samples": 92,
+          "seconds": 2.9781,
+          "samples": 94,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 34426880
+          "sampled_peak_rss_bytes": 34668544
         },
         {
           "report": "grouped",
           "program": "analysis/arb_grouped.py",
-          "seconds": 0.2644,
-          "samples": 8,
+          "seconds": 0.2864,
+          "samples": 9,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 35057664
+          "sampled_peak_rss_bytes": 35217408
         },
         {
           "report": "uncertainty",
           "program": "analysis/arb_uncertainty.py",
-          "seconds": 0.4117,
+          "seconds": 0.405,
           "samples": 13,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 36618240
+          "sampled_peak_rss_bytes": 36438016
         },
         {
           "report": "variants",
           "program": "analysis/arb_variants.py",
-          "seconds": 1.3836,
-          "samples": 42,
+          "seconds": 1.4114,
+          "samples": 44,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 43122688
+          "sampled_peak_rss_bytes": 40189952
         },
         {
           "report": "mobile",
           "program": "analysis/mobile_audit.py",
-          "seconds": 0.4487,
+          "seconds": 0.4498,
           "samples": 14,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 32288768
+          "sampled_peak_rss_bytes": 32452608
         },
         {
           "report": "mobile-cost",
           "program": "analysis/mobile_sensitivity.py",
-          "seconds": 7.0489,
-          "samples": 209,
+          "seconds": 6.8808,
+          "samples": 216,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 31735808
+          "sampled_peak_rss_bytes": 34013184
         },
         {
           "report": "shared",
           "program": "analysis/shared_audit.py",
-          "seconds": 2.7783,
-          "samples": 84,
-          "largest_process_group": 3,
-          "sampled_peak_rss_bytes": 99430400
+          "seconds": 2.7463,
+          "samples": 86,
+          "largest_process_group": 2,
+          "sampled_peak_rss_bytes": 99688448
         },
         {
           "report": "telecom",
           "program": "analysis/telecom_replay.py",
-          "seconds": 2.367,
-          "samples": 66,
+          "seconds": 2.3526,
+          "samples": 74,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 271101952
+          "sampled_peak_rss_bytes": 276533248
         },
         {
           "report": "telecom-size",
           "program": "analysis/telecom_size.py",
-          "seconds": 2.4428,
-          "samples": 70,
+          "seconds": 2.464,
+          "samples": 78,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 275165184
+          "sampled_peak_rss_bytes": 274649088
         },
         {
           "report": "telecom-components",
           "program": "analysis/telecom_components.py",
-          "seconds": 3.243,
-          "samples": 94,
+          "seconds": 3.2737,
+          "samples": 103,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 275558400
+          "sampled_peak_rss_bytes": 275783680
         },
         {
           "report": "telecom-budget",
           "program": "analysis/telecom_budget.py",
-          "seconds": 2.658,
-          "samples": 79,
+          "seconds": 2.7032,
+          "samples": 85,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 278654976
+          "sampled_peak_rss_bytes": 280158208
+        },
+        {
+          "report": "airline",
+          "program": "analysis/airline_replay.py",
+          "seconds": 1.0693,
+          "samples": 34,
+          "largest_process_group": 2,
+          "sampled_peak_rss_bytes": 57417728
+        },
+        {
+          "report": "airline-sensitivity",
+          "program": "analysis/airline_sensitivity.py",
+          "seconds": 0.7374,
+          "samples": 24,
+          "largest_process_group": 2,
+          "sampled_peak_rss_bytes": 56020992
         }
       ],
-      "total_seconds": 33.5461,
-      "largest_sampled_rss_bytes": 278654976
+      "total_seconds": 35.1427,
+      "largest_sampled_rss_bytes": 280158208
     },
     {
       "repetition": 2,
@@ -166,150 +182,166 @@
         {
           "report": "schedules",
           "program": "analysis/audit-schedules.ts",
-          "seconds": 1.6912,
-          "samples": 50,
+          "seconds": 1.6974,
+          "samples": 54,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 115597312
+          "sampled_peak_rss_bytes": 115855360
         },
         {
           "report": "crossfit",
           "program": "analysis/g0_crossfit.py",
-          "seconds": 0.2638,
-          "samples": 7,
+          "seconds": 0.2811,
+          "samples": 9,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 21831680
+          "sampled_peak_rss_bytes": 21942272
         },
         {
           "report": "masked",
           "program": "analysis/masked_replay.py",
-          "seconds": 1.466,
-          "samples": 43,
+          "seconds": 1.4706,
+          "samples": 47,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 21880832
+          "sampled_peak_rss_bytes": 21721088
         },
         {
           "report": "power",
           "program": "analysis/paired_design.py",
-          "seconds": 1.2807,
-          "samples": 40,
+          "seconds": 1.2255,
+          "samples": 39,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 101810176
+          "sampled_peak_rss_bytes": 102277120
         },
         {
           "report": "crossed-coverage",
           "program": "analysis/crossed_coverage.py",
-          "seconds": 1.0704,
-          "samples": 32,
+          "seconds": 1.1421,
+          "samples": 35,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 48279552
+          "sampled_peak_rss_bytes": 48082944
         },
         {
           "report": "direction-power",
           "program": "analysis/crossed_direction.py",
-          "seconds": 0.9056,
-          "samples": 28,
+          "seconds": 0.8633,
+          "samples": 27,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 49037312
+          "sampled_peak_rss_bytes": 49065984
         },
         {
           "report": "external",
           "program": "analysis/arb_audit.py",
-          "seconds": 0.6747,
-          "samples": 21,
+          "seconds": 0.6724,
+          "samples": 22,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 37285888
+          "sampled_peak_rss_bytes": 37806080
         },
         {
           "report": "transfer",
           "program": "analysis/arb_transfer.py",
-          "seconds": 3.03,
-          "samples": 95,
+          "seconds": 2.9183,
+          "samples": 92,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 34656256
+          "sampled_peak_rss_bytes": 34009088
         },
         {
           "report": "grouped",
           "program": "analysis/arb_grouped.py",
-          "seconds": 0.271,
-          "samples": 8,
+          "seconds": 0.2855,
+          "samples": 9,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 33370112
+          "sampled_peak_rss_bytes": 33796096
         },
         {
           "report": "uncertainty",
           "program": "analysis/arb_uncertainty.py",
-          "seconds": 0.4072,
-          "samples": 12,
+          "seconds": 0.4022,
+          "samples": 13,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 35278848
+          "sampled_peak_rss_bytes": 35807232
         },
         {
           "report": "variants",
           "program": "analysis/arb_variants.py",
-          "seconds": 1.4216,
-          "samples": 43,
+          "seconds": 1.3925,
+          "samples": 44,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 44027904
+          "sampled_peak_rss_bytes": 42688512
         },
         {
           "report": "mobile",
           "program": "analysis/mobile_audit.py",
-          "seconds": 0.4759,
+          "seconds": 0.4232,
           "samples": 14,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 32018432
+          "sampled_peak_rss_bytes": 32227328
         },
         {
           "report": "mobile-cost",
           "program": "analysis/mobile_sensitivity.py",
-          "seconds": 7.0101,
-          "samples": 213,
+          "seconds": 6.7385,
+          "samples": 212,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 31870976
+          "sampled_peak_rss_bytes": 34865152
         },
         {
           "report": "shared",
           "program": "analysis/shared_audit.py",
-          "seconds": 2.6915,
-          "samples": 80,
-          "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 99487744
+          "seconds": 2.6382,
+          "samples": 84,
+          "largest_process_group": 3,
+          "sampled_peak_rss_bytes": 99082240
         },
         {
           "report": "telecom",
           "program": "analysis/telecom_replay.py",
-          "seconds": 2.3286,
+          "seconds": 2.2726,
           "samples": 72,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 277487616
+          "sampled_peak_rss_bytes": 276373504
         },
         {
           "report": "telecom-size",
           "program": "analysis/telecom_size.py",
-          "seconds": 2.441,
-          "samples": 75,
+          "seconds": 2.3862,
+          "samples": 76,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 275173376
+          "sampled_peak_rss_bytes": 274780160
         },
         {
           "report": "telecom-components",
           "program": "analysis/telecom_components.py",
-          "seconds": 3.3502,
-          "samples": 95,
+          "seconds": 3.1721,
+          "samples": 101,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 275156992
+          "sampled_peak_rss_bytes": 274575360
         },
         {
           "report": "telecom-budget",
           "program": "analysis/telecom_budget.py",
-          "seconds": 2.9491,
-          "samples": 76,
+          "seconds": 2.6444,
+          "samples": 84,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 279531520
+          "sampled_peak_rss_bytes": 279793664
+        },
+        {
+          "report": "airline",
+          "program": "analysis/airline_replay.py",
+          "seconds": 1.0617,
+          "samples": 34,
+          "largest_process_group": 2,
+          "sampled_peak_rss_bytes": 57622528
+        },
+        {
+          "report": "airline-sensitivity",
+          "program": "analysis/airline_sensitivity.py",
+          "seconds": 0.7092,
+          "samples": 22,
+          "largest_process_group": 2,
+          "sampled_peak_rss_bytes": 56410112
         }
       ],
-      "total_seconds": 33.7286,
-      "largest_sampled_rss_bytes": 279531520
+      "total_seconds": 34.397,
+      "largest_sampled_rss_bytes": 279793664
     },
     {
       "repetition": 3,
@@ -317,152 +349,168 @@
         {
           "report": "schedules",
           "program": "analysis/audit-schedules.ts",
-          "seconds": 1.7449,
-          "samples": 47,
+          "seconds": 1.6417,
+          "samples": 51,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 109023232
+          "sampled_peak_rss_bytes": 110059520
         },
         {
           "report": "crossfit",
           "program": "analysis/g0_crossfit.py",
-          "seconds": 0.2694,
+          "seconds": 0.2698,
           "samples": 9,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 21823488
+          "sampled_peak_rss_bytes": 21663744
         },
         {
           "report": "masked",
           "program": "analysis/masked_replay.py",
-          "seconds": 1.5258,
-          "samples": 44,
+          "seconds": 1.4308,
+          "samples": 45,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 21782528
+          "sampled_peak_rss_bytes": 21614592
         },
         {
           "report": "power",
           "program": "analysis/paired_design.py",
-          "seconds": 1.4092,
-          "samples": 37,
+          "seconds": 1.2244,
+          "samples": 39,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 101879808
+          "sampled_peak_rss_bytes": 101978112
         },
         {
           "report": "crossed-coverage",
           "program": "analysis/crossed_coverage.py",
-          "seconds": 1.1337,
-          "samples": 28,
+          "seconds": 1.1155,
+          "samples": 35,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 48136192
+          "sampled_peak_rss_bytes": 48279552
         },
         {
           "report": "direction-power",
           "program": "analysis/crossed_direction.py",
-          "seconds": 0.9661,
-          "samples": 26,
+          "seconds": 0.8629,
+          "samples": 28,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 49135616
+          "sampled_peak_rss_bytes": 49438720
         },
         {
           "report": "external",
           "program": "analysis/arb_audit.py",
-          "seconds": 0.6965,
-          "samples": 20,
+          "seconds": 0.6746,
+          "samples": 22,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 37376000
+          "sampled_peak_rss_bytes": 37670912
         },
         {
           "report": "transfer",
           "program": "analysis/arb_transfer.py",
-          "seconds": 3.2085,
-          "samples": 96,
+          "seconds": 2.9612,
+          "samples": 94,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 33267712
+          "sampled_peak_rss_bytes": 33898496
         },
         {
           "report": "grouped",
           "program": "analysis/arb_grouped.py",
-          "seconds": 0.2669,
-          "samples": 8,
+          "seconds": 0.2705,
+          "samples": 9,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 33845248
+          "sampled_peak_rss_bytes": 34103296
         },
         {
           "report": "uncertainty",
           "program": "analysis/arb_uncertainty.py",
-          "seconds": 0.4012,
+          "seconds": 0.4036,
           "samples": 13,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 36294656
+          "sampled_peak_rss_bytes": 35192832
         },
         {
           "report": "variants",
           "program": "analysis/arb_variants.py",
-          "seconds": 1.4417,
-          "samples": 43,
+          "seconds": 1.4174,
+          "samples": 45,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 44036096
+          "sampled_peak_rss_bytes": 42070016
         },
         {
           "report": "mobile",
           "program": "analysis/mobile_audit.py",
-          "seconds": 0.4526,
-          "samples": 14,
+          "seconds": 0.4547,
+          "samples": 15,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 32370688
+          "sampled_peak_rss_bytes": 34455552
         },
         {
           "report": "mobile-cost",
           "program": "analysis/mobile_sensitivity.py",
-          "seconds": 7.0156,
-          "samples": 215,
+          "seconds": 6.8712,
+          "samples": 218,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 31760384
+          "sampled_peak_rss_bytes": 35385344
         },
         {
           "report": "shared",
           "program": "analysis/shared_audit.py",
-          "seconds": 2.7413,
-          "samples": 85,
+          "seconds": 2.7526,
+          "samples": 86,
           "largest_process_group": 3,
-          "sampled_peak_rss_bytes": 99893248
+          "sampled_peak_rss_bytes": 99901440
         },
         {
           "report": "telecom",
           "program": "analysis/telecom_replay.py",
-          "seconds": 2.3687,
-          "samples": 69,
+          "seconds": 2.3118,
+          "samples": 73,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 276451328
+          "sampled_peak_rss_bytes": 276770816
         },
         {
           "report": "telecom-size",
           "program": "analysis/telecom_size.py",
-          "seconds": 2.4726,
-          "samples": 75,
+          "seconds": 2.4375,
+          "samples": 77,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 275505152
+          "sampled_peak_rss_bytes": 274780160
         },
         {
           "report": "telecom-components",
           "program": "analysis/telecom_components.py",
-          "seconds": 3.4925,
-          "samples": 99,
+          "seconds": 3.3075,
+          "samples": 104,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 275447808
+          "sampled_peak_rss_bytes": 273858560
         },
         {
           "report": "telecom-budget",
           "program": "analysis/telecom_budget.py",
-          "seconds": 2.7317,
-          "samples": 83,
+          "seconds": 2.6964,
+          "samples": 85,
           "largest_process_group": 2,
-          "sampled_peak_rss_bytes": 279244800
+          "sampled_peak_rss_bytes": 279003136
+        },
+        {
+          "report": "airline",
+          "program": "analysis/airline_replay.py",
+          "seconds": 1.0847,
+          "samples": 34,
+          "largest_process_group": 2,
+          "sampled_peak_rss_bytes": 57511936
+        },
+        {
+          "report": "airline-sensitivity",
+          "program": "analysis/airline_sensitivity.py",
+          "seconds": 0.7347,
+          "samples": 24,
+          "largest_process_group": 2,
+          "sampled_peak_rss_bytes": 56295424
         }
       ],
-      "total_seconds": 34.3389,
-      "largest_sampled_rss_bytes": 279244800
+      "total_seconds": 34.9235,
+      "largest_sampled_rss_bytes": 279003136
     }
   ],
-  "median_seconds": 33.7286,
-  "largest_sampled_rss_bytes": 279531520
+  "median_seconds": 34.9235,
+  "largest_sampled_rss_bytes": 280158208
 }

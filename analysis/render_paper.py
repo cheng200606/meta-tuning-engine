@@ -201,7 +201,7 @@ for number,page in enumerate(pages,1):
     text(W-LEFT,H-42,'智能体评测与选择   /   研究初稿',8.8,'cn',MUTED,'right')
     rule(H-54)
     rule(51)
-    text(LEFT,33,'2026.12.18    /    研究资料 · 开发数据与历史回放',8.4,'cn',MUTED)
+    text(LEFT,33,'2026.12.19    /    研究资料 · 开发数据与历史回放',8.4,'cn',MUTED)
     text(W-LEFT,33,f'{number:02d}   /   {len(pages):02d}',8.8,'eng',NAVY,'right')
     heading=next((l.strip('# ') for l in page.splitlines() if l.startswith('#')), '附录')
     doc.bookmarkPage(str(number))

@@ -1,8 +1,8 @@
 # 从代理判分到配置选择的研究地图
 
-检索覆盖截至 2026-12-18 可公开核实的中英文资料。下表是有明确选择标准的范围综述，共 54 项研究及综述。链接指向论文、论文集、期刊或作者存档。以 arXiv 标记的条目只沿用所链接版本的题名和首次公开年份，不能据此判断同行评议状态。另列数据、代码和投稿规范。没有做带全量命中计数的系统评价或元分析。
+检索覆盖截至 2026-12-19 可公开核实的中英文资料。下表是有明确选择标准的范围综述，共 57 项研究及综述。链接指向论文、论文集、期刊或作者存档。以 arXiv 标记的条目只沿用所链接版本的题名和首次公开年份，不能据此判断同行评议状态。另列数据、代码和投稿规范。没有做带全量命中计数的系统评价或元分析。
 
-[BibTeX 文献库](references.bib)和[完整书目](references.json)共记录 238 个署名位置。键 r1 至 r54 与下表、中文稿及英文源文件引用键对应，英文版面按引用顺序重新编号。33 条 arXiv 链接另存核查版本，含以期刊版列出的第 50 项。出版信息按期刊或会议页面列示，收录 16 个已查得的 DOI。缺失字段不作推测。
+[BibTeX 文献库](references.bib)和[完整书目](references.json)共记录 253 个署名位置。键 r1 至 r57 与下表、中文稿及英文源文件引用键对应，英文版面按引用顺序重新编号。36 条 arXiv 链接另存核查版本，含以期刊版列出的第 50 项。出版信息按期刊或会议页面列示，收录 16 个已查得的 DOI。缺失字段不作推测。
 
 ## 研究定位
 
@@ -83,6 +83,11 @@
 | 52 | [The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial](https://academic.oup.com/biomet/article-abstract/26/4/404/291538) · C. J. Clopper & E. S. Pearson，Biometrika 26, 404–413 (1934) | 通过二项概率反演给出区间。 | 控制独立同分布搜索中发生配置分歧的概率。零次分歧仍保留非零上界。 |
 | 53 | [Approval-based committee voting under incomplete information](https://www.sciencedirect.com/science/article/pii/S0004370225001006) · Aviram Imber 等，Artificial Intelligence 2025 | 定理 11 与其后推论给出赞成投票下必然成员和必胜委员会的可判定性，允许更一般的序约束。 | 等权轨迹表转成不完整赞成票后可直接比较。最不利补全用于实现停止判定，不能据此声称首次提出必胜集合问题。 |
 | 54 | [Quickly Determining Who Won an Election](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2024.61) · Lisa Hellerstein 等，ITCS 2024 | 在已知分布、独立投票、每票支持一人的设定下研究付费查看选票与确定赢家。 | 将查询次序与判定是否充分分开。这里一次检查一个候选的轨迹，同一任务可有多位胜者，或无人成功。 |
+| 55 | [When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench](https://arxiv.org/abs/2611.14581) · Sungbin Im，arXiv 2026 | 在同一批客服交互中对照原生判分、两种语言评审和写入边界检查，并发布复算资料。 | 只分析航空部分，重建跨配置多轮选择和未参与选型的任务成绩。不可把判据差异本身当成新发现。 |
+| 56 | [Auditing Web Agent Evaluation on WebArena-Lite: Human Review of Outcomes and Trajectories](https://arxiv.org/abs/2610.01491) · Chengguang Gan 等，arXiv 2026 | 在 WebArena-Lite 中复看任务结果和执行过程，保留原分、修正假阴性、定位关键失误。 | 区分修正一条轨迹和修正一轮晋级，在多轮选择中另测改判方向。 |
+| 57 | [How Benchmarks Mis-Score Computer-Use Agents](https://arxiv.org/abs/2607.28367) · Zihan Dong 等，arXiv 2026 | 区分任务、观察、评分与报告阶段的问题，并审查已判失败的公开轨迹。 | 只复核失败不足以估计误放率。单列两票共同误判和成功样本的复查。 |
+
+补充检索围绕实际同一题重复运行和同轨迹多判据的交集，使用 “agent evaluation repeated runs human annotations”, “τ²-bench judge disagreement native scoring”, “WebArena Lite trajectory audit” 等词，并回查原文与数据仓库。[55] 的[固定数据包](https://doi.org/10.5281/zenodo.23683806)具备按模型、配置和执行编号对齐的记录，适合补上电信域人工删减判据的不足。[56,57] 用于限定贡献和审计目标，未把其论文汇总当作本项目观测。
 
 ## 与最接近的理论结果逐项对照
 

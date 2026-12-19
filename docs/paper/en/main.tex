@@ -14,7 +14,7 @@ Verifying Agent Selection with Imperfect Evaluators}
 \maketitle
 
 \begin{abstract}
-A correct change to a single verdict can move an agent search farther from the decision obtained by reviewing every disputed trajectory. In a retired configuration study, 13 of 432 balanced schedules selected a different winner from full format review. Correcting one pivotal verdict per round raised this count to 70. We study which labels suffice to reproduce the retained sets of a fixed search. For binary outcomes we derive a minimum certificate, the exact cost of random querying, and the asymptotically tight deterministic worst-case ratio for equal-length columns. A policy that plans using provisional labels achieves the minimum under perfect forecasts. Our analysis separates failures of the query order from errors excluded by the screening rule. In 150 web trajectories, two automatic evaluators jointly missed three expert positives. On 652 mobile trajectories, certifying six winners consumed 391--496 labels when calibration included every label in one complete source panel, compared with 528.25 in expectation under random querying. Simpler forecasts sometimes cost less. In an independent archive of 1,824 Telecom interactions, extended checks reversed 52 primary verdicts. Both methods selected the same policy in all 72 default comparisons. In a separate capped condition, changing the fallback reversed the apparent gain from review even though no search was certified.
+A correct change to a single verdict can move an agent search farther from the decision obtained by reviewing every disputed trajectory. In a retired configuration study, 13 of 432 balanced schedules selected a different winner from full format review. Correcting one pivotal verdict per round raised this count to 70. We study which labels suffice to reproduce the retained sets of a fixed search. For binary outcomes we derive a minimum certificate, the exact cost of random querying, and the asymptotically tight deterministic worst-case ratio for equal-length columns. A policy that plans using provisional labels achieves the minimum under perfect forecasts. Our analysis separates failures of the query order from errors excluded by the screening rule. In 150 web trajectories, two automatic evaluators jointly missed three expert positives. On 652 mobile trajectories, certifying six winners consumed 391--496 labels when calibration included every label in one complete source panel, compared with 528.25 in expectation under random querying. Simpler forecasts sometimes cost less. In an independent archive of 1,824 Telecom interactions, extended checks reversed 52 primary verdicts. Review and rerunning selected the same policy in all 72 default comparisons. In 1,200 separate Airline trials, their choices differed in 41 of 60 comparisons, yet their validation gap was only $-0.33$ percentage points and changed sign across design choices.
 \end{abstract}
 
 \section{Introduction}
@@ -28,7 +28,7 @@ We make three contributions. First, we isolate the mechanism behind harmful part
 
 \section{Related work and scope}
 \paragraph{Search and measurement.}
-Successive resource allocation in Hyperband \cite{r26} and multi-fidelity best-arm identification \cite{r27} give principled reasons to compare extra measurements with more executions. Agent harness optimization now directly studies fixed-model search and held-out gains \cite{r25,r6,r7,r8}. Empirical work on agent evaluation has documented failures of benchmark oracles, trajectory-dependent judge error, and cost confounds \cite{r1,r2,r5,r9}. Our unit of analysis is the decision induced by a particular table of executions and a specified reference. We keep the candidates fixed.
+Successive resource allocation in Hyperband \cite{r26} and multi-fidelity best-arm identification \cite{r27} give principled reasons to compare extra measurements with more executions. Agent harness optimization now directly studies fixed-model search and held-out gains \cite{r25,r6,r7,r8}. Empirical work on agent evaluation has documented failures of benchmark oracles, trajectory-dependent judge error, and cost confounds \cite{r1,r2,r5,r9}. Our unit of analysis is the decision induced by a particular table of executions and a specified reference. Trajectory audits also examine human corrections and missing evidence \cite{r56,r57}. We study how disagreements propagate across rounds.
 
 \paragraph{Active comparison and certification.}
 Active testing, active comparison and prediction-powered inference target risks or rankings with limited labels \cite{r28,r29,r30,r42,r43,r44}. Related work considers adaptive ranking, correlated outcomes, and joint acquisition of executions and human judgments \cite{r3,r12,r13}. Some of our deterministic policies assign zero acquisition probability to many labels. Estimating judge accuracy from that sample would be biased. We use fully labeled panels to measure screening errors. Unlike a statistical audit with a specified risk of erroneous release \cite{r17,r18,r19}, our stopping condition permits no alternative retained set in the allowed finite completions.
@@ -265,6 +265,9 @@ Following the full-panel result we examine all common training sizes from one th
 \paragraph{A stronger audit baseline.}
 Here $A=0$ is already final and a single sufficient check also fixes the label. Across 24 distinct initial searches, 1,610 cells remain open. Uniform verification costs 1,119.42 in expectation. Querying only the provisional winner, prioritizing more secondary checks, takes 697 reads. Uniform draws within the provisional winner cost just 693.61 in expectation. Task-identifier order costs 696 and the minimum is 676. Restricting which column to inspect explains the main saving. The more elaborate within-column ordering adds no benefit here. The complete rules are computable, so executing them all may already be the cheapest real option.
 
+\paragraph{Natural disagreement in Airline.}
+Im \cite{r55} compared evaluators on the same interactions. We reconstruct two-round selection among four gate configurations on 50 Airline tasks, with a third trial reserved for disjoint validation tasks (Appendix~\ref{app:airline}). Comparing two versions of one judge flags just 19 of 592 disagreements with native scoring. Native review and rerunning choose different configurations in 41 of 60 overlapping comparisons but yield 284 versus 286 successes out of 600. Resampling tasks within folds and reselecting 10,000 times gives a sensitivity interval of $[-6.00,+5.17]$ percentage points. Priorities alone can reverse the sign.
+
 \section{Internal validation and the limits of transfer}
 We separate a valid rerun of the internal grid from the retired archive. The rerun contains 646 valid outcomes and two infrastructure failures. The frozen rule required a three-point gain for per-model configuration over a shared configuration. The observed 1.39 points fell short. We keep that decision intact. Concurrent evaluator, sandbox and interaction changes prevent attribution to one fix.
 
@@ -273,13 +276,13 @@ In exploratory validation we hold out one task per category (64 folds) and excha
 As a separate check, selecting on all but one web task within a domain and scoring the chosen agent on the omitted task gives 18/50 expert successes for either hybrid or full reference, versus 17/50 for functional grading. The difference comprises two gains and one loss. This reuse of development data cannot establish a benefit on new tasks. A live retail pilot exercises the review procedure, with too few matched repeats for a head-to-head test (Appendix~\ref{app:future}).
 
 \section{Limitations and conclusion}
-The historical effect is concentrated in one task. The web and mobile panels compare agents. Telecom and the internal grid compare policies within a model. Human annotations can be wrong. Repeated schedules and training folds share observations. Label reads measure neither paid fees nor reviewer time. An automated batch fix could dominate individual review. Reproducing a biased reference can entrench its errors. An audit should publish its editable pool, retain abstentions, and sample agreements independently before making reliability claims.
+The historical effect is concentrated in one task. Web and mobile compare agents, whereas Telecom, Airline and the internal grid compare within-model policies. Human labels can err. Folds share data. Reads do not measure fees or time, and a batch fix may cost less. Reproducing a biased reference can entrench its errors. An audit should publish its editable pool, retain abstentions, and sample agreements independently before making reliability claims.
 
 \paragraph{Operational assumptions for a fair rerun.}
-The archive contrasts an intentionally abbreviated rule with recorded checks. A new interaction may fix a failed action even if the original grade was accurate. A review can reverse the grade of an existing conversation but cannot execute a missing action. To separate these mechanisms, first compare two verdicts on one frozen trace, including tool results. Then compare independent executions under one fixed evaluator, starting from identical database snapshots. Control the tool schema, turn limits, prompt hash, user simulator, and service version. A nominal seed alone cannot establish equal server-side randomness.
+Review changes grades. New executions can repair actions. Compare verdicts on the same frozen trace, then independent runs under one evaluator. Match database snapshots, tool schemas, turn limits, prompts, simulators and service versions. Nominal seeds cannot guarantee equal server-side randomness.
 
 \paragraph{What a selection study would have to show.}
-Report both the chance of reaching a certified decision and the success rate of the selected policy on disjoint task families. Changing only the fallback reverses a capped comparison from $+2.28$ to $-0.10$ points with zero certifications (Appendix~\ref{app:budget}). Charge every arm for the reference labels it uses and for each new execution. Distinguish common initialization and shared final evaluation from marginal policy costs. A claim about financial savings additionally requires matched invoices or reconciled account charges. The pilot has neither the sample size nor the receipts to make that claim.
+Report both the chance of reaching a certified decision and the success rate of the selected policy on disjoint task families. Changing only the fallback reverses a capped comparison from $+2.28$ to $-0.10$ points with zero certifications (Appendix~\ref{app:budget}). Charge each arm for labels and executions, separating common costs. We lack matched invoices to establish savings.
 
 A local correction can break a symmetry that protected a selection. Examining the entire uncertainty boundary can certify the decision and makes the cost of an incomplete screening rule visible. In the public panels, simple query orders are often close to a more elaborate forecast-based policy. A prospective trial should compare blinded reviews and new executions on equal resources, followed by a locked evaluation on new task families.
 
@@ -476,5 +479,47 @@ The first four rows have $S\in\{0,1\}$ and $Y\in\{-1,1\}$, with probabilities of
 
 \paragraph{Direction alone.}
 Condition on nonzero observations on each axis and run two-sided exact sign tests. Declare the product of their signs only when both $p$-values are at most 0.025. Under a zero product at least one null is true, so any declaration has probability at most 0.025. For a nonzero product, a wrong sign requires a wrong tail on at least one axis, each with probability at most 0.0125. This does not bound the magnitude. Power need not be monotone. Under the weak law it falls from 80.44\% to 78.92\% when increasing both sizes from 240 to 241. The companion tables include conservative product intervals using four binomial limits. The main analysis retains the multi-configuration bound.
+
+\clearpage
+\section{Do natural evaluator disagreements change the choice?}
+\label{app:airline}
+
+\paragraph{Archived Airline trials.}
+We use only the Airline portion of Im's \href{https://doi.org/10.5281/zenodo.23683806}{v9 replication package} \cite{r55}. We check hashes and match 1,200 records and 2,400 evaluations by model, task, condition and trial, retaining 1,178 completions, 19 timeouts and three safe stops. Conditions C0 through C3 cumulatively enable verification, correction and safe termination. The original judges without ($A$) and with ($P$) the policy document use GPT-4.1-mini twice, accepting a split vote. Native reward $H$ is a specified reference. On 60 stratified human examples, $H$ disagrees with the final task label in 13 cases, $A$ and $P$ in 27 each. These are unweighted sample counts.
+
+\paragraph{Design.}
+Hash-order 50 tasks and distribute them cyclically over five folds. Hold out one fold. Use the next two to reduce four candidates to two, then the remaining two to select a winner. Reset scores between rounds. Resolve ties by increasing condition index. For each model, rotate all six assignments of trials $a,b,c$. Only $c$ scores validation via $H$ on the held-out tasks. Review selects with $H(a)$, rerunning with the mean of $A(a)$ and $A(b)$. The hybrid substitutes $H(a)$ only where $A(a)$ and $P(a)$ differ. Direct selection pools the 40 training tasks.
+
+\begin{table}[!htb]
+\centering
+\caption{Airline validation successes by model (300 reused evaluations each). Different counts decisions that differ from staged review, out of 60. Direct selection also uses 600 evaluations. The best fixed policy is known only in hindsight.}
+\label{tab:airline}
+\begin{tabular}{lrrrrr}
+\toprule
+Rule & GPT-4.1-mini & GPT-4.1 & Combined & Different & Direct\\
+\midrule
+Fixed C0 & 124 & 148 & 272 & 48 & 272\\
+Fixed C1 & 136 & 154 & 290 & 42 & 290\\
+Fixed C2 & 148 & 164 & 312 & 36 & 312\\
+Fixed C3 & 138 & 150 & 288 & 54 & 288\\
+Initial $A$ & 140 & 150 & 290 & 34 & 289\\
+Policy $P$ & 131 & 148 & 279 & 48 & 282\\
+Hybrid & 136 & 147 & 283 & 38 & 275\\
+Review $H$ & 131 & 153 & 284 & 0 & 286\\
+Two $A$ & 140 & 146 & 286 & 41 & 290\\
+Two $H$ & 132 & 152 & 284 & 32 & 288\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.96\linewidth]{airline.png}
+\caption{Left, disagreements with native scoring found by comparing two judges. Right, counts of designs among 256 new partitions crossed with 24 priorities. For 205 partitions, priority alone can reverse the sign. For every priority, changing the partition can reverse it. These are sensitivity analyses on the same records.}
+\label{fig:airline}
+\end{figure}
+
+\paragraph{Label costs.}
+Across 30 distinct initial searches, leader-first reads 3,385 of 3,600 positions, entrant-first 3,404 and planning with $A$ 3,401. The uniform expectation is 3,455.48, against a retrospective minimum of 1,850. Native scores may be cheap enough to compute in full. No financial comparison follows.
 
 \end{document}

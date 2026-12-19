@@ -1,4 +1,4 @@
-"""Measure the 18 non-private reports locally. Requires psutil only in the profiling process.
+"""Measure the 20 non-private reports locally. Requires psutil only in the profiling process.
 
 Run after fetching the pinned inputs. The output is informational and intentionally
 not used as a pass/fail performance threshold. No original model requests are made.

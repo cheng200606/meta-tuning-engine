@@ -12,7 +12,7 @@ from fractions import Fraction
 
 from render_english_refs import bibliography
 from render_bibliography import library
-from render_evidence import supplement, budget_csv, coverage_csv
+from render_evidence import supplement, budget_csv, coverage_csv, airline_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / 'docs/paper'
@@ -51,6 +51,7 @@ def checksums():
         'mobile_audit.py', 'mobile_sensitivity.py', 'forecast_audit.py', 'fetch-mobile-labels.ps1', 'shared_audit.py',
         'telecom_replay.py', 'telecom_size.py', 'test_telecom_replay.py', 'telecom_figures.py', 'fetch-telecom.ps1',
         'telecom_components.py', 'telecom_budget.py', 'budget_figures.py', 'test_telecom_budget.py',
+        'airline_replay.py', 'airline_sensitivity.py', 'test_airline.py', 'airline_figure.py', 'fetch-airline.ps1',
         'render_evidence.py', 'export_paper_bundle.py', 'profile_replays.py',
         'english_figure.py', 'render_english_refs.py', 'render_bibliography.py', 'build-english.ps1', 'check_paper_pdf.py',
         'plan_retail_panel.py', 'test_retail_panel.py',
@@ -79,7 +80,7 @@ def check_english(tables):
     require(bib == bibliography(), 'Stale English references')
     bodies = re.findall(r'\\begin\{tabular\}.*?\n(.*?)\\end\{tabular\}',tex,re.S)
     selected = [tables[0],tables[2],tables[5]+tables[6],tables[8],
-                [tables[10][i][:-1] for i in (0,1,6,7,8,9)],tables[11],tables[12]]
+                [tables[10][i][:-1] for i in (0,1,6,7,8,9)],tables[11],tables[12],tables[13]]
     def numeric(values):
         return [None if value in ('--','—') else [float(x.replace(',','')) for x in value.replace('\\','').rstrip('%').split('/')]
                 for value in values[1:]]
@@ -254,13 +255,73 @@ def check_crossed(rows):
     require(below==123, 'Coverage diagnostic count')
 
 
+def check_airline(table):
+    """Check the full sensitivity grid without NumPy or the upstream ZIP."""
+    from itertools import permutations
+    air, sensitivity = read('airline'), read('airline-sensitivity')
+    require(air['sha256']==sensitivity['source'] and air['source']['files_checked']==3600, 'Airline source')
+    require(air['source']['terminal']=={'completed':1178,'safe_stop':3,'timeout':19}, 'Airline status')
+    a = air['observations']['all']
+    require(a['covered']==19 and a['missed']==573 and a['flagged']==51 and
+            a['versus_native']['A']['discordant']==592 and a['repeated_disagreements']['H']==280, 'Native checks')
+    for row in sensitivity['thresholds']:
+        require(row['covered']+row['missed']==row['disagreements'] and
+                row['covered']<=row['flagged'] and row['missed']>=549, 'Screening counts')
+    human = air['source']['human']
+    for name, item in human['unweighted'].items():
+        require(item['both_pass']+item['both_fail']+item['discordant']==60 and
+                item['pass_only']+item['reference_only']==item['discordant']==(13 if name=='H' else 27),
+                'Airline human adjudication')
+    methods = air['staged']['methods']
+    for row,k in zip(table,[*air['candidates'],'initial','policy','hybrid','review','rerun','full_pair'],strict=True):
+        s = methods[k]
+        require([*s['by_model'].values(),s['successes'],s['winner_disagreements'],
+                 air['direct']['methods'][k]['successes']]==list(map(int,row[1:])), 'Airline table '+k)
+        require(sum(s['by_model'].values())==sum(s['by_fold'])==s['successes'] and
+                sum(s['winners'])==60 and s['denominator']==600, 'Airline denominators')
+    require(methods['uniform']['expected_successes']==sum(methods[k]['successes'] for k in air['candidates'])/4==290.5,
+            'Fixed configurations')
+    require((methods['review']['successes'],methods['rerun']['successes'],
+             methods['rerun']['winner_disagreements'])==(284,286,41), 'Airline comparison')
+    ref = air['sensitivity']['comparisons']['pooled']
+    require(ref['task_percentiles_pp']==[-6.,5.16666667] and
+            ref['leave_one_range_pp']==[-3.40136054,1.36054422], 'Airline sensitivity')
+    records = [item for path in air['certificates']['paths'] for item in path['rounds']]
+    total = air['certificates']['total']
+    require(len(records)==total['stages']==60 and sum(r['pool'] for r in records)==total['pool']==3600 and
+            sum(r['lower'] for r in records)==total['lower']==1850 and
+            abs(sum(Fraction(r['uniform']) for r in records)-total['uniform'])<1e-8,
+            'Airline certificate costs')
+    for method,value in total['reads'].items():
+        require(sum(r['reads'][method] for r in records)==value,'Airline audit order '+method)
+    require(sensitivity['priorities']==[''.join(p) for p in permutations('0123')] and
+            len(sensitivity['values'])==len(sensitivity['task_folds'])==256, 'Stress layout')
+    all_gaps = []
+    for i, (folds,values) in enumerate(zip(sensitivity['task_folds'],sensitivity['values'],strict=True)):
+        ranking = sorted(range(50), key=lambda t:hashlib.sha256(f'airline-v9-stress:{i}:{t}'.encode()).digest())
+        require(folds==[sorted(ranking[k::5]) for k in range(5)] and len(values)==24, 'Stress folds')
+        gaps = []
+        for initial,h,b,g,d,changed in values:
+            require(0<=changed<=d<=60 and abs(h-b)<=10*changed and
+                    all(0<=v<=600 for v in (initial,h,b,g)), 'Airline design counts')
+            gaps.append(h-b)
+        all_gaps.append(gaps)
+    require(sum(min(x)<0<max(x) for x in all_gaps)==sensitivity['partition_sign_changes_with_priority']==205 and
+            sum(min(x)<0<max(x) for x in zip(*all_gaps,strict=True))==sensitivity['priority_sign_changes_with_partition']==24,
+            'Airline sign changes')
+    flat=[v for g in all_gaps for v in g]
+    require((sum(v<0 for v in flat),flat.count(0),sum(v>0 for v in flat),min(flat),max(flat))==
+            (2581,237,3326,-38,36), 'Airline gap distribution')
+    require((PAPER/'airline-grid.csv').read_text(encoding='utf8')==airline_csv(), 'Stale Airline CSV')
+
+
 def check_resources():
     from statistics import median
     info = read('runtime')
     review = (PAPER/'submission-review.md').read_text(encoding='utf8')
     commands = result_commands(True, False)
     passes = info['passes']
-    require(len(commands)==18 and len(passes)==3, 'Expected three timing passes')
+    require(len(commands)==20 and len(passes)==3, 'Expected three timing passes')
     for seq, p in enumerate(passes, 1):
         require(p['repetition']==seq and [v['report'] for v in p['runs']]==list(commands),
                 'Timed outputs')
@@ -285,9 +346,9 @@ def check_manuscript():
     doc = (PAPER / 'manuscript.md').read_text(encoding='utf8')
     lit = (PAPER / 'literature.md').read_text(encoding='utf8')
     refs = read('references')
-    require(len({r['url'] for r in refs}) == len(refs) == 54, 'Reference list')
+    require(len({r['url'] for r in refs}) == len(refs) == 57, 'Reference list')
     require(library(refs) == (PAPER / 'references.bib').read_text(encoding='utf8'), 'Stale BibTeX library')
-    require(sum(len(v['authors']) for v in refs) == 238 and
+    require(sum(len(v['authors']) for v in refs) == 253 and
             len({v['doi'] for v in refs if 'doi' in v}) == 16, 'Bibliographic metadata')
     for i, ref in enumerate(refs, 1):
         linked = f"[{ref['title']}]({ref['url']})"
@@ -308,11 +369,12 @@ def check_manuscript():
                 require((PAPER / path.split('#')[0]).is_file(), f'{md.name}: {path}')
     tables = re.findall(r'(?m)(?:^\|.*\|\n)+', doc)
     tables = [[[v.strip() for v in line.strip('|').split('|')] for line in t.splitlines()[2:]] for t in tables]
-    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10, 6, 7], 'Unexpected table structure')
+    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10, 6, 7, 10], 'Unexpected table structure')
     cited = check_english(tables)
     check_telecom(tables)
     check_budgets(tables[11])
     check_crossed(tables[12])
+    check_airline(tables[13])
     check_resources()
     require((PAPER/'data-tables.md').read_text(encoding='utf8')==supplement(),'Stale secondary results')
     from plan_retail_panel import build, SPLIT
@@ -411,7 +473,7 @@ def check_manuscript():
                 if 2*sum(math.comb(d,j) for j in range(min(i,d-i)+1)) / 2**d <= .025:
                     result += mass * math.comb(d,i)*p**i*(1-p)**(d-i)
         require(abs(result-r['power']['24']) < 1e-9, 'Exact planning calculation')
-    print(f'Validated 13 Chinese and 7 English tables, 308 budget rows, 175 analytic designs, 54 references ({cited} cited in English), '
+    print(f'Validated 14 Chinese and 8 English tables, 6,144 Airline designs, 308 budget rows, 175 analytic designs, 57 references ({cited} cited in English), '
           'Telecom counts, masked effect range and 8 planning scenarios.')
 
 
@@ -427,7 +489,8 @@ def result_commands(include_external, include_local):
         outputs.update({key:[sys.executable,'analysis/'+filename+'.py'] for key,filename in
                         [('mobile','mobile_audit'),('mobile-cost','mobile_sensitivity'),('shared','shared_audit'),
                          ('telecom','telecom_replay'),('telecom-size','telecom_size'),
-                         ('telecom-components','telecom_components'),('telecom-budget','telecom_budget')]})
+                         ('telecom-components','telecom_components'),('telecom-budget','telecom_budget'),
+                         ('airline','airline_replay'),('airline-sensitivity','airline_sensitivity')]})
     if include_local:
         outputs['retail'] = [str(SCRIPTS / 'out/tau2-bench-v2.0.0/.venv/Scripts/python.exe'),
                              'analysis/verify_retail_evidence.py']

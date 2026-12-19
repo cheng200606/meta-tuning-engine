@@ -44,6 +44,22 @@ def budget_csv():
     return out.getvalue()
 
 
+def airline_csv():
+    """Every post hoc partition and tie order. Decisions and validation uses differ."""
+    grid = read('airline-sensitivity')
+    stream = StringIO()
+    out = csv.writer(stream,lineterminator='\n')
+    out.writerow(['partition','tie_priority','decisions','validation_uses',*grid['columns'],
+                  'review_minus_rerun_n','review_minus_rerun_pp','effect_scoring_n',
+                  'effect_execution_n','interaction_n'])
+    for i,group in enumerate(grid['values']):
+        for order,cell in zip(grid['priorities'], group, strict=True):
+            a,h,b,g,_,_ = cell
+            out.writerow([i,'>'.join('C'+j for j in order),60,600,*cell,
+                          h-b,f'{(h-b)/6:.8f}',h-a,b-a,g-h-b+a])
+    return stream.getvalue()
+
+
 def coverage_csv():
     """Long-form hypothetical laws, including all comparisons and null cases."""
     coverage = read('crossed-coverage')['scenarios']
@@ -223,10 +239,54 @@ def supplement():
     table(['情景','等大首次','正确判正','等大下点','正确判正','最少合计时 N','对应 M','正确判正'], designs)
     out.append('此处只检验方向，两轴各做双侧 0.025 符号检验，取两者 p 值的较大者。若某一轴观测到的非零差全都同向，6 个仍不足以拒绝该轴的零假设，7 个可以。非零效应行均为正。两条零效应行不做功效反推，其错误判定率为正判与负判概率之和。若无独立先导证据，不能按表中任一行承诺真实效能。')
     out.append('[区间完整结果](crossed-coverage.json) · [方向完整结果](direction-power.json) · [二元计数枚举](../../analysis/crossed_coverage.py) · [方向阈值和样本规划](../../analysis/crossed_direction.py)')
+    out.append('## 9　航空域的判据、重复执行与多轮选择')
+    air = read('airline')
+    grid = read('airline-sensitivity')
+    out.append('数据来自 Im 的[论文](https://arxiv.org/abs/2611.14581v2)与[Zenodo v9](https://doi.org/10.5281/zenodo.23683806)，本文只分析航空记录。原论文已报告评审不一致。这里把既有分歧放入两轮淘汰流程。A 为不带策略文档的初判，P 为提供该文档的判定，H 为基准原生得分。两种评审均用 GPT-4.1-mini，不能作为两个独立证据源。')
+    groups = [('全部','全部',air['observations']['all'])]
+    for name,entry in air['observations']['by_model'].items():
+        groups.extend([(name,gate,obs) for gate,obs in entry['by_gate'].items()])
+    table(['模型','配置','例数','A 通过','P 通过','H 通过','仅 A 通过','仅 H 通过','两评审共同偏离 H','H 跨次不同'],
+          [[m,k,r['n'],r['scores']['A'],r['scores']['P'],r['scores']['H'],
+            r['versus_native']['A']['pass_only'],r['versus_native']['A']['reference_only'],r['missed'],
+            f"{r['repeated_disagreements']['H']}/{r['repeated_pairs']}"] for m,k,r in groups])
+    out.append('仅 A 和仅 H 是 A 与 H 的两两比较。每题、模型与配置内的三次执行构成三个无序对。A、P、H 的跨次不同依次为 88、48、280 对，分母各 1,200 对，彼此共享执行。H 的 581 个通过与 A 的 1,153 个通过只描述判据，不等于配置选型后的成功率。')
+    h = air['source']['human']
+    table(['判据','都通过','都不通过','仅判据通过','仅人评通过','不一致'],
+          [[k,*[r[x] for x in ('both_pass','both_fail','pass_only','reference_only','discordant')]]
+           for k,r in h['unweighted'].items()])
+    out.append('按上游 annotation_kit.py 的打乱规则与种子 20260803 复建匿名编号。逐项核对最终 A1 判定、分层、任务、模型、配置和评审记录。航空人评共 60 条，49 条 A1 初标一致，11 条需裁决。是分层选出的子集，表内未加权。')
+    table(['A 的平票','P 的平票','另查平票','需查','A 偏离 H','检出','遗漏','召回 %'],
+          [['拒绝' if '_' in r['initial'] else '通过','拒绝' if '_' in r['other'] else '通过',
+            '是' if r['also_check_ties'] else '否',r['flagged'],r['disagreements'],r['covered'],
+            r['missed'],f"{r['recall_pct']:.2f}"] for r in grid['thresholds']])
+    out.append('另查平票表示任一评审两票相异也送查。八种规则下遗漏的最小数为 549。分歧召回只针对指定 H。')
+    table(['规则','C0','C1','C2','C3','首轮与 H 异','异选','两轮成功','两轮 %','直选成功'],
+          [[k,*r['winners'],r['first_stage_disagreements'] if r['first_stage_disagreements'] is not None else '—',
+            r['winner_disagreements'],r['successes'],f"{r['success_pct']:.2f}",air['direct']['methods'][k]['successes']]
+           for k,r in air['staged']['methods'].items() if k!='uniform'])
+    out.append('各项按 60 个选择、600 个验证使用位置计。固定 C0 至 C3 分别对应无门控、加入核验、再加纠正、再加安全终止。均匀随机候选期望成功数为 290.5。按相同优先级，双轮每个初始搜索读取 120 个位置，直选需 160 个，二者并非同成本。')
+    out.append('initial、policy 与 hybrid 分别用 A(a)、P(a)、两票不同才换 H(a)。review 与 other 用 H(a) 与 H(b)。rerun、full_pair、policy_pair 使用两次 A、两次 H、两次 P。cross 和 reverse 将 A(a) 与 H(b)、H(a) 与 A(b) 取平均。strict 是 A(a) 平票不通过。复核 H(a) 相对两次 A 有 13 个选择验证得分更高，13 个更低，34 个相等。')
+    table(['模型','复核减重跑 pp','折内重采样 95% 范围','留一题极值'],
+          [[k,f"{r['observed_pp']:+.2f}",*[f"[{r[v][0]:+.2f}, {r[v][1]:+.2f}]" for v in
+             ('task_percentiles_pp','leave_one_range_pp')]] for k,r in air['sensitivity']['comparisons'].items()])
+    out.append('主优先级下单次改变判据为 (284−290)/600，即 −1.00 点。在 A 下再执行一次为 (286−290)/600，即 −0.67 点。前者减后者为 −0.33 点。两次完整 H 得 284，与单次相等。全部优先级对首轮划分的差值从 −3.00 至 +3.33 点。')
+    a = air['certificates']
+    table(['阶段','全量','事后下界','随机期望','入局优先','在榜优先','轮转','整题','A 规划','P 规划'],
+          [[k,v['pool'],v['lower'],f"{v['uniform']:.2f}",*[v['reads'][u] for u in
+            ('A_entrant','A_leader','A_cycle','A_rows','A_plan','P_plan')]]
+           for k,v in zip(('一','二','合计'),[*a['by_stage'],a['total']],strict=True)])
+    out.append('30 个初始搜索共享记录。将全体可读位置纳入核验，第二轮只看 H 第一轮的入选配置。A 规划在第一轮少于随机、第二轮多于随机。原生 H 可低成本取得时优先直接计算。')
+    table(['补充分析对比','负','零','正','最小','下四分位','中位','上四分位','最大'],
+          [[k,r['negative'],r['zero'],r['positive'],*[f'{x:+.2f}' for x in r['five_numbers']]]
+           for k,r in grid['sensitivity_pp'].items()])
+    out.append('分布单位为百分点，256 个额外划分 × 24 个平局顺序。两种判据各比较单次与双次，交互项等于 H 下增加执行的差减去 A 下增加执行的差。汇总与主划分分开展示。6,144 个格点不是独立样本，均值与符号频次不作显著性检验。')
+    out.append('[原始分析记录](airline-plan.md) · [补充分析记录](airline-sensitivity-plan.md) · [主要计数](airline.json) · [6,144 行 CSV](airline-grid.csv) · [分折与原始数组](airline-sensitivity.json) · [图 7](figures/airline.png)')
     return '\n\n'.join(out)+'\n'
 
 
 if __name__=='__main__':
     (ROOT/'data-tables.md').write_text(supplement(),encoding='utf8',newline='\n')
     (ROOT/'resource-grid.csv').write_text(budget_csv(),encoding='utf8',newline='\n')
+    (ROOT/'airline-grid.csv').write_text(airline_csv(),encoding='utf8',newline='\n')
     (ROOT/'coverage-grid.csv').write_text(coverage_csv(),encoding='utf8',newline='\n')

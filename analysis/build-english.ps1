@@ -26,13 +26,13 @@ try {
         [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry('neurips_2026.sty'),
             (Join-Path $draft 'neurips_2026.sty'),$true)
     } finally { $zip.Dispose() }
-    foreach ($file in @('main.tex','references.tex','comparison.png','telecom.png','budget.png','coverage.png')) {
+    foreach ($file in @('main.tex','references.tex','comparison.png','telecom.png','budget.png','coverage.png','airline.png')) {
         Copy-Item -LiteralPath (Join-Path $source $file) -Destination $draft
     }
     $flags = @('--untrusted','--keep-logs')
     if ($Offline) { $flags += '--only-cached' }
     # Preserve the first typesetting time of the archived draft only when reproducing it.
-    if ($Reproduce) { $env:SOURCE_DATE_EPOCH = '1797614398' } # 2026-12-18 17:19:58 UTC
+    if ($Reproduce) { $env:SOURCE_DATE_EPOCH = '1797652133' } # 2026-12-19 03:48:53 UTC
     & tectonic @flags main.tex
     if ($LASTEXITCODE) { throw 'English manuscript did not compile' }
     if (Select-String -Path 'main.log' -Pattern 'Missing character|Overfull|undefined references|undefined citations|Undefined control' -Quiet) {
