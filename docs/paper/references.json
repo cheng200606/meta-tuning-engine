@@ -931,5 +931,37 @@
       "Jane Lange",
       "Li-Yang Tan"
     ]
+  },
+  {
+    "author": "Claes M. Cassel et al.",
+    "year": 1976,
+    "title": "Some results on generalized difference estimation and generalized regression estimation for finite populations",
+    "venue": "Biometrika",
+    "url": "https://doi.org/10.1093/biomet/63.3.615",
+    "journal": "Biometrika",
+    "volume": "63",
+    "number": "3",
+    "pages": "615--620",
+    "doi": "10.1093/biomet/63.3.615",
+    "authors": [
+      "Claes M. Cassel",
+      "Carl E. Särndal",
+      "Jan H. Wretman"
+    ]
+  },
+  {
+    "author": "Weizhen Wang",
+    "year": 2015,
+    "title": "Exact Optimal Confidence Intervals for Hypergeometric Parameters",
+    "venue": "Journal of the American Statistical Association",
+    "url": "https://doi.org/10.1080/01621459.2014.966191",
+    "journal": "Journal of the American Statistical Association",
+    "volume": "110",
+    "number": "512",
+    "pages": "1491--1499",
+    "doi": "10.1080/01621459.2014.966191",
+    "authors": [
+      "Weizhen Wang"
+    ]
   }
 ]

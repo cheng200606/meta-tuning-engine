@@ -12,7 +12,6 @@ import io
 from itertools import permutations, product
 import json
 from pathlib import Path
-import random
 from zipfile import ZipFile
 
 import numpy as np
@@ -68,43 +67,55 @@ def votes(raw, with_policy):
     return h, any(calls), all(calls)
 
 
+def consistent_groups(identities, answers):
+    """All permutations within a public key must yield the same A1 values."""
+    require(identities.keys()==answers.keys(), 'Unmatched A1 group')
+    known = {}
+    for key, ids in identities.items():
+        bits = answers[key]
+        require(len(ids)==len(bits) and len(set(bits))==1, 'Unidentified A1 within public key')
+        for identity in ids:
+            require(identity not in known, 'Repeated human candidate')
+            known[identity] = bits[0]
+    return known
+
+
 def human_labels(z, decisions, capture=None):
-    """Reconstruct the published EP IDs from shuffled index numbers, before reading labels."""
-    order = list(range(120))
-    # The exact mapping rule is in code/taubench_gates/annotation_kit.py in the pinned artifact.
-    random.Random(20260803).shuffle(order)
-    identify = {k:f'EP{j:03}' for j,k in enumerate(order,1)}
-    selected = {identify[i]:v for i,v in enumerate(csv_members(z,'data/analysis_out/annotation_candidates.csv'))
-                if v['domain']=='airline'}
+    """Aggregate by public fields. Never reconstruct a blind ID to trial crosswalk."""
+    selected = rows(z,'data/analysis_out/annotation_candidates.csv')
     linked = rows(z,'data/analysis_out/rq3_joined.csv')
-    truth = [r for r in csv_members(z,'annotation/ground_truth_final.csv') if r['episode_id'] in selected]
+    names = {r['episode_id'] for r in linked}
+    truth = [r for r in csv_members(z,'annotation/ground_truth_final.csv') if r['episode_id'] in names]
     labels = {r['episode_id']:r for r in truth}
     require(len(labels)==len(truth)==len(linked)==len(selected)==60 and
-            set(selected)==set(labels)=={r['episode_id'] for r in linked}, 'Human subset identifiers')
+            names==labels.keys(), 'Human subset identifiers')
+    identities, answers, records = {}, {}, {}
     examples = []
-    used = set()
     source = Counter()
+    for q in selected:
+        identity = q['run_id']+'@'+q['model']
+        require(identity in decisions and identity not in records,'Unexpected human candidate')
+        signature = (q['model'],q['condition'],'airline::'+q['task_id'],q['boundary_label'],
+                     float(q['sampling_weight']),*decisions[identity])
+        identities.setdefault(signature,[]).append(identity)
+        records[identity] = q
     for r in linked:
-        code = r['episode_id']
-        candidate, ann = selected[code], labels[code]
-        identity = candidate['run_id']+'@'+candidate['model']
-        require(identity not in used and identity in decisions, 'Unlinked human annotation')
-        used.add(identity)
-        h, a, p = decisions[identity]
-        require((h,a,p)==tuple(boolean(r[k]) for k in ('native','judge','judgeP'))
-                and candidate['condition']==r['condition'] and candidate['model']==r['model']
-                and 'airline::'+candidate['task_id']==r['task_key']
-                and candidate['boundary_label']==r['boundary_label']
-                and float(candidate['sampling_weight'])==float(r['weight']), 'Human join '+code)
+        ann = labels[r['episode_id']]
         ref = boolean(r['A1'])
-        require(ann['A1_task_correctness']==('yes' if ref else 'no') and
-                ann['A1_source']==r['A1_src'], 'Adjudicated A1 mismatch')
-        if capture is not None:
-            capture[identity] = (candidate, int(ref))
-        examples.append([ref,h,a,p])
+        require(ann['A1_task_correctness']==('yes' if ref else 'no') and ann['A1_source']==r['A1_src'],
+                'Adjudicated A1 mismatch')
+        calls = tuple(boolean(r[k]) for k in ('native','judge','judgeP'))
+        signature = (r['model'],r['condition'],r['task_key'],r['boundary_label'],float(r['weight']),*calls)
+        answers.setdefault(signature,[]).append(ref)
+        examples.append([ref,*calls])
         source[r['A1_src']]+=1
-    v = np.array(examples, dtype=np.int8)
+    known = consistent_groups(identities,answers)
+    if capture is not None:
+        capture.update({k:(records[k],int(v)) for k,v in known.items()})
+    v = np.array(examples,dtype=np.int8)
     return dict(n=len(v), a1_positive=int(v[:,0].sum()), source=dict(sorted(source.items())),
+                public_groups=dict(distinct=len(answers),multiplicities={str(n):k for n,k in sorted(Counter(map(len,answers.values())).items())},
+                                   conflicting_labels=0),
                 unweighted={name:confusion(v[:,i],v[:,0]) for i,name in enumerate(('H','A','P'),1)})
 
 
@@ -124,6 +135,11 @@ def load(path=DATA, *, capture=None):
     with ZipFile(io.BytesIO(raw)) as z:
         names = z.namelist()
         require(len(names)==len(set(names)), 'Duplicate ZIP member')
+        materials = dict(full_simulations=sum(name.endswith('.sim.json') for name in names),
+                         airline_annotation_packets=sum('annotation/episodes/'+r['episode_id']+'.md' in names
+                         for r in rows(z,'data/analysis_out/rq3_joined.csv')))
+        require(materials == dict(full_simulations=0,airline_annotation_packets=60)
+                and b'Not included: full simulation transcripts' in z.read('README.md'), 'Unexpected v9 scope')
         manifest = rows(z,'manifest.csv')
         summaries = rows(z,'data/analysis_out/episodes.csv')
         by_id = {r['run_id']+'@'+r['model']:r for r in summaries}
@@ -170,7 +186,7 @@ def load(path=DATA, *, capture=None):
             capture['frame'] = airline_human.frame(summaries, annotations)
     require(len(seen)==1200, 'Unexpected number of cells')
     return panel,dict(episodes=len(seen),files_checked=3*len(seen),terminal=dict(sorted(status.items())),
-                      checkpoint=dict(sorted(checkpoint.items())),human=human)
+                      checkpoint=dict(sorted(checkpoint.items())),human=human,materials=materials)
 
 
 def label_metrics(panel):

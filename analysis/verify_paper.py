@@ -53,6 +53,8 @@ def checksums():
         'advice_figure.py', 'count_advice.py', 'test_count_advice.py', 'placement_replay.py', 'test_placement_replay.py',
         'telecom_replay.py', 'telecom_size.py', 'test_telecom_replay.py', 'telecom_figures.py', 'fetch-telecom.ps1',
         'telecom_components.py', 'telecom_budget.py', 'budget_figures.py', 'test_telecom_budget.py',
+        'airline_draw.py', 'test_airline_draw.py',
+        'airline_human.py', 'test_airline_human.py', 'airline_followup.py', 'test_airline_followup.py',
         'airline_replay.py', 'airline_sensitivity.py', 'test_airline.py', 'airline_figure.py', 'fetch-airline.ps1',
         'render_evidence.py', 'export_paper_bundle.py', 'profile_replays.py',
         'english_figure.py', 'render_english_refs.py', 'render_bibliography.py', 'build-english.ps1', 'check_paper_pdf.py',
@@ -82,9 +84,9 @@ def check_english(tables):
     require(bib == bibliography(), 'Stale English references')
     bodies = re.findall(r'\\begin\{tabular\}.*?\n(.*?)\\end\{tabular\}',tex,re.S)
     selected = [tables[0],tables[2],tables[5]+tables[6],tables[8],
-                [tables[10][i][:-1] for i in (0,1,6,7,8,9)],tables[11],tables[12],tables[13],tables[14]]
+                [tables[10][i][:-1] for i in (0,1,6,7,8,9)],tables[11],tables[12],tables[13],tables[14],tables[15],tables[16]]
     def numeric(values):
-        return [None if value in ('--','—') else [float(x.replace(',','')) for x in value.replace('\\','').rstrip('%').split('/')]
+        return [None if value in ('--','—') else [float(x.replace(',','')) for x in value.replace('\\','').replace('$','').replace('−','-').rstrip('%').split('/')]
                 for value in values[1:]]
     for body,expected in zip(bodies,selected,strict=True):
         rows = [[v.strip() for v in line.rstrip()[:-2].split('&')] for line in body.splitlines()
@@ -255,6 +257,64 @@ def check_crossed(rows):
             fields += ['—','—']
         require(row[1:]==fields,'Planning table '+key)
     require(below==123, 'Coverage diagnostic count')
+
+
+def check_airline_humans(labels, plans):
+    data = read('airline')
+    r = data['human_validation']
+    require(data['source']['materials']==dict(full_simulations=0, airline_annotation_packets=60) and
+            data['source']['human']['public_groups']==dict(distinct=58, multiplicities={'1':56,'2':2},
+                conflicting_labels=0), 'Scope of public human labels')
+    strata = r['strata']
+    require(len(strata)==16 and sum(s['population'] for s in strata.values())==1200 and
+            sum(s['sampled'] for s in strata.values())==60 and
+            all(Fraction(s['weight'])==Fraction(s['population'],s['sampled']) for s in strata.values()),
+            'A1 frame')
+    a = r['pooled']
+    require((a['union'],a['cancelled'],a['nonzero'],a['mass'],a['sampled_mass'],a['sampled_nonzero'],
+             a['discordant_nonzero'])==(670,10,660,820,44,32,7),'Validation coverage')
+    values = [*r['by_model'].values(), a]
+    for row, q in zip(labels, values, strict=True):
+        w = {int(k):v for k,v in q['coefficients'].items()}
+        den = q['pairs']
+        b = q['bounds']
+        lo, hi = b['range_numerators']
+        require(sum(w.values())==q['nonzero'] and sum(x*v for x,v in w.items())==0 and
+                sum(abs(x)*v for x,v in w.items())==q['mass'] and
+                hi-lo==q['mass']-q['sampled_mass'] and b['unknown_nonzero']==q['nonzero']-q['sampled_nonzero'],
+                'Signed multiplicities')
+        num = q['native_counts'][0]-q['native_counts'][1]
+        require(list(map(int,row[1:4]))==[den,q['nonzero'],q['sampled_nonzero']] and
+                [float(v.replace('−','-')) for v in row[4:]]==
+                [round(100*x/den,2) for x in (num,b['mixed_numerator'],lo,hi)], 'Human endpoints table')
+        for k in ('direct','difference'):
+            est = q['design'][k]
+            require(est['intersected_95_pp']==b['range_pp'] and
+                    round(float(100*Fraction(est['estimated_total'])/den),8)==est['pp'], 'A1 estimator')
+    b = a['bounds']
+    require(b['first_feasible']==dict(positive=0,negative=1,plus_5pp=15,minus_5pp=16) and
+            b['error_limits'][1]==dict(at_most=1,low=-1,high=3) and
+            b['known_numerator']==-10 and b['unknown_by_magnitude']=={'1':480,'2':148}, 'A1 sensitivity')
+    d = r['followup']
+    require(d['offset']==-390 and d['denominator']==600 and d['tail']=='1/40', 'A1 draw target')
+    for t, row in zip(('10','5','1','0'),plans,strict=True):
+        for scheme,N in [('positions',776),('census_first',480)]:
+            p = d[scheme]
+            info = p['targets'][t]
+            n = info['draw']
+            require(p['population']==N and len(p['max_width'])==N+1 and
+                    n==next(i for i,x in enumerate(p['max_width']) if x<=6*int(t)) and
+                    info['limits'][1]-info['limits'][0]==p['max_width'][n], 'A1 precision')
+            f = Fraction(info['coverage']['minimum_fraction'])
+            require(Fraction(19,20)<=f<=1 and info['coverage']['minimum_pct']==round(float(100*f),8),
+                    'A1 worst-case coverage')
+        light, both = [d[x]['targets'][t] for x in ('census_first','positions')]
+        m = both['draw']
+        mean = Fraction(m)-Fraction(148*m*(m-1),776*775)
+        require(Fraction(both['unique_including_census']['mean_fraction'])==mean and
+                row[1:]==[str(b['minimum_new_for_width_pp'][t]),str(light['draw']),str(light['draw']+148),
+                           f"{light['coverage']['minimum_pct']:.2f}%",str(m),f"{float(mean):.2f}"],
+                'A1 follow-up table')
 
 
 def check_airline(table):
@@ -495,10 +555,10 @@ def check_manuscript():
     doc = (PAPER / 'manuscript.md').read_text(encoding='utf8')
     lit = (PAPER / 'literature.md').read_text(encoding='utf8')
     refs = read('references')
-    require(len({r['url'] for r in refs}) == len(refs) == 59, 'Reference list')
+    require(len({r['url'] for r in refs}) == len(refs) == 61, 'Reference list')
     require(library(refs) == (PAPER / 'references.bib').read_text(encoding='utf8'), 'Stale BibTeX library')
-    require(sum(len(v['authors']) for v in refs) == 262 and
-            len({v['doi'] for v in refs if 'doi' in v}) == 20, 'Bibliographic metadata')
+    require(sum(len(v['authors']) for v in refs) == 266 and
+            len({v['doi'] for v in refs if 'doi' in v}) == 22, 'Bibliographic metadata')
     for i, ref in enumerate(refs, 1):
         linked = f"[{ref['title']}]({ref['url']})"
         require(f"[{i}] {ref['author']} ({ref['year']}). {linked}. {ref['venue']}." in doc and
@@ -518,12 +578,13 @@ def check_manuscript():
                 require((PAPER / path.split('#')[0]).is_file(), f'{md.name}: {path}')
     tables = re.findall(r'(?m)(?:^\|.*\|\n)+', doc)
     tables = [[[v.strip() for v in line.strip('|').split('|')] for line in t.splitlines()[2:]] for t in tables]
-    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10, 6, 7, 10, 7], 'Unexpected table structure')
+    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10, 6, 7, 10, 7, 3, 4], 'Unexpected table structure')
     cited = check_english(tables)
     check_telecom(tables)
     check_budgets(tables[11])
     check_crossed(tables[12])
     check_airline(tables[13])
+    check_airline_humans(tables[15],tables[16])
     check_active()
     check_advice(tables[14])
     check_resources()
@@ -624,7 +685,7 @@ def check_manuscript():
                 if 2*sum(math.comb(d,j) for j in range(min(i,d-i)+1)) / 2**d <= .025:
                     result += mass * math.comb(d,i)*p**i*(1-p)**(d-i)
         require(abs(result-r['power']['24']) < 1e-9, 'Exact planning calculation')
-    print(f'Validated 15 Chinese and 9 English tables, 7,792 score vectors, 512 active-order priorities, 6,144 Airline designs, 308 budget rows, 175 coverage designs, 59 references ({cited} cited in English), '
+    print(f'Validated 17 Chinese and 11 English tables, 7,792 score vectors, 512 active-order priorities, 6,144 Airline designs, 308 budget rows, 175 coverage designs, 61 references ({cited} cited in English), '
           'Telecom counts, masked effect range and 8 planning scenarios.')
 
 

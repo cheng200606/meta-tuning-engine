@@ -9,6 +9,8 @@ from fractions import Fraction
 from itertools import accumulate
 from math import sqrt
 
+import airline_followup
+
 
 def check(ok, message):
     if not ok:
@@ -165,4 +167,5 @@ def validate(primary, folds, triples, models, candidates, human_frame):
     all_rows = audit(*(occurrences[s] for s in steps), native, human, strata)
     check(all_rows['pairs'] == 600 and all_rows['native_counts'] ==
           [primary['methods'][s]['successes'] for s in steps], 'Overall score mismatch')
-    return dict(strata=info, pooled=all_rows, by_model=report)
+    return dict(strata=info, pooled=all_rows, by_model=report,
+                followup=airline_followup.design(all_rows['bounds'], all_rows['pairs']))

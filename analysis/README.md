@@ -4,6 +4,8 @@
 
 [论文、证据表与复现命令](../docs/paper/README.md)。运行 `analysis/.venv/Scripts/python.exe -X utf8 analysis/verify_paper.py` 只读核对结果和文件哈希。加 `--recompute` 重算两版 G0 的回放与功效。加 `--external` 先执行 fetch-arb-dev.ps1、fetch-mobile-labels.ps1、fetch-telecom.ps1 和 fetch-airline.ps1，核对四个公开来源。主动选样与多重覆盖需要 SciPy。测试依赖与 Python 3.12 的隔离安装命令见[复算说明](../docs/paper/README.md)。加 `--local-retail` 需本机的原校准记录和固定 τ² 环境。所有复算均不调用付费推理。
 
+[航空抽检工具](../docs/paper/airline-adjudication.md)在公开来源已就绪后可运行 `analysis/.venv/Scripts/python.exe -X utf8 analysis/airline_draw.py audit`。该命令只核对固定验证比较，不生成抽检样本。完整模拟原文未随 v9 发布，不能直接对未审记录补作人评。
+
 [补充结果表](../docs/paper/data-tables.md)涵盖分歧分解、候选前二名、单项判据消融、题量曲线和限额结果。[开发排程](../docs/paper/retail-design.json)由 plan_retail_panel.py 离线生成，未触发请求。paired_search_blocks.py 处理多个独立搜索共用的终评，输入契约见[前瞻方案](../docs/paper/protocol.md)。两者均不改变现有冻结规则或单次终评入口。
 
 ## G0 v1.1 离线核验

@@ -6,11 +6,11 @@ import io
 from itertools import combinations, product
 import json
 from pathlib import Path
-import random
 import unittest
 from zipfile import ZipFile
 
 import airline_human as ah
+from airline_replay import consistent_groups
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +79,13 @@ class FiniteLabels(unittest.TestCase):
                 variance = sum((x-target)**2 for x in scores)/len(scores)
                 self.assertLessEqual(variance, F(results[0]['upper_variance_total']))
 
+    def test_grouped_public_match_with_ambiguous_labels(self):
+        ids = {'x':['a','b']}
+        self.assertEqual(consistent_groups(ids,{'x':[0,0]}),{'a':0,'b':0})
+        for obs in ({'x':[0,1]},{'x':[1]},{'y':[1,1]}):
+            with self.assertRaises(ValueError):
+                consistent_groups(ids,obs)
+
     def test_invalid_inputs_and_census(self):
         a, b, h = Counter('a'), Counter('b'), {'a': 0, 'b': 1}
         for lhs, vals, design in [(Counter('aa'), h, {'s':'ab'}),
@@ -101,17 +108,21 @@ class IndependentArchive(unittest.TestCase):
                 return list(csv.DictReader(io.StringIO(z.read(file+'.csv').decode('utf-8-sig'))))
             frame = read('data/analysis_out/episodes')
             candidates = read('data/analysis_out/annotation_candidates')
-            truth = read('annotation/ground_truth_final')
+            truth = {q['episode_id']:q['A1_task_correctness'] for q in read('annotation/ground_truth_final')}
+            public = [r for r in read('data/analysis_out/rq3_joined') if r['domain']=='airline']
         cls.rows = [r for r in frame if r['domain']=='airline']
-        order = list(range(120))
-        random.Random(20260803).shuffle(order)
         cls.labels = {}
-        for row in truth:
-            q = candidates[order[int(row['episode_id'][2:])-1]]
-            if q['domain']=='airline':
-                key = (q['model'],q['condition'],int(q['trial']),int(q['task_id']))
-                cls.labels[key] = (int(row['A1_task_correctness']=='yes'),
-                                   F(int(q['stratum_population']), int(q['stratum_sampled'])),q)
+        # Even without any judge flags, the weaker groups below identify A1.
+        for q in candidates:
+            if q['domain']!='airline':
+                continue
+            matches = [truth[r['episode_id']] for r in public
+                       if r['task_key']=='airline::'+q['task_id'] and
+                       all(q[k]==r[k] for k in ('model','condition','boundary_label'))]
+            if len(set(matches)) != 1:
+                raise ValueError('Task group does not determine A1')
+            key = (q['model'],q['condition'],int(q['trial']),int(q['task_id']))
+            cls.labels[key] = (int(matches[0]=='yes'),F(int(q['stratum_population']),int(q['stratum_sampled'])),q)
 
     def test_scalar_from_source_records(self):
         self.assertEqual(len(self.labels),60)

@@ -370,7 +370,7 @@ A 为零或首项已覆盖全部要求时，直接固定答案。其余暂按成
 
 #### 9.6　航空客服的两种现成判据
 
-电信的差异来自人为省略检查。航空实验以无门控为 C0，逐步加入核验、纠正、安全终止得到 C1、C2、C3。两个基座分别为 GPT-4.1-mini 和 GPT-4.1。在独立发布的航空记录 [55] 中，现成语言评审与原生判据有 592/1,200 条分歧。改给同一评审策略文档，只能用两种评审之间的分歧找出其中 19 条。两轮选型中复核与重跑有 41/60 次异选，验证成功数为 284 对 286，差 −0.33 点。按折内任务整组重采样一万次并重选，95% 百分位范围为 [−6.00, +5.17] 点。留一题重算从 −3.40 至 +1.36 点。见附录 H。
+电信的差异来自人为省略检查。航空实验以无门控为 C0，逐步加入核验、纠正、安全终止得到 C1、C2、C3。两个基座分别为 GPT-4.1-mini 和 GPT-4.1。在独立发布的航空记录 [55] 中，现成语言评审与原生判据有 592/1,200 条分歧。改给同一评审策略文档，只能用两种评审之间的分歧找出其中 19 条。两轮选型中复核与重跑有 41/60 次异选，验证成功数为 284 对 286，差 −0.33 点。按折内任务整组重采样一万次并重选，95% 百分位范围为 [−6.00, +5.17] 点。留一题重算从 −3.40 至 +1.36 点。人评仅覆盖 32/660 条影响差值的记录，见附录 H、K。
 
 <!-- page -->
 
@@ -611,7 +611,7 @@ G0 两批归档分别来自 2026 年 11 月 10 日和 19 日。后者的原快�
 
 #### H.1　让选择与验证分开
 
-Im [55] 已报告评审分歧。本文只取该公开归档的航空记录，按模型、任务、配置和执行号共同索引，核对 1,200 份执行与 2,400 份评审文件。其中正常完成 1,178 条、安全终止 3 条、超时 19 条，全部沿用原生结果。初判 A 和带文档的 P 各有两票，一票通过即算成功。原生 H 核对基准要求，不能代替人评。60 条分层人工样本中，H 相对最终任务正确性多判通过 6 条、少判 7 条，A 和 P 各有 27 条不一致，未作总体外推。
+Im [55] 已报告评审分歧。本文只取该公开归档的航空记录，按模型、任务、配置和执行号共同索引，核对 1,200 份执行与 2,400 份评审文件。其中正常完成 1,178 条、安全终止 3 条、超时 19 条，全部沿用原生结果。初判 A 和带文档的 P 各有两票，一票通过即算成功。原生 H 核对基准要求，不能代替人评。60 条分层人工样本中，H 相对最终任务正确性多判通过 6 条、少判 7 条，A 和 P 各有 27 条不一致。选型差的人评范围见附录 K。
 
 将 50 题按固定哈希排序，轮转分为五折。留一折验证，在后续两折 20 题上从四种门控配置筛至两个，再在另两折上选一个。a、b 两次执行用于选择，余下 c 只在验证折读取 H。遍历三次记录的六个排列，对两基座分别选型。分数相等依次优先 C0 至 C3。各轮独立计分。
 
@@ -684,6 +684,41 @@ Im [55] 已报告评审分歧。本文只取该公开归档的航空记录，按
 
 <!-- page -->
 
+### 附录 K　哪些人工裁决能改变验证结论
+
+#### K.1　固定选择，替换验证读数
+
+只改变表 14 的验证标准，保留全部冠军。按模型、配置、任务和执行编号合并记录 i，记复核组与重跑组使用次数之差为 wᵢ，最终人工任务正确性为 Yᵢ。设 D 是配对总数，目标是 100 Σ wᵢYᵢ / D。600 对判断共涉及 670 条记录，其中 10 条相消。余下 660 条的绝对系数和为 820。已有 60 条分层人评 [55] 覆盖其中 32 条，绝对系数和 44，7 条与原生 H 不同。
+
+表 16　有效指系数非零，有人评仅计有效记录。其余列为复核减重跑的百分点差。混合列仅替换已有人工裁决。末两列是未标注处允许任意二元值时的可达端点。
+
+| 基座 | D | 有效 | 有人评 | 原生 | 混合 | 最低 | 最高 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GPT-4.1-mini | 300 | 320 | 15 | −3.00 | −2.33 | −60.00 | 59.67 |
+| GPT-4.1 | 300 | 340 | 17 | 2.33 | 2.67 | −70.00 | 69.00 |
+| 合计 | 600 | 660 | 32 | −0.33 | 0.17 | −65.00 | 64.33 |
+
+按模型、任务、配置和边界判定合并为 58 组。两组各有两条记录，同组 A1 一致，无需私有编号映射。已知项的加权和为 −10。其余项中，令负权项通过、正权项失败得下界 −390，反向得上界 386。混合分子为 1，另有一处权重为 2 的改判就可能使之为 −1。按 wᵢ(1−2Hᵢ) 排序可知，若要达到至少 +5 点或至多 −5 点，分别至少还需 15 或 16 处与 H 不同。
+
+按原作者层内等概率抽样设计，核对 16 层的总体数 N 与样本数 n。用 N/n 扩张样本贡献得 −33.27 点，用原生总差加扩张残差 [60] 得 +9.59 点。若层间独立，两种估计的分子方差都至多为各层 N(N−n)Σwᵢ²/[n(N−1)] 之和，因为单项贡献的平方至多为 wᵢ²。四层各仅抽一条。以切比雪夫界构造的逐项 95% 区间均覆盖整个可行范围，不能判定方向。
+
+#### K.2　新增裁决的两种保证
+
+尚缺 148 条双倍权重及 480 条单倍权重的人评。一次可靠裁决使可能范围全宽缩小 100|wᵢ|/D 点，故先标绝对权重大的记录最省。若接受抽样不确定性，可将负权标签换为 1−Yᵢ。分子等于 −390 加 776 个位置上变换后的成功总数。同一记录的两个位置沿用同一份裁决。
+
+表 17　新裁决数规划。全查双倍后，从 480 个单倍位置抽 n 个。最后两列为直接在 776 个位置抽取时的样本量和去重后的期望数。最小覆盖仅指先查双倍方案。原包不含未审记录的完整模拟对话，执行方案须先取得同一批对话。未新采人评。
+
+| 目标全宽 | 确定性 | n | 新裁决 | 最小覆盖 | 直接抽取 | 期望裁决 |
+|---|---:|---:|---:|---:|---:|---:|
+| 10 点 | 568 | 168 | 316 | 95.05% | 357 | 325.72 |
+| 5 点 | 598 | 325 | 473 | 95.08% | 598 | 510.14 |
+| 1 点 | 622 | 471 | 619 | 96.15% | 767 | 622.42 |
+| 0 点 | 628 | 480 | 628 | 100.00% | 776 | 628.00 |
+
+固定 n 无放回均匀抽取，保留两侧含观测值的超几何尾概率均大于 1/40 的成功总数 [61]。每侧错拒概率至多 1/40。枚举所有 n 和观测值后取满足全宽的首个 n，再查所有总体总数下的覆盖。每行只适用于事先选定的一次抽检，不保证判断方向、追加抽检时的覆盖或新任务上的效果。
+
+<!-- page -->
+
 ### 参考文献
 
 [1] Junjie Chen (2026). [When Agent Evaluation Becomes Unreliable: An Empirical Study of Oracle Failures and Configuration-Dependent Measurement in an LLM Agent Benchmark](https://arxiv.org/abs/2610.16067). arXiv.
@@ -722,13 +757,13 @@ Im [55] 已报告评审分歧。本文只取该公开归档的航空记录，按
 
 [18] Ian Waudby-Smith & Aaditya Ramdas (2020). [Confidence sequences for sampling without replacement](https://arxiv.org/abs/2006.04347). arXiv.
 
-<!-- page -->
-
-### 参考文献（续）
-
 [19] Ian Waudby-Smith et al. (2021). [RiLACS: Risk-Limiting Audits via Confidence Sequences](https://arxiv.org/abs/2107.11323). arXiv.
 
 [20] Zairah Mustahsan et al. (2025). [Stochasticity in Agentic Evaluations: Quantifying Inconsistency with Intraclass Correlation](https://arxiv.org/abs/2512.06710). arXiv.
+
+<!-- page -->
+
+### 参考文献（续）
 
 [21] Mirco Milletarì & Tuhin Kundu (2026). [A Hierarchical Statistical Framework for Evaluating Agent Reliability](https://arxiv.org/abs/2611.19614). arXiv.
 
@@ -762,10 +797,6 @@ Im [55] 已报告评审分歧。本文只取该公开归档的航空记录，按
 
 [36] 赵睿卓等 (2024). [大语言模型评估技术研究进展](https://sjcj.nuaa.edu.cn/sjcjycl/article/html/202403002?st=search). 数据采集与处理.
 
-<!-- page -->
-
-### 参考文献（续）
-
 [37] Ziqiang Wang et al. (2026). [Benchmarking LLM Judges for Mobile Agent Evaluation](https://arxiv.org/abs/2608.11434). arXiv.
 
 [38] Thomas Erlebach et al. (2023). [Sorting and Hypergraph Orientation under Uncertainty with Predictions](https://www.ijcai.org/proceedings/2023/619). IJCAI.
@@ -773,6 +804,10 @@ Im [55] 已报告评审分歧。本文只取该公开归档的航空记录，按
 [39] Tomer Grossman et al. (2020). [Instance Complexity and Unlabeled Certificates in the Decision Tree Model](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2020.56). ITCS.
 
 [40] Alison Hsiang-Hsuan Liu & Nikhil S. Mande (2026). [Instance complexity of Boolean functions](https://dmtcs.episciences.org/15917). DMTCS.
+
+<!-- page -->
+
+### 参考文献（续）
 
 [41] Thomas Erlebach et al. (2016). [Query-competitive algorithms for cheapest set problems under uncertainty](https://www.sciencedirect.com/science/article/pii/S0304397515010865). Theoretical Computer Science.
 
@@ -811,3 +846,7 @@ Im [55] 已报告评审分歧。本文只取该公开归档的航空记录，按
 [58] Moses Charikar et al. (2002). [Query Strategies for Priced Information](https://doi.org/10.1006/jcss.2002.1828). Journal of Computer and System Sciences.
 
 [59] Guy Blanc et al. (2021). [Query strategies for priced information, revisited](https://epubs.siam.org/doi/10.1137/1.9781611976465.99). SODA.
+
+[60] Claes M. Cassel et al. (1976). [Some results on generalized difference estimation and generalized regression estimation for finite populations](https://doi.org/10.1093/biomet/63.3.615). Biometrika.
+
+[61] Weizhen Wang (2015). [Exact Optimal Confidence Intervals for Hypergeometric Parameters](https://doi.org/10.1080/01621459.2014.966191). Journal of the American Statistical Association.

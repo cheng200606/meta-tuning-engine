@@ -32,7 +32,7 @@ try {
     $flags = @('--untrusted','--keep-logs')
     if ($Offline) { $flags += '--only-cached' }
     # Preserve the first typesetting time of the archived draft only when reproducing it.
-    if ($Reproduce) { $env:SOURCE_DATE_EPOCH = '1797677778' } # 2026-12-19 10:56:18 UTC
+    if ($Reproduce) { $env:SOURCE_DATE_EPOCH = '1797687970' } # 2026-12-19 13:46:10 UTC
     & tectonic @flags main.tex
     if ($LASTEXITCODE) { throw 'English manuscript did not compile' }
     if (Select-String -Path 'main.log' -Pattern 'Missing character|Overfull|undefined references|undefined citations|Undefined control' -Quiet) {

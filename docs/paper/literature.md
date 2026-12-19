@@ -1,8 +1,8 @@
 # 从代理判分到配置选择的研究地图
 
-检索覆盖截至 2026-12-19 可公开核实的中英文资料。下表是有明确选择标准的范围综述，共 59 项研究及综述。链接指向论文、论文集、期刊或作者存档。以 arXiv 标记的条目只沿用所链接版本的题名和首次公开年份，不能据此判断同行评议状态。另列数据、代码和投稿规范。没有做带全量命中计数的系统评价或元分析。
+检索覆盖截至 2026-12-19 可公开核实的中英文资料。下表是有明确选择标准的范围综述，共 61 项研究及综述。链接指向论文、论文集、期刊或作者存档。以 arXiv 标记的条目只沿用所链接版本的题名和首次公开年份，不能据此判断同行评议状态。另列数据、代码和投稿规范。没有做带全量命中计数的系统评价或元分析。
 
-[BibTeX 文献库](references.bib)和[完整书目](references.json)共记录 262 个署名位置。键 r1 至 r59 与下表、中文稿及英文源文件引用键对应，英文版面按引用顺序重新编号。34 条 arXiv 链接另存核查版本，含以期刊版列出的第 50 项。出版信息按期刊或会议页面列示，收录 20 个已查得的 DOI。缺失字段不作推测。
+[BibTeX 文献库](references.bib)和[完整书目](references.json)共记录 266 个署名位置。键 r1 至 r61 与下表、中文稿及英文源文件引用键对应，英文版面按引用顺序重新编号。34 条 arXiv 链接另存核查版本，含以期刊版列出的第 50 项。出版信息按期刊或会议页面列示，收录 22 个已查得的 DOI。缺失字段不作推测。
 
 ## 研究定位
 
@@ -88,8 +88,12 @@
 | 57 | [How Benchmarks Mis-Score Computer-Use Agents](https://arxiv.org/abs/2607.28367) · Zihan Dong 等，arXiv 2026 | 区分任务、观察、评分与报告阶段的问题，并审查已判失败的公开轨迹。 | 只复核失败不足以估计误放率。单列两票共同误判和成功样本的复查。 |
 | 58 | [Query Strategies for Priced Information](https://doi.org/10.1006/jcss.2002.1828) · Moses Charikar et al.，Journal of Computer and System Sciences 2002 | 给查询项设价，以同一实例的最低证明开销衡量在线策略。 | 借用计价思路，本文总分提示定理限于单价相等，不延伸到任意报价。 |
 | 59 | [Query strategies for priced information, revisited](https://epubs.siam.org/doi/10.1137/1.9781611976465.99) · Guy Blanc et al.，SODA 2021 | 在一般布尔函数求值中讨论查询策略，分析与输入影响度的关系。 | 目标为前 k 名集合。只在两候选时直接化成单个二元阈值，不用一般布尔结果替代精确推导。 |
+| 60 | [Some results on generalized difference estimation and generalized regression estimation for finite populations](https://doi.org/10.1093/biomet/63.3.615) · Claes M. Cassel et al.，Biometrika 63, 615–620 (1976) | 讨论有限总体的广义差值和回归估计，利用全体可得的辅助变量。 | 将已知原生总差加上分层扩张残差。辅助判据与人评关联弱或稀疏时不保证样本上更准确。 |
+| 61 | [Exact Optimal Confidence Intervals for Hypergeometric Parameters](https://doi.org/10.1080/01621459.2014.966191) · Weizhen Wang，Journal of the American Statistical Association 110, 1491–1499 (2015) | 研究给定总体规模时成功总数的精确单侧及双侧区间，分析近似区间的最低覆盖率。 | 采用可直接逐项复算的双侧等尾反演，逐一检查所有可能总数下的覆盖率。未实现或声称最短区间。 |
 
 补充检索围绕实际同一题重复运行和同轨迹多判据的交集，使用 “agent evaluation repeated runs human annotations”, “τ²-bench judge disagreement native scoring”, “WebArena Lite trajectory audit” 等词，并回查原文与数据仓库。[55] 的[固定数据包](https://doi.org/10.5281/zenodo.23683806)具备按模型、配置和执行编号对齐的记录，适合补上电信域人工删减判据的不足。[56,57] 用于限定贡献和审计目标，未把其论文汇总当作本项目观测。
+
+为核查人评能否支持配置选择差值，补检 finite population difference estimation、stratified human validation 与 exact hypergeometric intervals。按出版页和 Crossref 核对 [60,61]。已有抽样理论可直接处理概率加权与无放回误差。这里需要先把同一执行结果在两种决策中的使用次数相抵，剩余绝对系数才决定一次裁决能消除多少不确定性。既有 A1 样本对差值的支持与未来抽检所需样本分开报告，见[人评分析](airline-human-plan.md)与[后续计划](airline-followup-plan.md)。
 
 ## 与最接近的理论结果逐项对照
 

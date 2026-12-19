@@ -328,7 +328,7 @@ def supplement():
     table(['判据','都通过','都不通过','仅判据通过','仅人评通过','不一致'],
           [[k,*[r[x] for x in ('both_pass','both_fail','pass_only','reference_only','discordant')]]
            for k,r in h['unweighted'].items()])
-    out.append('按上游 annotation_kit.py 的打乱规则与种子 20260803 复建匿名编号。逐项核对最终 A1 判定、分层、任务、模型、配置和评审记录。航空人评共 60 条，49 条 A1 初标一致，11 条需裁决。是分层选出的子集，表内未加权。')
+    out.append('按公开字段聚合，不还原匿名编号到具体执行的私有映射。模型、配置、题号、边界结果、权重、三种判定一共区分 58 组，56 组各一条，两组各两条且同组 A1 一致。省去权重和判定也得到相同 A1。航空人评共 60 条，49 条 A1 初标一致，11 条需裁决。是分层选出的子集，表内未加权。')
     table(['A 的平票','P 的平票','另查平票','需查','A 偏离 H','检出','遗漏','召回 %'],
           [['拒绝' if '_' in r['initial'] else '通过','拒绝' if '_' in r['other'] else '通过',
             '是' if r['also_check_ties'] else '否',r['flagged'],r['disagreements'],r['covered'],
@@ -411,6 +411,54 @@ def supplement():
                '[图 8](figures/advice.png)。CSV 中 panel 表示 72 个输入面板，另有 7 个合计或小计。'
                '原序与换序等五组的单位为读取数，末两组为相同换序下打乱位置减原预测的配对差。'
                'uniform 和 ideal_count_only 按精确分数保存，导入表格软件时建议按文本读取。')
+    out.append('## 12　固定航空选型，人工验证能说明什么')
+    h=read('airline')['human_validation']
+    cases=[*h['by_model'].items(), ('合计',h['pooled'])]
+    out.append('复核减重跑。按四个字段识别同一条记录，合并执行顺序带来的重复，并抵消双方相同的使用次数。'
+               '涉及指两组并集，覆盖指非零系数记录中已有人评的数量。绝对系数和计及一份人工裁决可同时解决的多个位置。'
+               '对照[原论文](https://arxiv.org/abs/2611.14581v2)与[人评分析计划](airline-human-plan.md)。')
+    table(['基座','配对','复核去重','重跑去重','涉及','抵消','非零','覆盖','覆盖权重','总权重','覆盖中与 H 不同'],
+          [[m,x['pairs'],*x['distinct_arms'],x['union'],x['cancelled'],x['nonzero'],x['sampled_nonzero'],
+            x['sampled_mass'],x['mass'],x['discordant_nonzero']] for m,x in cases])
+    out.append('未标注处的取值允许任意变化。差值由已知的加权和加上缺失处的贡献给出。'
+               '直接扩张把各层 A1 乘系数后按逆抽样率扩张，残差法将 A1 减 H 后作同样扩张并加上完整 H 差值。'
+               '按层内等概率无放回、层间独立的假设，用方差上界得到的两种逐项 95% 设计区间与可行范围相交后，均保留整个范围。'
+               '不将 60 条的未加权比例当作总体比例。所有差值与半径以百分点给出。')
+    table(['基座','原生','混合','下界','上界','直接扩张','残差法','保守半径'],
+          [[m,*[f"{value:+.3f}" for value in (x['native_pp'],x['bounds']['mixed_pp'],*x['bounds']['range_pp'],
+            x['design']['direct']['pp'],x['design']['difference']['pp'])],
+            f"{x['design']['conservative_radius_pp']:.3f}"] for m,x in cases])
+    out.append('若只允许未标注处至多 E 个额外分歧，按翻转 H 的单条有符号影响排序，取至多 E 个有利项或不利项。'
+               'E 为零就是已知用 A1、其余用 H 的混合情况。每个基座从头单独算，极值对应的分歧集合可以不同。')
+    table(['基座','E','下界分子','上界分子','下界（点）','上界（点）'],
+          [[m,r['at_most'],r['low'],r['high'],f"{100*r['low']/x['pairs']:.3f}",f"{100*r['high']/x['pairs']:.3f}"]
+           for m,x in cases for r in x['bounds']['error_limits']])
+    table(['基座','变为正','变为负','至少 +5 点','至多 −5 点','全宽 ≤10 点','≤5 点','≤1 点','精确值'],
+          [[m,*x['bounds']['first_feasible'].values(),*x['bounds']['minimum_new_for_width_pp'].values()]
+           for m,x in cases])
+    out.append('前四列为达到指定方向或差值至少需多少处额外分歧，后四列为不依靠随机化时还需多少份可靠裁决。'
+               '二者分别度量原生判据的脆弱性和补标工作量。')
+    out.append('## 13　追加人工抽检的精确规划')
+    out.append('这是[一次性抽样方案](airline-followup-plan.md)。未生成新标签。上游说明明确不提供完整模拟对话，v9 的 .sim.json 数为零，仅能核对 60 份航空标注包。剩余记录需另取得同一执行的完整授权材料才可补审。将所有待审负权项反向，目标分子是 −390 加上变换后的成功位置数。'
+               '双倍记录有两个独立编号的位置，共用同一份固定裁决。抽样单位是位置。'
+               '先全查双倍记录时，已知项加上两倍的反向编码后成功数，再对剩余单倍位置的总数作区间估计。')
+    d=h['followup']
+    rows=[]
+    for scheme,title in [('positions','全部位置'),('census_first','先审双倍')]:
+        for target,z in d[scheme]['targets'].items():
+            unique=z['unique_including_census']
+            rows.append([title,target,z['draw'],unique['minimum'],f"{unique['mean']:.3f}",unique['maximum'],
+                         z['witness'],f"{z['limits'][0]} 至 {z['limits'][1]}",f"{z['coverage']['minimum_pct']:.5f}%"])
+    table(['方案','全宽目标（点）','抽取位置','最少裁决','期望裁决','最多裁决','最宽时样本成功数例','该例成功总数范围','最低覆盖'],rows)
+    out.append('裁决数含必查项。双倍记录优先方案的例子只列剩余 480 个位置的总数。'
+               '对 N 个位置抽 n 个，真实成功数 K，观察成功数 x。设 A(K,x) 为至少含 x 个成功位置的 n 元子集数，'
+               '下端点为首个满足 40A(K,x) 大于组合数 C(N,n) 的 K。每将一个失败位置改为成功，仅包含它且其他成功数恰为 x−1 的子集新增，'
+               '故 A(K+1,x)−A(K,x) 等于 C(K,x−1)C(N−K−1,n−x)。上端点用成功与失败互换求得。'
+               '两方案合计检查 1,258 个抽取量。对八个入表方案以直接概率质量求和独立复验所有 K 的最低覆盖。'
+               '固定样本量保证不允许根据中途结果再换方案，也不能抵消人评误差或外部效度问题。')
+    out.append('[原始 16 层及完整曲线](airline.json) · [归并与精确界](../../analysis/airline_human.py) · '
+               '[区间程序](../../analysis/airline_followup.py) · [按上游 CSV 复核](../../analysis/test_airline_human.py) · '
+               '[逐项超几何核对](../../analysis/test_airline_followup.py)')
     return '\n\n'.join(out)+'\n'
 
 
