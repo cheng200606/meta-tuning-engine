@@ -1,0 +1,6043 @@
+{
+  "seed": 2026121902,
+  "draws": 512,
+  "mobile": {
+    "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+    "sha256": {
+      "tasks.csv": "bc4c5c0f6fffe66f9cfc5d4c86acdaa0c42c0b8dabd4e57e90867d8555d3d9b5",
+      "annotations.csv": "bfa396037ec7509de285c8e9cf93f49833d61298b0e606a06ecc01b94f8c7886"
+    },
+    "agents": [
+      "gpt-5-mini",
+      "llama-3.3-70b",
+      "qwen2.5-vl-72b",
+      "ui-tars-72b"
+    ],
+    "cuts": {
+      "1": {
+        "total": {
+          "panels": 6,
+          "available": 652,
+          "minimum": 247,
+          "original": 337,
+          "uniform": "3761593387536646776582215198053248221773963763994813081737/7120841481457215561661047644205113207392453420205617680",
+          "ideal_count_only": "80720508771373/220565244900",
+          "permutations": {
+            "rows": {
+              "n": 512,
+              "total": 201405,
+              "square": 79289951,
+              "low": 351,
+              "high": 429,
+              "mean": 393.369140625,
+              "minus_original": 56.369140625,
+              "mc_se": 0.49241756,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
+            },
+            "columns": {
+              "n": 512,
+              "total": 201150,
+              "square": 79079636,
+              "low": 362,
+              "high": 422,
+              "mean": 392.87109375,
+              "minus_original": 55.87109375,
+              "mc_se": 0.45268877,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
+            },
+            "ties": {
+              "n": 512,
+              "total": 171787,
+              "square": 57649351,
+              "low": 325,
+              "high": 350,
+              "mean": 335.521484375,
+              "minus_original": -1.478515625,
+              "mc_se": 0.20617756,
+              "cheaper": 312,
+              "same": 32,
+              "costlier": 168
+            }
+          }
+        },
+        "panels": [
+          {
+            "domain": "a3",
+            "n": 14,
+            "c": 4,
+            "k": 1,
+            "available": 56,
+            "true_counts": [
+              10,
+              6,
+              6,
+              8
+            ],
+            "retained": [
+              0
+            ],
+            "predicted_counts": [
+              14,
+              2,
+              9,
+              11
+            ],
+            "minimum": 22,
+            "uniform": "703672334/14784055",
+            "ideal_count_only": "8210/231",
+            "quota": [
+              10,
+              4,
+              4,
+              4
+            ],
+            "original": 32,
+            "trace_sha256": "09e0b37cedd3d38c230bfea9928d22281d7276886daf9c34b77b08c27a81650a",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 18667,
+                "square": 685165,
+                "low": 28,
+                "high": 43,
+                "mean": 36.458984375,
+                "minus_original": 4.458984375,
+                "mc_se": 0.13238257,
+                "cheaper": 24,
+                "same": 37,
+                "costlier": 451
+              },
+              "columns": {
+                "n": 512,
+                "total": 18670,
+                "square": 685522,
+                "low": 28,
+                "high": 44,
+                "mean": 36.46484375,
+                "minus_original": 4.46484375,
+                "mc_se": 0.13436323,
+                "cheaper": 28,
+                "same": 21,
+                "costlier": 463
+              },
+              "ties": {
+                "n": 512,
+                "total": 15919,
+                "square": 496793,
+                "low": 28,
+                "high": 36,
+                "mean": 31.091796875,
+                "minus_original": -0.908203125,
+                "mc_se": 0.08392284,
+                "cheaper": 285,
+                "same": 93,
+                "costlier": 134
+              }
+            }
+          },
+          {
+            "domain": "android_arena",
+            "n": 22,
+            "c": 4,
+            "k": 1,
+            "available": 88,
+            "true_counts": [
+              20,
+              17,
+              10,
+              15
+            ],
+            "retained": [
+              0
+            ],
+            "predicted_counts": [
+              22,
+              4,
+              6,
+              17
+            ],
+            "minimum": 26,
+            "uniform": "1031065980326825617/13651577041742640",
+            "ideal_count_only": "14145/364",
+            "quota": [
+              20,
+              2,
+              2,
+              2
+            ],
+            "original": 30,
+            "trace_sha256": "8796cfdd7233a4b06f9f23fc52707953bf69ab422ff280ba7b7bc3394273ea24",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 19638,
+                "square": 763026,
+                "low": 28,
+                "high": 52,
+                "mean": 38.35546875,
+                "minus_original": 8.35546875,
+                "mc_se": 0.19355149,
+                "cheaper": 3,
+                "same": 10,
+                "costlier": 499
+              },
+              "columns": {
+                "n": 512,
+                "total": 19778,
+                "square": 774336,
+                "low": 28,
+                "high": 53,
+                "mean": 38.62890625,
+                "minus_original": 8.62890625,
+                "mc_se": 0.19873672,
+                "cheaper": 2,
+                "same": 11,
+                "costlier": 499
+              },
+              "ties": {
+                "n": 512,
+                "total": 16231,
+                "square": 517061,
+                "low": 28,
+                "high": 38,
+                "mean": 31.701171875,
+                "minus_original": 1.701171875,
+                "mc_se": 0.09812795,
+                "cheaper": 95,
+                "same": 73,
+                "costlier": 344
+              }
+            }
+          },
+          {
+            "domain": "android_lab",
+            "n": 15,
+            "c": 4,
+            "k": 1,
+            "available": 60,
+            "true_counts": [
+              12,
+              5,
+              5,
+              9
+            ],
+            "retained": [
+              0
+            ],
+            "predicted_counts": [
+              15,
+              2,
+              0,
+              8
+            ],
+            "minimum": 21,
+            "uniform": "11963964252964/247357937827",
+            "ideal_count_only": "30384/1001",
+            "quota": [
+              12,
+              3,
+              3,
+              3
+            ],
+            "original": 28,
+            "trace_sha256": "7ce0aaeb2d1ab5c7486d1d0c47b471f78c26f8c468eaf58900f550a4546bf50f",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 16136,
+                "square": 511484,
+                "low": 24,
+                "high": 38,
+                "mean": 31.515625,
+                "minus_original": 3.515625,
+                "mc_se": 0.10614734,
+                "cheaper": 17,
+                "same": 37,
+                "costlier": 458
+              },
+              "columns": {
+                "n": 512,
+                "total": 16050,
+                "square": 505438,
+                "low": 25,
+                "high": 38,
+                "mean": 31.34765625,
+                "minus_original": 3.34765625,
+                "mc_se": 0.0939255,
+                "cheaper": 15,
+                "same": 34,
+                "costlier": 463
+              },
+              "ties": {
+                "n": 512,
+                "total": 13723,
+                "square": 368695,
+                "low": 24,
+                "high": 30,
+                "mean": 26.802734375,
+                "minus_original": -1.197265625,
+                "mc_se": 0.05803117,
+                "cheaper": 347,
+                "same": 115,
+                "costlier": 50
+              }
+            }
+          },
+          {
+            "domain": "android_world",
+            "n": 49,
+            "c": 4,
+            "k": 1,
+            "available": 196,
+            "true_counts": [
+              34,
+              17,
+              7,
+              17
+            ],
+            "retained": [
+              0
+            ],
+            "predicted_counts": [
+              36,
+              5,
+              18,
+              20
+            ],
+            "minimum": 79,
+            "uniform": "808343331741587265115816508803557955170426370741/5452566906521897235203068829516702600680706550",
+            "ideal_count_only": "369070/3311",
+            "quota": [
+              34,
+              15,
+              15,
+              15
+            ],
+            "original": 118,
+            "trace_sha256": "cf5e8f416776e796ec47d498f3527f7c2e3d4ed1f8ba22b6cdf444e97ea662c5",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 70373,
+                "square": 9703969,
+                "low": 108,
+                "high": 159,
+                "mean": 137.447265625,
+                "minus_original": 19.447265625,
+                "mc_se": 0.34639216,
+                "cheaper": 5,
+                "same": 1,
+                "costlier": 506
+              },
+              "columns": {
+                "n": 512,
+                "total": 70046,
+                "square": 9606844,
+                "low": 114,
+                "high": 153,
+                "mean": 136.80859375,
+                "minus_original": 18.80859375,
+                "mc_se": 0.3025523,
+                "cheaper": 2,
+                "same": 0,
+                "costlier": 510
+              },
+              "ties": {
+                "n": 512,
+                "total": 60548,
+                "square": 7161558,
+                "low": 114,
+                "high": 124,
+                "mean": 118.2578125,
+                "minus_original": 0.2578125,
+                "mc_se": 0.07005382,
+                "cheaper": 157,
+                "same": 120,
+                "costlier": 235
+              }
+            }
+          },
+          {
+            "domain": "bmoca",
+            "n": 27,
+            "c": 4,
+            "k": 1,
+            "available": 108,
+            "true_counts": [
+              21,
+              14,
+              12,
+              14
+            ],
+            "retained": [
+              0
+            ],
+            "predicted_counts": [
+              27,
+              11,
+              13,
+              18
+            ],
+            "minimum": 39,
+            "uniform": "2973366819104502656133679/34137990416459409433800",
+            "ideal_count_only": "1347/22",
+            "quota": [
+              21,
+              6,
+              6,
+              6
+            ],
+            "original": 47,
+            "trace_sha256": "a237c485d36ae3e606d1d00de4ef81d4bde73dc39a7ec261e1a9e94893b33aeb",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 31318,
+                "square": 1927206,
+                "low": 49,
+                "high": 78,
+                "mean": 61.16796875,
+                "minus_original": 14.16796875,
+                "mc_se": 0.2100872,
+                "cheaper": 0,
+                "same": 0,
+                "costlier": 512
+              },
+              "columns": {
+                "n": 512,
+                "total": 31263,
+                "square": 1917473,
+                "low": 48,
+                "high": 73,
+                "mean": 61.060546875,
+                "minus_original": 14.060546875,
+                "mc_se": 0.18063851,
+                "cheaper": 0,
+                "same": 0,
+                "costlier": 512
+              },
+              "ties": {
+                "n": 512,
+                "total": 24237,
+                "square": 1147501,
+                "low": 47,
+                "high": 49,
+                "mean": 47.337890625,
+                "minus_original": 0.337890625,
+                "mc_se": 0.02568063,
+                "cheaper": 0,
+                "same": 368,
+                "costlier": 144
+              }
+            }
+          },
+          {
+            "domain": "spa_bench",
+            "n": 36,
+            "c": 4,
+            "k": 1,
+            "available": 144,
+            "true_counts": [
+              24,
+              8,
+              6,
+              18
+            ],
+            "retained": [
+              0
+            ],
+            "predicted_counts": [
+              36,
+              3,
+              3,
+              12
+            ],
+            "minimum": 60,
+            "uniform": "90250759240349024231236985651/743344465635083578823070514",
+            "ideal_count_only": "37800828/427025",
+            "quota": [
+              24,
+              12,
+              12,
+              12
+            ],
+            "original": 82,
+            "trace_sha256": "1316394671d8d509cd9a8631b70cb839e42d1d5b961b358e12d8666c8ca34b2c",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 45273,
+                "square": 4008245,
+                "low": 78,
+                "high": 97,
+                "mean": 88.423828125,
+                "minus_original": 6.423828125,
+                "mc_se": 0.13869771,
+                "cheaper": 5,
+                "same": 4,
+                "costlier": 503
+              },
+              "columns": {
+                "n": 512,
+                "total": 45343,
+                "square": 4020339,
+                "low": 80,
+                "high": 99,
+                "mean": 88.560546875,
+                "minus_original": 6.560546875,
+                "mc_se": 0.13457294,
+                "cheaper": 2,
+                "same": 6,
+                "costlier": 504
+              },
+              "ties": {
+                "n": 512,
+                "total": 41129,
+                "square": 3308137,
+                "low": 73,
+                "high": 88,
+                "mean": 80.330078125,
+                "minus_original": -1.669921875,
+                "mc_se": 0.12732093,
+                "cheaper": 321,
+                "same": 59,
+                "costlier": 132
+              }
+            }
+          }
+        ]
+      },
+      "2": {
+        "total": {
+          "panels": 6,
+          "available": 652,
+          "minimum": 329,
+          "original": 493,
+          "uniform": "1139834928637671914301017487817962302772679759/1911562621338905790028391705726865131295390",
+          "ideal_count_only": "672121639351681/1323391469400",
+          "permutations": {
+            "rows": {
+              "n": 512,
+              "total": 267583,
+              "square": 139873379,
+              "low": 495,
+              "high": 544,
+              "mean": 522.623046875,
+              "minus_original": 29.623046875,
+              "mc_se": 0.32909838,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
+            },
+            "columns": {
+              "n": 512,
+              "total": 267551,
+              "square": 139839005,
+              "low": 496,
+              "high": 543,
+              "mean": 522.560546875,
+              "minus_original": 29.560546875,
+              "mc_se": 0.32366387,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
+            },
+            "ties": {
+              "n": 512,
+              "total": 252979,
+              "square": 125007183,
+              "low": 481,
+              "high": 507,
+              "mean": 494.099609375,
+              "minus_original": 1.099609375,
+              "mc_se": 0.19897149,
+              "cheaper": 187,
+              "same": 43,
+              "costlier": 282
+            }
+          }
+        },
+        "panels": [
+          {
+            "domain": "a3",
+            "n": 14,
+            "c": 4,
+            "k": 2,
+            "available": 56,
+            "true_counts": [
+              10,
+              6,
+              6,
+              8
+            ],
+            "retained": [
+              0,
+              3
+            ],
+            "predicted_counts": [
+              14,
+              2,
+              9,
+              11
+            ],
+            "minimum": 29,
+            "uniform": "6024767/115940",
+            "ideal_count_only": "1535/33",
+            "quota": [
+              6,
+              8,
+              8,
+              7
+            ],
+            "original": 44,
+            "trace_sha256": "49d0ef43fb59f4e17ed94a7c63ad958d879c71721f89de68f8c111f85e6f9a8c",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 24771,
+                "square": 1200287,
+                "low": 41,
+                "high": 53,
+                "mean": 48.380859375,
+                "minus_original": 4.380859375,
+                "mc_se": 0.08396944,
+                "cheaper": 7,
+                "same": 14,
+                "costlier": 491
+              },
+              "columns": {
+                "n": 512,
+                "total": 24867,
+                "square": 1209655,
+                "low": 42,
+                "high": 54,
+                "mean": 48.568359375,
+                "minus_original": 4.568359375,
+                "mc_se": 0.08534366,
+                "cheaper": 5,
+                "same": 11,
+                "costlier": 496
+              },
+              "ties": {
+                "n": 512,
+                "total": 22238,
+                "square": 969012,
+                "low": 38,
+                "high": 49,
+                "mean": 43.43359375,
+                "minus_original": -0.56640625,
+                "mc_se": 0.10947747,
+                "cheaper": 261,
+                "same": 73,
+                "costlier": 178
+              }
+            }
+          },
+          {
+            "domain": "android_arena",
+            "n": 22,
+            "c": 4,
+            "k": 2,
+            "available": 88,
+            "true_counts": [
+              20,
+              17,
+              10,
+              15
+            ],
+            "retained": [
+              0,
+              1
+            ],
+            "predicted_counts": [
+              22,
+              4,
+              6,
+              17
+            ],
+            "minimum": 44,
+            "uniform": "15370677234421/194990996200",
+            "ideal_count_only": "148741/2184",
+            "quota": [
+              15,
+              15,
+              7,
+              7
+            ],
+            "original": 63,
+            "trace_sha256": "43bac150c74e0da03e97ab4c1ed8236c8d3515f1700e12a5407a2ade516fa0fa",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 34158,
+                "square": 2281592,
+                "low": 60,
+                "high": 75,
+                "mean": 66.71484375,
+                "minus_original": 3.71484375,
+                "mc_se": 0.10245517,
+                "cheaper": 14,
+                "same": 18,
+                "costlier": 480
+              },
+              "columns": {
+                "n": 512,
+                "total": 34171,
+                "square": 2283229,
+                "low": 59,
+                "high": 73,
+                "mean": 66.740234375,
+                "minus_original": 3.740234375,
+                "mc_se": 0.10061218,
+                "cheaper": 15,
+                "same": 29,
+                "costlier": 468
+              },
+              "ties": {
+                "n": 512,
+                "total": 31915,
+                "square": 1989551,
+                "low": 62,
+                "high": 64,
+                "mean": 62.333984375,
+                "minus_original": -0.666015625,
+                "mc_se": 0.02487498,
+                "cheaper": 365,
+                "same": 123,
+                "costlier": 24
+              }
+            }
+          },
+          {
+            "domain": "android_lab",
+            "n": 15,
+            "c": 4,
+            "k": 2,
+            "available": 60,
+            "true_counts": [
+              12,
+              5,
+              5,
+              9
+            ],
+            "retained": [
+              0,
+              3
+            ],
+            "predicted_counts": [
+              15,
+              2,
+              0,
+              8
+            ],
+            "minimum": 31,
+            "uniform": "136481453863/2675350860",
+            "ideal_count_only": "32064/715",
+            "quota": [
+              5,
+              10,
+              10,
+              6
+            ],
+            "original": 40,
+            "trace_sha256": "38a4d0538d2ed6b7ddbb9d5df94e52407818549f341cc2622dfa869fa230d944",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 23410,
+                "square": 1072042,
+                "low": 38,
+                "high": 50,
+                "mean": 45.72265625,
+                "minus_original": 5.72265625,
+                "mc_se": 0.08000412,
+                "cheaper": 4,
+                "same": 2,
+                "costlier": 506
+              },
+              "columns": {
+                "n": 512,
+                "total": 23459,
+                "square": 1076355,
+                "low": 39,
+                "high": 50,
+                "mean": 45.818359375,
+                "minus_original": 5.818359375,
+                "mc_se": 0.07577136,
+                "cheaper": 2,
+                "same": 0,
+                "costlier": 510
+              },
+              "ties": {
+                "n": 512,
+                "total": 20881,
+                "square": 851681,
+                "low": 40,
+                "high": 41,
+                "mean": 40.783203125,
+                "minus_original": 0.783203125,
+                "mc_se": 0.0182286,
+                "cheaper": 0,
+                "same": 111,
+                "costlier": 401
+              }
+            }
+          },
+          {
+            "domain": "android_world",
+            "n": 49,
+            "c": 4,
+            "k": 2,
+            "available": 196,
+            "true_counts": [
+              34,
+              17,
+              7,
+              17
+            ],
+            "retained": [
+              0,
+              1
+            ],
+            "predicted_counts": [
+              36,
+              5,
+              18,
+              20
+            ],
+            "minimum": 98,
+            "uniform": "983422612471445987982382876/5093862085266216850435925",
+            "ideal_count_only": "4684465/29799",
+            "quota": [
+              17,
+              17,
+              32,
+              32
+            ],
+            "original": 158,
+            "trace_sha256": "d5d74648acce26be5fb754eb2334df91a0cd52259937d4b9597271369f8ac1b6",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 85610,
+                "square": 14322784,
+                "low": 154,
+                "high": 174,
+                "mean": 167.20703125,
+                "minus_original": 9.20703125,
+                "mc_se": 0.17692857,
+                "cheaper": 6,
+                "same": 5,
+                "costlier": 501
+              },
+              "columns": {
+                "n": 512,
+                "total": 85382,
+                "square": 14246508,
+                "low": 147,
+                "high": 174,
+                "mean": 166.76171875,
+                "minus_original": 8.76171875,
+                "mc_se": 0.17550652,
+                "cheaper": 11,
+                "same": 7,
+                "costlier": 494
+              },
+              "ties": {
+                "n": 512,
+                "total": 80837,
+                "square": 12765789,
+                "low": 150,
+                "high": 165,
+                "mean": 157.884765625,
+                "minus_original": -0.115234375,
+                "mc_se": 0.10452038,
+                "cheaper": 209,
+                "same": 88,
+                "costlier": 215
+              }
+            }
+          },
+          {
+            "domain": "bmoca",
+            "n": 27,
+            "c": 4,
+            "k": 2,
+            "available": 108,
+            "true_counts": [
+              21,
+              14,
+              12,
+              14
+            ],
+            "retained": [
+              0,
+              1
+            ],
+            "predicted_counts": [
+              27,
+              11,
+              13,
+              18
+            ],
+            "minimum": 54,
+            "uniform": "104886714633/996534308",
+            "ideal_count_only": "61183/660",
+            "quota": [
+              14,
+              14,
+              13,
+              13
+            ],
+            "original": 87,
+            "trace_sha256": "490c030c09739d0b5861627960b57a09cf6ea7027460b90f8b951b335d1311c5",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 47120,
+                "square": 4339592,
+                "low": 84,
+                "high": 99,
+                "mean": 92.03125,
+                "minus_original": 5.03125,
+                "mc_se": 0.10849124,
+                "cheaper": 14,
+                "same": 8,
+                "costlier": 490
+              },
+              "columns": {
+                "n": 512,
+                "total": 47055,
+                "square": 4327827,
+                "low": 83,
+                "high": 97,
+                "mean": 91.904296875,
+                "minus_original": 4.904296875,
+                "mc_se": 0.11180187,
+                "cheaper": 9,
+                "same": 18,
+                "costlier": 485
+              },
+              "ties": {
+                "n": 512,
+                "total": 45509,
+                "square": 4047983,
+                "low": 82,
+                "high": 94,
+                "mean": 88.884765625,
+                "minus_original": 1.884765625,
+                "mc_se": 0.1057564,
+                "cheaper": 88,
+                "same": 63,
+                "costlier": 361
+              }
+            }
+          },
+          {
+            "domain": "spa_bench",
+            "n": 36,
+            "c": 4,
+            "k": 2,
+            "available": 144,
+            "true_counts": [
+              24,
+              8,
+              6,
+              18
+            ],
+            "retained": [
+              0,
+              3
+            ],
+            "predicted_counts": [
+              36,
+              3,
+              3,
+              12
+            ],
+            "minimum": 73,
+            "uniform": "13916404262617800375502960229/119797550297314344186227496",
+            "ideal_count_only": "42066151/427025",
+            "quota": [
+              8,
+              28,
+              28,
+              9
+            ],
+            "original": 101,
+            "trace_sha256": "ca1653459b2f55933ef0db3fb91fb9d9e760287ab45842936618057e6d0fcb63",
+            "permutations": {
+              "rows": {
+                "n": 512,
+                "total": 52514,
+                "square": 5397330,
+                "low": 90,
+                "high": 115,
+                "mean": 102.56640625,
+                "minus_original": 1.56640625,
+                "mc_se": 0.20651078,
+                "cheaper": 162,
+                "same": 52,
+                "costlier": 298
+              },
+              "columns": {
+                "n": 512,
+                "total": 52617,
+                "square": 5418145,
+                "low": 89,
+                "high": 113,
+                "mean": 102.767578125,
+                "minus_original": 1.767578125,
+                "mc_se": 0.20339265,
+                "cheaper": 157,
+                "same": 40,
+                "costlier": 315
+              },
+              "ties": {
+                "n": 512,
+                "total": 51599,
+                "square": 5200799,
+                "low": 99,
+                "high": 104,
+                "mean": 100.779296875,
+                "minus_original": -0.220703125,
+                "mc_se": 0.05128235,
+                "cheaper": 228,
+                "same": 153,
+                "costlier": 131
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "airline": {
+    "sha256": "c325103044152e336b9171f0b0b7225ed6a0ec896cc9b436270ce89cdfa69c17",
+    "total": {
+      "panels": 60,
+      "available": 3600,
+      "minimum": 1850,
+      "original": 3401,
+      "uniform": "75761528146229/21925020600",
+      "ideal_count_only": "18819019/5720",
+      "permutations": {
+        "rows": {
+          "n": 512,
+          "total": 1748249,
+          "square": 5969497479,
+          "low": 3398,
+          "high": 3431,
+          "mean": 3414.548828125,
+          "minus_original": 13.548828125,
+          "mc_se": 0.2465576,
+          "cheaper": 2,
+          "same": 3,
+          "costlier": 507
+        },
+        "columns": {
+          "n": 512,
+          "total": 1748325,
+          "square": 5970015961,
+          "low": 3400,
+          "high": 3430,
+          "mean": 3414.697265625,
+          "minus_original": 13.697265625,
+          "mc_se": 0.24233034,
+          "cheaper": 1,
+          "same": 1,
+          "costlier": 510
+        },
+        "ties": {
+          "n": 512,
+          "total": 1731410,
+          "square": 5855137028,
+          "low": 3338,
+          "high": 3421,
+          "mean": 3381.66015625,
+          "minus_original": -19.33984375,
+          "mc_se": 0.60831718,
+          "cheaper": 465,
+          "same": 4,
+          "costlier": 43
+        }
+      }
+    },
+    "by_stage": {
+      "1": {
+        "panels": 30,
+        "available": 2400,
+        "minimum": 1238,
+        "original": 2268,
+        "uniform": "11961624607794/5136139085",
+        "ideal_count_only": "18794537/8580",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 1166082,
+            "square": 2655766936,
+            "low": 2265,
+            "high": 2291,
+            "mean": 2277.50390625,
+            "minus_original": 9.50390625,
+            "mc_se": 0.20152982,
+            "cheaper": 7,
+            "same": 7,
+            "costlier": 498
+          },
+          "columns": {
+            "n": 512,
+            "total": 1166072,
+            "square": 2655720970,
+            "low": 2266,
+            "high": 2289,
+            "mean": 2277.484375,
+            "minus_original": 9.484375,
+            "mc_se": 0.19754443,
+            "cheaper": 2,
+            "same": 5,
+            "costlier": 505
+          },
+          "ties": {
+            "n": 512,
+            "total": 1155937,
+            "square": 2609821003,
+            "low": 2223,
+            "high": 2289,
+            "mean": 2257.689453125,
+            "minus_original": -10.310546875,
+            "mc_se": 0.53265155,
+            "cheaper": 407,
+            "same": 17,
+            "costlier": 88
+          }
+        }
+      },
+      "2": {
+        "panels": 30,
+        "available": 1200,
+        "minimum": 612,
+        "original": 1133,
+        "uniform": "10773829571/9563400",
+        "ideal_count_only": "18867983/17160",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 582167,
+            "square": 661955281,
+            "low": 1127,
+            "high": 1145,
+            "mean": 1137.044921875,
+            "minus_original": 4.044921875,
+            "mc_se": 0.14165531,
+            "cheaper": 37,
+            "same": 36,
+            "costlier": 439
+          },
+          "columns": {
+            "n": 512,
+            "total": 582253,
+            "square": 662150687,
+            "low": 1128,
+            "high": 1147,
+            "mean": 1137.212890625,
+            "minus_original": 4.212890625,
+            "mc_se": 0.13920338,
+            "cheaper": 33,
+            "same": 25,
+            "costlier": 454
+          },
+          "ties": {
+            "n": 512,
+            "total": 575473,
+            "square": 646841143,
+            "low": 1105,
+            "high": 1145,
+            "mean": 1123.970703125,
+            "minus_original": -9.029296875,
+            "mc_se": 0.31735804,
+            "cheaper": 448,
+            "same": 12,
+            "costlier": 52
+          }
+        }
+      }
+    },
+    "by_model": {
+      "gpt-4.1-mini": {
+        "panels": 30,
+        "available": 1800,
+        "minimum": 927,
+        "original": 1694,
+        "uniform": "382859561670695/221881208472",
+        "ideal_count_only": "2158181/1320",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 873345,
+            "square": 1489719993,
+            "low": 1694,
+            "high": 1722,
+            "mean": 1705.751953125,
+            "minus_original": 11.751953125,
+            "mc_se": 0.19602577,
+            "cheaper": 0,
+            "same": 3,
+            "costlier": 509
+          },
+          "columns": {
+            "n": 512,
+            "total": 873280,
+            "square": 1489498334,
+            "low": 1694,
+            "high": 1720,
+            "mean": 1705.625,
+            "minus_original": 11.625,
+            "mc_se": 0.19680903,
+            "cheaper": 0,
+            "same": 2,
+            "costlier": 510
+          },
+          "ties": {
+            "n": 512,
+            "total": 860668,
+            "square": 1446819394,
+            "low": 1653,
+            "high": 1706,
+            "mean": 1680.9921875,
+            "minus_original": -13.0078125,
+            "mc_se": 0.40639331,
+            "cheaper": 468,
+            "same": 15,
+            "costlier": 29
+          }
+        }
+      },
+      "gpt-4.1": {
+        "panels": 30,
+        "available": 1800,
+        "minimum": 923,
+        "original": 1707,
+        "uniform": "76160139517687/44024049300",
+        "ideal_count_only": "3550088/2145",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 874904,
+            "square": 1495038748,
+            "low": 1697,
+            "high": 1717,
+            "mean": 1708.796875,
+            "minus_original": 1.796875,
+            "mc_se": 0.14534309,
+            "cheaper": 117,
+            "same": 52,
+            "costlier": 343
+          },
+          "columns": {
+            "n": 512,
+            "total": 875045,
+            "square": 1495520835,
+            "low": 1699,
+            "high": 1717,
+            "mean": 1709.072265625,
+            "minus_original": 2.072265625,
+            "mc_se": 0.14752844,
+            "cheaper": 112,
+            "same": 51,
+            "costlier": 349
+          },
+          "ties": {
+            "n": 512,
+            "total": 870742,
+            "square": 1480896508,
+            "low": 1661,
+            "high": 1728,
+            "mean": 1700.66796875,
+            "minus_original": -6.33203125,
+            "mc_se": 0.45211453,
+            "cheaper": 366,
+            "same": 19,
+            "costlier": 127
+          }
+        }
+      }
+    },
+    "panels": [
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 0,
+        "trial": 1,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          5,
+          8,
+          10,
+          9
+        ],
+        "retained": [
+          2,
+          3
+        ],
+        "predicted_counts": [
+          19,
+          20,
+          20,
+          20
+        ],
+        "minimum": 42,
+        "uniform": "158908797/2045252",
+        "ideal_count_only": "203679/2860",
+        "quota": [
+          12,
+          12,
+          9,
+          9
+        ],
+        "original": 76,
+        "trace_sha256": "6c6ff460521e9b1b626d4df6dfa2523698cff7f9811b2957d075dadfb9da3115",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38936,
+            "square": 2960984,
+            "low": 76,
+            "high": 77,
+            "mean": 76.046875,
+            "minus_original": 0.046875,
+            "mc_se": 0.00935051,
+            "cheaper": 0,
+            "same": 488,
+            "costlier": 24
+          },
+          "columns": {
+            "n": 512,
+            "total": 38929,
+            "square": 2959913,
+            "low": 76,
+            "high": 77,
+            "mean": 76.033203125,
+            "minus_original": 0.033203125,
+            "mc_se": 0.00792586,
+            "cheaper": 0,
+            "same": 495,
+            "costlier": 17
+          },
+          "ties": {
+            "n": 512,
+            "total": 38389,
+            "square": 2879745,
+            "low": 69,
+            "high": 77,
+            "mean": 74.978515625,
+            "minus_original": -1.021484375,
+            "mc_se": 0.07301379,
+            "cheaper": 284,
+            "same": 138,
+            "costlier": 90
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 0,
+        "trial": 1,
+        "stage": 2,
+        "columns": [
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          8,
+          7
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          19,
+          18
+        ],
+        "minimum": 20,
+        "uniform": "410/11",
+        "ideal_count_only": "215/6",
+        "quota": [
+          7,
+          13
+        ],
+        "original": 37,
+        "trace_sha256": "9cb13d84b69165dc30ef31a2cd6ea12b001d39f78d9a72e592da46d998866d37",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19032,
+            "square": 707528,
+            "low": 37,
+            "high": 38,
+            "mean": 37.171875,
+            "minus_original": 0.171875,
+            "mc_se": 0.01668952,
+            "cheaper": 0,
+            "same": 424,
+            "costlier": 88
+          },
+          "columns": {
+            "n": 512,
+            "total": 19067,
+            "square": 710171,
+            "low": 37,
+            "high": 39,
+            "mean": 37.240234375,
+            "minus_original": 0.240234375,
+            "mc_se": 0.02063939,
+            "cheaper": 0,
+            "same": 398,
+            "costlier": 114
+          },
+          "ties": {
+            "n": 512,
+            "total": 19392,
+            "square": 735228,
+            "low": 33,
+            "high": 39,
+            "mean": 37.875,
+            "minus_original": 0.875,
+            "mc_se": 0.05375458,
+            "cheaper": 71,
+            "same": 86,
+            "costlier": 355
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 0,
+        "trial": 2,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          10,
+          8,
+          11,
+          10
+        ],
+        "retained": [
+          0,
+          2
+        ],
+        "predicted_counts": [
+          18,
+          19,
+          19,
+          19
+        ],
+        "minimum": 41,
+        "uniform": "23409/301",
+        "ideal_count_only": "42091/572",
+        "quota": [
+          10,
+          10,
+          11,
+          10
+        ],
+        "original": 74,
+        "trace_sha256": "3f84938071dba74803403e1fc630d8d4ef7ab9fe2c3c6c4e2f5ade8f64cc5855",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38230,
+            "square": 2854740,
+            "low": 74,
+            "high": 76,
+            "mean": 74.66796875,
+            "minus_original": 0.66796875,
+            "mc_se": 0.02648728,
+            "cheaper": 0,
+            "same": 205,
+            "costlier": 307
+          },
+          "columns": {
+            "n": 512,
+            "total": 38233,
+            "square": 2855193,
+            "low": 74,
+            "high": 77,
+            "mean": 74.673828125,
+            "minus_original": 0.673828125,
+            "mc_se": 0.0268438,
+            "cheaper": 0,
+            "same": 204,
+            "costlier": 308
+          },
+          "ties": {
+            "n": 512,
+            "total": 37783,
+            "square": 2791209,
+            "low": 66,
+            "high": 77,
+            "mean": 73.794921875,
+            "minus_original": -0.205078125,
+            "mc_se": 0.10735737,
+            "cheaper": 203,
+            "same": 68,
+            "costlier": 241
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 0,
+        "trial": 2,
+        "stage": 2,
+        "columns": [
+          0,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          8,
+          7
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          19,
+          19
+        ],
+        "minimum": 20,
+        "uniform": "410/11",
+        "ideal_count_only": "215/6",
+        "quota": [
+          7,
+          13
+        ],
+        "original": 37,
+        "trace_sha256": "38772ac18631a102304ba4a7690b4d14e3bf0ed511b920d5b002827290012715",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 18993,
+            "square": 704603,
+            "low": 37,
+            "high": 38,
+            "mean": 37.095703125,
+            "minus_original": 0.095703125,
+            "mc_se": 0.01301392,
+            "cheaper": 0,
+            "same": 463,
+            "costlier": 49
+          },
+          "columns": {
+            "n": 512,
+            "total": 19000,
+            "square": 705128,
+            "low": 37,
+            "high": 38,
+            "mean": 37.109375,
+            "minus_original": 0.109375,
+            "mc_se": 0.0138069,
+            "cheaper": 0,
+            "same": 456,
+            "costlier": 56
+          },
+          "ties": {
+            "n": 512,
+            "total": 19421,
+            "square": 737375,
+            "low": 33,
+            "high": 39,
+            "mean": 37.931640625,
+            "minus_original": 0.931640625,
+            "mc_se": 0.05189532,
+            "cheaper": 60,
+            "same": 91,
+            "costlier": 361
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 0,
+        "trial": 3,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          7,
+          10,
+          8,
+          7
+        ],
+        "retained": [
+          1,
+          2
+        ],
+        "predicted_counts": [
+          20,
+          19,
+          19,
+          19
+        ],
+        "minimum": 41,
+        "uniform": "2577501/33110",
+        "ideal_count_only": "4715/66",
+        "quota": [
+          13,
+          8,
+          8,
+          12
+        ],
+        "original": 79,
+        "trace_sha256": "a5e65c2d400d27bd3e68f958b61ce0e92b14616b244660661b2cf66b41da76b3",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 40448,
+            "square": 3195392,
+            "low": 79,
+            "high": 79,
+            "mean": 79.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 40448,
+            "square": 3195392,
+            "low": 79,
+            "high": 79,
+            "mean": 79.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 39666,
+            "square": 3074268,
+            "low": 69,
+            "high": 79,
+            "mean": 77.47265625,
+            "minus_original": -1.52734375,
+            "mc_se": 0.06877771,
+            "cheaper": 353,
+            "same": 159,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 0,
+        "trial": 3,
+        "stage": 2,
+        "columns": [
+          1,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          9,
+          9
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          20,
+          19
+        ],
+        "minimum": 20,
+        "uniform": "820/21",
+        "ideal_count_only": "763/20",
+        "quota": [
+          9,
+          11
+        ],
+        "original": 39,
+        "trace_sha256": "ffdcb4a332bc50fa968bf2d5568067a7f84e845394ba2162049e037cce6b2a24",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19965,
+            "square": 778565,
+            "low": 38,
+            "high": 40,
+            "mean": 38.994140625,
+            "minus_original": -0.005859375,
+            "mc_se": 0.01340054,
+            "cheaper": 25,
+            "same": 465,
+            "costlier": 22
+          },
+          "columns": {
+            "n": 512,
+            "total": 19971,
+            "square": 779039,
+            "low": 38,
+            "high": 40,
+            "mean": 39.005859375,
+            "minus_original": 0.005859375,
+            "mc_se": 0.01423051,
+            "cheaper": 25,
+            "same": 459,
+            "costlier": 28
+          },
+          "ties": {
+            "n": 512,
+            "total": 20120,
+            "square": 791126,
+            "low": 34,
+            "high": 40,
+            "mean": 39.296875,
+            "minus_original": 0.296875,
+            "mc_se": 0.04251359,
+            "cheaper": 84,
+            "same": 150,
+            "costlier": 278
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 1,
+        "trial": 1,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          6,
+          7,
+          9,
+          8
+        ],
+        "retained": [
+          2,
+          3
+        ],
+        "predicted_counts": [
+          19,
+          18,
+          20,
+          19
+        ],
+        "minimum": 42,
+        "uniform": "738063/9460",
+        "ideal_count_only": "439/6",
+        "quota": [
+          13,
+          13,
+          8,
+          8
+        ],
+        "original": 76,
+        "trace_sha256": "7dba1104b7a313c85b33f44f48f625b4679c73f3d13bf3310d9968d73457071c",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 39614,
+            "square": 3066056,
+            "low": 76,
+            "high": 80,
+            "mean": 77.37109375,
+            "minus_original": 1.37109375,
+            "mc_se": 0.06417437,
+            "cheaper": 0,
+            "same": 248,
+            "costlier": 264
+          },
+          "columns": {
+            "n": 512,
+            "total": 39635,
+            "square": 3069339,
+            "low": 76,
+            "high": 80,
+            "mean": 77.412109375,
+            "minus_original": 1.412109375,
+            "mc_se": 0.06513656,
+            "cheaper": 0,
+            "same": 245,
+            "costlier": 267
+          },
+          "ties": {
+            "n": 512,
+            "total": 39199,
+            "square": 3002225,
+            "low": 71,
+            "high": 78,
+            "mean": 76.560546875,
+            "minus_original": 0.560546875,
+            "mc_se": 0.06566483,
+            "cheaper": 103,
+            "same": 104,
+            "costlier": 305
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 1,
+        "trial": 1,
+        "stage": 2,
+        "columns": [
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          14,
+          8
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          19,
+          18
+        ],
+        "minimum": 20,
+        "uniform": "820/27",
+        "ideal_count_only": "1988/65",
+        "quota": [
+          8,
+          12
+        ],
+        "original": 32,
+        "trace_sha256": "e50656e76891e648d13237ca3b528815cbb789927d161a8a8926e478d00a035f",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 16492,
+            "square": 531316,
+            "low": 32,
+            "high": 34,
+            "mean": 32.2109375,
+            "minus_original": 0.2109375,
+            "mc_se": 0.01887584,
+            "cheaper": 0,
+            "same": 408,
+            "costlier": 104
+          },
+          "columns": {
+            "n": 512,
+            "total": 16495,
+            "square": 531507,
+            "low": 32,
+            "high": 34,
+            "mean": 32.216796875,
+            "minus_original": 0.216796875,
+            "mc_se": 0.01864324,
+            "cheaper": 0,
+            "same": 403,
+            "costlier": 109
+          },
+          "ties": {
+            "n": 512,
+            "total": 14813,
+            "square": 430099,
+            "low": 26,
+            "high": 34,
+            "mean": 28.931640625,
+            "minus_original": -3.068359375,
+            "mc_se": 0.07658668,
+            "cheaper": 478,
+            "same": 25,
+            "costlier": 9
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 1,
+        "trial": 2,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          8,
+          8,
+          7,
+          9
+        ],
+        "retained": [
+          0,
+          3
+        ],
+        "predicted_counts": [
+          19,
+          19,
+          18,
+          19
+        ],
+        "minimum": 41,
+        "uniform": "47277/602",
+        "ideal_count_only": "29231/390",
+        "quota": [
+          8,
+          12,
+          12,
+          9
+        ],
+        "original": 73,
+        "trace_sha256": "b7804ebf5afe3202de28cde62d5efcc69b3a5532cde6dfedb43b6325baf394ef",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38201,
+            "square": 2851491,
+            "low": 71,
+            "high": 78,
+            "mean": 74.611328125,
+            "minus_original": 1.611328125,
+            "mc_se": 0.06949742,
+            "cheaper": 30,
+            "same": 144,
+            "costlier": 338
+          },
+          "columns": {
+            "n": 512,
+            "total": 38079,
+            "square": 2833339,
+            "low": 71,
+            "high": 78,
+            "mean": 74.373046875,
+            "minus_original": 1.373046875,
+            "mc_se": 0.07015684,
+            "cheaper": 43,
+            "same": 161,
+            "costlier": 308
+          },
+          "ties": {
+            "n": 512,
+            "total": 38474,
+            "square": 2892634,
+            "low": 68,
+            "high": 78,
+            "mean": 75.14453125,
+            "minus_original": 2.14453125,
+            "mc_se": 0.07630411,
+            "cheaper": 39,
+            "same": 42,
+            "costlier": 431
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 1,
+        "trial": 2,
+        "stage": 2,
+        "columns": [
+          0,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          11,
+          12
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          18,
+          19
+        ],
+        "minimum": 21,
+        "uniform": "861/22",
+        "ideal_count_only": "4977/130",
+        "quota": [
+          9,
+          12
+        ],
+        "original": 39,
+        "trace_sha256": "8c8c120f6a1fa06d3805d1ff8deaaebc05b47fccc7f3faedd8eaf7f7895294f3",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 20190,
+            "square": 796590,
+            "low": 36,
+            "high": 40,
+            "mean": 39.43359375,
+            "minus_original": 0.43359375,
+            "mc_se": 0.04033926,
+            "cheaper": 27,
+            "same": 186,
+            "costlier": 299
+          },
+          "columns": {
+            "n": 512,
+            "total": 20196,
+            "square": 797058,
+            "low": 36,
+            "high": 40,
+            "mean": 39.4453125,
+            "minus_original": 0.4453125,
+            "mc_se": 0.04008865,
+            "cheaper": 27,
+            "same": 181,
+            "costlier": 304
+          },
+          "ties": {
+            "n": 512,
+            "total": 19386,
+            "square": 734914,
+            "low": 31,
+            "high": 39,
+            "mean": 37.86328125,
+            "minus_original": -1.13671875,
+            "mc_se": 0.0585346,
+            "cheaper": 300,
+            "same": 212,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 1,
+        "trial": 3,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          7,
+          9,
+          7,
+          9
+        ],
+        "retained": [
+          1,
+          3
+        ],
+        "predicted_counts": [
+          20,
+          19,
+          19,
+          19
+        ],
+        "minimum": 42,
+        "uniform": "362799/4730",
+        "ideal_count_only": "366/5",
+        "quota": [
+          13,
+          8,
+          12,
+          9
+        ],
+        "original": 77,
+        "trace_sha256": "883a12fcc6fe30818580058b7f3e227737e627472d76a453f2027b187b849fe4",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38891,
+            "square": 2954651,
+            "low": 75,
+            "high": 78,
+            "mean": 75.958984375,
+            "minus_original": -1.041015625,
+            "mc_se": 0.04501418,
+            "cheaper": 277,
+            "same": 225,
+            "costlier": 10
+          },
+          "columns": {
+            "n": 512,
+            "total": 38875,
+            "square": 2952213,
+            "low": 75,
+            "high": 78,
+            "mean": 75.927734375,
+            "minus_original": -1.072265625,
+            "mc_se": 0.04468127,
+            "cheaper": 290,
+            "same": 211,
+            "costlier": 11
+          },
+          "ties": {
+            "n": 512,
+            "total": 39885,
+            "square": 3108225,
+            "low": 69,
+            "high": 79,
+            "mean": 77.900390625,
+            "minus_original": 0.900390625,
+            "mc_se": 0.06681302,
+            "cheaper": 75,
+            "same": 92,
+            "costlier": 345
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 1,
+        "trial": 3,
+        "stage": 2,
+        "columns": [
+          1,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          9,
+          8
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          20,
+          18
+        ],
+        "minimum": 20,
+        "uniform": "410/11",
+        "ideal_count_only": "2352/65",
+        "quota": [
+          8,
+          12
+        ],
+        "original": 39,
+        "trace_sha256": "d454953fe8d5e79aa8c8f1385ccc822183f473e798a5e1fbfa3048867f9ba0ac",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19745,
+            "square": 761795,
+            "low": 37,
+            "high": 39,
+            "mean": 38.564453125,
+            "minus_original": -0.435546875,
+            "mc_se": 0.03604234,
+            "cheaper": 116,
+            "same": 396,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 19783,
+            "square": 764675,
+            "low": 37,
+            "high": 39,
+            "mean": 38.638671875,
+            "minus_original": -0.361328125,
+            "mc_se": 0.03307156,
+            "cheaper": 101,
+            "same": 411,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 19216,
+            "square": 722082,
+            "low": 34,
+            "high": 39,
+            "mean": 37.53125,
+            "minus_original": -1.46875,
+            "mc_se": 0.05804512,
+            "cheaper": 363,
+            "same": 149,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 2,
+        "trial": 1,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          9,
+          9,
+          8,
+          7
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "predicted_counts": [
+          19,
+          18,
+          19,
+          18
+        ],
+        "minimum": 40,
+        "uniform": "2943945/38786",
+        "ideal_count_only": "4614/65",
+        "quota": [
+          8,
+          8,
+          12,
+          12
+        ],
+        "original": 73,
+        "trace_sha256": "5eefe55cb8e030eedf96ac1f0cc18477daca6a7353d6d86dceaa01650d3cbd88",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 37519,
+            "square": 2749507,
+            "low": 72,
+            "high": 75,
+            "mean": 73.279296875,
+            "minus_original": 0.279296875,
+            "mc_se": 0.02321974,
+            "cheaper": 10,
+            "same": 358,
+            "costlier": 144
+          },
+          "columns": {
+            "n": 512,
+            "total": 37510,
+            "square": 2748196,
+            "low": 72,
+            "high": 75,
+            "mean": 73.26171875,
+            "minus_original": 0.26171875,
+            "mc_se": 0.02385861,
+            "cheaper": 14,
+            "same": 361,
+            "costlier": 137
+          },
+          "ties": {
+            "n": 512,
+            "total": 38023,
+            "square": 2826165,
+            "low": 64,
+            "high": 77,
+            "mean": 74.263671875,
+            "minus_original": 1.263671875,
+            "mc_se": 0.09652023,
+            "cheaper": 102,
+            "same": 57,
+            "costlier": 353
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 2,
+        "trial": 1,
+        "stage": 2,
+        "columns": [
+          0,
+          1
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          6,
+          9
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          19,
+          19
+        ],
+        "minimum": 21,
+        "uniform": "287/8",
+        "ideal_count_only": "343/10",
+        "quota": [
+          14,
+          7
+        ],
+        "original": 37,
+        "trace_sha256": "c0744e79a30b1a0d25e10b581a154b0e12e579d4b46beeb38b490b29d16710a8",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19171,
+            "square": 717953,
+            "low": 37,
+            "high": 38,
+            "mean": 37.443359375,
+            "minus_original": 0.443359375,
+            "mc_se": 0.02197632,
+            "cheaper": 0,
+            "same": 285,
+            "costlier": 227
+          },
+          "columns": {
+            "n": 512,
+            "total": 19168,
+            "square": 717728,
+            "low": 37,
+            "high": 38,
+            "mean": 37.4375,
+            "minus_original": 0.4375,
+            "mc_se": 0.02194522,
+            "cheaper": 0,
+            "same": 288,
+            "costlier": 224
+          },
+          "ties": {
+            "n": 512,
+            "total": 18302,
+            "square": 654846,
+            "low": 32,
+            "high": 37,
+            "mean": 35.74609375,
+            "minus_original": -1.25390625,
+            "mc_se": 0.04871892,
+            "cheaper": 364,
+            "same": 148,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 2,
+        "trial": 2,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          8,
+          9,
+          7,
+          11
+        ],
+        "retained": [
+          1,
+          3
+        ],
+        "predicted_counts": [
+          19,
+          18,
+          19,
+          19
+        ],
+        "minimum": 42,
+        "uniform": "16887231/217580",
+        "ideal_count_only": "9397/130",
+        "quota": [
+          12,
+          9,
+          11,
+          10
+        ],
+        "original": 73,
+        "trace_sha256": "20f858b205bd9ef87b5c5c0330162fbc74c7a3b0ff2a91a1934d39bfdc4f9da6",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38038,
+            "square": 2826418,
+            "low": 73,
+            "high": 76,
+            "mean": 74.29296875,
+            "minus_original": 1.29296875,
+            "mc_se": 0.04202437,
+            "cheaper": 0,
+            "same": 155,
+            "costlier": 357
+          },
+          "columns": {
+            "n": 512,
+            "total": 38018,
+            "square": 2823506,
+            "low": 73,
+            "high": 76,
+            "mean": 74.25390625,
+            "minus_original": 1.25390625,
+            "mc_se": 0.04462417,
+            "cheaper": 0,
+            "same": 176,
+            "costlier": 336
+          },
+          "ties": {
+            "n": 512,
+            "total": 37155,
+            "square": 2697369,
+            "low": 67,
+            "high": 76,
+            "mean": 72.568359375,
+            "minus_original": -0.431640625,
+            "mc_se": 0.06459335,
+            "cheaper": 228,
+            "same": 147,
+            "costlier": 137
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 2,
+        "trial": 2,
+        "stage": 2,
+        "columns": [
+          1,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          10,
+          12
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          19,
+          20
+        ],
+        "minimum": 21,
+        "uniform": "861/23",
+        "ideal_count_only": "5271/143",
+        "quota": [
+          10,
+          11
+        ],
+        "original": 38,
+        "trace_sha256": "21d0feb223686fe5ccf6d57bcb0035fa46ba5c89b09504fa4445a2290646b0c4",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19482,
+            "square": 741330,
+            "low": 38,
+            "high": 39,
+            "mean": 38.05078125,
+            "minus_original": 0.05078125,
+            "mc_se": 0.00971235,
+            "cheaper": 0,
+            "same": 486,
+            "costlier": 26
+          },
+          "columns": {
+            "n": 512,
+            "total": 19479,
+            "square": 741099,
+            "low": 38,
+            "high": 39,
+            "mean": 38.044921875,
+            "minus_original": 0.044921875,
+            "mc_se": 0.00916301,
+            "cheaper": 0,
+            "same": 489,
+            "costlier": 23
+          },
+          "ties": {
+            "n": 512,
+            "total": 18970,
+            "square": 704324,
+            "low": 30,
+            "high": 39,
+            "mean": 37.05078125,
+            "minus_original": -0.94921875,
+            "mc_se": 0.07497451,
+            "cheaper": 272,
+            "same": 126,
+            "costlier": 114
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 2,
+        "trial": 3,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          7,
+          9,
+          9,
+          10
+        ],
+        "retained": [
+          1,
+          3
+        ],
+        "predicted_counts": [
+          18,
+          20,
+          19,
+          19
+        ],
+        "minimum": 42,
+        "uniform": "37179/473",
+        "ideal_count_only": "16553/220",
+        "quota": [
+          12,
+          9,
+          11,
+          10
+        ],
+        "original": 75,
+        "trace_sha256": "eae8106f74da7bc23a6d15a17ae891511302449df1ae07ceba268a23ea9c2d15",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 39024,
+            "square": 2975126,
+            "low": 74,
+            "high": 79,
+            "mean": 76.21875,
+            "minus_original": 1.21875,
+            "mc_se": 0.05409127,
+            "cheaper": 16,
+            "same": 200,
+            "costlier": 296
+          },
+          "columns": {
+            "n": 512,
+            "total": 39017,
+            "square": 2973945,
+            "low": 74,
+            "high": 79,
+            "mean": 76.205078125,
+            "minus_original": 1.205078125,
+            "mc_se": 0.04990002,
+            "cheaper": 16,
+            "same": 179,
+            "costlier": 317
+          },
+          "ties": {
+            "n": 512,
+            "total": 38575,
+            "square": 2907683,
+            "low": 69,
+            "high": 78,
+            "mean": 75.341796875,
+            "minus_original": 0.341796875,
+            "mc_se": 0.0724468,
+            "cheaper": 133,
+            "same": 109,
+            "costlier": 270
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 2,
+        "trial": 3,
+        "stage": 2,
+        "columns": [
+          1,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          9,
+          8
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          20,
+          19
+        ],
+        "minimum": 20,
+        "uniform": "410/11",
+        "ideal_count_only": "2352/65",
+        "quota": [
+          8,
+          12
+        ],
+        "original": 38,
+        "trace_sha256": "9c148f116008c1c337843cf54bc78bbfa25c3beccf5697e28a3532f3eeaaec93",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19481,
+            "square": 741253,
+            "low": 38,
+            "high": 39,
+            "mean": 38.048828125,
+            "minus_original": 0.048828125,
+            "mc_se": 0.00953354,
+            "cheaper": 0,
+            "same": 487,
+            "costlier": 25
+          },
+          "columns": {
+            "n": 512,
+            "total": 19488,
+            "square": 741792,
+            "low": 38,
+            "high": 39,
+            "mean": 38.0625,
+            "minus_original": 0.0625,
+            "mc_se": 0.01070817,
+            "cheaper": 0,
+            "same": 480,
+            "costlier": 32
+          },
+          "ties": {
+            "n": 512,
+            "total": 19250,
+            "square": 724756,
+            "low": 32,
+            "high": 39,
+            "mean": 37.59765625,
+            "minus_original": -0.40234375,
+            "mc_se": 0.06185816,
+            "cheaper": 207,
+            "same": 129,
+            "costlier": 176
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 3,
+        "trial": 1,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          10,
+          11,
+          14,
+          8
+        ],
+        "retained": [
+          1,
+          2
+        ],
+        "predicted_counts": [
+          18,
+          19,
+          19,
+          18
+        ],
+        "minimum": 41,
+        "uniform": "1583285571/20452520",
+        "ideal_count_only": "195279/2860",
+        "quota": [
+          10,
+          11,
+          11,
+          9
+        ],
+        "original": 75,
+        "trace_sha256": "9e536014e8a1cedbe8c2096054c74c8e28933c89c46167b1b1e7e0b9c8af204a",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38426,
+            "square": 2883984,
+            "low": 74,
+            "high": 76,
+            "mean": 75.05078125,
+            "minus_original": 0.05078125,
+            "mc_se": 0.01777682,
+            "cheaper": 29,
+            "same": 428,
+            "costlier": 55
+          },
+          "columns": {
+            "n": 512,
+            "total": 38435,
+            "square": 2885333,
+            "low": 74,
+            "high": 76,
+            "mean": 75.068359375,
+            "minus_original": 0.068359375,
+            "mc_se": 0.01755263,
+            "cheaper": 24,
+            "same": 429,
+            "costlier": 59
+          },
+          "ties": {
+            "n": 512,
+            "total": 36896,
+            "square": 2661992,
+            "low": 62,
+            "high": 76,
+            "mean": 72.0625,
+            "minus_original": -2.9375,
+            "mc_se": 0.11014329,
+            "cheaper": 427,
+            "same": 54,
+            "costlier": 31
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 3,
+        "trial": 1,
+        "stage": 2,
+        "columns": [
+          1,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          8,
+          10
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          20,
+          20
+        ],
+        "minimum": 21,
+        "uniform": "861/23",
+        "ideal_count_only": "5229/143",
+        "quota": [
+          12,
+          9
+        ],
+        "original": 39,
+        "trace_sha256": "edf32f513e0885caa3ec22ddecdbc916275b4c68bdac3b2beb5202995b0353ff",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19968,
+            "square": 778752,
+            "low": 39,
+            "high": 39,
+            "mean": 39.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 19968,
+            "square": 778752,
+            "low": 39,
+            "high": 39,
+            "mean": 39.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 19282,
+            "square": 727146,
+            "low": 32,
+            "high": 39,
+            "mean": 37.66015625,
+            "minus_original": -1.33984375,
+            "mc_se": 0.06129175,
+            "cheaper": 343,
+            "same": 169,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 3,
+        "trial": 2,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          11,
+          11,
+          11,
+          12
+        ],
+        "retained": [
+          0,
+          3
+        ],
+        "predicted_counts": [
+          18,
+          19,
+          20,
+          19
+        ],
+        "minimum": 41,
+        "uniform": "1107/14",
+        "ideal_count_only": "19873/260",
+        "quota": [
+          11,
+          9,
+          9,
+          12
+        ],
+        "original": 77,
+        "trace_sha256": "aa9393b4519bb9b481b12f335cf94eec9fe029ea01333e9897dc5d278f38f977",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 40410,
+            "square": 3190338,
+            "low": 77,
+            "high": 80,
+            "mean": 78.92578125,
+            "minus_original": 1.92578125,
+            "mc_se": 0.06016872,
+            "cheaper": 0,
+            "same": 146,
+            "costlier": 366
+          },
+          "columns": {
+            "n": 512,
+            "total": 40397,
+            "square": 3188281,
+            "low": 77,
+            "high": 80,
+            "mean": 78.900390625,
+            "minus_original": 1.900390625,
+            "mc_se": 0.06000142,
+            "cheaper": 0,
+            "same": 145,
+            "costlier": 367
+          },
+          "ties": {
+            "n": 512,
+            "total": 39012,
+            "square": 2974092,
+            "low": 67,
+            "high": 78,
+            "mean": 76.1953125,
+            "minus_original": -0.8046875,
+            "mc_se": 0.0772293,
+            "cheaper": 248,
+            "same": 125,
+            "costlier": 139
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 3,
+        "trial": 2,
+        "stage": 2,
+        "columns": [
+          0,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          10,
+          10
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          18,
+          19
+        ],
+        "minimum": 20,
+        "uniform": "820/21",
+        "ideal_count_only": "420/11",
+        "quota": [
+          10,
+          10
+        ],
+        "original": 39,
+        "trace_sha256": "7a1af0d16a24fffa88a7050931a750e9edb66cbfa5a13c8dffc81cdc083eeb34",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 20001,
+            "square": 781359,
+            "low": 39,
+            "high": 40,
+            "mean": 39.064453125,
+            "minus_original": 0.064453125,
+            "mc_se": 0.01086286,
+            "cheaper": 0,
+            "same": 479,
+            "costlier": 33
+          },
+          "columns": {
+            "n": 512,
+            "total": 19996,
+            "square": 780964,
+            "low": 39,
+            "high": 40,
+            "mean": 39.0546875,
+            "minus_original": 0.0546875,
+            "mc_se": 0.01005822,
+            "cheaper": 0,
+            "same": 484,
+            "costlier": 28
+          },
+          "ties": {
+            "n": 512,
+            "total": 19946,
+            "square": 777896,
+            "low": 33,
+            "high": 40,
+            "mean": 38.95703125,
+            "minus_original": -0.04296875,
+            "mc_se": 0.05730137,
+            "cheaper": 148,
+            "same": 126,
+            "costlier": 238
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 3,
+        "trial": 3,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          9,
+          9,
+          11,
+          8
+        ],
+        "retained": [
+          0,
+          2
+        ],
+        "predicted_counts": [
+          18,
+          20,
+          18,
+          18
+        ],
+        "minimum": 41,
+        "uniform": "46899/602",
+        "ideal_count_only": "19089/260",
+        "quota": [
+          9,
+          11,
+          10,
+          11
+        ],
+        "original": 77,
+        "trace_sha256": "823419a598262de22c233107a1247818b34cab9c758b3179edaafc4bca20c9e3",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 39392,
+            "square": 3031108,
+            "low": 75,
+            "high": 78,
+            "mean": 76.9375,
+            "minus_original": -0.0625,
+            "mc_se": 0.03841035,
+            "cheaper": 98,
+            "same": 292,
+            "costlier": 122
+          },
+          "columns": {
+            "n": 512,
+            "total": 39373,
+            "square": 3028223,
+            "low": 75,
+            "high": 78,
+            "mean": 76.900390625,
+            "minus_original": -0.099609375,
+            "mc_se": 0.04025284,
+            "cheaper": 106,
+            "same": 284,
+            "costlier": 122
+          },
+          "ties": {
+            "n": 512,
+            "total": 38280,
+            "square": 2864298,
+            "low": 67,
+            "high": 77,
+            "mean": 74.765625,
+            "minus_original": -2.234375,
+            "mc_se": 0.09314414,
+            "cheaper": 391,
+            "same": 121,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 3,
+        "trial": 3,
+        "stage": 2,
+        "columns": [
+          0,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          7,
+          8
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          20,
+          19
+        ],
+        "minimum": 21,
+        "uniform": "861/22",
+        "ideal_count_only": "229/6",
+        "quota": [
+          13,
+          8
+        ],
+        "original": 39,
+        "trace_sha256": "ab5fc89804af1d2504cf62efa28f8a60fd9343b2518b5a9294ab6f2380eccd24",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 20162,
+            "square": 794078,
+            "low": 39,
+            "high": 40,
+            "mean": 39.37890625,
+            "minus_original": 0.37890625,
+            "mc_se": 0.02146021,
+            "cheaper": 0,
+            "same": 318,
+            "costlier": 194
+          },
+          "columns": {
+            "n": 512,
+            "total": 20156,
+            "square": 793604,
+            "low": 39,
+            "high": 40,
+            "mean": 39.3671875,
+            "minus_original": 0.3671875,
+            "mc_se": 0.02132412,
+            "cheaper": 0,
+            "same": 324,
+            "costlier": 188
+          },
+          "ties": {
+            "n": 512,
+            "total": 19687,
+            "square": 757381,
+            "low": 35,
+            "high": 39,
+            "mean": 38.451171875,
+            "minus_original": -0.548828125,
+            "mc_se": 0.03874618,
+            "cheaper": 184,
+            "same": 328,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 4,
+        "trial": 1,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          6,
+          9,
+          13,
+          10
+        ],
+        "retained": [
+          2,
+          3
+        ],
+        "predicted_counts": [
+          19,
+          19,
+          20,
+          19
+        ],
+        "minimum": 42,
+        "uniform": "77590350459/1002173480",
+        "ideal_count_only": "15123/220",
+        "quota": [
+          11,
+          11,
+          10,
+          10
+        ],
+        "original": 75,
+        "trace_sha256": "8063087a252347a5a4cc0669347d06d5ac7dbcd50fdbdbf7c1255bff7ba1eb9e",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 39186,
+            "square": 3000234,
+            "low": 75,
+            "high": 78,
+            "mean": 76.53515625,
+            "minus_original": 1.53515625,
+            "mc_se": 0.06564283,
+            "cheaper": 0,
+            "same": 242,
+            "costlier": 270
+          },
+          "columns": {
+            "n": 512,
+            "total": 39219,
+            "square": 3005283,
+            "low": 75,
+            "high": 78,
+            "mean": 76.599609375,
+            "minus_original": 1.599609375,
+            "mc_se": 0.06551322,
+            "cheaper": 0,
+            "same": 231,
+            "costlier": 281
+          },
+          "ties": {
+            "n": 512,
+            "total": 37617,
+            "square": 2765783,
+            "low": 65,
+            "high": 76,
+            "mean": 73.470703125,
+            "minus_original": -1.529296875,
+            "mc_se": 0.08820569,
+            "cheaper": 323,
+            "same": 119,
+            "costlier": 70
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 4,
+        "trial": 1,
+        "stage": 2,
+        "columns": [
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          9,
+          8
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          20,
+          19
+        ],
+        "minimum": 20,
+        "uniform": "410/11",
+        "ideal_count_only": "2352/65",
+        "quota": [
+          8,
+          12
+        ],
+        "original": 37,
+        "trace_sha256": "80c7599b5c29abedb043645d5240a3531f3bfb64d9e5cb9840e4d323a1d530b9",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 18904,
+            "square": 698210,
+            "low": 35,
+            "high": 38,
+            "mean": 36.921875,
+            "minus_original": -0.078125,
+            "mc_se": 0.03021621,
+            "cheaper": 47,
+            "same": 411,
+            "costlier": 54
+          },
+          "columns": {
+            "n": 512,
+            "total": 18894,
+            "square": 697484,
+            "low": 35,
+            "high": 38,
+            "mean": 36.90234375,
+            "minus_original": -0.09765625,
+            "mc_se": 0.03098081,
+            "cheaper": 51,
+            "same": 409,
+            "costlier": 52
+          },
+          "ties": {
+            "n": 512,
+            "total": 19283,
+            "square": 727143,
+            "low": 33,
+            "high": 39,
+            "mean": 37.662109375,
+            "minus_original": 0.662109375,
+            "mc_se": 0.05879896,
+            "cheaper": 94,
+            "same": 102,
+            "costlier": 316
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 4,
+        "trial": 2,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          11,
+          10,
+          12,
+          12
+        ],
+        "retained": [
+          2,
+          3
+        ],
+        "predicted_counts": [
+          18,
+          19,
+          20,
+          20
+        ],
+        "minimum": 42,
+        "uniform": "148959/1892",
+        "ideal_count_only": "107037/1430",
+        "quota": [
+          9,
+          9,
+          12,
+          12
+        ],
+        "original": 75,
+        "trace_sha256": "f40e519ed301882b01ce8424d47477f4e2224b7c415787695d5bc77408821d38",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38491,
+            "square": 2893823,
+            "low": 74,
+            "high": 77,
+            "mean": 75.177734375,
+            "minus_original": 0.177734375,
+            "mc_se": 0.02448296,
+            "cheaper": 36,
+            "same": 354,
+            "costlier": 122
+          },
+          "columns": {
+            "n": 512,
+            "total": 38487,
+            "square": 2893235,
+            "low": 74,
+            "high": 78,
+            "mean": 75.169921875,
+            "minus_original": 0.169921875,
+            "mc_se": 0.02550679,
+            "cheaper": 40,
+            "same": 353,
+            "costlier": 119
+          },
+          "ties": {
+            "n": 512,
+            "total": 38519,
+            "square": 2900151,
+            "low": 67,
+            "high": 79,
+            "mean": 75.232421875,
+            "minus_original": 0.232421875,
+            "mc_se": 0.09321524,
+            "cheaper": 149,
+            "same": 86,
+            "costlier": 277
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 4,
+        "trial": 2,
+        "stage": 2,
+        "columns": [
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          7,
+          9
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          18,
+          19
+        ],
+        "minimum": 21,
+        "uniform": "861/23",
+        "ideal_count_only": "363/10",
+        "quota": [
+          13,
+          8
+        ],
+        "original": 35,
+        "trace_sha256": "37eed639c3a09bc708eaa6b50af98a3a7870e7c7967538273d27f9adeb477ac0",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 18257,
+            "square": 651375,
+            "low": 33,
+            "high": 38,
+            "mean": 35.658203125,
+            "minus_original": 0.658203125,
+            "mc_se": 0.03725794,
+            "cheaper": 36,
+            "same": 173,
+            "costlier": 303
+          },
+          "columns": {
+            "n": 512,
+            "total": 18258,
+            "square": 651460,
+            "low": 33,
+            "high": 38,
+            "mean": 35.66015625,
+            "minus_original": 0.66015625,
+            "mc_se": 0.03795323,
+            "cheaper": 40,
+            "same": 163,
+            "costlier": 309
+          },
+          "ties": {
+            "n": 512,
+            "total": 18857,
+            "square": 695235,
+            "low": 33,
+            "high": 38,
+            "mean": 36.830078125,
+            "minus_original": 1.830078125,
+            "mc_se": 0.05282998,
+            "cheaper": 28,
+            "same": 45,
+            "costlier": 439
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 4,
+        "trial": 3,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          10,
+          9,
+          11,
+          8
+        ],
+        "retained": [
+          0,
+          2
+        ],
+        "predicted_counts": [
+          20,
+          20,
+          19,
+          19
+        ],
+        "minimum": 41,
+        "uniform": "35928/473",
+        "ideal_count_only": "41013/572",
+        "quota": [
+          9,
+          11,
+          10,
+          11
+        ],
+        "original": 75,
+        "trace_sha256": "3af8c0963c21779f55c4f56f0d51a0c48eb2e01841047d0452159d59d065646e",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38704,
+            "square": 2925914,
+            "low": 75,
+            "high": 77,
+            "mean": 75.59375,
+            "minus_original": 0.59375,
+            "mc_se": 0.02258891,
+            "cheaper": 0,
+            "same": 213,
+            "costlier": 299
+          },
+          "columns": {
+            "n": 512,
+            "total": 38709,
+            "square": 2926691,
+            "low": 75,
+            "high": 77,
+            "mean": 75.603515625,
+            "minus_original": 0.603515625,
+            "mc_se": 0.02430178,
+            "cheaper": 0,
+            "same": 219,
+            "costlier": 293
+          },
+          "ties": {
+            "n": 512,
+            "total": 37086,
+            "square": 2689456,
+            "low": 65,
+            "high": 76,
+            "mean": 72.43359375,
+            "minus_original": -2.56640625,
+            "mc_se": 0.11031219,
+            "cheaper": 397,
+            "same": 52,
+            "costlier": 63
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1-mini",
+        "fold": 4,
+        "trial": 3,
+        "stage": 2,
+        "columns": [
+          0,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          7,
+          7
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          20,
+          19
+        ],
+        "minimum": 20,
+        "uniform": "820/21",
+        "ideal_count_only": "303/8",
+        "quota": [
+          7,
+          13
+        ],
+        "original": 39,
+        "trace_sha256": "d0b81c0a44abcc69d4d0a347482a9c2daa1eb694bd99f0454a706301b5b770c8",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19992,
+            "square": 780648,
+            "low": 39,
+            "high": 40,
+            "mean": 39.046875,
+            "minus_original": 0.046875,
+            "mc_se": 0.00935051,
+            "cheaper": 0,
+            "same": 488,
+            "costlier": 24
+          },
+          "columns": {
+            "n": 512,
+            "total": 19997,
+            "square": 781043,
+            "low": 39,
+            "high": 40,
+            "mean": 39.056640625,
+            "minus_original": 0.056640625,
+            "mc_se": 0.01022568,
+            "cheaper": 0,
+            "same": 483,
+            "costlier": 29
+          },
+          "ties": {
+            "n": 512,
+            "total": 20184,
+            "square": 796086,
+            "low": 34,
+            "high": 40,
+            "mean": 39.421875,
+            "minus_original": 0.421875,
+            "mc_se": 0.03884941,
+            "cheaper": 70,
+            "same": 128,
+            "costlier": 314
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 0,
+        "trial": 1,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          11,
+          9,
+          10,
+          10
+        ],
+        "retained": [
+          0,
+          2
+        ],
+        "predicted_counts": [
+          20,
+          18,
+          20,
+          20
+        ],
+        "minimum": 41,
+        "uniform": "47331/602",
+        "ideal_count_only": "3297/44",
+        "quota": [
+          10,
+          11,
+          10,
+          10
+        ],
+        "original": 75,
+        "trace_sha256": "89a9f6aacbb15031d2fb1e945165eea1a7fb04d3e2ee935417da98198237e93a",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38447,
+            "square": 2887103,
+            "low": 74,
+            "high": 76,
+            "mean": 75.091796875,
+            "minus_original": 0.091796875,
+            "mc_se": 0.01364126,
+            "cheaper": 3,
+            "same": 459,
+            "costlier": 50
+          },
+          "columns": {
+            "n": 512,
+            "total": 38455,
+            "square": 2888309,
+            "low": 74,
+            "high": 76,
+            "mean": 75.107421875,
+            "minus_original": 0.107421875,
+            "mc_se": 0.01424519,
+            "cheaper": 2,
+            "same": 453,
+            "costlier": 57
+          },
+          "ties": {
+            "n": 512,
+            "total": 40166,
+            "square": 3152642,
+            "low": 70,
+            "high": 80,
+            "mean": 78.44921875,
+            "minus_original": 3.44921875,
+            "mc_se": 0.07943026,
+            "cheaper": 19,
+            "same": 14,
+            "costlier": 479
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 0,
+        "trial": 1,
+        "stage": 2,
+        "columns": [
+          0,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          9,
+          9
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          19,
+          18
+        ],
+        "minimum": 20,
+        "uniform": "820/21",
+        "ideal_count_only": "763/20",
+        "quota": [
+          9,
+          11
+        ],
+        "original": 39,
+        "trace_sha256": "b31e502092d8ab7d04c609bd30d6e6ba4f242c47811631de3683c7ffbd9ccaba",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19980,
+            "square": 779796,
+            "low": 38,
+            "high": 40,
+            "mean": 39.0234375,
+            "minus_original": 0.0234375,
+            "mc_se": 0.02029085,
+            "cheaper": 48,
+            "same": 404,
+            "costlier": 60
+          },
+          "columns": {
+            "n": 512,
+            "total": 19982,
+            "square": 779938,
+            "low": 38,
+            "high": 40,
+            "mean": 39.02734375,
+            "minus_original": 0.02734375,
+            "mc_se": 0.01891613,
+            "cheaper": 40,
+            "same": 418,
+            "costlier": 54
+          },
+          "ties": {
+            "n": 512,
+            "total": 20007,
+            "square": 782493,
+            "low": 34,
+            "high": 40,
+            "mean": 39.076171875,
+            "minus_original": 0.076171875,
+            "mc_se": 0.05157846,
+            "cheaper": 118,
+            "same": 152,
+            "costlier": 242
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 0,
+        "trial": 2,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          10,
+          10,
+          11,
+          8
+        ],
+        "retained": [
+          0,
+          2
+        ],
+        "predicted_counts": [
+          19,
+          20,
+          19,
+          20
+        ],
+        "minimum": 41,
+        "uniform": "94527/1204",
+        "ideal_count_only": "42091/572",
+        "quota": [
+          10,
+          10,
+          11,
+          10
+        ],
+        "original": 77,
+        "trace_sha256": "f3e5030b4a6d61eb2ff8fdc41470f64b60c5c89bedd00cb1fbefb386e13e6a39",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 39184,
+            "square": 2998928,
+            "low": 76,
+            "high": 77,
+            "mean": 76.53125,
+            "minus_original": -0.46875,
+            "mc_se": 0.02207545,
+            "cheaper": 240,
+            "same": 272,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 39199,
+            "square": 3001223,
+            "low": 76,
+            "high": 77,
+            "mean": 76.560546875,
+            "minus_original": -0.439453125,
+            "mc_se": 0.02195593,
+            "cheaper": 225,
+            "same": 287,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 38466,
+            "square": 2892402,
+            "low": 67,
+            "high": 78,
+            "mean": 75.12890625,
+            "minus_original": -1.87109375,
+            "mc_se": 0.09762444,
+            "cheaper": 351,
+            "same": 90,
+            "costlier": 71
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 0,
+        "trial": 2,
+        "stage": 2,
+        "columns": [
+          0,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          10,
+          12
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          20,
+          19
+        ],
+        "minimum": 21,
+        "uniform": "861/23",
+        "ideal_count_only": "5271/143",
+        "quota": [
+          10,
+          11
+        ],
+        "original": 36,
+        "trace_sha256": "7be79346877f090e6120ccf8171e25bd0be769743b2e4745f940650ff10cb920",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19050,
+            "square": 709284,
+            "low": 36,
+            "high": 38,
+            "mean": 37.20703125,
+            "minus_original": 1.20703125,
+            "mc_se": 0.04327896,
+            "cheaper": 0,
+            "same": 203,
+            "costlier": 309
+          },
+          "columns": {
+            "n": 512,
+            "total": 19042,
+            "square": 708692,
+            "low": 36,
+            "high": 38,
+            "mean": 37.19140625,
+            "minus_original": 1.19140625,
+            "mc_se": 0.04341949,
+            "cheaper": 0,
+            "same": 207,
+            "costlier": 305
+          },
+          "ties": {
+            "n": 512,
+            "total": 18534,
+            "square": 672290,
+            "low": 31,
+            "high": 38,
+            "mean": 36.19921875,
+            "minus_original": 0.19921875,
+            "mc_se": 0.07245983,
+            "cheaper": 149,
+            "same": 95,
+            "costlier": 268
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 0,
+        "trial": 3,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          9,
+          11,
+          10,
+          8
+        ],
+        "retained": [
+          1,
+          2
+        ],
+        "predicted_counts": [
+          19,
+          20,
+          19,
+          20
+        ],
+        "minimum": 41,
+        "uniform": "1030167/13244",
+        "ideal_count_only": "41181/572",
+        "quota": [
+          11,
+          10,
+          10,
+          10
+        ],
+        "original": 75,
+        "trace_sha256": "21d276085167c59c6deda2e0e64a7a8e6fc6f02cbf3e564e9e26a50a31cc9926",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38426,
+            "square": 2883926,
+            "low": 75,
+            "high": 76,
+            "mean": 75.05078125,
+            "minus_original": 0.05078125,
+            "mc_se": 0.00971235,
+            "cheaper": 0,
+            "same": 486,
+            "costlier": 26
+          },
+          "columns": {
+            "n": 512,
+            "total": 38424,
+            "square": 2883624,
+            "low": 75,
+            "high": 76,
+            "mean": 75.046875,
+            "minus_original": 0.046875,
+            "mc_se": 0.00935051,
+            "cheaper": 0,
+            "same": 488,
+            "costlier": 24
+          },
+          "ties": {
+            "n": 512,
+            "total": 38620,
+            "square": 2915082,
+            "low": 69,
+            "high": 78,
+            "mean": 75.4296875,
+            "minus_original": 0.4296875,
+            "mc_se": 0.08715749,
+            "cheaper": 151,
+            "same": 89,
+            "costlier": 272
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 0,
+        "trial": 3,
+        "stage": 2,
+        "columns": [
+          1,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          8,
+          7
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          20,
+          20
+        ],
+        "minimum": 20,
+        "uniform": "410/11",
+        "ideal_count_only": "215/6",
+        "quota": [
+          7,
+          13
+        ],
+        "original": 39,
+        "trace_sha256": "5536bf538e7a195a275cc4f9d12a14c6fee1aac485e7304fa642f89452be59c5",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19968,
+            "square": 778752,
+            "low": 39,
+            "high": 39,
+            "mean": 39.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 19968,
+            "square": 778752,
+            "low": 39,
+            "high": 39,
+            "mean": 39.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 19462,
+            "square": 740382,
+            "low": 34,
+            "high": 39,
+            "mean": 38.01171875,
+            "minus_original": -0.98828125,
+            "mc_se": 0.04780569,
+            "cheaper": 301,
+            "same": 211,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 1,
+        "trial": 1,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          9,
+          10,
+          8,
+          11
+        ],
+        "retained": [
+          1,
+          3
+        ],
+        "predicted_counts": [
+          19,
+          19,
+          19,
+          20
+        ],
+        "minimum": 42,
+        "uniform": "736767/9460",
+        "ideal_count_only": "21091/286",
+        "quota": [
+          11,
+          10,
+          10,
+          11
+        ],
+        "original": 76,
+        "trace_sha256": "81be028e25ce03eccd4519f07f932132c048ea93430e1cb603a476dcf182b4fd",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38798,
+            "square": 2940436,
+            "low": 74,
+            "high": 78,
+            "mean": 75.77734375,
+            "minus_original": -0.22265625,
+            "mc_se": 0.04038069,
+            "cheaper": 85,
+            "same": 399,
+            "costlier": 28
+          },
+          "columns": {
+            "n": 512,
+            "total": 38854,
+            "square": 2948788,
+            "low": 74,
+            "high": 78,
+            "mean": 75.88671875,
+            "minus_original": -0.11328125,
+            "mc_se": 0.03302966,
+            "cheaper": 58,
+            "same": 400,
+            "costlier": 54
+          },
+          "ties": {
+            "n": 512,
+            "total": 38132,
+            "square": 2841960,
+            "low": 62,
+            "high": 78,
+            "mean": 74.4765625,
+            "minus_original": -1.5234375,
+            "mc_se": 0.08786178,
+            "cheaper": 345,
+            "same": 104,
+            "costlier": 63
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 1,
+        "trial": 1,
+        "stage": 2,
+        "columns": [
+          1,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          11,
+          11
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          19,
+          19
+        ],
+        "minimum": 20,
+        "uniform": "820/21",
+        "ideal_count_only": "763/20",
+        "quota": [
+          11,
+          9
+        ],
+        "original": 40,
+        "trace_sha256": "8ecdc6172f7cf8014642f58763000f9efc73b0cb4318ae7abd22d46244c7799a",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 20418,
+            "square": 814364,
+            "low": 38,
+            "high": 40,
+            "mean": 39.87890625,
+            "minus_original": -0.12109375,
+            "mc_se": 0.021101,
+            "cheaper": 31,
+            "same": 481,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 20414,
+            "square": 814052,
+            "low": 38,
+            "high": 40,
+            "mean": 39.87109375,
+            "minus_original": -0.12890625,
+            "mc_se": 0.02172573,
+            "cheaper": 33,
+            "same": 479,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 19886,
+            "square": 773440,
+            "low": 33,
+            "high": 40,
+            "mean": 38.83984375,
+            "minus_original": -1.16015625,
+            "mc_se": 0.06397678,
+            "cheaper": 286,
+            "same": 226,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 1,
+        "trial": 2,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          9,
+          11,
+          13,
+          9
+        ],
+        "retained": [
+          1,
+          2
+        ],
+        "predicted_counts": [
+          19,
+          20,
+          19,
+          20
+        ],
+        "minimum": 41,
+        "uniform": "243663813/3253810",
+        "ideal_count_only": "277/4",
+        "quota": [
+          11,
+          10,
+          10,
+          10
+        ],
+        "original": 74,
+        "trace_sha256": "bc9f42a0eb7b957c87402a5da777a908e0802187e249bb2e79ea81ad2b5f4b72",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 37919,
+            "square": 2808331,
+            "low": 74,
+            "high": 75,
+            "mean": 74.060546875,
+            "minus_original": 0.060546875,
+            "mc_se": 0.0105505,
+            "cheaper": 0,
+            "same": 481,
+            "costlier": 31
+          },
+          "columns": {
+            "n": 512,
+            "total": 37916,
+            "square": 2807884,
+            "low": 74,
+            "high": 75,
+            "mean": 74.0546875,
+            "minus_original": 0.0546875,
+            "mc_se": 0.01005822,
+            "cheaper": 0,
+            "same": 484,
+            "costlier": 28
+          },
+          "ties": {
+            "n": 512,
+            "total": 36967,
+            "square": 2672721,
+            "low": 63,
+            "high": 76,
+            "mean": 72.201171875,
+            "minus_original": -1.798828125,
+            "mc_se": 0.1182801,
+            "cheaper": 321,
+            "same": 82,
+            "costlier": 109
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 1,
+        "trial": 2,
+        "stage": 2,
+        "columns": [
+          1,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          11,
+          13
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          20,
+          20
+        ],
+        "minimum": 21,
+        "uniform": "861/23",
+        "ideal_count_only": "369/10",
+        "quota": [
+          9,
+          12
+        ],
+        "original": 37,
+        "trace_sha256": "b9e83155727813b7ab48f4930f8f96002872baf60aaad093f062eaed70074d10",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 18944,
+            "square": 700928,
+            "low": 37,
+            "high": 37,
+            "mean": 37.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 18944,
+            "square": 700928,
+            "low": 37,
+            "high": 37,
+            "mean": 37.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 18880,
+            "square": 697866,
+            "low": 30,
+            "high": 39,
+            "mean": 36.875,
+            "minus_original": -0.125,
+            "mc_se": 0.07979801,
+            "cheaper": 177,
+            "same": 107,
+            "costlier": 228
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 1,
+        "trial": 3,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          10,
+          11,
+          9,
+          9
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "predicted_counts": [
+          20,
+          20,
+          20,
+          19
+        ],
+        "minimum": 40,
+        "uniform": "41247225/543004",
+        "ideal_count_only": "3143/44",
+        "quota": [
+          9,
+          9,
+          11,
+          11
+        ],
+        "original": 76,
+        "trace_sha256": "008b9d40032fa22911125c838f6ee5642884be7c07a7557b59452098e0c87669",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38932,
+            "square": 2960372,
+            "low": 76,
+            "high": 77,
+            "mean": 76.0390625,
+            "minus_original": 0.0390625,
+            "mc_se": 0.00857072,
+            "cheaper": 0,
+            "same": 492,
+            "costlier": 20
+          },
+          "columns": {
+            "n": 512,
+            "total": 38939,
+            "square": 2961443,
+            "low": 76,
+            "high": 77,
+            "mean": 76.052734375,
+            "minus_original": 0.052734375,
+            "mc_se": 0.00988718,
+            "cheaper": 0,
+            "same": 485,
+            "costlier": 27
+          },
+          "ties": {
+            "n": 512,
+            "total": 38403,
+            "square": 2883345,
+            "low": 66,
+            "high": 78,
+            "mean": 75.005859375,
+            "minus_original": -0.994140625,
+            "mc_se": 0.10519075,
+            "cheaper": 267,
+            "same": 92,
+            "costlier": 153
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 1,
+        "trial": 3,
+        "stage": 2,
+        "columns": [
+          0,
+          1
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          9,
+          11
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          19,
+          20
+        ],
+        "minimum": 21,
+        "uniform": "861/23",
+        "ideal_count_only": "147/4",
+        "quota": [
+          11,
+          10
+        ],
+        "original": 39,
+        "trace_sha256": "203d3119baea5ead82ad04ced622e84b3f6436bf234c26a3b523001183a4589b",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19902,
+            "square": 773670,
+            "low": 38,
+            "high": 39,
+            "mean": 38.87109375,
+            "minus_original": -0.12890625,
+            "mc_se": 0.01482378,
+            "cheaper": 66,
+            "same": 446,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 19921,
+            "square": 775133,
+            "low": 38,
+            "high": 39,
+            "mean": 38.908203125,
+            "minus_original": -0.091796875,
+            "mc_se": 0.01277306,
+            "cheaper": 47,
+            "same": 465,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 19171,
+            "square": 718917,
+            "low": 32,
+            "high": 39,
+            "mean": 37.443359375,
+            "minus_original": -1.556640625,
+            "mc_se": 0.06455636,
+            "cheaper": 366,
+            "same": 146,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 2,
+        "trial": 1,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          9,
+          10,
+          9,
+          10
+        ],
+        "retained": [
+          1,
+          3
+        ],
+        "predicted_counts": [
+          19,
+          20,
+          18,
+          19
+        ],
+        "minimum": 42,
+        "uniform": "3402/43",
+        "ideal_count_only": "1687/22",
+        "quota": [
+          11,
+          10,
+          11,
+          10
+        ],
+        "original": 77,
+        "trace_sha256": "7a4df0a10710e9ab0a4a60c461ce351ce1d25d6a2a74f87c24cbc502fb5584c2",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 39932,
+            "square": 3115048,
+            "low": 75,
+            "high": 80,
+            "mean": 77.9921875,
+            "minus_original": 0.9921875,
+            "mc_se": 0.05037655,
+            "cheaper": 22,
+            "same": 210,
+            "costlier": 280
+          },
+          "columns": {
+            "n": 512,
+            "total": 39964,
+            "square": 3119984,
+            "low": 75,
+            "high": 80,
+            "mean": 78.0546875,
+            "minus_original": 1.0546875,
+            "mc_se": 0.04814584,
+            "cheaper": 26,
+            "same": 191,
+            "costlier": 295
+          },
+          "ties": {
+            "n": 512,
+            "total": 39567,
+            "square": 3059709,
+            "low": 68,
+            "high": 79,
+            "mean": 77.279296875,
+            "minus_original": 0.279296875,
+            "mc_se": 0.08741129,
+            "cheaper": 121,
+            "same": 130,
+            "costlier": 261
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 2,
+        "trial": 1,
+        "stage": 2,
+        "columns": [
+          1,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          10,
+          10
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          18,
+          20
+        ],
+        "minimum": 20,
+        "uniform": "820/21",
+        "ideal_count_only": "420/11",
+        "quota": [
+          10,
+          10
+        ],
+        "original": 39,
+        "trace_sha256": "eb2fbe515a9d9d9df5c4e7c2a644eea7e1f547639ad5092526d6e154e11376b3",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19968,
+            "square": 778752,
+            "low": 39,
+            "high": 39,
+            "mean": 39.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 19968,
+            "square": 778752,
+            "low": 39,
+            "high": 39,
+            "mean": 39.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 20014,
+            "square": 783110,
+            "low": 34,
+            "high": 40,
+            "mean": 39.08984375,
+            "minus_original": 0.08984375,
+            "mc_se": 0.05410424,
+            "cheaper": 118,
+            "same": 139,
+            "costlier": 255
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 2,
+        "trial": 2,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          10,
+          9,
+          12,
+          10
+        ],
+        "retained": [
+          0,
+          2
+        ],
+        "predicted_counts": [
+          20,
+          20,
+          19,
+          19
+        ],
+        "minimum": 41,
+        "uniform": "23409/301",
+        "ideal_count_only": "21007/286",
+        "quota": [
+          10,
+          10,
+          11,
+          10
+        ],
+        "original": 73,
+        "trace_sha256": "1c19285719a60bbdaadf11a29433a2e216a846172dfddf20453f1dcf3e15afe1",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 37448,
+            "square": 2739032,
+            "low": 73,
+            "high": 74,
+            "mean": 73.140625,
+            "minus_original": 0.140625,
+            "mc_se": 0.01537844,
+            "cheaper": 0,
+            "same": 440,
+            "costlier": 72
+          },
+          "columns": {
+            "n": 512,
+            "total": 37437,
+            "square": 2737415,
+            "low": 73,
+            "high": 74,
+            "mean": 73.119140625,
+            "minus_original": 0.119140625,
+            "mc_se": 0.01433088,
+            "cheaper": 0,
+            "same": 451,
+            "costlier": 61
+          },
+          "ties": {
+            "n": 512,
+            "total": 38710,
+            "square": 2929310,
+            "low": 65,
+            "high": 78,
+            "mean": 75.60546875,
+            "minus_original": 2.60546875,
+            "mc_se": 0.10011431,
+            "cheaper": 49,
+            "same": 31,
+            "costlier": 432
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 2,
+        "trial": 2,
+        "stage": 2,
+        "columns": [
+          0,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          12,
+          13
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          20,
+          19
+        ],
+        "minimum": 21,
+        "uniform": "861/22",
+        "ideal_count_only": "229/6",
+        "quota": [
+          8,
+          13
+        ],
+        "original": 40,
+        "trace_sha256": "3a7af1e1002ef193fabe946f0b63752b2b623b0f0cdff482bc940609fce94095",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19949,
+            "square": 778313,
+            "low": 37,
+            "high": 40,
+            "mean": 38.962890625,
+            "minus_original": -1.037109375,
+            "mc_se": 0.06311751,
+            "cheaper": 177,
+            "same": 335,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 19964,
+            "square": 779468,
+            "low": 37,
+            "high": 40,
+            "mean": 38.9921875,
+            "minus_original": -1.0078125,
+            "mc_se": 0.06268224,
+            "cheaper": 172,
+            "same": 340,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 20480,
+            "square": 819200,
+            "low": 40,
+            "high": 40,
+            "mean": 40.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 2,
+        "trial": 3,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          9,
+          8,
+          7,
+          8
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "predicted_counts": [
+          19,
+          20,
+          20,
+          18
+        ],
+        "minimum": 40,
+        "uniform": "961038/12341",
+        "ideal_count_only": "14206/195",
+        "quota": [
+          8,
+          8,
+          12,
+          12
+        ],
+        "original": 78,
+        "trace_sha256": "999ad46d98a566b2a889c1957968d44786fcf6f3399f443bba5ceba51b92cb2a",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 39921,
+            "square": 3112753,
+            "low": 77,
+            "high": 79,
+            "mean": 77.970703125,
+            "minus_original": -0.029296875,
+            "mc_se": 0.01797788,
+            "cheaper": 50,
+            "same": 427,
+            "costlier": 35
+          },
+          "columns": {
+            "n": 512,
+            "total": 39944,
+            "square": 3116350,
+            "low": 77,
+            "high": 79,
+            "mean": 78.015625,
+            "minus_original": 0.015625,
+            "mc_se": 0.01894216,
+            "cheaper": 43,
+            "same": 418,
+            "costlier": 51
+          },
+          "ties": {
+            "n": 512,
+            "total": 39592,
+            "square": 3063100,
+            "low": 68,
+            "high": 79,
+            "mean": 77.328125,
+            "minus_original": -0.671875,
+            "mc_se": 0.07634343,
+            "cheaper": 245,
+            "same": 91,
+            "costlier": 176
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 2,
+        "trial": 3,
+        "stage": 2,
+        "columns": [
+          0,
+          1
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          11,
+          11
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          19,
+          20
+        ],
+        "minimum": 20,
+        "uniform": "820/21",
+        "ideal_count_only": "763/20",
+        "quota": [
+          11,
+          9
+        ],
+        "original": 36,
+        "trace_sha256": "e3ead242fb1353f9040f6eb3c15510495b6c65c3b4c62016c99448fed8edf423",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 18432,
+            "square": 663552,
+            "low": 36,
+            "high": 36,
+            "mean": 36.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 18432,
+            "square": 663552,
+            "low": 36,
+            "high": 36,
+            "mean": 36.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 19926,
+            "square": 776416,
+            "low": 33,
+            "high": 40,
+            "mean": 38.91796875,
+            "minus_original": 2.91796875,
+            "mc_se": 0.05983029,
+            "cheaper": 16,
+            "same": 17,
+            "costlier": 479
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 3,
+        "trial": 1,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          9,
+          11,
+          12,
+          11
+        ],
+        "retained": [
+          1,
+          2
+        ],
+        "predicted_counts": [
+          20,
+          19,
+          19,
+          19
+        ],
+        "minimum": 41,
+        "uniform": "46899/602",
+        "ideal_count_only": "19089/260",
+        "quota": [
+          10,
+          11,
+          11,
+          9
+        ],
+        "original": 78,
+        "trace_sha256": "25a1101196152ca5b71894b87304de0653904bc82c017782863f47b5869f9db7",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 40215,
+            "square": 3158885,
+            "low": 76,
+            "high": 79,
+            "mean": 78.544921875,
+            "minus_original": 0.544921875,
+            "mc_se": 0.02771512,
+            "cheaper": 21,
+            "same": 183,
+            "costlier": 308
+          },
+          "columns": {
+            "n": 512,
+            "total": 40179,
+            "square": 3153245,
+            "low": 76,
+            "high": 79,
+            "mean": 78.474609375,
+            "minus_original": 0.474609375,
+            "mc_se": 0.02857763,
+            "cheaper": 29,
+            "same": 204,
+            "costlier": 279
+          },
+          "ties": {
+            "n": 512,
+            "total": 38498,
+            "square": 2898072,
+            "low": 63,
+            "high": 78,
+            "mean": 75.19140625,
+            "minus_original": -2.80859375,
+            "mc_se": 0.11321058,
+            "cheaper": 419,
+            "same": 93,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 3,
+        "trial": 1,
+        "stage": 2,
+        "columns": [
+          1,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          9,
+          10
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          18,
+          20
+        ],
+        "minimum": 21,
+        "uniform": "861/22",
+        "ideal_count_only": "1687/44",
+        "quota": [
+          11,
+          10
+        ],
+        "original": 39,
+        "trace_sha256": "70f971879561860a4be4765496988bf426a21c182b4a59502d93e87b2969d18c",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 20025,
+            "square": 783259,
+            "low": 38,
+            "high": 40,
+            "mean": 39.111328125,
+            "minus_original": 0.111328125,
+            "mc_se": 0.01445329,
+            "cheaper": 2,
+            "same": 451,
+            "costlier": 59
+          },
+          "columns": {
+            "n": 512,
+            "total": 20015,
+            "square": 782471,
+            "low": 38,
+            "high": 40,
+            "mean": 39.091796875,
+            "minus_original": 0.091796875,
+            "mc_se": 0.01364126,
+            "cheaper": 3,
+            "same": 459,
+            "costlier": 50
+          },
+          "ties": {
+            "n": 512,
+            "total": 20191,
+            "square": 796649,
+            "low": 34,
+            "high": 40,
+            "mean": 39.435546875,
+            "minus_original": 0.435546875,
+            "mc_se": 0.03938671,
+            "cheaper": 68,
+            "same": 125,
+            "costlier": 319
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 3,
+        "trial": 2,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          11,
+          11,
+          13,
+          12
+        ],
+        "retained": [
+          2,
+          3
+        ],
+        "predicted_counts": [
+          20,
+          20,
+          20,
+          19
+        ],
+        "minimum": 42,
+        "uniform": "37179/473",
+        "ideal_count_only": "4887/65",
+        "quota": [
+          9,
+          9,
+          12,
+          12
+        ],
+        "original": 79,
+        "trace_sha256": "36a36fdbcaa9ad453d2da4a2ed08a5aa278b54d03ef0f2281c33a66d43ef243e",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 40744,
+            "square": 3242456,
+            "low": 79,
+            "high": 80,
+            "mean": 79.578125,
+            "minus_original": 0.578125,
+            "mc_se": 0.02184703,
+            "cheaper": 0,
+            "same": 216,
+            "costlier": 296
+          },
+          "columns": {
+            "n": 512,
+            "total": 40763,
+            "square": 3245477,
+            "low": 79,
+            "high": 80,
+            "mean": 79.615234375,
+            "minus_original": 0.615234375,
+            "mc_se": 0.02152326,
+            "cheaper": 0,
+            "same": 197,
+            "costlier": 315
+          },
+          "ties": {
+            "n": 512,
+            "total": 39336,
+            "square": 3024512,
+            "low": 65,
+            "high": 79,
+            "mean": 76.828125,
+            "minus_original": -2.171875,
+            "mc_se": 0.09579423,
+            "cheaper": 375,
+            "same": 137,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 3,
+        "trial": 2,
+        "stage": 2,
+        "columns": [
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          11,
+          8
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          19,
+          20
+        ],
+        "minimum": 20,
+        "uniform": "205/6",
+        "ideal_count_only": "434/13",
+        "quota": [
+          8,
+          12
+        ],
+        "original": 37,
+        "trace_sha256": "22e38048923a0583e12848b2173ce27b5ffe39398f498433c28fbb98f63c96e6",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 18944,
+            "square": 700928,
+            "low": 37,
+            "high": 37,
+            "mean": 37.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 18944,
+            "square": 700928,
+            "low": 37,
+            "high": 37,
+            "mean": 37.0,
+            "minus_original": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 17738,
+            "square": 616012,
+            "low": 29,
+            "high": 37,
+            "mean": 34.64453125,
+            "minus_original": -2.35546875,
+            "mc_se": 0.07539708,
+            "cheaper": 445,
+            "same": 67,
+            "costlier": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 3,
+        "trial": 3,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          9,
+          11,
+          11,
+          10
+        ],
+        "retained": [
+          1,
+          2
+        ],
+        "predicted_counts": [
+          19,
+          20,
+          20,
+          18
+        ],
+        "minimum": 41,
+        "uniform": "145395/1892",
+        "ideal_count_only": "3227/44",
+        "quota": [
+          11,
+          10,
+          10,
+          10
+        ],
+        "original": 76,
+        "trace_sha256": "b8a7df7fd4bfcf7cdc3f92c9a2d3377620f4688fd60f842843a884d550e0793d",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 38319,
+            "square": 2868405,
+            "low": 72,
+            "high": 77,
+            "mean": 74.841796875,
+            "minus_original": -1.158203125,
+            "mc_se": 0.04552276,
+            "cheaper": 407,
+            "same": 101,
+            "costlier": 4
+          },
+          "columns": {
+            "n": 512,
+            "total": 38332,
+            "square": 2870268,
+            "low": 72,
+            "high": 77,
+            "mean": 74.8671875,
+            "minus_original": -1.1328125,
+            "mc_se": 0.0418838,
+            "cheaper": 396,
+            "same": 112,
+            "costlier": 4
+          },
+          "ties": {
+            "n": 512,
+            "total": 38170,
+            "square": 2849056,
+            "low": 63,
+            "high": 78,
+            "mean": 74.55078125,
+            "minus_original": -1.44921875,
+            "mc_se": 0.1148769,
+            "cheaper": 290,
+            "same": 103,
+            "costlier": 119
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 3,
+        "trial": 3,
+        "stage": 2,
+        "columns": [
+          1,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          11,
+          10
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          20,
+          19
+        ],
+        "minimum": 20,
+        "uniform": "410/11",
+        "ideal_count_only": "805/22",
+        "quota": [
+          10,
+          10
+        ],
+        "original": 38,
+        "trace_sha256": "d0718f744fbedee3432abe2c9a995435cb2df25bf3f292a97647aaf871b3b75f",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19431,
+            "square": 737505,
+            "low": 37,
+            "high": 39,
+            "mean": 37.951171875,
+            "minus_original": -0.048828125,
+            "mc_se": 0.01701884,
+            "cheaper": 51,
+            "same": 435,
+            "costlier": 26
+          },
+          "columns": {
+            "n": 512,
+            "total": 19427,
+            "square": 737193,
+            "low": 37,
+            "high": 39,
+            "mean": 37.943359375,
+            "minus_original": -0.056640625,
+            "mc_se": 0.01604528,
+            "cheaper": 49,
+            "same": 443,
+            "costlier": 20
+          },
+          "ties": {
+            "n": 512,
+            "total": 18934,
+            "square": 701536,
+            "low": 31,
+            "high": 39,
+            "mean": 36.98046875,
+            "minus_original": -1.01953125,
+            "mc_se": 0.07177415,
+            "cheaper": 282,
+            "same": 139,
+            "costlier": 91
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 4,
+        "trial": 1,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          10,
+          10,
+          13,
+          10
+        ],
+        "retained": [
+          0,
+          2
+        ],
+        "predicted_counts": [
+          20,
+          18,
+          20,
+          20
+        ],
+        "minimum": 41,
+        "uniform": "47223/602",
+        "ideal_count_only": "1623/22",
+        "quota": [
+          10,
+          10,
+          11,
+          10
+        ],
+        "original": 78,
+        "trace_sha256": "687d69d552bf86a64e442b7c8d795300d3ac68f02b2dc09b7c7c860411b59b05",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 39982,
+            "square": 3122238,
+            "low": 77,
+            "high": 79,
+            "mean": 78.08984375,
+            "minus_original": 0.08984375,
+            "mc_se": 0.01380581,
+            "cheaper": 4,
+            "same": 458,
+            "costlier": 50
+          },
+          "columns": {
+            "n": 512,
+            "total": 39988,
+            "square": 3123176,
+            "low": 77,
+            "high": 79,
+            "mean": 78.1015625,
+            "minus_original": 0.1015625,
+            "mc_se": 0.01392319,
+            "cheaper": 2,
+            "same": 456,
+            "costlier": 54
+          },
+          "ties": {
+            "n": 512,
+            "total": 40152,
+            "square": 3150684,
+            "low": 68,
+            "high": 80,
+            "mean": 78.421875,
+            "minus_original": 0.421875,
+            "mc_se": 0.08496815,
+            "cheaper": 129,
+            "same": 98,
+            "costlier": 285
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 4,
+        "trial": 1,
+        "stage": 2,
+        "columns": [
+          0,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          9,
+          8
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          19,
+          19
+        ],
+        "minimum": 20,
+        "uniform": "410/11",
+        "ideal_count_only": "2352/65",
+        "quota": [
+          8,
+          12
+        ],
+        "original": 38,
+        "trace_sha256": "c59825883ae495169940259550ba6690a003c517a4314152656d29f399232603",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19476,
+            "square": 740868,
+            "low": 38,
+            "high": 39,
+            "mean": 38.0390625,
+            "minus_original": 0.0390625,
+            "mc_se": 0.00857072,
+            "cheaper": 0,
+            "same": 492,
+            "costlier": 20
+          },
+          "columns": {
+            "n": 512,
+            "total": 19491,
+            "square": 742023,
+            "low": 38,
+            "high": 39,
+            "mean": 38.068359375,
+            "minus_original": 0.068359375,
+            "mc_se": 0.01116382,
+            "cheaper": 0,
+            "same": 477,
+            "costlier": 35
+          },
+          "ties": {
+            "n": 512,
+            "total": 19313,
+            "square": 729385,
+            "low": 32,
+            "high": 39,
+            "mean": 37.720703125,
+            "minus_original": -0.279296875,
+            "mc_se": 0.05816223,
+            "cheaper": 176,
+            "same": 159,
+            "costlier": 177
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 4,
+        "trial": 2,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          12,
+          11,
+          13,
+          11
+        ],
+        "retained": [
+          0,
+          2
+        ],
+        "predicted_counts": [
+          20,
+          20,
+          19,
+          20
+        ],
+        "minimum": 41,
+        "uniform": "253611/3311",
+        "ideal_count_only": "4782/65",
+        "quota": [
+          11,
+          9,
+          12,
+          9
+        ],
+        "original": 72,
+        "trace_sha256": "83645d83cc02b58a7d2df10f75814143e6f0292d4c71686f2a75dbdf4f1cd286",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 36674,
+            "square": 2627038,
+            "low": 71,
+            "high": 72,
+            "mean": 71.62890625,
+            "minus_original": -0.37109375,
+            "mc_se": 0.02137097,
+            "cheaper": 190,
+            "same": 322,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 36669,
+            "square": 2626323,
+            "low": 71,
+            "high": 72,
+            "mean": 71.619140625,
+            "minus_original": -0.380859375,
+            "mc_se": 0.0214816,
+            "cheaper": 195,
+            "same": 317,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 37821,
+            "square": 2798777,
+            "low": 62,
+            "high": 78,
+            "mean": 73.869140625,
+            "minus_original": 1.869140625,
+            "mc_se": 0.13785746,
+            "cheaper": 110,
+            "same": 41,
+            "costlier": 361
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 4,
+        "trial": 2,
+        "stage": 2,
+        "columns": [
+          0,
+          2
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          9,
+          13
+        ],
+        "retained": [
+          1
+        ],
+        "predicted_counts": [
+          19,
+          19
+        ],
+        "minimum": 21,
+        "uniform": "861/25",
+        "ideal_count_only": "137/4",
+        "quota": [
+          11,
+          10
+        ],
+        "original": 33,
+        "trace_sha256": "07a3c28edef60d60a0fd44b42394f3d42f79ed130ba2e765f37a4a30ad56ca44",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 17851,
+            "square": 623489,
+            "low": 32,
+            "high": 37,
+            "mean": 34.865234375,
+            "minus_original": 1.865234375,
+            "mc_se": 0.06512648,
+            "cheaper": 29,
+            "same": 107,
+            "costlier": 376
+          },
+          "columns": {
+            "n": 512,
+            "total": 17830,
+            "square": 622092,
+            "low": 32,
+            "high": 37,
+            "mean": 34.82421875,
+            "minus_original": 1.82421875,
+            "mc_se": 0.06704886,
+            "cheaper": 34,
+            "same": 116,
+            "costlier": 362
+          },
+          "ties": {
+            "n": 512,
+            "total": 16772,
+            "square": 550980,
+            "low": 28,
+            "high": 36,
+            "mean": 32.7578125,
+            "minus_original": -0.2421875,
+            "mc_se": 0.07736528,
+            "cheaper": 212,
+            "same": 112,
+            "costlier": 188
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 4,
+        "trial": 3,
+        "stage": 1,
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 4,
+        "k": 2,
+        "available": 80,
+        "true_counts": [
+          11,
+          11,
+          13,
+          13
+        ],
+        "retained": [
+          2,
+          3
+        ],
+        "predicted_counts": [
+          19,
+          20,
+          19,
+          19
+        ],
+        "minimum": 42,
+        "uniform": "181926/2365",
+        "ideal_count_only": "369/5",
+        "quota": [
+          9,
+          9,
+          12,
+          12
+        ],
+        "original": 74,
+        "trace_sha256": "b64754e7a5bc513a92b1c1624dd6c2f86ce06ace4d4161e30e277ecc21911783",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 37631,
+            "square": 2766063,
+            "low": 72,
+            "high": 74,
+            "mean": 73.498046875,
+            "minus_original": -0.501953125,
+            "mc_se": 0.0314024,
+            "cheaper": 192,
+            "same": 320,
+            "costlier": 0
+          },
+          "columns": {
+            "n": 512,
+            "total": 37645,
+            "square": 2768105,
+            "low": 72,
+            "high": 74,
+            "mean": 73.525390625,
+            "minus_original": -0.474609375,
+            "mc_se": 0.03039246,
+            "cheaper": 186,
+            "same": 326,
+            "costlier": 0
+          },
+          "ties": {
+            "n": 512,
+            "total": 38778,
+            "square": 2939502,
+            "low": 68,
+            "high": 78,
+            "mean": 75.73828125,
+            "minus_original": 1.73828125,
+            "mc_se": 0.09819902,
+            "cheaper": 72,
+            "same": 56,
+            "costlier": 384
+          }
+        }
+      },
+      {
+        "model": "gpt-4.1",
+        "fold": 4,
+        "trial": 3,
+        "stage": 2,
+        "columns": [
+          2,
+          3
+        ],
+        "n": 20,
+        "c": 2,
+        "k": 1,
+        "available": 40,
+        "true_counts": [
+          9,
+          9
+        ],
+        "retained": [
+          0
+        ],
+        "predicted_counts": [
+          20,
+          19
+        ],
+        "minimum": 20,
+        "uniform": "820/21",
+        "ideal_count_only": "763/20",
+        "quota": [
+          9,
+          11
+        ],
+        "original": 39,
+        "trace_sha256": "9777fb46fd5dd98943bb08b0444084062a4ba8d1d49d3c9fd7ba58af6699d074",
+        "permutations": {
+          "rows": {
+            "n": 512,
+            "total": 19994,
+            "square": 780806,
+            "low": 39,
+            "high": 40,
+            "mean": 39.05078125,
+            "minus_original": 0.05078125,
+            "mc_se": 0.00971235,
+            "cheaper": 0,
+            "same": 486,
+            "costlier": 26
+          },
+          "columns": {
+            "n": 512,
+            "total": 19995,
+            "square": 780885,
+            "low": 39,
+            "high": 40,
+            "mean": 39.052734375,
+            "minus_original": 0.052734375,
+            "mc_se": 0.00988718,
+            "cheaper": 0,
+            "same": 485,
+            "costlier": 27
+          },
+          "ties": {
+            "n": 512,
+            "total": 20056,
+            "square": 786252,
+            "low": 35,
+            "high": 40,
+            "mean": 39.171875,
+            "minus_original": 0.171875,
+            "mc_se": 0.04871432,
+            "cheaper": 114,
+            "same": 129,
+            "costlier": 269
+          }
+        }
+      }
+    ]
+  }
+}
