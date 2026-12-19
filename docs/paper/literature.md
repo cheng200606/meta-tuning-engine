@@ -1,8 +1,8 @@
 # 从代理判分到配置选择的研究地图
 
-检索覆盖截至 2026-12-19 可公开核实的中英文资料。下表是有明确选择标准的范围综述，共 57 项研究及综述。链接指向论文、论文集、期刊或作者存档。以 arXiv 标记的条目只沿用所链接版本的题名和首次公开年份，不能据此判断同行评议状态。另列数据、代码和投稿规范。没有做带全量命中计数的系统评价或元分析。
+检索覆盖截至 2026-12-19 可公开核实的中英文资料。下表是有明确选择标准的范围综述，共 59 项研究及综述。链接指向论文、论文集、期刊或作者存档。以 arXiv 标记的条目只沿用所链接版本的题名和首次公开年份，不能据此判断同行评议状态。另列数据、代码和投稿规范。没有做带全量命中计数的系统评价或元分析。
 
-[BibTeX 文献库](references.bib)和[完整书目](references.json)共记录 253 个署名位置。键 r1 至 r57 与下表、中文稿及英文源文件引用键对应，英文版面按引用顺序重新编号。35 条 arXiv 链接另存核查版本，含以期刊版列出的第 50 项。出版信息按期刊或会议页面列示，收录 17 个已查得的 DOI。缺失字段不作推测。
+[BibTeX 文献库](references.bib)和[完整书目](references.json)共记录 262 个署名位置。键 r1 至 r59 与下表、中文稿及英文源文件引用键对应，英文版面按引用顺序重新编号。34 条 arXiv 链接另存核查版本，含以期刊版列出的第 50 项。出版信息按期刊或会议页面列示，收录 20 个已查得的 DOI。缺失字段不作推测。
 
 ## 研究定位
 
@@ -10,7 +10,7 @@
 
 **已有成果的约束。** Chen 已研究判定器错误与配置依赖的测量偏差 [1]。Zhao 等已研究固定模型的执行框架优化和预算内的留出表现 [25]。Ao 等已将配置执行和有偏代理下的人评安排联合建模 [13]。Ameur 等与 Sargent 等讨论轨迹依赖误差、选择性采样和排名推断 [2,3]。现有成果足以否定将“发现判分不准”“用模型复核”“按成本搜索配置”独立包装为创新的写法。
 
-**可以检验的增量。** 对相同轨迹定义可核对的复核操作，对新增轨迹定义重跑操作。在每轮有固定晋级名额、分数中存在可单独核验的二元项时，构造多条标签共同变化的反例，给出停止条件、事后最少查询数和同一停止条件下随机顺序的确切期望。把争议筛查误差与队列决策误差拆开，再用跨域人评和未来同模型留出实验检查外部效度。上述组合属于候选贡献，通用上下界与审计原理已有先例 [14,17–19,22,34,35]。对全未知、等题量二元表补充了确定性最坏比的渐近上下界。一般代价下的保证以及先行成果的充分性仍需检查。
+**可以检验的增量。** 对相同轨迹定义可核对的复核操作，对新增轨迹定义重跑操作。在每轮有固定晋级名额、分数中存在可单独核验的二元项时，构造多条标签共同变化的反例，给出停止条件、事后最少查询数和同一停止条件下随机顺序的确切期望。把争议筛查误差与队列决策误差拆开，再用跨域人评和未来同模型留出实验检查外部效度。上述组合属于候选贡献，通用上下界与审计原理已有先例 [14,17–19,22,34,35]。对全未知、等题量二元表补充了随机核验者在列总数准确时的有限最坏比，以及任意提示下的渐近界。一般代价下的保证以及先行成果的充分性仍需检查。
 
 ## 检索与取舍
 
@@ -68,7 +68,7 @@
 | 37 | [Benchmarking LLM Judges for Mobile Agent Evaluation](https://arxiv.org/abs/2608.11434) · Ziqiang Wang et al.，arXiv 2026 | 提供四种移动端 Agent 的跨来源执行与人工标注。标签相对判定器具有独立性，仍有覆盖选择。 | 用元数据做域外校准，先计目标域的读取，再单列把校准也计入的结果。 |
 | 38 | [Sorting and Hypergraph Orientation under Uncertainty with Predictions](https://www.ijcai.org/proceedings/2023/619) · Thomas Erlebach et al.，IJCAI 2023 | 分别衡量预测完全正确和任意错误时的查询竞争性。 | 把预测正确时的代价、确定性最坏界、单处错误的冲击分开证明。排序结论不能直接移用到按列求和的选择。 |
 | 39 | [Instance Complexity and Unlabeled Certificates in the Decision Tree Model](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2020.56) · Tomer Grossman et al.，ITCS 2020 | 以单个输入上足以证明答案的最少查询衡量决策树。 | 将单位查询代价与相同数据上的事后最少核验数之比作为最坏情形判据。 |
-| 40 | [Instance complexity of Boolean functions](https://arxiv.org/abs/2309.15026) · Alison Hsiang-Hsuan Liu & Nikhil S. Mande，arXiv 2023 | 分析对称布尔函数和部分图性质的实例复杂度。 | 本问题以多个二元和的前 k 集合作为输出，需要单独处理候选排序和平局。 |
+| 40 | [Instance complexity of Boolean functions](https://dmtcs.episciences.org/15917) · Alison Hsiang-Hsuan Liu & Nikhil S. Mande，DMTCS 2026 | 分析对称布尔函数和部分图性质的实例复杂度。 | 本问题以多个二元和的前 k 集合作为输出，需要单独处理候选排序和平局。 |
 | 41 | [Query-competitive algorithms for cheapest set problems under uncertainty](https://www.sciencedirect.com/science/article/pii/S0304397515010865) · Thomas Erlebach et al.，Theoretical Computer Science 2016 | 讨论查询不确定权重后识别最低成本集合与事后核验。一般实例使用开集或单点。 | 本文全未知二元矩阵为有限离散集合，按固定优先级选前 k。限定竞争界的适用范围，避免与一般最小集结论混用。 |
 | 42 | [Active Comparison of Prediction Models](https://proceedings.neurips.cc/paper_files/paper/2012/hash/92fb0c6d1758261f10d052e6e2c1123c-Abstract.html) · Christoph Sawade et al.，NeurIPS 2012 | 通过主动挑选测试实例提高风险比较的统计效率。 | 区分精确复现单个有限表的要求与估计风险差的检验功效。 |
 | 43 | [All models are wrong, some are useful: Model Selection with Limited Labels](https://proceedings.mlr.press/v258/okanovic25a.html) · Patrik Okanovic et al.，AISTATS 2025 | 从给定预测集合挑选有信息的标注以识别适合目标数据的模型。 | 一个实例的标签可评价多个预测器。将这类共享参考和不同 Agent 各自轨迹的标注区分。 |
@@ -86,12 +86,18 @@
 | 55 | [When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench](https://arxiv.org/abs/2611.14581) · Sungbin Im，arXiv 2026 | 在同一批客服交互中对照原生判分、两种语言评审和写入边界检查，并发布复算资料。 | 只分析航空部分，重建跨配置多轮选择和未参与选型的任务成绩。不可把判据差异本身当成新发现。 |
 | 56 | [Auditing Web Agent Evaluation on WebArena-Lite: Human Review of Outcomes and Trajectories](https://arxiv.org/abs/2610.01491) · Chengguang Gan 等，arXiv 2026 | 在 WebArena-Lite 中复看任务结果和执行过程，保留原分、修正假阴性、定位关键失误。 | 区分修正一条轨迹和修正一轮晋级，在多轮选择中另测改判方向。 |
 | 57 | [How Benchmarks Mis-Score Computer-Use Agents](https://arxiv.org/abs/2607.28367) · Zihan Dong 等，arXiv 2026 | 区分任务、观察、评分与报告阶段的问题，并审查已判失败的公开轨迹。 | 只复核失败不足以估计误放率。单列两票共同误判和成功样本的复查。 |
+| 58 | [Query Strategies for Priced Information](https://doi.org/10.1006/jcss.2002.1828) · Moses Charikar et al.，Journal of Computer and System Sciences 2002 | 给查询项设价，以同一实例的最低证明开销衡量在线策略。 | 借用计价思路，本文总分提示定理限于单价相等，不延伸到任意报价。 |
+| 59 | [Query strategies for priced information, revisited](https://epubs.siam.org/doi/10.1137/1.9781611976465.99) · Guy Blanc et al.，SODA 2021 | 在一般布尔函数求值中讨论查询策略，分析与输入影响度的关系。 | 目标为前 k 名集合。只在两候选时直接化成单个二元阈值，不用一般布尔结果替代精确推导。 |
 
 补充检索围绕实际同一题重复运行和同轨迹多判据的交集，使用 “agent evaluation repeated runs human annotations”, “τ²-bench judge disagreement native scoring”, “WebArena Lite trajectory audit” 等词，并回查原文与数据仓库。[55] 的[固定数据包](https://doi.org/10.5281/zenodo.23683806)具备按模型、配置和执行编号对齐的记录，适合补上电信域人工删减判据的不足。[56,57] 用于限定贡献和审计目标，未把其论文汇总当作本项目观测。
 
 ## 与最接近的理论结果逐项对照
 
-识别最低权集合可以把每个配置的一列看成一个集合，以失败次数为代价。[41] 的不确定性区域设为开集或已知单点，[14] 利用随机分布的结构。本文把每个标签限定为 0 或 1，候选各有同量未知记录，必须按给定顺序打破平局，并且只返回前 k 名的集合。边界值可取和平局选择都会改变证明。本文的代价比采用 [39,40] 的实例复杂度思路。新的可检验命题是这个特例在固定候选数、每列任务增加时的确定性界，以及只错一个预测就足以接近两倍开销的构造。现有检索没有排除更早的等价推导，论文不作首创性断言。
+识别最低权集合可以把每个配置的一列看成一个集合，以失败次数为代价。[41] 的不确定性区域设为开集或已知单点，[14] 利用随机分布的结构。本文把每个标签限定为 0 或 1，候选各有同量未知记录，必须按给定顺序打破平局，并且只返回前 k 名的集合。边界值可取和平局选择都会改变证明。本文的代价比采用 [39,40] 的实例复杂度思路。[58,59] 研究带价格的查询。这里的分母固定为同一实例的最低证据数，实际评审 token 数没有进入定理。
+
+**总分提示的直接先例。** [39] 的未标号证书允许给出在置换群作用下打乱的输入。逐列独立置换二元矩阵时，一个轨道由各列的成功数完全确定。先验“知道每列成绩但不知道位置”已有明确的理论对应。本文只计算前 k 名集合在该置换群下的特定量。分子是对任何错误提示均保持零错误的算法在正确总数上的期望查询量，分母是知道完整证据位置时的最少读取数。它与 [39] 讨论的允许出错的随机版本及其常用比较方向不同。二列无提示的特例直接化为对称布尔阈值，可以核对 [40] 的问题设定。
+
+进一步检索了 priced information、unlabeled certificate、randomized instance complexity、selection with predictions 和 approval-based committee voting。本文给出一个可直接核算的有限表达式、严格过线的渐近构造及[预测位置消融](count-advice-plan.md)。尚不能排除其他记号下的等价推导，尤其是群不变决策树与计价查询中的一般结果。论文不作首创性断言。
 
 [38] 讨论预测辅助决策的稳健性。本文中，即使所有预测相同也要核实证据。预测完全正确时，重算剩余最小证据的次序达到事后最少读取数。任意预测时，最坏上界对所有不重复查询的正确算法都成立，因此只能据实测数据讨论平均差距。[42–44] 处理共享标签或预测的主动比较。将各条轨迹分别计费的结果拿去评估多个机器评审时，要改成每条人评同时约束全部评审。
 

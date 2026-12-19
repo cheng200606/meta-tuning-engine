@@ -2,8 +2,9 @@
 
 ## 选择稳定性与外部核验（2026-12-19）
 
-[研究入口与复现命令](paper/README.md) · [29 页中文稿](paper/manuscript.pdf) · [英文稿](paper/en/main.pdf) · [补充表](paper/data-tables.md) · [文献对照](paper/literature.md) · [方案与待补证据](paper/protocol.md) · [投稿核查与复算资源](paper/submission-review.md)
+[研究入口与复现命令](paper/README.md) · [31 页中文稿](paper/manuscript.pdf) · [英文稿](paper/en/main.pdf) · [补充表](paper/data-tables.md) · [文献对照](paper/literature.md) · [方案与待补证据](paper/protocol.md) · [投稿核查与复算资源](paper/submission-review.md)
 
+- [总分提示与随机查询](paper/count-advice.json)对列总数恰好预测正确、任意错误提示下仍须核实的情形给出精确最优最坏比。小实例枚举 7,792 个列总数向量。固定各列预测分布并打乱对应题目，按相同选样平局规则比较，移动六域首位和航空两轮分别平均多读 57.12 和 18.78 条。见[位置消融](paper/placement.json)和[逐项表](paper/placement-grid.csv)。
 - 原 G0 决议保持 DOWNGRADE。v1.0 仅作缺陷审计。DeepSeek 的 432 种均衡排程下，原判与全量格式核验的冠军不一致 13 次，单条关键复核后 70 次，持续核验为 0 次。定向持续读取 551 项，同条件随机顺序期望 714 项。均为同档案枚举。
 - G0 v1.1 的 646 条有效记录及 2 条基础设施缺失均保留。按题交叉验证、标签遮蔽和四种缺失补全不能证明复核比重跑有普遍题外优势。
 - 外部固定公开 AgentRewardBench 开发集主分析覆盖 4 域、50 题、150 条轨迹。10 种评审条件的完整交集为 49 题。三种 Agent 的比较与同模型配置比较分开。核对每个公开判定文件的 Git blob。另有按题共享核验开销的敏感性分析。

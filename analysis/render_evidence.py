@@ -83,6 +83,46 @@ def coverage_csv():
     return stream.getvalue()
 
 
+def advice_csv():
+    """Exact fractions for the preselected count designs."""
+    stream = StringIO()
+    fields = ['C','k','n','extremal_totals','worst','d','strict','displaced','upper','no_hint_two_columns']
+    writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
+    writer.writeheader()
+    for r in read('count-advice')['grid']:
+        writer.writerow({**r,'extremal_totals': '|'.join(map(str,r['extremal_totals']))})
+    return stream.getvalue()
+
+
+def placement_csv():
+    """A separate line for each regime and subtotal. Paired records are differences."""
+    d = read('placement')
+    mobile, air = d['mobile']['cuts'], d['airline']
+    cases = []
+    for num, g in mobile.items():
+        cases.append(('mobile/top'+num+'/total','total',g['total']))
+        cases.extend(('mobile/top'+num+'/'+r['domain'],'panel',r) for r in g['panels'])
+    cases.append(('airline/total','total',air['total']))
+    for label in ['by_model','by_stage']:
+        cases.extend(('airline/'+label+'/'+name,'subtotal',s) for name,s in air[label].items())
+    cases.extend((f"airline/{r['model']}/fold{r['fold']}/trial{r['trial']}/stage{r['stage']}",'panel',r)
+                 for r in air['panels'])
+    stream = StringIO()
+    fixed = ['available','minimum','uniform','ideal_count_only','original']
+    stats = ['n','mean','mc_se','low','high','cheaper','same','costlier','total','square']
+    writer = csv.DictWriter(stream,fieldnames=['source','level','regime','unit','reference',*fixed,*stats],
+                            lineterminator='\n')
+    writer.writeheader()
+    for case,level,s in cases:
+        for key,r in s['permutations'].items():
+            paired=key.endswith('_paired')
+            writer.writerow(dict(source=case,level=level,regime=key,
+                                 unit='paired_difference' if paired else 'reads',
+                                 reference='ties' if paired else 'original',
+                                 **{field:s[field] for field in fixed}, **{field:r[field] for field in stats}))
+    return stream.getvalue()
+
+
 def supplement():
     out = ['# 补充结果与分析计划对照',
            '以下表格从固定结果文件生成。各分析计划说明抽样范围和缺失处理。次级比较复用同一批任务，不能合并为独立重复。',
@@ -315,11 +355,69 @@ def supplement():
            for k,r in grid['sensitivity_pp'].items()])
     out.append('分布单位为百分点，256 个额外划分 × 24 个平局顺序。两种判据各比较单次与双次，交互项等于 H 下增加执行的差减去 A 下增加执行的差。汇总与主划分分开展示。6,144 个格点不是独立样本，均值与符号频次不作显著性检验。')
     out.append('[原始分析记录](airline-plan.md) · [补充分析记录](airline-sensitivity-plan.md) · [主要计数](airline.json) · [6,144 行 CSV](airline-grid.csv) · [分折与原始数组](airline-sensitivity.json) · [图 7](figures/airline.png)')
+    out.append('## 10　列总数准确时的核验代价')
+    theory=read('count-advice')
+    out.append('以下皆为数学实例。假定每列有 n 个二元单元，单元的位置相互独立可变，每次核验单价相等，'
+               '提示用于安排顺序。列总数虽在这一类输入上正确，放行仍须对任意错误提示安全。若把列总数作为可信证明，'
+               '排序本身即可确定结果。这个区别决定定理 4A 的用途。')
+    out.append('下表仅取六选一。t 表示达到极值时各列相同的成功总数，可能不唯一。严格下界另用相差一个成功的两组。'
+               '移动失败位置只讨论 n≥2。后两项均为下界。最坏比以同一张表的最小证书作分母。')
+    table(['每列 n','极值 t','准确总数最优最坏比','严格下界','移动失败位置','一般上界'],
+          [[s['n'],'、'.join(map(str,s['extremal_totals'])),*[f"{float(Fraction(s[key])):.4f}"
+            if s[key] else '—' for key in ('worst','strict','displaced','upper')]]
+           for s in theory['grid'] if s['C']==6 and s['k']==1])
+    out.append('**一列只挪动一次失败。** 先令 k 不超过候选数的一半，入选者全胜，落选者各败一次且在平局时优先。'
+               '预测也给出这些总数。每个落选者的真实失败在剔除预测失败位置后独立均匀分布。'
+               '每个入选者须全查，找到每个落选者的失败至少平均读 n/2 条。分母为 kn+C−k。'
+               '因此最坏比至少为 (C+k)n / [2(kn+C−k)]。逐格预测错误率仅为 2(C−k)/(Cn)。'
+               'k 较大时交换两侧并反转优先级。入选组相对落选组严格领先。')
+    out.append('**两列且无提示。** 对第二列取补，结果由 2n 位的和是否达到 n 决定。'
+               '若达到阈值，必须读到 n 个 1，否则必须读到 n+1 个 0。设需 q 个支持项、实际有 b 个。'
+               '均匀顺序期望为 q(2n+1)/(b+1)，除以 q 后最坏为 (2n+1)/(n+1)。'
+               '恰有 n 个 1 且位置均匀时所有自适应策略至少需要相同的平均代价。'
+               '这给出无提示的精确值，不能把准确总分条件下的有限公式外推到一般无提示场景。')
+    out.append('独立枚举覆盖 '+format(sum(s['checked'] for s in theory['small']),',')+
+               ' 个列总分向量。每个向量另枚举可行支持量，以跨界分差直接计算最少证据。'
+               '[条件与核查范围](count-advice-plan.md) · [99 组精确分数](advice-grid.csv) · '
+               '[原始计算](count-advice.json) · [零错误策略](../../analysis/count_advice.py) · '
+               '[穷举测试](../../analysis/test_count_advice.py)')
+    out.append('## 11　固定每列预测的分布，改变与题目的对应关系')
+    d=read('placement')
+    mob,air=d['mobile']['cuts'],d['airline']
+    groups=[('移动首位',mob['1']['total']),('移动前二',mob['2']['total']),('航空合计',air['total']),
+            *air['by_model'].items(),('航空首轮',air['by_stage']['1']),('航空次轮',air['by_stage']['2'])]
+    out.append('各组均恢复相同参考晋级集合。先按原题号破平，跨列共用一个行置换或分别独立打乱每列预测。'
+               '再只随机改变同分项的任务号优先级。看到航空读数对题号敏感后，按原来的 512 个抽取编号配对交叉复算。'
+               '重复抽取只反映顺序与位置，对应的模拟误差不可推算为新任务上的区间。')
+    table(['目标','原序','行置换','列置换','只换优先级','行置换且换序','列置换且换序'],
+          [[name,r['original'],*[f"{r['permutations'][m]['mean']:.3f}"
+            for m in ('rows','columns','ties','rows_ties','columns_ties')]] for name,r in groups])
+    out.append('下表中每次列置换与原预测共用一个随机优先级，仅比较对应的读取数之差。'
+               '按可查数归一化，便于比较不同来源。各小计不可与总数相加。')
+    rows=[]
+    for name,r in [*groups,*[(v['domain'],v) for v in mob['1']['panels']]]:
+        s=r['permutations']['columns_paired']
+        rows.append([name,r['available'],f"{s['mean']:.3f}",f"{100*s['mean']/r['available']:.2f}%",
+                     f"{s['mc_se']:.3f}",f"{s['low']} 至 {s['high']}",s['cheaper'],s['same'],s['costlier']])
+    table(['来源','可查','平均增量','占比','模拟标准误','观测范围','负','零','正'],rows)
+    out.append('批量实现先按预测支持位置排序。对一个候选分隔者 w，设入选者断点为已知成功数减去破平所需的一票，'
+               '落选者断点为可能总分上界加上相应一票。分隔分数 z 增大时，每越过一个断点，总配额的斜率增加一。'
+               '在不另加限制时，第 C−k 小的断点给出最靠左的最小值，再截到可行区间，最后按总数、z、w 排序。'
+               '程序对所有路径检查核定前一刻与核定时刻，并在每个面板的原序和五类条件各抽首尾一条完整轨迹，'
+               '同逐格枚举分隔点的实现逐次核对，合计 792 条。')
+    out.append('[预先说明](count-advice-plan.md) · [交叉检查前记录](placement-tie-plan.md) · '
+               '[分面汇总](placement.json) · [全部 553 行 CSV](placement-grid.csv) · '
+               '[批量复算](../../analysis/placement_replay.py) · [独立测试](../../analysis/test_placement_replay.py) · '
+               '[图 8](figures/advice.png)。CSV 中 panel 表示 72 个输入面板，另有 7 个合计或小计。'
+               '原序与换序等五组的单位为读取数，末两组为相同换序下打乱位置减原预测的配对差。'
+               'uniform 和 ideal_count_only 按精确分数保存，导入表格软件时建议按文本读取。')
     return '\n\n'.join(out)+'\n'
 
 
 if __name__=='__main__':
     (ROOT/'data-tables.md').write_text(supplement(),encoding='utf8',newline='\n')
     (ROOT/'resource-grid.csv').write_text(budget_csv(),encoding='utf8',newline='\n')
+    (ROOT/'advice-grid.csv').write_text(advice_csv(),encoding='utf8',newline='\n')
+    (ROOT/'placement-grid.csv').write_text(placement_csv(),encoding='utf8',newline='\n')
     (ROOT/'airline-grid.csv').write_text(airline_csv(),encoding='utf8',newline='\n')
     (ROOT/'coverage-grid.csv').write_text(coverage_csv(),encoding='utf8',newline='\n')

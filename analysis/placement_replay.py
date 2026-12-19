@@ -14,11 +14,11 @@ import airline_replay as air
 import mobile_audit as mobile
 from certificate_cost import exact_costs
 from count_advice import count_plan
-from forecast_audit import audit, rank
+from forecast_audit import audit
 
 SEED = 2026121902
 DRAWS = 512
-REGIMES = ('rows', 'columns', 'ties')
+REGIMES = ('rows', 'columns', 'ties', 'rows_ties', 'columns_ties')
 
 
 def need(condition, message):
@@ -60,6 +60,7 @@ def quotas(lower, upper, predicted, inside, columns):
 
 def permutation_panels(probs, rng, draws):
     """Integer confidence ranks preserve exact rational order; no float ties."""
+    need(bool(probs) and type(draws) is int and draws >= 2, 'Expected a panel and two or more permutations')
     n, c = len(probs), len(probs[0])
     need(n and c >= 2 and all(len(r) == c and all(0 <= p <= 1 for p in r) for r in probs),
          'Invalid probability matrix')
@@ -75,6 +76,11 @@ def permutation_panels(probs, rng, draws):
         # Permutation gives a fixed row ordering, common across columns for ties.
         priority[1+2*draws+j] = rng.permutation(n)
     need(np.all(np.sort(forecasts, axis=2) == np.sort(base.T, axis=1)), 'Column values changed')
+    # The extension consumes no extra random numbers. The same tie order is
+    # paired with unaltered predictions, common-row and separate-column shuffles.
+    forecasts = np.concatenate([forecasts, forecasts[1:1+2*draws]])
+    tie_order = priority[1+2*draws:]
+    priority = np.concatenate([priority, tie_order, tie_order])
     return forecasts, priority, levels
 
 
@@ -156,14 +162,24 @@ def describe(draws, original):
                 costlier=sum(x > original for x in draws))
 
 
+def metrics(draws, fixed):
+    stats = {name: describe(draws[name], fixed) for name in REGIMES}
+    for m in ('rows', 'columns'):
+        diff = [a-b for a, b in zip(draws[m+'_ties'], draws['ties'], strict=True)]
+        delta = describe(diff, 0)
+        del delta['minus_original']
+        stats[m+'_paired'] = delta
+    return stats
+
+
 def one_case(truth, panels, k, draws=DRAWS):
     matrix = np.asarray(truth)
     n, c = matrix.shape
     need(np.all((matrix == 0) | (matrix == 1)), 'Non-binary table')
     forecasts, priority, levels = panels
     winners, trace = replay(forecasts, priority, k, lambda t, i: matrix[t, i])
-    need(len(trace) == 1+3*draws, 'Draw count')
-    check_ids = [0, 1, draws, draws+1, 2*draws, 2*draws+1, 3*draws]
+    need(len(trace) == 1+len(REGIMES)*draws, 'Draw count')
+    check_ids = [0]+[i*draws+j for i in range(len(REGIMES)) for j in (1, draws)]
     validate_scalar(forecasts, priority, levels, matrix, k, trace, check_ids)
     true_counts = matrix.sum(axis=0).tolist()
     reference = count_plan(true_counts, k, n)
@@ -195,17 +211,17 @@ def one_case(truth, panels, k, draws=DRAWS):
                 predicted_counts=(forecasts[0] > 0).sum(axis=1).tolist(),
                 minimum=bounds['minimum'], uniform=bounds['uniform_fraction'],
                 ideal_count_only=str(expected), quota=list(reference.quota), original=fixed,
-                trace_sha256=hashlib.sha256(trace.astype('<i4').tobytes()).hexdigest(),
-                permutations={m: describe(xs, fixed) for m, xs in observed.items()}), observed
+                trace_sha256=hashlib.sha256(trace[:1+3*draws].astype('<i4').tobytes()).hexdigest(),
+                crossed_trace_sha256=hashlib.sha256(trace[1+3*draws:].astype('<i4').tobytes()).hexdigest(),
+                permutations=metrics(observed, fixed)), observed
 
 
 def summarize(items):
     reports, draws = zip(*items)
     total = {key: sum(r[key] for r in reports) for key in ('available', 'minimum', 'original')}
     exact = {key: str(sum(Fraction(r[key]) for r in reports)) for key in ('uniform', 'ideal_count_only')}
-    return dict(panels=len(items), **total, **exact, permutations={
-        m: describe([sum(x) for x in zip(*(r[m] for r in draws), strict=True)], total['original'])
-        for m in REGIMES})
+    sums = {m: [sum(x) for x in zip(*(r[m] for r in draws), strict=True)] for m in REGIMES}
+    return dict(panels=len(items), **total, **exact, permutations=metrics(sums, total['original']))
 
 
 def mobile_cases(rng):

@@ -61,6 +61,56 @@
               "cheaper": 312,
               "same": 32,
               "costlier": 168
+            },
+            "rows_ties": {
+              "n": 512,
+              "total": 201214,
+              "square": 79147660,
+              "low": 352,
+              "high": 434,
+              "mean": 392.99609375,
+              "minus_original": 55.99609375,
+              "mc_se": 0.52219568,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
+            },
+            "columns_ties": {
+              "n": 512,
+              "total": 201031,
+              "square": 78996645,
+              "low": 358,
+              "high": 422,
+              "mean": 392.638671875,
+              "minus_original": 55.638671875,
+              "mc_se": 0.49497596,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
+            },
+            "rows_paired": {
+              "n": 512,
+              "total": 29427,
+              "square": 1762567,
+              "low": 18,
+              "high": 101,
+              "mean": 57.474609375,
+              "mc_se": 0.52189432,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
+            },
+            "columns_paired": {
+              "n": 512,
+              "total": 29244,
+              "square": 1736100,
+              "low": 26,
+              "high": 89,
+              "mean": 57.1171875,
+              "mc_se": 0.50136254,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
             }
           }
         },
@@ -97,6 +147,7 @@
             ],
             "original": 32,
             "trace_sha256": "09e0b37cedd3d38c230bfea9928d22281d7276886daf9c34b77b08c27a81650a",
+            "crossed_trace_sha256": "a2312ebd21a2dcc5b3ec43e9c694172b2b4a3e0aa0f88c9b19abf7fff37b2217",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -136,6 +187,56 @@
                 "cheaper": 285,
                 "same": 93,
                 "costlier": 134
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 18448,
+                "square": 669996,
+                "low": 28,
+                "high": 45,
+                "mean": 36.03125,
+                "minus_original": 4.03125,
+                "mc_se": 0.14221453,
+                "cheaper": 49,
+                "same": 29,
+                "costlier": 434
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 18464,
+                "square": 670254,
+                "low": 28,
+                "high": 44,
+                "mean": 36.0625,
+                "minus_original": 4.0625,
+                "mc_se": 0.1296234,
+                "cheaper": 32,
+                "same": 24,
+                "costlier": 456
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 2529,
+                "square": 18453,
+                "low": -4,
+                "high": 15,
+                "mean": 4.939453125,
+                "mc_se": 0.15094496,
+                "cheaper": 30,
+                "same": 17,
+                "costlier": 465
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 2545,
+                "square": 18215,
+                "low": -5,
+                "high": 13,
+                "mean": 4.970703125,
+                "mc_se": 0.14583777,
+                "cheaper": 30,
+                "same": 21,
+                "costlier": 461
               }
             }
           },
@@ -171,6 +272,7 @@
             ],
             "original": 30,
             "trace_sha256": "8796cfdd7233a4b06f9f23fc52707953bf69ab422ff280ba7b7bc3394273ea24",
+            "crossed_trace_sha256": "939060f1b4f091b18736334bbd4a29e207019c148276af157f8d5b966f6e7ff1",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -210,6 +312,56 @@
                 "cheaper": 95,
                 "same": 73,
                 "costlier": 344
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 19988,
+                "square": 792104,
+                "low": 28,
+                "high": 54,
+                "mean": 39.0390625,
+                "minus_original": 9.0390625,
+                "mc_se": 0.21229214,
+                "cheaper": 3,
+                "same": 5,
+                "costlier": 504
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 20015,
+                "square": 794309,
+                "low": 29,
+                "high": 55,
+                "mean": 39.091796875,
+                "minus_original": 9.091796875,
+                "mc_se": 0.21314981,
+                "cheaper": 1,
+                "same": 5,
+                "costlier": 506
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 3757,
+                "square": 39087,
+                "low": -3,
+                "high": 20,
+                "mean": 7.337890625,
+                "mc_se": 0.20982314,
+                "cheaper": 8,
+                "same": 14,
+                "costlier": 490
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 3784,
+                "square": 39774,
+                "low": -5,
+                "high": 26,
+                "mean": 7.390625,
+                "mc_se": 0.21244203,
+                "cheaper": 13,
+                "same": 16,
+                "costlier": 483
               }
             }
           },
@@ -245,6 +397,7 @@
             ],
             "original": 28,
             "trace_sha256": "7ce0aaeb2d1ab5c7486d1d0c47b471f78c26f8c468eaf58900f550a4546bf50f",
+            "crossed_trace_sha256": "48a524d4e0151c973497476e7c8859517d5eb6d2dbb9c6413323f547f4949962",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -284,6 +437,56 @@
                 "cheaper": 347,
                 "same": 115,
                 "costlier": 50
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 15623,
+                "square": 480581,
+                "low": 24,
+                "high": 41,
+                "mean": 30.513671875,
+                "minus_original": 2.513671875,
+                "mc_se": 0.12155704,
+                "cheaper": 78,
+                "same": 40,
+                "costlier": 394
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 15693,
+                "square": 484737,
+                "low": 24,
+                "high": 39,
+                "mean": 30.650390625,
+                "minus_original": 2.650390625,
+                "mc_se": 0.11956794,
+                "cheaper": 70,
+                "same": 47,
+                "costlier": 395
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 1900,
+                "square": 10922,
+                "low": -3,
+                "high": 14,
+                "mean": 3.7109375,
+                "mc_se": 0.12164056,
+                "cheaper": 21,
+                "same": 35,
+                "costlier": 456
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 1970,
+                "square": 11382,
+                "low": -4,
+                "high": 12,
+                "mean": 3.84765625,
+                "mc_se": 0.12055003,
+                "cheaper": 25,
+                "same": 29,
+                "costlier": 458
               }
             }
           },
@@ -319,6 +522,7 @@
             ],
             "original": 118,
             "trace_sha256": "cf5e8f416776e796ec47d498f3527f7c2e3d4ed1f8ba22b6cdf444e97ea662c5",
+            "crossed_trace_sha256": "5001b609ccad790da07f69c0c5b7a57007951e5cd94c8d4248822212a0759179",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -358,6 +562,56 @@
                 "cheaper": 157,
                 "same": 120,
                 "costlier": 235
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 70134,
+                "square": 9639332,
+                "low": 106,
+                "high": 161,
+                "mean": 136.98046875,
+                "minus_original": 18.98046875,
+                "mc_se": 0.35160102,
+                "cheaper": 5,
+                "same": 3,
+                "costlier": 504
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 69854,
+                "square": 9555468,
+                "low": 114,
+                "high": 156,
+                "mean": 136.43359375,
+                "minus_original": 18.43359375,
+                "mc_se": 0.30933909,
+                "cheaper": 3,
+                "same": 1,
+                "costlier": 508
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 9586,
+                "square": 211680,
+                "low": -14,
+                "high": 42,
+                "mean": 18.72265625,
+                "mc_se": 0.35084367,
+                "cheaper": 7,
+                "same": 0,
+                "costlier": 505
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 9306,
+                "square": 194706,
+                "low": -5,
+                "high": 39,
+                "mean": 18.17578125,
+                "mc_se": 0.31257448,
+                "cheaper": 4,
+                "same": 1,
+                "costlier": 507
               }
             }
           },
@@ -393,6 +647,7 @@
             ],
             "original": 47,
             "trace_sha256": "a237c485d36ae3e606d1d00de4ef81d4bde73dc39a7ec261e1a9e94893b33aeb",
+            "crossed_trace_sha256": "8ccd93d889cb92b81a9dcfdd2cb32c579aad4ceb624c97f848ec1d6dbe62e022",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -432,6 +687,56 @@
                 "cheaper": 0,
                 "same": 368,
                 "costlier": 144
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 31456,
+                "square": 1944048,
+                "low": 49,
+                "high": 76,
+                "mean": 61.4375,
+                "minus_original": 14.4375,
+                "mc_se": 0.20938052,
+                "cheaper": 0,
+                "same": 0,
+                "costlier": 512
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 31486,
+                "square": 1944520,
+                "low": 49,
+                "high": 73,
+                "mean": 61.49609375,
+                "minus_original": 14.49609375,
+                "mc_se": 0.17761784,
+                "cheaper": 0,
+                "same": 0,
+                "costlier": 512
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 7219,
+                "square": 113157,
+                "low": 1,
+                "high": 29,
+                "mean": 14.099609375,
+                "mc_se": 0.20848339,
+                "cheaper": 0,
+                "same": 0,
+                "costlier": 512
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 7249,
+                "square": 110675,
+                "low": 2,
+                "high": 25,
+                "mean": 14.158203125,
+                "mc_se": 0.1753241,
+                "cheaper": 0,
+                "same": 0,
+                "costlier": 512
               }
             }
           },
@@ -467,6 +772,7 @@
             ],
             "original": 82,
             "trace_sha256": "1316394671d8d509cd9a8631b70cb839e42d1d5b961b358e12d8666c8ca34b2c",
+            "crossed_trace_sha256": "391cbf77b29c87fbda890dc6965072e9c827f28d495b279d328cec7346d0a1b7",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -506,6 +812,56 @@
                 "cheaper": 321,
                 "same": 59,
                 "costlier": 132
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 45565,
+                "square": 4061125,
+                "low": 78,
+                "high": 99,
+                "mean": 88.994140625,
+                "minus_original": 6.994140625,
+                "mc_se": 0.15278049,
+                "cheaper": 6,
+                "same": 8,
+                "costlier": 498
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 45519,
+                "square": 4052999,
+                "low": 80,
+                "high": 100,
+                "mean": 88.904296875,
+                "minus_original": 6.904296875,
+                "mc_se": 0.15349592,
+                "cheaper": 7,
+                "same": 10,
+                "costlier": 495
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 4436,
+                "square": 47612,
+                "low": -3,
+                "high": 19,
+                "mean": 8.6640625,
+                "mc_se": 0.18729827,
+                "cheaper": 2,
+                "same": 6,
+                "costlier": 504
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 4390,
+                "square": 46228,
+                "low": -2,
+                "high": 22,
+                "mean": 8.57421875,
+                "mc_se": 0.18116731,
+                "cheaper": 10,
+                "same": 8,
+                "costlier": 494
               }
             }
           }
@@ -558,6 +914,56 @@
               "cheaper": 187,
               "same": 43,
               "costlier": 282
+            },
+            "rows_ties": {
+              "n": 512,
+              "total": 268302,
+              "square": 140622672,
+              "low": 505,
+              "high": 545,
+              "mean": 524.02734375,
+              "minus_original": 31.02734375,
+              "mc_se": 0.30965941,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
+            },
+            "columns_ties": {
+              "n": 512,
+              "total": 268460,
+              "square": 140788316,
+              "low": 503,
+              "high": 541,
+              "mean": 524.3359375,
+              "minus_original": 31.3359375,
+              "mc_se": 0.30967546,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
+            },
+            "rows_paired": {
+              "n": 512,
+              "total": 15323,
+              "square": 491117,
+              "low": 8,
+              "high": 53,
+              "mean": 29.927734375,
+              "mc_se": 0.35263505,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
+            },
+            "columns_paired": {
+              "n": 512,
+              "total": 15481,
+              "square": 501497,
+              "low": 5,
+              "high": 52,
+              "mean": 30.236328125,
+              "mc_se": 0.35734066,
+              "cheaper": 0,
+              "same": 0,
+              "costlier": 512
             }
           }
         },
@@ -595,6 +1001,7 @@
             ],
             "original": 44,
             "trace_sha256": "49d0ef43fb59f4e17ed94a7c63ad958d879c71721f89de68f8c111f85e6f9a8c",
+            "crossed_trace_sha256": "66442c87d19ee391cc7d65e36f58006b33de8b09ecff5dfdf44935c356f54a69",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -634,6 +1041,56 @@
                 "cheaper": 261,
                 "same": 73,
                 "costlier": 178
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 25246,
+                "square": 1246954,
+                "low": 38,
+                "high": 54,
+                "mean": 49.30859375,
+                "minus_original": 5.30859375,
+                "mc_se": 0.0897879,
+                "cheaper": 7,
+                "same": 8,
+                "costlier": 497
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 25264,
+                "square": 1248726,
+                "low": 40,
+                "high": 54,
+                "mean": 49.34375,
+                "minus_original": 5.34375,
+                "mc_se": 0.08970821,
+                "cheaper": 7,
+                "same": 5,
+                "costlier": 500
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 3008,
+                "square": 22250,
+                "low": -3,
+                "high": 13,
+                "mean": 5.875,
+                "mc_se": 0.13227948,
+                "cheaper": 14,
+                "same": 11,
+                "costlier": 487
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 3026,
+                "square": 22762,
+                "low": -4,
+                "high": 14,
+                "mean": 5.91015625,
+                "mc_se": 0.13654304,
+                "cheaper": 10,
+                "same": 13,
+                "costlier": 489
               }
             }
           },
@@ -670,6 +1127,7 @@
             ],
             "original": 63,
             "trace_sha256": "43bac150c74e0da03e97ab4c1ed8236c8d3515f1700e12a5407a2ade516fa0fa",
+            "crossed_trace_sha256": "c1157d84234f96058fe280b7b1ef598b256d40db566a18c55b50c8f73a7c1c9f",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -709,6 +1167,56 @@
                 "cheaper": 365,
                 "same": 123,
                 "costlier": 24
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 34191,
+                "square": 2285929,
+                "low": 60,
+                "high": 73,
+                "mean": 66.779296875,
+                "minus_original": 3.779296875,
+                "mc_se": 0.10117303,
+                "cheaper": 16,
+                "same": 18,
+                "costlier": 478
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 34188,
+                "square": 2286004,
+                "low": 59,
+                "high": 72,
+                "mean": 66.7734375,
+                "minus_original": 3.7734375,
+                "mc_se": 0.10979083,
+                "cheaper": 25,
+                "same": 26,
+                "costlier": 461
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 2276,
+                "square": 12802,
+                "low": -3,
+                "high": 11,
+                "mean": 4.4453125,
+                "mc_se": 0.10129401,
+                "cheaper": 11,
+                "same": 11,
+                "costlier": 490
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 2273,
+                "square": 13305,
+                "low": -4,
+                "high": 10,
+                "mean": 4.439453125,
+                "mc_se": 0.11083727,
+                "cheaper": 14,
+                "same": 16,
+                "costlier": 482
               }
             }
           },
@@ -745,6 +1253,7 @@
             ],
             "original": 40,
             "trace_sha256": "38a4d0538d2ed6b7ddbb9d5df94e52407818549f341cc2622dfa869fa230d944",
+            "crossed_trace_sha256": "403042cd4be27af28a6c2e3c9016b508522c7db583fc2e4d45c9e70ebb47f9e3",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -784,6 +1293,56 @@
                 "cheaper": 0,
                 "same": 111,
                 "costlier": 401
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 23368,
+                "square": 1068452,
+                "low": 38,
+                "high": 50,
+                "mean": 45.640625,
+                "minus_original": 5.640625,
+                "mc_se": 0.08570717,
+                "cheaper": 2,
+                "same": 6,
+                "costlier": 504
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 23384,
+                "square": 1069650,
+                "low": 40,
+                "high": 51,
+                "mean": 45.671875,
+                "minus_original": 5.671875,
+                "mc_se": 0.07962719,
+                "cheaper": 0,
+                "same": 2,
+                "costlier": 510
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 2487,
+                "square": 14043,
+                "low": -3,
+                "high": 10,
+                "mean": 4.857421875,
+                "mc_se": 0.0866103,
+                "cheaper": 7,
+                "same": 5,
+                "costlier": 500
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 2503,
+                "square": 13929,
+                "low": -1,
+                "high": 10,
+                "mean": 4.888671875,
+                "mc_se": 0.08043382,
+                "cheaper": 2,
+                "same": 7,
+                "costlier": 503
               }
             }
           },
@@ -820,6 +1379,7 @@
             ],
             "original": 158,
             "trace_sha256": "d5d74648acce26be5fb754eb2334df91a0cd52259937d4b9597271369f8ac1b6",
+            "crossed_trace_sha256": "d86c5af9693d874297d5327c628147f259b9073500b9e75f853873b195a8e97b",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -859,6 +1419,56 @@
                 "cheaper": 209,
                 "same": 88,
                 "costlier": 215
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 85188,
+                "square": 14181950,
+                "low": 154,
+                "high": 174,
+                "mean": 166.3828125,
+                "minus_original": 8.3828125,
+                "mc_se": 0.1762892,
+                "cheaper": 8,
+                "same": 9,
+                "costlier": 495
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 85139,
+                "square": 14165339,
+                "low": 151,
+                "high": 174,
+                "mean": 166.287109375,
+                "minus_original": 8.287109375,
+                "mc_se": 0.17289404,
+                "cheaper": 10,
+                "same": 4,
+                "costlier": 498
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 4351,
+                "square": 47109,
+                "low": -7,
+                "high": 20,
+                "mean": 8.498046875,
+                "mc_se": 0.19680901,
+                "cheaper": 9,
+                "same": 13,
+                "costlier": 490
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 4302,
+                "square": 45692,
+                "low": -9,
+                "high": 20,
+                "mean": 8.40234375,
+                "mc_se": 0.1910052,
+                "cheaper": 15,
+                "same": 2,
+                "costlier": 495
               }
             }
           },
@@ -895,6 +1505,7 @@
             ],
             "original": 87,
             "trace_sha256": "490c030c09739d0b5861627960b57a09cf6ea7027460b90f8b951b335d1311c5",
+            "crossed_trace_sha256": "ed4055aad27860b461ba97d75a059cd639ed60b415d559cd6ce84420303422d8",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -934,6 +1545,56 @@
                 "cheaper": 88,
                 "same": 63,
                 "costlier": 361
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 48131,
+                "square": 4527377,
+                "low": 87,
+                "high": 99,
+                "mean": 94.005859375,
+                "minus_original": 7.005859375,
+                "mc_se": 0.10309882,
+                "cheaper": 0,
+                "same": 4,
+                "costlier": 508
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 48062,
+                "square": 4514302,
+                "low": 85,
+                "high": 99,
+                "mean": 93.87109375,
+                "minus_original": 6.87109375,
+                "mc_se": 0.10101105,
+                "cheaper": 3,
+                "same": 4,
+                "costlier": 505
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 2622,
+                "square": 17912,
+                "low": -4,
+                "high": 14,
+                "mean": 5.12109375,
+                "mc_se": 0.13092157,
+                "cheaper": 12,
+                "same": 19,
+                "costlier": 481
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 2553,
+                "square": 16863,
+                "low": -3,
+                "high": 14,
+                "mean": 4.986328125,
+                "mc_se": 0.12568465,
+                "cheaper": 14,
+                "same": 18,
+                "costlier": 480
               }
             }
           },
@@ -970,6 +1631,7 @@
             ],
             "original": 101,
             "trace_sha256": "ca1653459b2f55933ef0db3fb91fb9d9e760287ab45842936618057e6d0fcb63",
+            "crossed_trace_sha256": "7ce76f0a2cac515fbfdaab75af60adc2c131fb6f638d03be7784f6bd1023d380",
             "permutations": {
               "rows": {
                 "n": 512,
@@ -1009,6 +1671,56 @@
                 "cheaper": 228,
                 "same": 153,
                 "costlier": 131
+              },
+              "rows_ties": {
+                "n": 512,
+                "total": 52178,
+                "square": 5326408,
+                "low": 91,
+                "high": 114,
+                "mean": 101.91015625,
+                "minus_original": 0.91015625,
+                "mc_se": 0.18485028,
+                "cheaper": 184,
+                "same": 48,
+                "costlier": 280
+              },
+              "columns_ties": {
+                "n": 512,
+                "total": 52423,
+                "square": 5376875,
+                "low": 89,
+                "high": 113,
+                "mean": 102.388671875,
+                "minus_original": 1.388671875,
+                "mc_se": 0.18907984,
+                "cheaper": 175,
+                "same": 38,
+                "costlier": 299
+              },
+              "rows_paired": {
+                "n": 512,
+                "total": 579,
+                "square": 10425,
+                "low": -11,
+                "high": 14,
+                "mean": 1.130859375,
+                "mc_se": 0.19324444,
+                "cheaper": 187,
+                "same": 37,
+                "costlier": 288
+              },
+              "columns_paired": {
+                "n": 512,
+                "total": 824,
+                "square": 11404,
+                "low": -13,
+                "high": 12,
+                "mean": 1.609375,
+                "mc_se": 0.19626328,
+                "cheaper": 169,
+                "same": 43,
+                "costlier": 300
               }
             }
           }
@@ -1064,6 +1776,56 @@
           "cheaper": 465,
           "same": 4,
           "costlier": 43
+        },
+        "rows_ties": {
+          "n": 512,
+          "total": 1740869,
+          "square": 5919286965,
+          "low": 3360,
+          "high": 3433,
+          "mean": 3400.134765625,
+          "minus_original": -0.865234375,
+          "mc_se": 0.61125949,
+          "cheaper": 256,
+          "same": 22,
+          "costlier": 234
+        },
+        "columns_ties": {
+          "n": 512,
+          "total": 1741023,
+          "square": 5920339971,
+          "low": 3360,
+          "high": 3440,
+          "mean": 3400.435546875,
+          "minus_original": -0.564453125,
+          "mc_se": 0.6288831,
+          "cheaper": 257,
+          "same": 12,
+          "costlier": 243
+        },
+        "rows_paired": {
+          "n": 512,
+          "total": 9459,
+          "square": 207113,
+          "low": -1,
+          "high": 45,
+          "mean": 18.474609375,
+          "mc_se": 0.35169811,
+          "cheaper": 1,
+          "same": 2,
+          "costlier": 509
+        },
+        "columns_paired": {
+          "n": 512,
+          "total": 9613,
+          "square": 215909,
+          "low": -2,
+          "high": 49,
+          "mean": 18.775390625,
+          "mc_se": 0.36794764,
+          "cheaper": 3,
+          "same": 0,
+          "costlier": 509
         }
       }
     },
@@ -1114,6 +1876,56 @@
             "cheaper": 407,
             "same": 17,
             "costlier": 88
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 1161680,
+            "square": 2635819412,
+            "low": 2232,
+            "high": 2304,
+            "mean": 2268.90625,
+            "minus_original": 0.90625,
+            "mc_se": 0.5403807,
+            "cheaper": 239,
+            "same": 11,
+            "costlier": 262
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 1161816,
+            "square": 2636439722,
+            "low": 2237,
+            "high": 2307,
+            "mean": 2269.171875,
+            "minus_original": 1.171875,
+            "mc_se": 0.55134374,
+            "cheaper": 230,
+            "same": 16,
+            "costlier": 266
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 5743,
+            "square": 87411,
+            "low": -6,
+            "high": 31,
+            "mean": 11.216796875,
+            "mc_se": 0.29645022,
+            "cheaper": 23,
+            "same": 7,
+            "costlier": 482
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 5879,
+            "square": 92917,
+            "low": -6,
+            "high": 36,
+            "mean": 11.482421875,
+            "mc_se": 0.31165395,
+            "cheaper": 19,
+            "same": 11,
+            "costlier": 482
           }
         }
       },
@@ -1163,6 +1975,56 @@
             "cheaper": 448,
             "same": 12,
             "costlier": 52
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 579189,
+            "square": 655222367,
+            "low": 1109,
+            "high": 1152,
+            "mean": 1131.228515625,
+            "minus_original": -1.771484375,
+            "mc_se": 0.32275412,
+            "cheaper": 290,
+            "same": 30,
+            "costlier": 192
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 579207,
+            "square": 655261875,
+            "low": 1108,
+            "high": 1148,
+            "mean": 1131.263671875,
+            "minus_original": -1.736328125,
+            "mc_se": 0.31546662,
+            "cheaper": 288,
+            "same": 28,
+            "costlier": 196
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 3716,
+            "square": 35748,
+            "low": -4,
+            "high": 22,
+            "mean": 7.2578125,
+            "mc_se": 0.18316884,
+            "cheaper": 17,
+            "same": 6,
+            "costlier": 489
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 3734,
+            "square": 36256,
+            "low": -4,
+            "high": 24,
+            "mean": 7.29296875,
+            "mc_se": 0.18571861,
+            "cheaper": 13,
+            "same": 12,
+            "costlier": 487
           }
         }
       }
@@ -1214,6 +2076,56 @@
             "cheaper": 468,
             "same": 15,
             "costlier": 29
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 868230,
+            "square": 1472359308,
+            "low": 1659,
+            "high": 1720,
+            "mean": 1695.76171875,
+            "minus_original": 1.76171875,
+            "mc_se": 0.42882139,
+            "cheaper": 190,
+            "same": 22,
+            "costlier": 300
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 868262,
+            "square": 1472466792,
+            "low": 1657,
+            "high": 1718,
+            "mean": 1695.82421875,
+            "minus_original": 1.82421875,
+            "mc_se": 0.4241308,
+            "cheaper": 202,
+            "same": 29,
+            "costlier": 281
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 7562,
+            "square": 132884,
+            "low": -7,
+            "high": 33,
+            "mean": 14.76953125,
+            "mc_se": 0.28463596,
+            "cheaper": 6,
+            "same": 1,
+            "costlier": 505
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 7594,
+            "square": 133514,
+            "low": -1,
+            "high": 34,
+            "mean": 14.83203125,
+            "mc_se": 0.28249788,
+            "cheaper": 1,
+            "same": 1,
+            "costlier": 510
           }
         }
       },
@@ -1263,6 +2175,56 @@
             "cheaper": 366,
             "same": 19,
             "costlier": 127
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 872639,
+            "square": 1487357481,
+            "low": 1664,
+            "high": 1736,
+            "mean": 1704.373046875,
+            "minus_original": -2.626953125,
+            "mc_se": 0.45887031,
+            "cheaper": 289,
+            "same": 24,
+            "costlier": 199
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 872761,
+            "square": 1487771721,
+            "low": 1660,
+            "high": 1731,
+            "mean": 1704.611328125,
+            "minus_original": -2.388671875,
+            "mc_se": 0.45192046,
+            "cheaper": 289,
+            "same": 16,
+            "costlier": 207
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 1897,
+            "square": 20237,
+            "low": -11,
+            "high": 19,
+            "mean": 3.705078125,
+            "mc_se": 0.22468846,
+            "cheaper": 92,
+            "same": 34,
+            "costlier": 386
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 2019,
+            "square": 20333,
+            "low": -10,
+            "high": 21,
+            "mean": 3.943359375,
+            "mc_se": 0.21745192,
+            "cheaper": 80,
+            "same": 34,
+            "costlier": 398
           }
         }
       }
@@ -1310,6 +2272,7 @@
         ],
         "original": 76,
         "trace_sha256": "6c6ff460521e9b1b626d4df6dfa2523698cff7f9811b2957d075dadfb9da3115",
+        "crossed_trace_sha256": "82b4f84a0d046d29ba472a849d883d74b9dd55127b7b22983f73999ed85e3f78",
         "permutations": {
           "rows": {
             "n": 512,
@@ -1349,6 +2312,56 @@
             "cheaper": 284,
             "same": 138,
             "costlier": 90
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38436,
+            "square": 2886734,
+            "low": 69,
+            "high": 77,
+            "mean": 75.0703125,
+            "minus_original": -0.9296875,
+            "mc_se": 0.07133786,
+            "cheaper": 279,
+            "same": 130,
+            "costlier": 103
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38419,
+            "square": 2884231,
+            "low": 69,
+            "high": 77,
+            "mean": 75.037109375,
+            "minus_original": -0.962890625,
+            "mc_se": 0.07263409,
+            "cheaper": 282,
+            "same": 128,
+            "costlier": 102
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 47,
+            "square": 165,
+            "low": -3,
+            "high": 4,
+            "mean": 0.091796875,
+            "mc_se": 0.02478238,
+            "cheaper": 21,
+            "same": 429,
+            "costlier": 62
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 30,
+            "square": 174,
+            "low": -3,
+            "high": 4,
+            "mean": 0.05859375,
+            "mc_se": 0.02565809,
+            "cheaper": 26,
+            "same": 436,
+            "costlier": 50
           }
         }
       },
@@ -1385,6 +2398,7 @@
         ],
         "original": 37,
         "trace_sha256": "9cb13d84b69165dc30ef31a2cd6ea12b001d39f78d9a72e592da46d998866d37",
+        "crossed_trace_sha256": "73b95d3bc9421498e69d74ff6f5286ed0e446d50c66c83e498cff655ad7fb78e",
         "permutations": {
           "rows": {
             "n": 512,
@@ -1424,6 +2438,56 @@
             "cheaper": 71,
             "same": 86,
             "costlier": 355
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19461,
+            "square": 740345,
+            "low": 33,
+            "high": 39,
+            "mean": 38.009765625,
+            "minus_original": 1.009765625,
+            "mc_se": 0.04934097,
+            "cheaper": 54,
+            "same": 83,
+            "costlier": 375
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19472,
+            "square": 741186,
+            "low": 33,
+            "high": 39,
+            "mean": 38.03125,
+            "minus_original": 1.03125,
+            "mc_se": 0.04951684,
+            "cheaper": 54,
+            "same": 76,
+            "costlier": 382
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 69,
+            "square": 295,
+            "low": -4,
+            "high": 4,
+            "mean": 0.134765625,
+            "mc_se": 0.03304537,
+            "cheaper": 27,
+            "same": 411,
+            "costlier": 74
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 80,
+            "square": 308,
+            "low": -4,
+            "high": 4,
+            "mean": 0.15625,
+            "mc_se": 0.03360728,
+            "cheaper": 30,
+            "same": 387,
+            "costlier": 95
           }
         }
       },
@@ -1469,6 +2533,7 @@
         ],
         "original": 74,
         "trace_sha256": "3f84938071dba74803403e1fc630d8d4ef7ab9fe2c3c6c4e2f5ade8f64cc5855",
+        "crossed_trace_sha256": "ddcbe14b6102c908535bdea66eae4d04926f1361d9334c63fbcd81a119070d4c",
         "permutations": {
           "rows": {
             "n": 512,
@@ -1508,6 +2573,56 @@
             "cheaper": 203,
             "same": 68,
             "costlier": 241
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38187,
+            "square": 2851099,
+            "low": 66,
+            "high": 78,
+            "mean": 74.583984375,
+            "minus_original": 0.583984375,
+            "mc_se": 0.10637239,
+            "cheaper": 148,
+            "same": 71,
+            "costlier": 293
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38210,
+            "square": 2854342,
+            "low": 66,
+            "high": 78,
+            "mean": 74.62890625,
+            "minus_original": 0.62890625,
+            "mc_se": 0.10292275,
+            "cheaper": 145,
+            "same": 59,
+            "costlier": 308
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 404,
+            "square": 876,
+            "low": -3,
+            "high": 6,
+            "mean": 0.7890625,
+            "mc_se": 0.04614955,
+            "cheaper": 22,
+            "same": 176,
+            "costlier": 314
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 427,
+            "square": 899,
+            "low": -3,
+            "high": 6,
+            "mean": 0.833984375,
+            "mc_se": 0.04555226,
+            "cheaper": 15,
+            "same": 182,
+            "costlier": 315
           }
         }
       },
@@ -1544,6 +2659,7 @@
         ],
         "original": 37,
         "trace_sha256": "38772ac18631a102304ba4a7690b4d14e3bf0ed511b920d5b002827290012715",
+        "crossed_trace_sha256": "ed2d26b2bdf5cf0b96429b8b86130f92da2d1652b0a478b3a6ff186414b60b55",
         "permutations": {
           "rows": {
             "n": 512,
@@ -1583,6 +2699,56 @@
             "cheaper": 60,
             "same": 91,
             "costlier": 361
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19447,
+            "square": 739315,
+            "low": 32,
+            "high": 39,
+            "mean": 37.982421875,
+            "minus_original": 0.982421875,
+            "mc_se": 0.05063661,
+            "cheaper": 61,
+            "same": 75,
+            "costlier": 376
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19453,
+            "square": 739779,
+            "low": 33,
+            "high": 39,
+            "mean": 37.994140625,
+            "minus_original": 0.994140625,
+            "mc_se": 0.05094292,
+            "cheaper": 61,
+            "same": 68,
+            "costlier": 383
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 26,
+            "square": 86,
+            "low": -4,
+            "high": 2,
+            "mean": 0.05078125,
+            "mc_se": 0.01799054,
+            "cheaper": 14,
+            "same": 456,
+            "costlier": 42
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 32,
+            "square": 104,
+            "low": -5,
+            "high": 3,
+            "mean": 0.0625,
+            "mc_se": 0.01974489,
+            "cheaper": 13,
+            "same": 455,
+            "costlier": 44
           }
         }
       },
@@ -1628,6 +2794,7 @@
         ],
         "original": 79,
         "trace_sha256": "a5e65c2d400d27bd3e68f958b61ce0e92b14616b244660661b2cf66b41da76b3",
+        "crossed_trace_sha256": "fdecfecb3275832dcf360e57cdd075027b3649cb8574db4e259b13e2b38450af",
         "permutations": {
           "rows": {
             "n": 512,
@@ -1667,6 +2834,56 @@
             "cheaper": 353,
             "same": 159,
             "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 39580,
+            "square": 3061142,
+            "low": 68,
+            "high": 79,
+            "mean": 77.3046875,
+            "minus_original": -1.6953125,
+            "mc_se": 0.07373538,
+            "cheaper": 363,
+            "same": 149,
+            "costlier": 0
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 39584,
+            "square": 3061768,
+            "low": 68,
+            "high": 79,
+            "mean": 77.3125,
+            "minus_original": -1.6875,
+            "mc_se": 0.07393032,
+            "cheaper": 363,
+            "same": 149,
+            "costlier": 0
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": -86,
+            "square": 156,
+            "low": -4,
+            "high": 1,
+            "mean": -0.16796875,
+            "mc_se": 0.02326037,
+            "cheaper": 90,
+            "same": 405,
+            "costlier": 17
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": -82,
+            "square": 114,
+            "low": -3,
+            "high": 1,
+            "mean": -0.16015625,
+            "mc_se": 0.01963494,
+            "cheaper": 91,
+            "same": 409,
+            "costlier": 12
           }
         }
       },
@@ -1703,6 +2920,7 @@
         ],
         "original": 39,
         "trace_sha256": "ffdcb4a332bc50fa968bf2d5568067a7f84e845394ba2162049e037cce6b2a24",
+        "crossed_trace_sha256": "1a120307058cdce3eef36562353eec6ca9beab0bb3aa0bebfca25759c6efc138",
         "permutations": {
           "rows": {
             "n": 512,
@@ -1742,6 +2960,56 @@
             "cheaper": 84,
             "same": 150,
             "costlier": 278
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 20078,
+            "square": 787904,
+            "low": 34,
+            "high": 40,
+            "mean": 39.21484375,
+            "minus_original": 0.21484375,
+            "mc_se": 0.04578153,
+            "cheaper": 102,
+            "same": 146,
+            "costlier": 264
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 20065,
+            "square": 786905,
+            "low": 35,
+            "high": 40,
+            "mean": 39.189453125,
+            "minus_original": 0.189453125,
+            "mc_se": 0.04661941,
+            "cheaper": 101,
+            "same": 154,
+            "costlier": 257
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": -42,
+            "square": 82,
+            "low": -4,
+            "high": 1,
+            "mean": -0.08203125,
+            "mc_se": 0.01732769,
+            "cheaper": 49,
+            "same": 451,
+            "costlier": 12
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": -55,
+            "square": 113,
+            "low": -4,
+            "high": 1,
+            "mean": -0.107421875,
+            "mc_se": 0.02023171,
+            "cheaper": 55,
+            "same": 446,
+            "costlier": 11
           }
         }
       },
@@ -1787,6 +3055,7 @@
         ],
         "original": 76,
         "trace_sha256": "7dba1104b7a313c85b33f44f48f625b4679c73f3d13bf3310d9968d73457071c",
+        "crossed_trace_sha256": "6b3a5baf9e2336d75f70de0ff0b790831cf64232ce46d10601095ba2f2518c65",
         "permutations": {
           "rows": {
             "n": 512,
@@ -1826,6 +3095,56 @@
             "cheaper": 103,
             "same": 104,
             "costlier": 305
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 39887,
+            "square": 3109085,
+            "low": 71,
+            "high": 80,
+            "mean": 77.904296875,
+            "minus_original": 1.904296875,
+            "mc_se": 0.08099394,
+            "cheaper": 54,
+            "same": 57,
+            "costlier": 401
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 39916,
+            "square": 3113590,
+            "low": 70,
+            "high": 80,
+            "mean": 77.9609375,
+            "minus_original": 1.9609375,
+            "mc_se": 0.08063705,
+            "cheaper": 46,
+            "same": 60,
+            "costlier": 406
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 688,
+            "square": 2378,
+            "low": -2,
+            "high": 9,
+            "mean": 1.34375,
+            "mc_se": 0.07453531,
+            "cheaper": 11,
+            "same": 239,
+            "costlier": 262
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 717,
+            "square": 2581,
+            "low": -3,
+            "high": 8,
+            "mean": 1.400390625,
+            "mc_se": 0.07763533,
+            "cheaper": 21,
+            "same": 222,
+            "costlier": 269
           }
         }
       },
@@ -1862,6 +3181,7 @@
         ],
         "original": 32,
         "trace_sha256": "e50656e76891e648d13237ca3b528815cbb789927d161a8a8926e478d00a035f",
+        "crossed_trace_sha256": "6d4d7a45ff2682fb64e05085d6237d0635e44b25e88b00a10e04a057731faca6",
         "permutations": {
           "rows": {
             "n": 512,
@@ -1901,6 +3221,56 @@
             "cheaper": 478,
             "same": 25,
             "costlier": 9
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 15185,
+            "square": 451957,
+            "low": 26,
+            "high": 34,
+            "mean": 29.658203125,
+            "minus_original": -2.341796875,
+            "mc_se": 0.0781326,
+            "cheaper": 435,
+            "same": 51,
+            "costlier": 26
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 15218,
+            "square": 453874,
+            "low": 26,
+            "high": 34,
+            "mean": 29.72265625,
+            "minus_original": -2.27734375,
+            "mc_se": 0.07708437,
+            "cheaper": 421,
+            "same": 66,
+            "costlier": 25
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 372,
+            "square": 1118,
+            "low": -6,
+            "high": 6,
+            "mean": 0.7265625,
+            "mc_se": 0.05692204,
+            "cheaper": 31,
+            "same": 214,
+            "costlier": 267
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 405,
+            "square": 1107,
+            "low": -5,
+            "high": 6,
+            "mean": 0.791015625,
+            "mc_se": 0.05483303,
+            "cheaper": 24,
+            "same": 224,
+            "costlier": 264
           }
         }
       },
@@ -1946,6 +3316,7 @@
         ],
         "original": 73,
         "trace_sha256": "b7804ebf5afe3202de28cde62d5efcc69b3a5532cde6dfedb43b6325baf394ef",
+        "crossed_trace_sha256": "d979f13be9accb919a864cce7373af50925ba056718b7bdb052b9fe192a1c8d8",
         "permutations": {
           "rows": {
             "n": 512,
@@ -1985,6 +3356,56 @@
             "cheaper": 39,
             "same": 42,
             "costlier": 431
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 39184,
+            "square": 3000882,
+            "low": 71,
+            "high": 79,
+            "mean": 76.53125,
+            "minus_original": 3.53125,
+            "mc_se": 0.08919547,
+            "cheaper": 15,
+            "same": 25,
+            "costlier": 472
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 39116,
+            "square": 2990354,
+            "low": 70,
+            "high": 79,
+            "mean": 76.3984375,
+            "minus_original": 3.3984375,
+            "mc_se": 0.08639218,
+            "cheaper": 14,
+            "same": 24,
+            "costlier": 474
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 710,
+            "square": 2466,
+            "low": -3,
+            "high": 8,
+            "mean": 1.38671875,
+            "mc_se": 0.07524802,
+            "cheaper": 38,
+            "same": 152,
+            "costlier": 322
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 642,
+            "square": 2276,
+            "low": -3,
+            "high": 8,
+            "mean": 1.25390625,
+            "mc_se": 0.07498247,
+            "cheaper": 39,
+            "same": 183,
+            "costlier": 290
           }
         }
       },
@@ -2021,6 +3442,7 @@
         ],
         "original": 39,
         "trace_sha256": "8c8c120f6a1fa06d3805d1ff8deaaebc05b47fccc7f3faedd8eaf7f7895294f3",
+        "crossed_trace_sha256": "753d00fdd09401101b198cf7f53314a1300671cc1b8a83a884014750c2cd3e9c",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2060,6 +3482,56 @@
             "cheaper": 300,
             "same": 212,
             "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 20034,
+            "square": 784806,
+            "low": 32,
+            "high": 40,
+            "mean": 39.12890625,
+            "minus_original": 0.12890625,
+            "mc_se": 0.05856928,
+            "cheaper": 118,
+            "same": 95,
+            "costlier": 299
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 20044,
+            "square": 785600,
+            "low": 30,
+            "high": 40,
+            "mean": 39.1484375,
+            "minus_original": 0.1484375,
+            "mc_se": 0.05893446,
+            "cheaper": 122,
+            "same": 86,
+            "costlier": 304
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 648,
+            "square": 2060,
+            "low": -3,
+            "high": 9,
+            "mean": 1.265625,
+            "mc_se": 0.06884042,
+            "cheaper": 32,
+            "same": 151,
+            "costlier": 329
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 658,
+            "square": 2106,
+            "low": -5,
+            "high": 9,
+            "mean": 1.28515625,
+            "mc_se": 0.06940697,
+            "cheaper": 26,
+            "same": 150,
+            "costlier": 336
           }
         }
       },
@@ -2105,6 +3577,7 @@
         ],
         "original": 77,
         "trace_sha256": "883a12fcc6fe30818580058b7f3e227737e627472d76a453f2027b187b849fe4",
+        "crossed_trace_sha256": "bb3a7712eca11dd875dd448492058bbf02cb037cf70ec9a8ee9996cbc2469e28",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2144,6 +3617,56 @@
             "cheaper": 75,
             "same": 92,
             "costlier": 345
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 39063,
+            "square": 2983165,
+            "low": 65,
+            "high": 79,
+            "mean": 76.294921875,
+            "minus_original": -0.705078125,
+            "mc_se": 0.10448866,
+            "cheaper": 226,
+            "same": 124,
+            "costlier": 162
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 39028,
+            "square": 2977902,
+            "low": 65,
+            "high": 79,
+            "mean": 76.2265625,
+            "minus_original": -0.7734375,
+            "mc_se": 0.10585606,
+            "cheaper": 231,
+            "same": 128,
+            "costlier": 153
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": -822,
+            "square": 3178,
+            "low": -12,
+            "high": 3,
+            "mean": -1.60546875,
+            "mc_se": 0.08427777,
+            "cheaper": 281,
+            "same": 208,
+            "costlier": 23
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": -857,
+            "square": 3127,
+            "low": -10,
+            "high": 2,
+            "mean": -1.673828125,
+            "mc_se": 0.08043085,
+            "cheaper": 293,
+            "same": 205,
+            "costlier": 14
           }
         }
       },
@@ -2180,6 +3703,7 @@
         ],
         "original": 39,
         "trace_sha256": "d454953fe8d5e79aa8c8f1385ccc822183f473e798a5e1fbfa3048867f9ba0ac",
+        "crossed_trace_sha256": "e3c9f12d743616a6df57959e21195f8493a6242f66486b9ac4449f56ed4e365e",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2219,6 +3743,56 @@
             "cheaper": 363,
             "same": 149,
             "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19309,
+            "square": 728963,
+            "low": 32,
+            "high": 39,
+            "mean": 37.712890625,
+            "minus_original": -1.287109375,
+            "mc_se": 0.05406635,
+            "cheaper": 344,
+            "same": 168,
+            "costlier": 0
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19326,
+            "square": 730252,
+            "low": 34,
+            "high": 39,
+            "mean": 37.74609375,
+            "minus_original": -1.25390625,
+            "mc_se": 0.05428496,
+            "cheaper": 337,
+            "same": 175,
+            "costlier": 0
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 93,
+            "square": 413,
+            "low": -7,
+            "high": 5,
+            "mean": 0.181640625,
+            "mc_se": 0.03890998,
+            "cheaper": 27,
+            "same": 377,
+            "costlier": 108
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 110,
+            "square": 340,
+            "low": -3,
+            "high": 5,
+            "mean": 0.21484375,
+            "mc_se": 0.03477365,
+            "cheaper": 23,
+            "same": 383,
+            "costlier": 106
           }
         }
       },
@@ -2264,6 +3838,7 @@
         ],
         "original": 73,
         "trace_sha256": "5eefe55cb8e030eedf96ac1f0cc18477daca6a7353d6d86dceaa01650d3cbd88",
+        "crossed_trace_sha256": "3d198b70faee6b81e29f1b9e1a7338d4b43fe441f8c3acf3edb9d338b8d97504",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2303,6 +3878,56 @@
             "cheaper": 102,
             "same": 57,
             "costlier": 353
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38089,
+            "square": 2835915,
+            "low": 63,
+            "high": 77,
+            "mean": 74.392578125,
+            "minus_original": 1.392578125,
+            "mc_se": 0.09529852,
+            "cheaper": 88,
+            "same": 61,
+            "costlier": 363
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38069,
+            "square": 2832935,
+            "low": 64,
+            "high": 77,
+            "mean": 74.353515625,
+            "minus_original": 1.353515625,
+            "mc_se": 0.09519664,
+            "cheaper": 96,
+            "same": 64,
+            "costlier": 352
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 66,
+            "square": 424,
+            "low": -4,
+            "high": 4,
+            "mean": 0.12890625,
+            "mc_se": 0.0398507,
+            "cheaper": 77,
+            "same": 311,
+            "costlier": 124
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 46,
+            "square": 416,
+            "low": -4,
+            "high": 4,
+            "mean": 0.08984375,
+            "mc_se": 0.03967648,
+            "cheaper": 77,
+            "same": 313,
+            "costlier": 122
           }
         }
       },
@@ -2339,6 +3964,7 @@
         ],
         "original": 37,
         "trace_sha256": "c0744e79a30b1a0d25e10b581a154b0e12e579d4b46beeb38b490b29d16710a8",
+        "crossed_trace_sha256": "0d9960b572106d366f709c67ace94ab6841f783a3c42ecc75f8083e5c9f7688d",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2378,6 +4004,56 @@
             "cheaper": 364,
             "same": 148,
             "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 18652,
+            "square": 680346,
+            "low": 32,
+            "high": 38,
+            "mean": 36.4296875,
+            "minus_original": -0.5703125,
+            "mc_se": 0.05731517,
+            "cheaper": 242,
+            "same": 150,
+            "costlier": 120
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 18656,
+            "square": 680596,
+            "low": 32,
+            "high": 38,
+            "mean": 36.4375,
+            "minus_original": -0.5625,
+            "mc_se": 0.05591537,
+            "cheaper": 252,
+            "same": 140,
+            "costlier": 120
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 350,
+            "square": 682,
+            "low": -2,
+            "high": 5,
+            "mean": 0.68359375,
+            "mc_se": 0.04113675,
+            "cheaper": 10,
+            "same": 266,
+            "costlier": 236
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 354,
+            "square": 700,
+            "low": -3,
+            "high": 5,
+            "mean": 0.69140625,
+            "mc_se": 0.04171342,
+            "cheaper": 12,
+            "same": 244,
+            "costlier": 256
           }
         }
       },
@@ -2423,6 +4099,7 @@
         ],
         "original": 73,
         "trace_sha256": "20f858b205bd9ef87b5c5c0330162fbc74c7a3b0ff2a91a1934d39bfdc4f9da6",
+        "crossed_trace_sha256": "f8535627c356b209be8c6d7b2a5b5350bec422ea8e047d4317ad2eda7357591a",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2462,6 +4139,56 @@
             "cheaper": 228,
             "same": 147,
             "costlier": 137
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 37596,
+            "square": 2762296,
+            "low": 67,
+            "high": 77,
+            "mean": 73.4296875,
+            "minus_original": 0.4296875,
+            "mc_se": 0.07901508,
+            "cheaper": 146,
+            "same": 100,
+            "costlier": 266
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 37619,
+            "square": 2765695,
+            "low": 66,
+            "high": 77,
+            "mean": 73.474609375,
+            "minus_original": 0.474609375,
+            "mc_se": 0.07950217,
+            "cheaper": 134,
+            "same": 109,
+            "costlier": 269
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 441,
+            "square": 1235,
+            "low": -3,
+            "high": 5,
+            "mean": 0.861328125,
+            "mc_se": 0.05717113,
+            "cheaper": 57,
+            "same": 149,
+            "costlier": 306
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 464,
+            "square": 1236,
+            "low": -3,
+            "high": 5,
+            "mean": 0.90625,
+            "mc_se": 0.05582986,
+            "cheaper": 46,
+            "same": 169,
+            "costlier": 297
           }
         }
       },
@@ -2498,6 +4225,7 @@
         ],
         "original": 38,
         "trace_sha256": "21d0feb223686fe5ccf6d57bcb0035fa46ba5c89b09504fa4445a2290646b0c4",
+        "crossed_trace_sha256": "10ef63d683b262e0056a73a74d6a3542832e0ab119a9841227b99adbc90998dc",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2537,6 +4265,56 @@
             "cheaper": 272,
             "same": 126,
             "costlier": 114
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19048,
+            "square": 709952,
+            "low": 31,
+            "high": 39,
+            "mean": 37.203125,
+            "minus_original": -0.796875,
+            "mc_se": 0.07067594,
+            "cheaper": 250,
+            "same": 145,
+            "costlier": 117
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19056,
+            "square": 710584,
+            "low": 30,
+            "high": 39,
+            "mean": 37.21875,
+            "minus_original": -0.78125,
+            "mc_se": 0.07165944,
+            "cheaper": 250,
+            "same": 137,
+            "costlier": 125
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 78,
+            "square": 374,
+            "low": -5,
+            "high": 5,
+            "mean": 0.15234375,
+            "mc_se": 0.0372031,
+            "cheaper": 23,
+            "same": 406,
+            "costlier": 83
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 86,
+            "square": 358,
+            "low": -5,
+            "high": 5,
+            "mean": 0.16796875,
+            "mc_se": 0.03623702,
+            "cheaper": 17,
+            "same": 418,
+            "costlier": 77
           }
         }
       },
@@ -2582,6 +4360,7 @@
         ],
         "original": 75,
         "trace_sha256": "eae8106f74da7bc23a6d15a17ae891511302449df1ae07ceba268a23ea9c2d15",
+        "crossed_trace_sha256": "857a1e2699505727943825e0e781d78e517f6ff3ee44cd8dbaa0489da14459c1",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2621,6 +4400,56 @@
             "cheaper": 133,
             "same": 109,
             "costlier": 270
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 39325,
+            "square": 3022203,
+            "low": 70,
+            "high": 79,
+            "mean": 76.806640625,
+            "minus_original": 1.806640625,
+            "mc_se": 0.08252605,
+            "cheaper": 54,
+            "same": 53,
+            "costlier": 405
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 39303,
+            "square": 3018723,
+            "low": 70,
+            "high": 79,
+            "mean": 76.763671875,
+            "minus_original": 1.763671875,
+            "mc_se": 0.08014224,
+            "cheaper": 51,
+            "same": 73,
+            "costlier": 388
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 750,
+            "square": 2966,
+            "low": -5,
+            "high": 8,
+            "mean": 1.46484375,
+            "mc_se": 0.08448302,
+            "cheaper": 40,
+            "same": 172,
+            "costlier": 300
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 728,
+            "square": 2660,
+            "low": -3,
+            "high": 8,
+            "mean": 1.421875,
+            "mc_se": 0.07880696,
+            "cheaper": 31,
+            "same": 170,
+            "costlier": 311
           }
         }
       },
@@ -2657,6 +4486,7 @@
         ],
         "original": 38,
         "trace_sha256": "9c148f116008c1c337843cf54bc78bbfa25c3beccf5697e28a3532f3eeaaec93",
+        "crossed_trace_sha256": "a25a36e2aff227deb637574e1a5583ae5225993f2c1984a256835d0f863fe4b0",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2696,6 +4526,56 @@
             "cheaper": 207,
             "same": 129,
             "costlier": 176
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19317,
+            "square": 729659,
+            "low": 32,
+            "high": 39,
+            "mean": 37.728515625,
+            "minus_original": -0.271484375,
+            "mc_se": 0.0572416,
+            "cheaper": 183,
+            "same": 149,
+            "costlier": 180
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19298,
+            "square": 728266,
+            "low": 32,
+            "high": 39,
+            "mean": 37.69140625,
+            "minus_original": -0.30859375,
+            "mc_se": 0.05856113,
+            "cheaper": 187,
+            "same": 148,
+            "costlier": 177
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 67,
+            "square": 203,
+            "low": -4,
+            "high": 4,
+            "mean": 0.130859375,
+            "mc_se": 0.0272468,
+            "cheaper": 16,
+            "same": 431,
+            "costlier": 65
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 48,
+            "square": 178,
+            "low": -3,
+            "high": 4,
+            "mean": 0.09375,
+            "mc_se": 0.02575161,
+            "cheaper": 19,
+            "same": 438,
+            "costlier": 55
           }
         }
       },
@@ -2741,6 +4621,7 @@
         ],
         "original": 75,
         "trace_sha256": "9e536014e8a1cedbe8c2096054c74c8e28933c89c46167b1b1e7e0b9c8af204a",
+        "crossed_trace_sha256": "56593dc54fcc3c045f48412fabccc2e39e598f030f5ceeb0637fc1c853fcf259",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2780,6 +4661,56 @@
             "cheaper": 427,
             "same": 54,
             "costlier": 31
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 37226,
+            "square": 2709232,
+            "low": 65,
+            "high": 76,
+            "mean": 72.70703125,
+            "minus_original": -2.29296875,
+            "mc_se": 0.10045257,
+            "cheaper": 392,
+            "same": 76,
+            "costlier": 44
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 37244,
+            "square": 2711926,
+            "low": 64,
+            "high": 76,
+            "mean": 72.7421875,
+            "minus_original": -2.2578125,
+            "mc_se": 0.10188657,
+            "cheaper": 390,
+            "same": 77,
+            "costlier": 45
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 330,
+            "square": 1094,
+            "low": -4,
+            "high": 5,
+            "mean": 0.64453125,
+            "mc_se": 0.05803869,
+            "cheaper": 51,
+            "same": 221,
+            "costlier": 240
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 348,
+            "square": 1006,
+            "low": -3,
+            "high": 5,
+            "mean": 0.6796875,
+            "mc_se": 0.05423131,
+            "cheaper": 43,
+            "same": 232,
+            "costlier": 237
           }
         }
       },
@@ -2816,6 +4747,7 @@
         ],
         "original": 39,
         "trace_sha256": "edf32f513e0885caa3ec22ddecdbc916275b4c68bdac3b2beb5202995b0353ff",
+        "crossed_trace_sha256": "0eaa11374807a4e8c6daa36bb4998faa9a8dca202b55d0f48ff685b8130a3d46",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2854,6 +4786,56 @@
             "mc_se": 0.06129175,
             "cheaper": 343,
             "same": 169,
+            "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19282,
+            "square": 727146,
+            "low": 32,
+            "high": 39,
+            "mean": 37.66015625,
+            "minus_original": -1.33984375,
+            "mc_se": 0.06129175,
+            "cheaper": 343,
+            "same": 169,
+            "costlier": 0
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19282,
+            "square": 727146,
+            "low": 32,
+            "high": 39,
+            "mean": 37.66015625,
+            "minus_original": -1.33984375,
+            "mc_se": 0.06129175,
+            "cheaper": 343,
+            "same": 169,
+            "costlier": 0
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
             "costlier": 0
           }
         }
@@ -2900,6 +4882,7 @@
         ],
         "original": 77,
         "trace_sha256": "aa9393b4519bb9b481b12f335cf94eec9fe029ea01333e9897dc5d278f38f977",
+        "crossed_trace_sha256": "a047b400a4d9f62df0c18d58377bbadf0312366d842c93be9d2eeae1e1eb95f6",
         "permutations": {
           "rows": {
             "n": 512,
@@ -2939,6 +4922,56 @@
             "cheaper": 248,
             "same": 125,
             "costlier": 139
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 39900,
+            "square": 3111462,
+            "low": 69,
+            "high": 80,
+            "mean": 77.9296875,
+            "minus_original": 0.9296875,
+            "mc_se": 0.08889433,
+            "cheaper": 115,
+            "same": 75,
+            "costlier": 322
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 39872,
+            "square": 3107172,
+            "low": 71,
+            "high": 80,
+            "mean": 77.875,
+            "minus_original": 0.875,
+            "mc_se": 0.09044019,
+            "cheaper": 123,
+            "same": 61,
+            "costlier": 328
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 888,
+            "square": 2982,
+            "low": -3,
+            "high": 9,
+            "mean": 1.734375,
+            "mc_se": 0.07423665,
+            "cheaper": 15,
+            "same": 149,
+            "costlier": 348
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 860,
+            "square": 3064,
+            "low": -5,
+            "high": 9,
+            "mean": 1.6796875,
+            "mc_se": 0.07867574,
+            "cheaper": 23,
+            "same": 157,
+            "costlier": 332
           }
         }
       },
@@ -2975,6 +5008,7 @@
         ],
         "original": 39,
         "trace_sha256": "7a1af0d16a24fffa88a7050931a750e9edb66cbfa5a13c8dffc81cdc083eeb34",
+        "crossed_trace_sha256": "d374f07933b8ca86d60b074e18d5ff58312f45dfbea939edb07ede314fbdaab1",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3014,6 +5048,56 @@
             "cheaper": 148,
             "same": 126,
             "costlier": 238
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 20004,
+            "square": 782302,
+            "low": 34,
+            "high": 40,
+            "mean": 39.0703125,
+            "minus_original": 0.0703125,
+            "mc_se": 0.05316361,
+            "cheaper": 122,
+            "same": 140,
+            "costlier": 250
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 20005,
+            "square": 782349,
+            "low": 34,
+            "high": 40,
+            "mean": 39.072265625,
+            "minus_original": 0.072265625,
+            "mc_se": 0.05203208,
+            "cheaper": 130,
+            "same": 132,
+            "costlier": 250
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 58,
+            "square": 160,
+            "low": -3,
+            "high": 5,
+            "mean": 0.11328125,
+            "mc_se": 0.02421638,
+            "cheaper": 6,
+            "same": 457,
+            "costlier": 49
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 59,
+            "square": 159,
+            "low": -2,
+            "high": 5,
+            "mean": 0.115234375,
+            "mc_se": 0.02411924,
+            "cheaper": 7,
+            "same": 458,
+            "costlier": 47
           }
         }
       },
@@ -3059,6 +5143,7 @@
         ],
         "original": 77,
         "trace_sha256": "823419a598262de22c233107a1247818b34cab9c758b3179edaafc4bca20c9e3",
+        "crossed_trace_sha256": "c4b621d19008340001f3a7215462026f3e583c357efcfa2472e4cefdd48727f4",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3098,6 +5183,56 @@
             "cheaper": 391,
             "same": 121,
             "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38532,
+            "square": 2902048,
+            "low": 67,
+            "high": 78,
+            "mean": 75.2578125,
+            "minus_original": -1.7421875,
+            "mc_se": 0.09198994,
+            "cheaper": 341,
+            "same": 130,
+            "costlier": 41
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38550,
+            "square": 2904696,
+            "low": 67,
+            "high": 78,
+            "mean": 75.29296875,
+            "minus_original": -1.70703125,
+            "mc_se": 0.09069456,
+            "cheaper": 344,
+            "same": 129,
+            "costlier": 39
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 252,
+            "square": 660,
+            "low": -4,
+            "high": 6,
+            "mean": 0.4921875,
+            "mc_se": 0.04526102,
+            "cheaper": 32,
+            "same": 251,
+            "costlier": 229
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 270,
+            "square": 628,
+            "low": -3,
+            "high": 5,
+            "mean": 0.52734375,
+            "mc_se": 0.04308257,
+            "cheaper": 29,
+            "same": 259,
+            "costlier": 224
           }
         }
       },
@@ -3134,6 +5269,7 @@
         ],
         "original": 39,
         "trace_sha256": "ab5fc89804af1d2504cf62efa28f8a60fd9343b2518b5a9294ab6f2380eccd24",
+        "crossed_trace_sha256": "1446680a44f0de4376fff439e5a6c58a58c468b9e22b124564db3d348b35127b",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3173,6 +5309,56 @@
             "cheaper": 184,
             "same": 328,
             "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19978,
+            "square": 780108,
+            "low": 35,
+            "high": 40,
+            "mean": 39.01953125,
+            "minus_original": 0.01953125,
+            "mc_se": 0.04691289,
+            "cheaper": 113,
+            "same": 205,
+            "costlier": 194
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19980,
+            "square": 780222,
+            "low": 35,
+            "high": 40,
+            "mean": 39.0234375,
+            "minus_original": 0.0234375,
+            "mc_se": 0.04516591,
+            "cheaper": 114,
+            "same": 210,
+            "costlier": 188
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 291,
+            "square": 553,
+            "low": 0,
+            "high": 5,
+            "mean": 0.568359375,
+            "mc_se": 0.03849024,
+            "cheaper": 0,
+            "same": 318,
+            "costlier": 194
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 293,
+            "square": 599,
+            "low": 0,
+            "high": 5,
+            "mean": 0.572265625,
+            "mc_se": 0.04060294,
+            "cheaper": 0,
+            "same": 324,
+            "costlier": 188
           }
         }
       },
@@ -3218,6 +5404,7 @@
         ],
         "original": 75,
         "trace_sha256": "8063087a252347a5a4cc0669347d06d5ac7dbcd50fdbdbf7c1255bff7ba1eb9e",
+        "crossed_trace_sha256": "3f1a2d29a8188618978a18d45c697e77bd88d1a043f6d4e22d5e4594e908e6a8",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3257,6 +5444,56 @@
             "cheaper": 323,
             "same": 119,
             "costlier": 70
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38519,
+            "square": 2900609,
+            "low": 68,
+            "high": 78,
+            "mean": 75.232421875,
+            "minus_original": 0.232421875,
+            "mc_se": 0.10217452,
+            "cheaper": 169,
+            "same": 66,
+            "costlier": 277
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38562,
+            "square": 2906814,
+            "low": 65,
+            "high": 78,
+            "mean": 75.31640625,
+            "minus_original": 0.31640625,
+            "mc_se": 0.09702062,
+            "cheaper": 152,
+            "same": 72,
+            "costlier": 288
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 902,
+            "square": 3444,
+            "low": -4,
+            "high": 8,
+            "mean": 1.76171875,
+            "mc_se": 0.0842012,
+            "cheaper": 12,
+            "same": 195,
+            "costlier": 305
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 945,
+            "square": 3723,
+            "low": -3,
+            "high": 10,
+            "mean": 1.845703125,
+            "mc_se": 0.08696744,
+            "cheaper": 18,
+            "same": 178,
+            "costlier": 316
           }
         }
       },
@@ -3293,6 +5530,7 @@
         ],
         "original": 37,
         "trace_sha256": "80c7599b5c29abedb043645d5240a3531f3bfb64d9e5cb9840e4d323a1d530b9",
+        "crossed_trace_sha256": "6de3959bb34c9d25c506f0e69daa3e3c9ab52cdbdad1b0beb215f095908409cb",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3332,6 +5570,56 @@
             "cheaper": 94,
             "same": 102,
             "costlier": 316
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19319,
+            "square": 729745,
+            "low": 33,
+            "high": 39,
+            "mean": 37.732421875,
+            "minus_original": 0.732421875,
+            "mc_se": 0.05503144,
+            "cheaper": 78,
+            "same": 114,
+            "costlier": 320
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19315,
+            "square": 729457,
+            "low": 34,
+            "high": 39,
+            "mean": 37.724609375,
+            "minus_original": 0.724609375,
+            "mc_se": 0.05550957,
+            "cheaper": 86,
+            "same": 97,
+            "costlier": 329
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 36,
+            "square": 158,
+            "low": -3,
+            "high": 3,
+            "mean": 0.0703125,
+            "mc_se": 0.02437677,
+            "cheaper": 22,
+            "same": 432,
+            "costlier": 58
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 32,
+            "square": 222,
+            "low": -5,
+            "high": 5,
+            "mean": 0.0625,
+            "mc_se": 0.02899786,
+            "cheaper": 26,
+            "same": 425,
+            "costlier": 61
           }
         }
       },
@@ -3377,6 +5665,7 @@
         ],
         "original": 75,
         "trace_sha256": "f40e519ed301882b01ce8424d47477f4e2224b7c415787695d5bc77408821d38",
+        "crossed_trace_sha256": "86a3998d1fdbdbfbcc2d801cad49cd0ae497237d5daf892e55cc5ff2366db74d",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3416,6 +5705,56 @@
             "cheaper": 149,
             "same": 86,
             "costlier": 277
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38629,
+            "square": 2916625,
+            "low": 68,
+            "high": 79,
+            "mean": 75.447265625,
+            "minus_original": 0.447265625,
+            "mc_se": 0.09112595,
+            "cheaper": 139,
+            "same": 79,
+            "costlier": 294
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38628,
+            "square": 2916350,
+            "low": 66,
+            "high": 79,
+            "mean": 75.4453125,
+            "minus_original": 0.4453125,
+            "mc_se": 0.08848492,
+            "cheaper": 132,
+            "same": 92,
+            "costlier": 288
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 110,
+            "square": 860,
+            "low": -6,
+            "high": 6,
+            "mean": 0.21484375,
+            "mc_se": 0.05653964,
+            "cheaper": 71,
+            "same": 305,
+            "costlier": 136
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 109,
+            "square": 815,
+            "low": -5,
+            "high": 7,
+            "mean": 0.212890625,
+            "mc_se": 0.05501244,
+            "cheaper": 77,
+            "same": 295,
+            "costlier": 140
           }
         }
       },
@@ -3452,6 +5791,7 @@
         ],
         "original": 35,
         "trace_sha256": "37eed639c3a09bc708eaa6b50af98a3a7870e7c7967538273d27f9adeb477ac0",
+        "crossed_trace_sha256": "a8a39fec8c92da5ddff1b507a9c795ea18e1037fe663ec72be4d343ed7d04a40",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3491,6 +5831,56 @@
             "cheaper": 28,
             "same": 45,
             "costlier": 439
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19289,
+            "square": 727453,
+            "low": 34,
+            "high": 39,
+            "mean": 37.673828125,
+            "minus_original": 2.673828125,
+            "mc_se": 0.05398621,
+            "cheaper": 12,
+            "same": 16,
+            "costlier": 484
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19302,
+            "square": 728456,
+            "low": 33,
+            "high": 39,
+            "mean": 37.69921875,
+            "minus_original": 2.69921875,
+            "mc_se": 0.05479959,
+            "cheaper": 11,
+            "same": 17,
+            "costlier": 484
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 432,
+            "square": 976,
+            "low": -3,
+            "high": 5,
+            "mean": 0.84375,
+            "mc_se": 0.04834514,
+            "cheaper": 19,
+            "same": 199,
+            "costlier": 294
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 445,
+            "square": 1029,
+            "low": -3,
+            "high": 5,
+            "mean": 0.869140625,
+            "mc_se": 0.0495451,
+            "cheaper": 17,
+            "same": 203,
+            "costlier": 292
           }
         }
       },
@@ -3536,6 +5926,7 @@
         ],
         "original": 75,
         "trace_sha256": "3af8c0963c21779f55c4f56f0d51a0c48eb2e01841047d0452159d59d065646e",
+        "crossed_trace_sha256": "e78dbe16a22b2a563a046a14adbca46fde47c3477a6cd9f6b6a1e3c72e35fd88",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3575,6 +5966,56 @@
             "cheaper": 397,
             "same": 52,
             "costlier": 63
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 37465,
+            "square": 2744491,
+            "low": 66,
+            "high": 77,
+            "mean": 73.173828125,
+            "minus_original": -1.826171875,
+            "mc_se": 0.10767842,
+            "cheaper": 346,
+            "same": 75,
+            "costlier": 91
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 37456,
+            "square": 2743044,
+            "low": 66,
+            "high": 77,
+            "mean": 73.15625,
+            "minus_original": -1.84375,
+            "mc_se": 0.10534538,
+            "cheaper": 349,
+            "same": 65,
+            "costlier": 98
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 379,
+            "square": 739,
+            "low": -4,
+            "high": 5,
+            "mean": 0.740234375,
+            "mc_se": 0.04186018,
+            "cheaper": 15,
+            "same": 184,
+            "costlier": 313
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 370,
+            "square": 668,
+            "low": -3,
+            "high": 5,
+            "mean": 0.72265625,
+            "mc_se": 0.03913086,
+            "cheaper": 14,
+            "same": 188,
+            "costlier": 310
           }
         }
       },
@@ -3611,6 +6052,7 @@
         ],
         "original": 39,
         "trace_sha256": "d0b81c0a44abcc69d4d0a347482a9c2daa1eb694bd99f0454a706301b5b770c8",
+        "crossed_trace_sha256": "e0748043c1046b0ccd71a0e69bbbbcac6f502432d934397a753ba6a9e9fc6646",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3650,6 +6092,56 @@
             "cheaper": 70,
             "same": 128,
             "costlier": 314
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 20209,
+            "square": 798005,
+            "low": 36,
+            "high": 40,
+            "mean": 39.470703125,
+            "minus_original": 0.470703125,
+            "mc_se": 0.0361317,
+            "cheaper": 62,
+            "same": 126,
+            "costlier": 324
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 20214,
+            "square": 798388,
+            "low": 36,
+            "high": 40,
+            "mean": 39.48046875,
+            "minus_original": 0.48046875,
+            "mc_se": 0.03550447,
+            "cheaper": 62,
+            "same": 124,
+            "costlier": 326
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 25,
+            "square": 61,
+            "low": -2,
+            "high": 3,
+            "mean": 0.048828125,
+            "mc_se": 0.01511576,
+            "cheaper": 7,
+            "same": 479,
+            "costlier": 26
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 30,
+            "square": 54,
+            "low": -2,
+            "high": 3,
+            "mean": 0.05859375,
+            "mc_se": 0.01413075,
+            "cheaper": 3,
+            "same": 481,
+            "costlier": 28
           }
         }
       },
@@ -3695,6 +6187,7 @@
         ],
         "original": 75,
         "trace_sha256": "89a9f6aacbb15031d2fb1e945165eea1a7fb04d3e2ee935417da98198237e93a",
+        "crossed_trace_sha256": "fb983bd541035d3ce39288e1a1770d6db39e6248094c6a9008411636675270ae",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3734,6 +6227,56 @@
             "cheaper": 19,
             "same": 14,
             "costlier": 479
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 40075,
+            "square": 3138749,
+            "low": 69,
+            "high": 80,
+            "mean": 78.271484375,
+            "minus_original": 3.271484375,
+            "mc_se": 0.08785189,
+            "cheaper": 24,
+            "same": 20,
+            "costlier": 468
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 40073,
+            "square": 3138389,
+            "low": 70,
+            "high": 80,
+            "mean": 78.267578125,
+            "minus_original": 3.267578125,
+            "mc_se": 0.08682517,
+            "cheaper": 26,
+            "same": 19,
+            "costlier": 467
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": -91,
+            "square": 193,
+            "low": -5,
+            "high": 1,
+            "mean": -0.177734375,
+            "mc_se": 0.02599728,
+            "cheaper": 86,
+            "same": 408,
+            "costlier": 18
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": -93,
+            "square": 283,
+            "low": -8,
+            "high": 1,
+            "mean": -0.181640625,
+            "mc_se": 0.0318921,
+            "cheaper": 84,
+            "same": 403,
+            "costlier": 25
           }
         }
       },
@@ -3770,6 +6313,7 @@
         ],
         "original": 39,
         "trace_sha256": "b31e502092d8ab7d04c609bd30d6e6ba4f242c47811631de3683c7ffbd9ccaba",
+        "crossed_trace_sha256": "f9590195ed7194a2659ad703d8dc2693fcbcff72c5adea395ef929b866a27713",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3809,6 +6353,56 @@
             "cheaper": 118,
             "same": 152,
             "costlier": 242
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 20111,
+            "square": 790487,
+            "low": 34,
+            "high": 40,
+            "mean": 39.279296875,
+            "minus_original": 0.279296875,
+            "mc_se": 0.0454755,
+            "cheaper": 86,
+            "same": 143,
+            "costlier": 283
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 20100,
+            "square": 789646,
+            "low": 34,
+            "high": 40,
+            "mean": 39.2578125,
+            "minus_original": 0.2578125,
+            "mc_se": 0.04642823,
+            "cheaper": 91,
+            "same": 140,
+            "costlier": 281
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 104,
+            "square": 292,
+            "low": -3,
+            "high": 5,
+            "mean": 0.203125,
+            "mc_se": 0.03217652,
+            "cheaper": 16,
+            "same": 415,
+            "costlier": 81
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 93,
+            "square": 349,
+            "low": -4,
+            "high": 5,
+            "mean": 0.181640625,
+            "mc_se": 0.0356282,
+            "cheaper": 17,
+            "same": 418,
+            "costlier": 77
           }
         }
       },
@@ -3854,6 +6448,7 @@
         ],
         "original": 77,
         "trace_sha256": "f3e5030b4a6d61eb2ff8fdc41470f64b60c5c89bedd00cb1fbefb386e13e6a39",
+        "crossed_trace_sha256": "bd1b5daea407023ca711cc97b06145f81fcd93eed0a183086e83065e5bbcb337",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3893,6 +6488,56 @@
             "cheaper": 351,
             "same": 90,
             "costlier": 71
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38226,
+            "square": 2856472,
+            "low": 66,
+            "high": 78,
+            "mean": 74.66015625,
+            "minus_original": -2.33984375,
+            "mc_se": 0.09800299,
+            "cheaper": 396,
+            "same": 83,
+            "costlier": 33
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38241,
+            "square": 2858803,
+            "low": 67,
+            "high": 78,
+            "mean": 74.689453125,
+            "minus_original": -2.310546875,
+            "mc_se": 0.09975706,
+            "cheaper": 384,
+            "same": 91,
+            "costlier": 37
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": -240,
+            "square": 240,
+            "low": -1,
+            "high": 0,
+            "mean": -0.46875,
+            "mc_se": 0.02207545,
+            "cheaper": 240,
+            "same": 272,
+            "costlier": 0
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": -225,
+            "square": 225,
+            "low": -1,
+            "high": 0,
+            "mean": -0.439453125,
+            "mc_se": 0.02195593,
+            "cheaper": 225,
+            "same": 287,
+            "costlier": 0
           }
         }
       },
@@ -3929,6 +6574,7 @@
         ],
         "original": 36,
         "trace_sha256": "7be79346877f090e6120ccf8171e25bd0be769743b2e4745f940650ff10cb920",
+        "crossed_trace_sha256": "c852ec0c55df294fe7077650abf594f2cd1caf882debddd092beb728fbd878c1",
         "permutations": {
           "rows": {
             "n": 512,
@@ -3968,6 +6614,56 @@
             "cheaper": 149,
             "same": 95,
             "costlier": 268
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19126,
+            "square": 715886,
+            "low": 32,
+            "high": 39,
+            "mean": 37.35546875,
+            "minus_original": 1.35546875,
+            "mc_se": 0.07380885,
+            "cheaper": 74,
+            "same": 54,
+            "costlier": 384
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19099,
+            "square": 713849,
+            "low": 32,
+            "high": 39,
+            "mean": 37.302734375,
+            "minus_original": 1.302734375,
+            "mc_se": 0.07325713,
+            "cheaper": 72,
+            "same": 64,
+            "costlier": 376
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 592,
+            "square": 1514,
+            "low": 0,
+            "high": 6,
+            "mean": 1.15625,
+            "mc_se": 0.05630705,
+            "cheaper": 0,
+            "same": 203,
+            "costlier": 309
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 565,
+            "square": 1399,
+            "low": 0,
+            "high": 6,
+            "mean": 1.103515625,
+            "mc_se": 0.05444391,
+            "cheaper": 0,
+            "same": 207,
+            "costlier": 305
           }
         }
       },
@@ -4013,6 +6709,7 @@
         ],
         "original": 75,
         "trace_sha256": "21d276085167c59c6deda2e0e64a7a8e6fc6f02cbf3e564e9e26a50a31cc9926",
+        "crossed_trace_sha256": "8f621edd6f1332a18c94c84b8720e6f4cc2c0f0ef29b23bcf632ed80e24f3807",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4052,6 +6749,56 @@
             "cheaper": 151,
             "same": 89,
             "costlier": 272
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38635,
+            "square": 2917371,
+            "low": 66,
+            "high": 78,
+            "mean": 75.458984375,
+            "minus_original": 0.458984375,
+            "mc_se": 0.08771854,
+            "cheaper": 147,
+            "same": 91,
+            "costlier": 274
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38640,
+            "square": 2918044,
+            "low": 69,
+            "high": 78,
+            "mean": 75.46875,
+            "minus_original": 0.46875,
+            "mc_se": 0.08592151,
+            "cheaper": 148,
+            "same": 90,
+            "costlier": 274
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 15,
+            "square": 139,
+            "low": -6,
+            "high": 4,
+            "mean": 0.029296875,
+            "mc_se": 0.02301306,
+            "cheaper": 11,
+            "same": 471,
+            "costlier": 30
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 20,
+            "square": 84,
+            "low": -2,
+            "high": 4,
+            "mean": 0.0390625,
+            "mc_se": 0.01783467,
+            "cheaper": 9,
+            "same": 477,
+            "costlier": 26
           }
         }
       },
@@ -4088,6 +6835,7 @@
         ],
         "original": 39,
         "trace_sha256": "5536bf538e7a195a275cc4f9d12a14c6fee1aac485e7304fa642f89452be59c5",
+        "crossed_trace_sha256": "1b5004759c01ee544fe71b86cac1cb98fca2e1b1182fb3c697b8a779be90f9fa",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4126,6 +6874,56 @@
             "mc_se": 0.04780569,
             "cheaper": 301,
             "same": 211,
+            "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19462,
+            "square": 740382,
+            "low": 34,
+            "high": 39,
+            "mean": 38.01171875,
+            "minus_original": -0.98828125,
+            "mc_se": 0.04780569,
+            "cheaper": 301,
+            "same": 211,
+            "costlier": 0
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19462,
+            "square": 740382,
+            "low": 34,
+            "high": 39,
+            "mean": 38.01171875,
+            "minus_original": -0.98828125,
+            "mc_se": 0.04780569,
+            "cheaper": 301,
+            "same": 211,
+            "costlier": 0
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
             "costlier": 0
           }
         }
@@ -4172,6 +6970,7 @@
         ],
         "original": 76,
         "trace_sha256": "81be028e25ce03eccd4519f07f932132c048ea93430e1cb603a476dcf182b4fd",
+        "crossed_trace_sha256": "9835fa9850b7327744ae8f1e4214f7809a52cd3408ea1d8db1ffbd30d8fd8331",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4211,6 +7010,56 @@
             "cheaper": 345,
             "same": 104,
             "costlier": 63
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38242,
+            "square": 2858268,
+            "low": 65,
+            "high": 78,
+            "mean": 74.69140625,
+            "minus_original": -1.30859375,
+            "mc_se": 0.08564844,
+            "cheaper": 320,
+            "same": 117,
+            "costlier": 75
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38226,
+            "square": 2855842,
+            "low": 64,
+            "high": 78,
+            "mean": 74.66015625,
+            "minus_original": -1.33984375,
+            "mc_se": 0.08483292,
+            "cheaper": 327,
+            "same": 112,
+            "costlier": 73
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 110,
+            "square": 526,
+            "low": -6,
+            "high": 6,
+            "mean": 0.21484375,
+            "mc_se": 0.04381928,
+            "cheaper": 29,
+            "same": 378,
+            "costlier": 105
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 94,
+            "square": 456,
+            "low": -5,
+            "high": 6,
+            "mean": 0.18359375,
+            "mc_se": 0.04095051,
+            "cheaper": 36,
+            "same": 370,
+            "costlier": 106
           }
         }
       },
@@ -4247,6 +7096,7 @@
         ],
         "original": 40,
         "trace_sha256": "8ecdc6172f7cf8014642f58763000f9efc73b0cb4318ae7abd22d46244c7799a",
+        "crossed_trace_sha256": "6a7b3fe54556ce94057cec0dce19a466b71c6e268fe345c600c436ec2bcf0c2e",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4286,6 +7136,56 @@
             "cheaper": 286,
             "same": 226,
             "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19942,
+            "square": 777682,
+            "low": 33,
+            "high": 40,
+            "mean": 38.94921875,
+            "minus_original": -1.05078125,
+            "mc_se": 0.0604697,
+            "cheaper": 267,
+            "same": 245,
+            "costlier": 0
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19932,
+            "square": 776912,
+            "low": 33,
+            "high": 40,
+            "mean": 38.9296875,
+            "minus_original": -1.0703125,
+            "mc_se": 0.06074684,
+            "cheaper": 274,
+            "same": 238,
+            "costlier": 0
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 56,
+            "square": 218,
+            "low": -6,
+            "high": 5,
+            "mean": 0.109375,
+            "mc_se": 0.02845735,
+            "cheaper": 10,
+            "same": 451,
+            "costlier": 51
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 46,
+            "square": 236,
+            "low": -4,
+            "high": 5,
+            "mean": 0.08984375,
+            "mc_se": 0.02976968,
+            "cheaper": 13,
+            "same": 452,
+            "costlier": 47
           }
         }
       },
@@ -4331,6 +7231,7 @@
         ],
         "original": 74,
         "trace_sha256": "bc9f42a0eb7b957c87402a5da777a908e0802187e249bb2e79ea81ad2b5f4b72",
+        "crossed_trace_sha256": "71a9d8257be2b40cf3120047dfe9ad41b58861f360867d7c0133f6530c2e7760",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4370,6 +7271,56 @@
             "cheaper": 321,
             "same": 82,
             "costlier": 109
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 37028,
+            "square": 2681408,
+            "low": 63,
+            "high": 76,
+            "mean": 72.3203125,
+            "minus_original": -1.6796875,
+            "mc_se": 0.11618024,
+            "cheaper": 315,
+            "same": 79,
+            "costlier": 118
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 37050,
+            "square": 2684566,
+            "low": 64,
+            "high": 76,
+            "mean": 72.36328125,
+            "minus_original": -1.63671875,
+            "mc_se": 0.11576763,
+            "cheaper": 311,
+            "same": 82,
+            "costlier": 119
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 61,
+            "square": 219,
+            "low": -3,
+            "high": 5,
+            "mean": 0.119140625,
+            "mc_se": 0.02844777,
+            "cheaper": 18,
+            "same": 426,
+            "costlier": 68
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 83,
+            "square": 233,
+            "low": -2,
+            "high": 6,
+            "mean": 0.162109375,
+            "mc_se": 0.02896785,
+            "cheaper": 20,
+            "same": 412,
+            "costlier": 80
           }
         }
       },
@@ -4406,6 +7357,7 @@
         ],
         "original": 37,
         "trace_sha256": "b9e83155727813b7ab48f4930f8f96002872baf60aaad093f062eaed70074d10",
+        "crossed_trace_sha256": "4bf6a733b17bbb5656b5e9bd0f6568e68f1cd933fe0ec1922d834afc2a4fe32a",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4445,6 +7397,56 @@
             "cheaper": 177,
             "same": 107,
             "costlier": 228
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 18880,
+            "square": 697866,
+            "low": 30,
+            "high": 39,
+            "mean": 36.875,
+            "minus_original": -0.125,
+            "mc_se": 0.07979801,
+            "cheaper": 177,
+            "same": 107,
+            "costlier": 228
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 18880,
+            "square": 697866,
+            "low": 30,
+            "high": 39,
+            "mean": 36.875,
+            "minus_original": -0.125,
+            "mc_se": 0.07979801,
+            "cheaper": 177,
+            "same": 107,
+            "costlier": 228
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
           }
         }
       },
@@ -4490,6 +7492,7 @@
         ],
         "original": 76,
         "trace_sha256": "008b9d40032fa22911125c838f6ee5642884be7c07a7557b59452098e0c87669",
+        "crossed_trace_sha256": "349d2c9ef8cfdcadb2fc106cac9f81b767802d5f1c444333e7f2cd0f2de15f68",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4529,6 +7532,56 @@
             "cheaper": 267,
             "same": 92,
             "costlier": 153
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38436,
+            "square": 2888392,
+            "low": 66,
+            "high": 78,
+            "mean": 75.0703125,
+            "minus_original": -0.9296875,
+            "mc_se": 0.10689357,
+            "cheaper": 259,
+            "same": 94,
+            "costlier": 159
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38451,
+            "square": 2890529,
+            "low": 65,
+            "high": 78,
+            "mean": 75.099609375,
+            "minus_original": -0.900390625,
+            "mc_se": 0.10480739,
+            "cheaper": 259,
+            "same": 99,
+            "costlier": 154
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 33,
+            "square": 197,
+            "low": -4,
+            "high": 4,
+            "mean": 0.064453125,
+            "mc_se": 0.02729169,
+            "cheaper": 22,
+            "same": 438,
+            "costlier": 52
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 48,
+            "square": 222,
+            "low": -5,
+            "high": 4,
+            "mean": 0.09375,
+            "mc_se": 0.02883263,
+            "cheaper": 18,
+            "same": 430,
+            "costlier": 64
           }
         }
       },
@@ -4565,6 +7618,7 @@
         ],
         "original": 39,
         "trace_sha256": "203d3119baea5ead82ad04ced622e84b3f6436bf234c26a3b523001183a4589b",
+        "crossed_trace_sha256": "3395e0c604cc69b345795c5a415290fc7b9df111fb6e927d4dc686ca64be93cf",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4604,6 +7658,56 @@
             "cheaper": 366,
             "same": 146,
             "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19225,
+            "square": 722869,
+            "low": 32,
+            "high": 39,
+            "mean": 37.548828125,
+            "minus_original": -1.451171875,
+            "mc_se": 0.06160003,
+            "cheaper": 357,
+            "same": 155,
+            "costlier": 0
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19232,
+            "square": 723398,
+            "low": 32,
+            "high": 39,
+            "mean": 37.5625,
+            "minus_original": -1.4375,
+            "mc_se": 0.06169987,
+            "cheaper": 353,
+            "same": 159,
+            "costlier": 0
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 54,
+            "square": 236,
+            "low": -6,
+            "high": 4,
+            "mean": 0.10546875,
+            "mc_se": 0.02966921,
+            "cheaper": 24,
+            "same": 422,
+            "costlier": 66
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 61,
+            "square": 209,
+            "low": -5,
+            "high": 3,
+            "mean": 0.119140625,
+            "mc_se": 0.02776786,
+            "cheaper": 18,
+            "same": 422,
+            "costlier": 72
           }
         }
       },
@@ -4649,6 +7753,7 @@
         ],
         "original": 77,
         "trace_sha256": "7a4df0a10710e9ab0a4a60c461ce351ce1d25d6a2a74f87c24cbc502fb5584c2",
+        "crossed_trace_sha256": "eda74c535113b48046aab28e50602b4ed157122faf21bd972d3e2e3d470c3aa7",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4688,6 +7793,56 @@
             "cheaper": 121,
             "same": 130,
             "costlier": 261
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 40097,
+            "square": 3141781,
+            "low": 69,
+            "high": 80,
+            "mean": 78.314453125,
+            "minus_original": 1.314453125,
+            "mc_se": 0.078357,
+            "cheaper": 63,
+            "same": 76,
+            "costlier": 373
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 40163,
+            "square": 3151941,
+            "low": 71,
+            "high": 80,
+            "mean": 78.443359375,
+            "minus_original": 1.443359375,
+            "mc_se": 0.07368064,
+            "cheaper": 57,
+            "same": 63,
+            "costlier": 392
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 530,
+            "square": 1714,
+            "low": -6,
+            "high": 10,
+            "mean": 1.03515625,
+            "mc_se": 0.06673996,
+            "cheaper": 15,
+            "same": 210,
+            "costlier": 287
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 596,
+            "square": 1890,
+            "low": -4,
+            "high": 9,
+            "mean": 1.1640625,
+            "mc_se": 0.06761762,
+            "cheaper": 17,
+            "same": 188,
+            "costlier": 307
           }
         }
       },
@@ -4724,6 +7879,7 @@
         ],
         "original": 39,
         "trace_sha256": "eb2fbe515a9d9d9df5c4e7c2a644eea7e1f547639ad5092526d6e154e11376b3",
+        "crossed_trace_sha256": "b009d9cf394217c1262cda085ea6c4e26940c30608cda5b3c628881f07027040",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4763,6 +7919,56 @@
             "cheaper": 118,
             "same": 139,
             "costlier": 255
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 20014,
+            "square": 783110,
+            "low": 34,
+            "high": 40,
+            "mean": 39.08984375,
+            "minus_original": 0.08984375,
+            "mc_se": 0.05410424,
+            "cheaper": 118,
+            "same": 139,
+            "costlier": 255
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 20014,
+            "square": 783110,
+            "low": 34,
+            "high": 40,
+            "mean": 39.08984375,
+            "minus_original": 0.08984375,
+            "mc_se": 0.05410424,
+            "cheaper": 118,
+            "same": 139,
+            "costlier": 255
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
           }
         }
       },
@@ -4808,6 +8014,7 @@
         ],
         "original": 73,
         "trace_sha256": "1c19285719a60bbdaadf11a29433a2e216a846172dfddf20453f1dcf3e15afe1",
+        "crossed_trace_sha256": "cb7ba1b240318895910e398fa0d88ff1e768df0781cc3963b6c6cbba5407c083",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4847,6 +8054,56 @@
             "cheaper": 49,
             "same": 31,
             "costlier": 432
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38758,
+            "square": 2936432,
+            "low": 65,
+            "high": 78,
+            "mean": 75.69921875,
+            "minus_original": 2.69921875,
+            "mc_se": 0.09739293,
+            "cheaper": 42,
+            "same": 34,
+            "costlier": 436
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38756,
+            "square": 2936206,
+            "low": 65,
+            "high": 78,
+            "mean": 75.6953125,
+            "minus_original": 2.6953125,
+            "mc_se": 0.09888824,
+            "cheaper": 42,
+            "same": 32,
+            "costlier": 438
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 48,
+            "square": 162,
+            "low": -2,
+            "high": 7,
+            "mean": 0.09375,
+            "mc_se": 0.0245355,
+            "cheaper": 10,
+            "same": 460,
+            "costlier": 42
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 46,
+            "square": 218,
+            "low": -5,
+            "high": 7,
+            "mean": 0.08984375,
+            "mc_se": 0.02859082,
+            "cheaper": 12,
+            "same": 452,
+            "costlier": 48
           }
         }
       },
@@ -4883,6 +8140,7 @@
         ],
         "original": 40,
         "trace_sha256": "3a7af1e1002ef193fabe946f0b63752b2b623b0f0cdff482bc940609fce94095",
+        "crossed_trace_sha256": "5f68574b0c63d33745f422c53ed48c9b3e34264501c49900dac73da93eed84f0",
         "permutations": {
           "rows": {
             "n": 512,
@@ -4921,6 +8179,56 @@
             "mc_se": 0.0,
             "cheaper": 0,
             "same": 512,
+            "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 20065,
+            "square": 787429,
+            "low": 31,
+            "high": 40,
+            "mean": 39.189453125,
+            "minus_original": -0.810546875,
+            "mc_se": 0.06462339,
+            "cheaper": 177,
+            "same": 335,
+            "costlier": 0
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 20097,
+            "square": 789841,
+            "low": 31,
+            "high": 40,
+            "mean": 39.251953125,
+            "minus_original": -0.748046875,
+            "mc_se": 0.06165333,
+            "cheaper": 172,
+            "same": 340,
+            "costlier": 0
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": -415,
+            "square": 1429,
+            "low": -9,
+            "high": 0,
+            "mean": -0.810546875,
+            "mc_se": 0.06462339,
+            "cheaper": 177,
+            "same": 335,
+            "costlier": 0
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": -383,
+            "square": 1281,
+            "low": -9,
+            "high": 0,
+            "mean": -0.748046875,
+            "mc_se": 0.06165333,
+            "cheaper": 172,
+            "same": 340,
             "costlier": 0
           }
         }
@@ -4967,6 +8275,7 @@
         ],
         "original": 78,
         "trace_sha256": "999ad46d98a566b2a889c1957968d44786fcf6f3399f443bba5ceba51b92cb2a",
+        "crossed_trace_sha256": "20a60da1dba5d93ce9c1bd99726232e156cb6166623d23d1f91efbcac297b34e",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5006,6 +8315,56 @@
             "cheaper": 245,
             "same": 91,
             "costlier": 176
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 39652,
+            "square": 3072114,
+            "low": 71,
+            "high": 79,
+            "mean": 77.4453125,
+            "minus_original": -0.5546875,
+            "mc_se": 0.06918915,
+            "cheaper": 237,
+            "same": 101,
+            "costlier": 174
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 39656,
+            "square": 3072780,
+            "low": 71,
+            "high": 79,
+            "mean": 77.453125,
+            "minus_original": -0.546875,
+            "mc_se": 0.07045929,
+            "cheaper": 230,
+            "same": 105,
+            "costlier": 177
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 60,
+            "square": 192,
+            "low": -3,
+            "high": 5,
+            "mean": 0.1171875,
+            "mc_se": 0.02658911,
+            "cheaper": 17,
+            "same": 434,
+            "costlier": 61
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 64,
+            "square": 198,
+            "low": -4,
+            "high": 5,
+            "mean": 0.125,
+            "mc_se": 0.0269483,
+            "cheaper": 12,
+            "same": 436,
+            "costlier": 64
           }
         }
       },
@@ -5042,6 +8401,7 @@
         ],
         "original": 36,
         "trace_sha256": "e3ead242fb1353f9040f6eb3c15510495b6c65c3b4c62016c99448fed8edf423",
+        "crossed_trace_sha256": "f863830d6a86d4c850c71c44e5056554f22e9d286c479109239559cbfe72409f",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5081,6 +8441,56 @@
             "cheaper": 16,
             "same": 17,
             "costlier": 479
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19926,
+            "square": 776416,
+            "low": 33,
+            "high": 40,
+            "mean": 38.91796875,
+            "minus_original": 2.91796875,
+            "mc_se": 0.05983029,
+            "cheaper": 16,
+            "same": 17,
+            "costlier": 479
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19926,
+            "square": 776416,
+            "low": 33,
+            "high": 40,
+            "mean": 38.91796875,
+            "minus_original": 2.91796875,
+            "mc_se": 0.05983029,
+            "cheaper": 16,
+            "same": 17,
+            "costlier": 479
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
           }
         }
       },
@@ -5126,6 +8536,7 @@
         ],
         "original": 78,
         "trace_sha256": "25a1101196152ca5b71894b87304de0653904bc82c017782863f47b5869f9db7",
+        "crossed_trace_sha256": "4359258fd5f7ee9d2c345e1b3fc63eff6128bf9a124452f215dc221eb522941c",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5165,6 +8576,56 @@
             "cheaper": 419,
             "same": 93,
             "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38875,
+            "square": 2954981,
+            "low": 64,
+            "high": 79,
+            "mean": 75.927734375,
+            "minus_original": -2.072265625,
+            "mc_se": 0.11214348,
+            "cheaper": 344,
+            "same": 107,
+            "costlier": 61
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38860,
+            "square": 2952730,
+            "low": 64,
+            "high": 79,
+            "mean": 75.8984375,
+            "minus_original": -2.1015625,
+            "mc_se": 0.11259235,
+            "cheaper": 351,
+            "same": 103,
+            "costlier": 58
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 377,
+            "square": 585,
+            "low": -4,
+            "high": 5,
+            "mean": 0.736328125,
+            "mc_se": 0.03427753,
+            "cheaper": 7,
+            "same": 168,
+            "costlier": 337
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 362,
+            "square": 624,
+            "low": -5,
+            "high": 6,
+            "mean": 0.70703125,
+            "mc_se": 0.03750686,
+            "cheaper": 8,
+            "same": 185,
+            "costlier": 319
           }
         }
       },
@@ -5201,6 +8662,7 @@
         ],
         "original": 39,
         "trace_sha256": "70f971879561860a4be4765496988bf426a21c182b4a59502d93e87b2969d18c",
+        "crossed_trace_sha256": "1270d5253750c061d872af512a8cdcff5c0c9ba6b0c7ff12d8d2bc44d9bd2623",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5240,6 +8702,56 @@
             "cheaper": 68,
             "same": 125,
             "costlier": 319
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 20106,
+            "square": 790120,
+            "low": 34,
+            "high": 40,
+            "mean": 39.26953125,
+            "minus_original": 0.26953125,
+            "mc_se": 0.04654481,
+            "cheaper": 96,
+            "same": 126,
+            "costlier": 290
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 20087,
+            "square": 788633,
+            "low": 35,
+            "high": 40,
+            "mean": 39.232421875,
+            "minus_original": 0.232421875,
+            "mc_se": 0.04673073,
+            "cheaper": 105,
+            "same": 128,
+            "costlier": 279
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": -85,
+            "square": 221,
+            "low": -5,
+            "high": 2,
+            "mean": -0.166015625,
+            "mc_se": 0.02812049,
+            "cheaper": 86,
+            "same": 399,
+            "costlier": 27
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": -104,
+            "square": 222,
+            "low": -5,
+            "high": 1,
+            "mean": -0.203125,
+            "mc_se": 0.02770879,
+            "cheaper": 96,
+            "same": 396,
+            "costlier": 20
           }
         }
       },
@@ -5285,6 +8797,7 @@
         ],
         "original": 79,
         "trace_sha256": "36a36fdbcaa9ad453d2da4a2ed08a5aa278b54d03ef0f2281c33a66d43ef243e",
+        "crossed_trace_sha256": "b330e5069a12734b74ece69fe71523e12d68e2adca68380c585121a2d5991216",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5324,6 +8837,56 @@
             "cheaper": 375,
             "same": 137,
             "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 39974,
+            "square": 3123056,
+            "low": 65,
+            "high": 80,
+            "mean": 78.07421875,
+            "minus_original": -0.92578125,
+            "mc_se": 0.08995668,
+            "cheaper": 237,
+            "same": 141,
+            "costlier": 134
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 39991,
+            "square": 3125763,
+            "low": 65,
+            "high": 80,
+            "mean": 78.107421875,
+            "minus_original": -0.892578125,
+            "mc_se": 0.09105285,
+            "cheaper": 222,
+            "same": 149,
+            "costlier": 141
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 638,
+            "square": 1948,
+            "low": 0,
+            "high": 9,
+            "mean": 1.24609375,
+            "mc_se": 0.06638466,
+            "cheaper": 0,
+            "same": 216,
+            "costlier": 296
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 655,
+            "square": 1881,
+            "low": 0,
+            "high": 9,
+            "mean": 1.279296875,
+            "mc_se": 0.06314069,
+            "cheaper": 0,
+            "same": 197,
+            "costlier": 315
           }
         }
       },
@@ -5360,6 +8923,7 @@
         ],
         "original": 37,
         "trace_sha256": "22e38048923a0583e12848b2173ce27b5ffe39398f498433c28fbb98f63c96e6",
+        "crossed_trace_sha256": "56db6825bd125b792e4be37eec9dab399a1f34eb5fc574c4d0990e501e2ee1cd",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5398,6 +8962,56 @@
             "mc_se": 0.07539708,
             "cheaper": 445,
             "same": 67,
+            "costlier": 0
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 17738,
+            "square": 616012,
+            "low": 29,
+            "high": 37,
+            "mean": 34.64453125,
+            "minus_original": -2.35546875,
+            "mc_se": 0.07539708,
+            "cheaper": 445,
+            "same": 67,
+            "costlier": 0
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 17738,
+            "square": 616012,
+            "low": 29,
+            "high": 37,
+            "mean": 34.64453125,
+            "minus_original": -2.35546875,
+            "mc_se": 0.07539708,
+            "cheaper": 445,
+            "same": 67,
+            "costlier": 0
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
+            "costlier": 0
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 0,
+            "square": 0,
+            "low": 0,
+            "high": 0,
+            "mean": 0.0,
+            "mc_se": 0.0,
+            "cheaper": 0,
+            "same": 512,
             "costlier": 0
           }
         }
@@ -5444,6 +9058,7 @@
         ],
         "original": 76,
         "trace_sha256": "b8a7df7fd4bfcf7cdc3f92c9a2d3377620f4688fd60f842843a884d550e0793d",
+        "crossed_trace_sha256": "8fed96618707e0ae6b85cd20535b2f98ad2c9c8b3ef08af36482b47c39fda492",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5483,6 +9098,56 @@
             "cheaper": 290,
             "same": 103,
             "costlier": 119
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38232,
+            "square": 2858344,
+            "low": 64,
+            "high": 78,
+            "mean": 74.671875,
+            "minus_original": -1.328125,
+            "mc_se": 0.11547747,
+            "cheaper": 279,
+            "same": 97,
+            "costlier": 136
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38219,
+            "square": 2856299,
+            "low": 64,
+            "high": 78,
+            "mean": 74.646484375,
+            "minus_original": -1.353515625,
+            "mc_se": 0.11374565,
+            "cheaper": 291,
+            "same": 91,
+            "costlier": 130
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 62,
+            "square": 1056,
+            "low": -8,
+            "high": 7,
+            "mean": 0.12109375,
+            "mc_se": 0.06330488,
+            "cheaper": 98,
+            "same": 297,
+            "costlier": 117
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 49,
+            "square": 1041,
+            "low": -7,
+            "high": 9,
+            "mean": 0.095703125,
+            "mc_se": 0.06293606,
+            "cheaper": 114,
+            "same": 269,
+            "costlier": 129
           }
         }
       },
@@ -5519,6 +9184,7 @@
         ],
         "original": 38,
         "trace_sha256": "d0718f744fbedee3432abe2c9a995435cb2df25bf3f292a97647aaf871b3b75f",
+        "crossed_trace_sha256": "4be651b70d570423dde62e812d5df5b97b3b217878ce4e821b00ca0ead6b4040",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5558,6 +9224,56 @@
             "cheaper": 282,
             "same": 139,
             "costlier": 91
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19051,
+            "square": 710039,
+            "low": 32,
+            "high": 39,
+            "mean": 37.208984375,
+            "minus_original": -0.791015625,
+            "mc_se": 0.06689074,
+            "cheaper": 251,
+            "same": 157,
+            "costlier": 104
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19033,
+            "square": 708749,
+            "low": 31,
+            "high": 39,
+            "mean": 37.173828125,
+            "minus_original": -0.826171875,
+            "mc_se": 0.06827327,
+            "cheaper": 264,
+            "same": 140,
+            "costlier": 108
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 117,
+            "square": 363,
+            "low": -4,
+            "high": 5,
+            "mean": 0.228515625,
+            "mc_se": 0.03585044,
+            "cheaper": 18,
+            "same": 397,
+            "costlier": 97
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 99,
+            "square": 337,
+            "low": -4,
+            "high": 4,
+            "mean": 0.193359375,
+            "mc_se": 0.03485545,
+            "cheaper": 18,
+            "same": 405,
+            "costlier": 89
           }
         }
       },
@@ -5603,6 +9319,7 @@
         ],
         "original": 78,
         "trace_sha256": "687d69d552bf86a64e442b7c8d795300d3ac68f02b2dc09b7c7c860411b59b05",
+        "crossed_trace_sha256": "65417f40ac1bd6a21433738a156e9a5e53369adca5b6d0a4ba4671501fcc650b",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5642,6 +9359,56 @@
             "cheaper": 129,
             "same": 98,
             "costlier": 285
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 40077,
+            "square": 3139157,
+            "low": 69,
+            "high": 80,
+            "mean": 78.275390625,
+            "minus_original": 0.275390625,
+            "mc_se": 0.08989272,
+            "cheaper": 139,
+            "same": 101,
+            "costlier": 272
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 40069,
+            "square": 3137979,
+            "low": 68,
+            "high": 80,
+            "mean": 78.259765625,
+            "minus_original": 0.259765625,
+            "mc_se": 0.09145827,
+            "cheaper": 146,
+            "same": 90,
+            "costlier": 276
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": -75,
+            "square": 197,
+            "low": -5,
+            "high": 1,
+            "mean": -0.146484375,
+            "mc_se": 0.0266641,
+            "cheaper": 72,
+            "same": 417,
+            "costlier": 23
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": -83,
+            "square": 247,
+            "low": -5,
+            "high": 2,
+            "mean": -0.162109375,
+            "mc_se": 0.02987719,
+            "cheaper": 87,
+            "same": 392,
+            "costlier": 33
           }
         }
       },
@@ -5678,6 +9445,7 @@
         ],
         "original": 38,
         "trace_sha256": "c59825883ae495169940259550ba6690a003c517a4314152656d29f399232603",
+        "crossed_trace_sha256": "d3e4dcd12b8e9ba90d1956678db132df5018126069d0a319cac2f5bd5a46d48c",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5717,6 +9485,56 @@
             "cheaper": 176,
             "same": 159,
             "costlier": 177
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 19342,
+            "square": 731496,
+            "low": 32,
+            "high": 39,
+            "mean": 37.77734375,
+            "minus_original": -0.22265625,
+            "mc_se": 0.05552497,
+            "cheaper": 172,
+            "same": 160,
+            "costlier": 180
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 19331,
+            "square": 730713,
+            "low": 32,
+            "high": 39,
+            "mean": 37.755859375,
+            "minus_original": -0.244140625,
+            "mc_se": 0.05714867,
+            "cheaper": 176,
+            "same": 155,
+            "costlier": 181
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 29,
+            "square": 153,
+            "low": -4,
+            "high": 4,
+            "mean": 0.056640625,
+            "mc_se": 0.02405229,
+            "cheaper": 23,
+            "same": 440,
+            "costlier": 49
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 18,
+            "square": 196,
+            "low": -5,
+            "high": 4,
+            "mean": 0.03515625,
+            "mc_se": 0.02732627,
+            "cheaper": 25,
+            "same": 438,
+            "costlier": 49
           }
         }
       },
@@ -5762,6 +9580,7 @@
         ],
         "original": 72,
         "trace_sha256": "83645d83cc02b58a7d2df10f75814143e6f0292d4c71686f2a75dbdf4f1cd286",
+        "crossed_trace_sha256": "3ee171b6b3106e368d3d91a7990260de16ab70cba5355860c29a8504bdb90e6a",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5801,6 +9620,56 @@
             "cheaper": 110,
             "same": 41,
             "costlier": 361
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 37631,
+            "square": 2770891,
+            "low": 62,
+            "high": 78,
+            "mean": 73.498046875,
+            "minus_original": 1.498046875,
+            "mc_se": 0.13942565,
+            "cheaper": 128,
+            "same": 33,
+            "costlier": 351
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 37626,
+            "square": 2770120,
+            "low": 62,
+            "high": 78,
+            "mean": 73.48828125,
+            "minus_original": 1.48828125,
+            "mc_se": 0.13893038,
+            "cheaper": 124,
+            "same": 37,
+            "costlier": 351
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": -190,
+            "square": 190,
+            "low": -1,
+            "high": 0,
+            "mean": -0.37109375,
+            "mc_se": 0.02137097,
+            "cheaper": 190,
+            "same": 322,
+            "costlier": 0
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": -195,
+            "square": 195,
+            "low": -1,
+            "high": 0,
+            "mean": -0.380859375,
+            "mc_se": 0.0214816,
+            "cheaper": 195,
+            "same": 317,
+            "costlier": 0
           }
         }
       },
@@ -5837,6 +9706,7 @@
         ],
         "original": 33,
         "trace_sha256": "07a3c28edef60d60a0fd44b42394f3d42f79ed130ba2e765f37a4a30ad56ca44",
+        "crossed_trace_sha256": "2ba864071e677cf28ab97f45cb0ec12755ab1d699c854f3cb542e265a171970a",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5876,6 +9746,56 @@
             "cheaper": 212,
             "same": 112,
             "costlier": 188
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 17492,
+            "square": 599378,
+            "low": 29,
+            "high": 37,
+            "mean": 34.1640625,
+            "minus_original": 1.1640625,
+            "mc_se": 0.08248809,
+            "cheaper": 97,
+            "same": 80,
+            "costlier": 335
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 17498,
+            "square": 599642,
+            "low": 29,
+            "high": 37,
+            "mean": 34.17578125,
+            "minus_original": 1.17578125,
+            "mc_se": 0.07903227,
+            "cheaper": 87,
+            "same": 79,
+            "costlier": 346
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 720,
+            "square": 1984,
+            "low": -2,
+            "high": 8,
+            "mean": 1.40625,
+            "mc_se": 0.06093628,
+            "cheaper": 10,
+            "same": 111,
+            "costlier": 391
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 726,
+            "square": 2050,
+            "low": -4,
+            "high": 8,
+            "mean": 1.41796875,
+            "mc_se": 0.06245579,
+            "cheaper": 9,
+            "same": 120,
+            "costlier": 383
           }
         }
       },
@@ -5921,6 +9841,7 @@
         ],
         "original": 74,
         "trace_sha256": "b64754e7a5bc513a92b1c1624dd6c2f86ce06ace4d4161e30e277ecc21911783",
+        "crossed_trace_sha256": "34f3bb90fe73a27acb946038f56748a0dad950fe51f86dfc6aeae8d9b473cea2",
         "permutations": {
           "rows": {
             "n": 512,
@@ -5960,6 +9881,56 @@
             "cheaper": 72,
             "same": 56,
             "costlier": 384
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 38124,
+            "square": 2843010,
+            "low": 61,
+            "high": 78,
+            "mean": 74.4609375,
+            "minus_original": 0.4609375,
+            "mc_se": 0.12762081,
+            "cheaper": 141,
+            "same": 72,
+            "costlier": 299
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 38219,
+            "square": 2856179,
+            "low": 64,
+            "high": 78,
+            "mean": 74.646484375,
+            "minus_original": 0.646484375,
+            "mc_se": 0.11171129,
+            "cheaper": 136,
+            "same": 76,
+            "costlier": 300
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": -654,
+            "square": 3132,
+            "low": -13,
+            "high": 5,
+            "mean": -1.27734375,
+            "mc_se": 0.09369122,
+            "cheaper": 261,
+            "same": 224,
+            "costlier": 27
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": -559,
+            "square": 2269,
+            "low": -10,
+            "high": 5,
+            "mean": -1.091796875,
+            "mc_se": 0.07962264,
+            "cheaper": 252,
+            "same": 230,
+            "costlier": 30
           }
         }
       },
@@ -5996,6 +9967,7 @@
         ],
         "original": 39,
         "trace_sha256": "9777fb46fd5dd98943bb08b0444084062a4ba8d1d49d3c9fd7ba58af6699d074",
+        "crossed_trace_sha256": "5be4c0dab21a400b9e0d907b5b1cfc859f567813ed2015fe89255c2aec948a8f",
         "permutations": {
           "rows": {
             "n": 512,
@@ -6035,6 +10007,56 @@
             "cheaper": 114,
             "same": 129,
             "costlier": 269
+          },
+          "rows_ties": {
+            "n": 512,
+            "total": 20097,
+            "square": 789431,
+            "low": 35,
+            "high": 40,
+            "mean": 39.251953125,
+            "minus_original": 0.251953125,
+            "mc_se": 0.0472657,
+            "cheaper": 98,
+            "same": 128,
+            "costlier": 286
+          },
+          "columns_ties": {
+            "n": 512,
+            "total": 20092,
+            "square": 789050,
+            "low": 35,
+            "high": 40,
+            "mean": 39.2421875,
+            "minus_original": 0.2421875,
+            "mc_se": 0.04772724,
+            "cheaper": 100,
+            "same": 126,
+            "costlier": 286
+          },
+          "rows_paired": {
+            "n": 512,
+            "total": 41,
+            "square": 157,
+            "low": -5,
+            "high": 3,
+            "mean": 0.080078125,
+            "mc_se": 0.02423903,
+            "cheaper": 9,
+            "same": 461,
+            "costlier": 42
+          },
+          "columns_paired": {
+            "n": 512,
+            "total": 36,
+            "square": 162,
+            "low": -3,
+            "high": 3,
+            "mean": 0.0703125,
+            "mc_se": 0.02468837,
+            "cheaper": 13,
+            "same": 454,
+            "costlier": 45
           }
         }
       }

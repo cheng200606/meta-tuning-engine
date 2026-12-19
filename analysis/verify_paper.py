@@ -12,7 +12,7 @@ from fractions import Fraction
 
 from render_english_refs import bibliography
 from render_bibliography import library
-from render_evidence import supplement, budget_csv, coverage_csv, airline_csv
+from render_evidence import supplement, budget_csv, coverage_csv, airline_csv, advice_csv, placement_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / 'docs/paper'
@@ -50,6 +50,7 @@ def checksums():
         'arb_audit.py', 'arb_uncertainty.py', 'arb_grouped.py', 'arb_transfer.py', 'arb_variants.py', 'certificate_cost.py', 'paired_design.py',
         'mobile_audit.py', 'mobile_sensitivity.py', 'forecast_audit.py', 'fetch-mobile-labels.ps1', 'shared_audit.py',
         'active_selection.py', 'active_order.py', 'test_active_order.py',
+        'advice_figure.py', 'count_advice.py', 'test_count_advice.py', 'placement_replay.py', 'test_placement_replay.py',
         'telecom_replay.py', 'telecom_size.py', 'test_telecom_replay.py', 'telecom_figures.py', 'fetch-telecom.ps1',
         'telecom_components.py', 'telecom_budget.py', 'budget_figures.py', 'test_telecom_budget.py',
         'airline_replay.py', 'airline_sensitivity.py', 'test_airline.py', 'airline_figure.py', 'fetch-airline.ps1',
@@ -81,7 +82,7 @@ def check_english(tables):
     require(bib == bibliography(), 'Stale English references')
     bodies = re.findall(r'\\begin\{tabular\}.*?\n(.*?)\\end\{tabular\}',tex,re.S)
     selected = [tables[0],tables[2],tables[5]+tables[6],tables[8],
-                [tables[10][i][:-1] for i in (0,1,6,7,8,9)],tables[11],tables[12],tables[13]]
+                [tables[10][i][:-1] for i in (0,1,6,7,8,9)],tables[11],tables[12],tables[13],tables[14]]
     def numeric(values):
         return [None if value in ('--','—') else [float(x.replace(',','')) for x in value.replace('\\','').rstrip('%').split('/')]
                 for value in values[1:]]
@@ -365,13 +366,111 @@ def check_active():
         require(all(x in body for x in items), 'Active result '+doc)
 
 
+def check_advice(table):
+    from count_advice import count_plan
+    for name, expected, count in [('advice-grid.csv',advice_csv(),99),('placement-grid.csv',placement_csv(),553)]:
+        require((PAPER/name).read_text(encoding='utf8')==expected and len(expected.splitlines())==count+1,
+                'Stale CSV '+name)
+    math_panel = read('count-advice')
+    rows, small = math_panel['grid'], math_panel['small']
+    require(len(rows)==99 and len({(r['C'],r['k'],r['n']) for r in rows})==99, 'Advice design grid')
+    require(len(small)==30 and sum(x['checked'] for x in small)==7792 and
+            all(x['checked']==(x['n']+1)**x['C'] for x in small), 'Count vector grid')
+    for r in rows + small:
+        n,c,k = r['n'],r['C'],r['k']
+        # Evaluate the maximum independently, clearing the two denominators.
+        fractions=[]
+        for t in range(n+1):
+            b=n-t
+            fractions.append(Fraction((n+1)*(c*t*b+k*t+(c-k)*b),
+                                      (t+1)*(b+1)*(k*t+(c-k)*b)))
+        bound=max(fractions)
+        require(bound==Fraction(r.get('worst',r.get('max_ratio'))), 'Count minimax')
+        if 'd' not in r:
+            continue
+        m,d=min(k,c-k),r['d']
+        a=n-d+1
+        strict=(n+1)*(Fraction(m*a,a+1)+Fraction((c-m)*d,d+1))/(m*a+(c-m)*d)
+        require([t for t,v in enumerate(fractions) if v==bound]==r['extremal_totals']
+                and math.isqrt(n)==d and strict==Fraction(r['strict'])<=bound<=Fraction(c,m)
+                and Fraction(r['upper'])==Fraction(c,m), 'Strict lower bound')
+        require(r['displaced']==(str(Fraction((c+m)*n,2*(m*n+c-m))) if n>1 else None)
+                and r['no_hint_two_columns']==(str(Fraction(2*n+1,n+1)) if c==2 else None),
+                'Two-column and displaced cases')
+    p, mobile, air=read('placement'),read('mobile'),read('airline')
+    require((p['seed'],p['draws'])==(2026121902,512) and p['mobile']['sha256']==mobile['sha256']
+            and p['airline']['sha256']==air['sha256'], 'Placement inputs')
+    def stats(s):
+        modes=s['permutations']
+        require(set(modes)=={'rows','columns','ties','rows_ties','columns_ties','rows_paired','columns_paired'},
+                'Permutation methods')
+        for key,r in modes.items():
+            n=p['draws']
+            se=math.sqrt((n*r['square']-r['total']**2)/(n*n*(n-1)))
+            require(r['cheaper']+r['same']+r['costlier']==r['n']==n and r['total']/n==r['mean']
+                    and r['low']<=r['mean']<=r['high'] and round(se,8)==r['mc_se'], 'Shuffle moments')
+            if key.endswith('_paired'):
+                require(r['total']==modes[key[:-7]+'_ties']['total']-modes['ties']['total'], 'Matched ties')
+            else:
+                require(s['minimum']<=r['low']<=r['high']<=s['available']
+                        and r['minus_original']==r['mean']-s['original'], 'Permutation bounds')
+    def original(s):
+        stats(s)
+        plan = count_plan(s['true_counts'],s['k'],s['n'])
+        require(list(plan.winners)==s['retained'] and list(plan.quota)==s['quota']
+                and plan.minimum_if_correct==s['minimum'] and s['available']==s['n']*s['c']
+                and plan.expected_if_correct(s['n'])==Fraction(s['ideal_count_only']), 'Count cost')
+    def total(s,panels):
+        stats(s)
+        require(len(panels)==s['panels'] and
+                all(sum(Fraction(row[key]) for row in panels)==Fraction(s[key]) for key in
+                    ('minimum','available','uniform','ideal_count_only','original')), 'Aggregation')
+        for key,r in s['permutations'].items():
+            require(sum(v['permutations'][key]['total'] for v in panels)==r['total'], 'Shuffle aggregation')
+    cuts=p['mobile']['cuts']
+    for k,v in cuts.items():
+        require(len(v['panels'])==6, 'Mobile panel count')
+        for s in v['panels']:
+            original(s)
+            r=mobile['domains'][s['domain']]['cuts'][k]
+            require(s['original']==r['calibrated']['methods']['plan']['calls'] and
+                    s['true_counts']==r['successes'] and s['uniform']==r['costs']['uniform_fraction'] and
+                    s['predicted_counts']==r['calibrated']['successes'], 'Mobile original panel')
+        total(v['total'],v['panels'])
+    a=p['airline']
+    require(len(a['panels'])==60,'Airline panel count')
+    for i,s in enumerate(a['panels']):
+        original(s)
+        path=air['certificates']['paths'][i//2]
+        r=path['rounds'][i%2]
+        require((s['model'],s['fold'],s['trial'],s['stage'])==
+                (path['model'],path['fold'],path['trial'],i%2+1) and
+                [s['columns'][j] for j in s['retained']]==r['retained'] and
+                s['uniform']==r['uniform'] and s['minimum']==r['lower'] and
+                s['original']==r['reads']['A_plan'], 'Airline certified path')
+    total(a['total'],a['panels'])
+    for key in ('model','stage'):
+        for item,s in a['by_'+key].items():
+            total(s,[d for d in a['panels'] if str(d[key])==item])
+    panels=[cuts['1']['total'],cuts['2']['total'],a['total'],
+            *a['by_model'].values(),*a['by_stage'].values()]
+    for s,row in zip(panels,table,strict=True):
+        expected = [s['available'],s['minimum'],float(Fraction(s['uniform'])),
+                    float(Fraction(s['ideal_count_only'])),s['original'],
+                    *[s['permutations'][m]['mean'] for m in ('ties','rows_paired','columns_paired')]]
+        require([round(x,2) for x in expected]==list(map(float,row[1:])), 'Placement table '+row[0])
+    for s,rate,sign in [(panels[0],8.76,512),(panels[2],.52,509)]:
+        v=s['permutations']['columns_paired']
+        require(round(100*v['mean']/s['available'],2)==rate and v['costlier']==sign,'Placement narrative')
+
+
 def check_resources():
     from statistics import median
     info = read('runtime')
     review = (PAPER/'submission-review.md').read_text(encoding='utf8')
     commands = result_commands(True, False)
     passes = info['passes']
-    require(len(commands)==21 and len(passes)==3, 'Expected three timing passes')
+    require(len(commands)==23 and len(passes)==3, 'Expected three timing passes')
     for seq, p in enumerate(passes, 1):
         require(p['repetition']==seq and [v['report'] for v in p['runs']]==list(commands),
                 'Timed outputs')
@@ -396,10 +495,10 @@ def check_manuscript():
     doc = (PAPER / 'manuscript.md').read_text(encoding='utf8')
     lit = (PAPER / 'literature.md').read_text(encoding='utf8')
     refs = read('references')
-    require(len({r['url'] for r in refs}) == len(refs) == 57, 'Reference list')
+    require(len({r['url'] for r in refs}) == len(refs) == 59, 'Reference list')
     require(library(refs) == (PAPER / 'references.bib').read_text(encoding='utf8'), 'Stale BibTeX library')
-    require(sum(len(v['authors']) for v in refs) == 253 and
-            len({v['doi'] for v in refs if 'doi' in v}) == 17, 'Bibliographic metadata')
+    require(sum(len(v['authors']) for v in refs) == 262 and
+            len({v['doi'] for v in refs if 'doi' in v}) == 20, 'Bibliographic metadata')
     for i, ref in enumerate(refs, 1):
         linked = f"[{ref['title']}]({ref['url']})"
         require(f"[{i}] {ref['author']} ({ref['year']}). {linked}. {ref['venue']}." in doc and
@@ -419,13 +518,14 @@ def check_manuscript():
                 require((PAPER / path.split('#')[0]).is_file(), f'{md.name}: {path}')
     tables = re.findall(r'(?m)(?:^\|.*\|\n)+', doc)
     tables = [[[v.strip() for v in line.strip('|').split('|')] for line in t.splitlines()[2:]] for t in tables]
-    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10, 6, 7, 10], 'Unexpected table structure')
+    require(list(map(len, tables)) == [8, 9, 4, 10, 5, 7, 6, 8, 7, 2, 10, 6, 7, 10, 7], 'Unexpected table structure')
     cited = check_english(tables)
     check_telecom(tables)
     check_budgets(tables[11])
     check_crossed(tables[12])
     check_airline(tables[13])
     check_active()
+    check_advice(tables[14])
     check_resources()
     require((PAPER/'data-tables.md').read_text(encoding='utf8')==supplement(),'Stale secondary results')
     from plan_retail_panel import build, SPLIT
@@ -524,14 +624,14 @@ def check_manuscript():
                 if 2*sum(math.comb(d,j) for j in range(min(i,d-i)+1)) / 2**d <= .025:
                     result += mass * math.comb(d,i)*p**i*(1-p)**(d-i)
         require(abs(result-r['power']['24']) < 1e-9, 'Exact planning calculation')
-    print(f'Validated 14 Chinese and 8 English tables, 512 active-order priorities, 6,144 Airline designs, 308 budget rows, 175 analytic designs, 57 references ({cited} cited in English), '
+    print(f'Validated 15 Chinese and 9 English tables, 7,792 score vectors, 512 active-order priorities, 6,144 Airline designs, 308 budget rows, 175 coverage designs, 59 references ({cited} cited in English), '
           'Telecom counts, masked effect range and 8 planning scenarios.')
 
 
 def result_commands(include_external, include_local):
     outputs = {'schedules': ['node','--import','tsx/esm','analysis/audit-schedules.ts']}
     for key, file in [('crossfit','g0_crossfit'),('masked','masked_replay'),('power','paired_design'),
-                      ('crossed-coverage','crossed_coverage'),('direction-power','crossed_direction'),
+                      ('count-advice','count_advice'),('crossed-coverage','crossed_coverage'),('direction-power','crossed_direction'),
                       ('external','arb_audit'),('transfer','arb_transfer'),('grouped','arb_grouped'),('uncertainty','arb_uncertainty'),('variants','arb_variants')]:
         if key in ('external','transfer','grouped','uncertainty','variants') and not include_external:
             continue
@@ -542,7 +642,8 @@ def result_commands(include_external, include_local):
                          ('active-order','active_order'),
                          ('telecom','telecom_replay'),('telecom-size','telecom_size'),
                          ('telecom-components','telecom_components'),('telecom-budget','telecom_budget'),
-                         ('airline','airline_replay'),('airline-sensitivity','airline_sensitivity')]})
+                         ('airline','airline_replay'),('airline-sensitivity','airline_sensitivity'),
+                         ('placement','placement_replay')]})
     if include_local:
         outputs['retail'] = [str(SCRIPTS / 'out/tau2-bench-v2.0.0/.venv/Scripts/python.exe'),
                              'analysis/verify_retail_evidence.py']

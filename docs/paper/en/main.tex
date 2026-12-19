@@ -14,7 +14,7 @@ Verifying Agent Selection with Imperfect Evaluators}
 \maketitle
 
 \begin{abstract}
-A correct change to a single verdict can move an agent search farther from the decision obtained by reviewing every disputed trajectory. In a retired configuration study, 13 of 432 balanced schedules selected a different winner from full format review. Correcting one pivotal verdict per round raised this count to 70. We study which labels suffice to reproduce the retained sets of a fixed search. For binary outcomes we derive a minimum certificate, the exact cost of random querying, and the asymptotically tight deterministic worst-case ratio for equal-length columns. A policy that plans using provisional labels achieves the minimum under perfect forecasts. Our analysis separates failures of the query order from errors excluded by the screening rule. In 150 web trajectories, two automatic evaluators jointly missed three expert positives. On 652 mobile trajectories, certifying six winners consumed 391--496 labels when calibration included every label in one complete source panel, compared with 528.25 in expectation under random querying. Simpler forecasts sometimes cost less. In an independent archive of 1,824 Telecom interactions, extended checks reversed 52 primary verdicts. Review and rerunning selected the same policy in all 72 default comparisons. In 1,200 separate Airline trials, their choices differed in 41 of 60 comparisons, yet their validation gap was only $-0.33$ percentage points and changed sign across design choices.
+A correct change to a single verdict can move an agent search farther from the decision obtained by reviewing every disputed trajectory. In a retired configuration study, 13 of 432 balanced schedules selected a different winner from full format review. Correcting one pivotal verdict per round raised this count to 70. We study which labels suffice to reproduce the retained sets of a fixed search. For binary outcomes we derive a minimum certificate and the exact cost of random querying. Perfect cell forecasts attain the minimum. Even perfect column totals can force a randomized verifier to read nearly the entire table. Our analysis separates failures of the query order from errors excluded by the screening rule. In 150 web trajectories, two automatic evaluators jointly missed three expert positives. On 652 mobile trajectories, certifying six winners consumed 391--496 labels when calibration included every label in one complete source panel, compared with 528.25 in expectation under random querying. Simpler forecasts sometimes cost less. In an independent archive of 1,824 Telecom interactions, extended checks reversed 52 primary verdicts. Review and rerunning selected the same policy in all 72 default comparisons. In 1,200 separate Airline trials, their choices differed in 41 of 60 comparisons, yet their validation gap was only $-0.33$ percentage points and changed sign across design choices.
 \end{abstract}
 
 \section{Introduction}
@@ -24,7 +24,7 @@ This example matters when a search progressively eliminates candidates. An early
 
 We distinguish three quantities. A \emph{review} reveals a specified reference verdict for an existing execution. A \emph{rerun} samples another interaction. A \emph{selection certificate} establishes that every permitted assignment of remaining verdicts gives the same retained set. Certificates address a finite decision. The value of that decision on fresh tasks is a separate empirical question.
 
-We make three contributions. First, we isolate the mechanism behind harmful partial correction using exhaustive schedule replay and an observed case in which reviewing every disagreement still loses two expert successes. Second, we derive exact cost benchmarks and an online query policy, with a lower bound that holds even for highly accurate forecasts. Third, we test the assumptions behind the cost comparisons. Calibration, shared reading costs, and the distinction between selecting an agent and selecting its evaluator all change which audits are economical.
+We make three contributions. First, we isolate the mechanism behind harmful partial correction using exhaustive schedule replay and an observed case in which reviewing every disagreement still loses two expert successes. Second, we derive exact minimax costs for verifying predicted scores and a query policy for cell-level forecasts. Third, we test the assumptions behind the cost comparisons. Calibration, shared reading costs, and the distinction between selecting an agent and selecting its evaluator all change which audits are economical.
 
 \section{Related work and scope}
 \paragraph{Search and measurement.}
@@ -34,7 +34,7 @@ Successive resource allocation in Hyperband \cite{r26} and multi-fidelity best-a
 Active testing, active comparison and prediction-powered inference target risks or rankings with limited labels \cite{r28,r29,r30,r42,r43,r44}. Related work considers adaptive ranking, correlated outcomes, and joint acquisition of executions and human judgments \cite{r3,r12,r13}. Some of our deterministic policies assign zero acquisition probability to many labels. Estimating judge accuracy from that sample would be biased. We use fully labeled panels to measure screening errors. Unlike a statistical audit with a specified risk of erroneous release \cite{r17,r18,r19}, our stopping condition permits no alternative retained set in the allowed finite completions.
 
 \paragraph{What is specific to the problem.}
-Threshold aggregation, verification of uncertain choices and query complexity already compare partial information with a complete answer \cite{r22,r34,r35,r39,r40}. Cheapest-set problems admit uncertain weights in open sets or singletons \cite{r41}, and stochastic set selection exploits distributional structure \cite{r14}. Necessary winning committees under partial approval are a direct precedent \cite{r53}. A task may approve several candidates, unlike single-choice vote inspection \cite{r54}. We fix tie priority and query one approval at a time. Following work on learning-augmented queries \cite{r38}, we distinguish perfect prediction from adversarial error. Our bounds apply to a particular matrix problem. We make no priority claim for interval dominance or the notion of a certificate.
+Threshold aggregation, verification and query complexity compare partial information with a complete answer \cite{r22,r34,r35,r39,r40,r58,r59}. Cheapest-set problems admit uncertain weights in open sets or singletons \cite{r41}, and stochastic set selection exploits distributional structure \cite{r14}. Necessary winning committees under partial approval are a direct precedent \cite{r53}. A task may approve several candidates, unlike single-choice vote inspection \cite{r54}. We fix tie priority and query one approval at a time. Following work on learning-augmented queries \cite{r38}, we distinguish perfect prediction from adversarial error. Our bounds apply to a particular matrix problem. We make no priority claim for interval dominance or the notion of a certificate.
 
 \section{Which trajectories can still change the decision?}
 \label{sec:method}
@@ -101,8 +101,8 @@ Thus the optimal deterministic worst-case ratio tends to $C/m$ for fixed $C,k$ a
 
 Suppose $k\leq C/2$. Fix any forecast. Answer the first $n-1$ queries to each column with ones. Give the first $C-k$ columns that finish a zero on their last query, and give all other columns a one. While more than $k$ columns remain unfinished, any one of them could uniquely reach $n$ successes while all others reach at most $n-1$. The set cannot yet be certified. Once $C-k$ columns finish, the remaining $k$ columns each need at least $n-1$ known successes to match even the score of an excluded column. The policy therefore spends at least $Cn-k$ reads. A certificate consisting of all winning columns and one zero per loser costs at most $kn+C-k$. Determinism makes this transcript consistent with a fixed input. Complementing outcomes and reversing priority reduces $k>C/2$ to the preceding case. \proofend
 
-\paragraph{One erroneous prediction suffices.}
-For two columns and one winner, predict all successes with the first column winning ties. On an all-success input the policy must read every cell of the first column. Change just the last such cell it reads to zero. The transcript up to that cell is unchanged, and the second column now needs all $n$ successes to beat a rival with priority. The policy pays $2n$, whereas $\opt=n+1$. A forecast error rate of $1/(2n)$ can therefore cost nearly twice the minimum. This construction concerns deterministic policies and arbitrary task order.
+\paragraph{Accurate scores can hide expensive errors.}
+Suppose a verifier uses predicted totals to order queries but must remain correct even when they are wrong. Theorem~4A (Appendix~\ref{app:totals}) gives the exact randomized minimax ratio on inputs with correct totals. It also tends to $C/m$. For six candidates, one winner and twelve tasks it is $533/192\approx2.78$. The key obstruction is the location of the decisive cells. Every column can have the same number of successes while the auditor still needs to find every success of each winner and every failure of each loser.
 
 \section{How a partial correction propagates}
 \label{sec:replay}
@@ -218,7 +218,7 @@ GPT-5-mini wins every source and comes first by identifier. An all-zero forecast
 \paragraph{Calibration included.}
 Each target uses 711--853 auxiliary labels. Taken together, the six training folds already cover the entire release. To study acquisition from scratch, we designed a secondary analysis after observing the first panel. We charge for every complete row in a single calibration source, then certify the five others using only that source for forecasts. The \emph{Paid} column reports this initial charge, included in the remaining columns. \emph{ID only} drops step bins. \emph{No confidence} retains the forecasts but queries eligible cells by identifier.
 
-Planning takes 391--496 labels including calibration, below the cyclic cost of 517 and the uniform expectation of 528.25. Agent identity alone is cheaper for three calibration sources and costlier for the other three (Figure~\ref{fig:cases}). With BMoCA as source, adding step count costs 87 more labels. The six comparisons share the same outcomes and provide no independent estimate of transfer to a seventh source.
+Planning takes 391--496 labels including calibration, below the cyclic cost of 517 and the uniform expectation of 528.25. Agent identity alone is cheaper for three calibration sources and costlier for the other three (Figure~\ref{fig:cases}). With BMoCA as source, adding step count costs 87 more labels. The six comparisons share outcomes. Shuffling forecast locations within columns preserves predicted scores but adds 57.12 reads on average at matched query priorities (Appendix~\ref{app:location}).
 
 \section{Reviewing and rerunning the same configuration}
 \label{sec:telecom}
@@ -525,4 +525,69 @@ Two $H$ & 132 & 152 & 284 & 32 & 288\\
 \paragraph{Label costs.}
 Across 30 distinct initial searches, leader-first reads 3,385 of 3,600 positions, entrant-first 3,404 and planning with $A$ 3,401. The uniform expectation is 3,455.48, against a retrospective minimum of 1,850. Native scores may be cheap enough to compute in full. No financial comparison follows.
 
+\clearpage
+\section{How much do correct scores help if we still have to verify them?}
+\label{app:totals}
+
+There are $C$ columns of $n$ unknown bits and unit query costs. An adviser predicts the vector $h$ of column totals. Cost is measured on inputs where these predictions happen to be right. Correctness is required for \emph{every} input and hint, even an incorrect one. Trusted scores would remove the problem entirely. Under arbitrary permutations within each column, the totals identify an orbit of tables, an unlabeled certificate in the sense of Grossman et al.~\cite{r39}. We compare a zero-error verifier with this advice to a minimum certificate with known locations, following the instance-cost perspective of priced queries \cite{r58,r59}.
+
+\paragraph{Theorem 4A (exact minimax cost under accurate totals).}
+Let $s(X)$ be the vector of totals of table $X$, and $T_A(X,h)$ the number of distinct cells read by policy $A$. Inputs are fixed before the internal coins are drawn. For $f(x)=x/(x+1)$,
+\begin{equation}
+\inf_A\max_{X,\ h=s(X)}
+  \frac{\mathbb E[T_A(X,h)]}{\opt(X)}
+ =\max_{t\in\{0,\dots,n\}}(n+1)
+   \frac{k f(t)+(C-k)f(n-t)}{kt+(C-k)(n-t)} .
+\label{eq:advice}
+\end{equation}
+
+\emph{Lower bound.}
+Give every column $t$ successes at independently shuffled positions. Rank priority retains the first $k$ columns. Every success of a retained column and every failure of an excluded column must be seen. Otherwise flipping that bit alone changes the decision with the same observed transcript and hint. The modified input can have incorrect advice. Conversely, precisely these supporting cells suffice. With $b$ supports placed uniformly in a column the expected position of the last is $b(n+1)/(b+1)$, with zero cost for $b=0$. Adaptive interleaving cannot improve it. After every observation the unread positions within the column are still exchangeable, conditional on the full history. Summing over columns and dividing by the common minimum yields the expression for $t$. Some fixed table in the support attains at least this average expected ratio.
+
+\emph{Upper bound.}
+Compute minimum quotas $q_i$ from the advised counts by Proposition~2. Visit columns in priority order and sample uniformly without replacement until each quota is met or that column is exhausted. Stop only at Proposition~1. If the advice fails, continue checking the remaining table until stable. With accurate counts, $b_i\ge q_i$ supports exist in column $i$, and the expected cost is $(n+1)\sum_i q_i/(b_i+1)$. Until reaching all quotas, fewer than $\opt$ supports have been exposed. Opposite outcomes cannot certify membership in the true set. Thus the expression is exact for this policy, and is at most $(n+1)\sum_i f(q_i)$.
+
+Interpolate $f$ linearly between consecutive integers to obtain a concave function vanishing at zero. Let $a,b$ be the mean quotas within and outside the retained set. Every cross-boundary pair needs at least $n$ supports, so $a+b\ge n$. By concavity within groups, the cost ratio is bounded by the right-hand fraction in~\eqref{eq:advice}, including its factor $n+1$, with $a,b$ replacing $t,n-t$. Multiply both means by $n/(a+b)$. The denominator shrinks proportionally and the numerator by at most that proportion. On the resulting segment $a+b=n$, each unit interval has a ratio of affine functions with a positive denominator, maximized at an endpoint. This proves equality. \proofend
+
+\paragraph{A strict boundary and vanishing cell error.}
+For $k\le C/2$, give retained columns $d-1$ failures and the others $d$, where $d=\lfloor\sqrt n\rfloor$. Give all excluded columns priority over all retained ones. The margin is one and every support is mandatory. The same argument gives the lower bound with $n-d+1,d$ replacing $t,n-t$. Fix forecasts of those totals at arbitrary positions. Each column has at most $2d$ prediction errors. The ratio tends to $C/k$. Complement bits and reverse priority for $k>C/2$. Together with Theorem~4 this proves the same asymptotic worst-case ratio for zero-error randomized policies, even with vanishing cell error. Its finite value without hints is a separate question.
+
+\clearpage
+\section{Location ablation at fixed predicted scores}
+\label{app:location}
+\paragraph{Design.}
+For each mobile domain we keep exactly the cross-domain forecasts of Section~7. For each Airline search we use $A$ to plan queries of $H$ on both stages. We hold references, candidate priority and the multiset of forecasts in each column fixed. A common permutation moves complete rows of forecasts. Separate permutations additionally break associations across candidates. Both preserve the initial scores and predicted ranking. We recompute the same policy after every read and verify that the last read is necessary for the observed prefix. In staged searches all methods follow the same certified path.
+
+\begin{table}[h]
+\centering
+\caption{Target reads. Count uses the \emph{actual} totals as untrusted hints and gives the exact expected cost of the quota policy. ID uses the original forecast plan. Ties averages that plan over random item priorities. The final two columns are increases over Ties, using the same item priority in each pair. The two Airline breakdowns refer to the same 3,600 query opportunities.}
+\label{tab:location}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Panel & Pool & Min & Random & Count & ID & Ties & Rows & Cols\\
+\midrule
+Mobile, first & 652 & 247 & 528.25 & 365.97 & 337 & 335.52 & 57.47 & 57.12\\
+Mobile, top two & 652 & 329 & 596.28 & 507.88 & 493 & 494.10 & 29.93 & 30.24\\
+Airline & 3600 & 1850 & 3455.48 & 3290.04 & 3401 & 3381.66 & 18.47 & 18.78\\
+GPT-4.1-mini & 1800 & 927 & 1725.52 & 1634.99 & 1694 & 1680.99 & 14.77 & 14.83\\
+GPT-4.1 & 1800 & 923 & 1729.97 & 1655.05 & 1707 & 1700.67 & 3.71 & 3.94\\
+Round 1 & 2400 & 1238 & 2328.91 & 2190.51 & 2268 & 2257.69 & 11.22 & 11.48\\
+Round 2 & 1200 & 612 & 1126.57 & 1099.53 & 1133 & 1123.97 & 7.26 & 7.29\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.99\linewidth]{advice.png}
+\caption{Left, Theorem~4A for six candidates and $k=1,2,3$. Right, paired cost of independently shuffling each column, relative to the available labels. Points show means. Lines connect the minimum and maximum over 512 permutations. Circles denote mobile first-place selection and diamonds both stages of Airline. The ranges reflect permutations of fixed panels.}
+\label{fig:advice}
+\end{figure}
+
+\paragraph{What changes.}
+With fixed item identifiers, independently shuffling forecasts changes mean cost from 337 to 392.87 on mobile and from 3,401 to 3,414.70 on Airline. After observing sensitivity to item order we added the matched control in Table~\ref{tab:location}, reusing all draws (PCG64 seed 2026121902). Separate shuffles increase reads in 512/512 mobile first-place draws and 509/512 Airline draws. Mean increases are 8.76\% and 0.52\% of available cells, with Monte Carlo standard errors of 0.50 and 0.37 reads. These are descriptive comparisons. They exclude calibration costs, and the Count column is a hindsight diagnostic. Only the within-policy shuffles isolate the alignment of labels and tasks.
+
+\paragraph{Checks.}
+We enumerated 7,792 vectors of column totals for $C=2,\ldots,4$, $n=1,\ldots,5$ and every nontrivial $k$. Direct enumeration of support counts agrees with Proposition~2 and the maximum in Theorem~4A. For two columns without advice, complementing the second turns the problem into threshold $n$ of $2n$ bits. Uniform order attains ratio $(2n+1)/(n+1)$ in the worst case. A uniformly placed set of exactly $n$ ones forces the same expected ratio, since all $n$ must be read.
 \end{document}

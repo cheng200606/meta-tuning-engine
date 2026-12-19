@@ -629,15 +629,18 @@
   },
   {
     "author": "Alison Hsiang-Hsuan Liu & Nikhil S. Mande",
-    "year": 2023,
+    "year": 2026,
     "title": "Instance complexity of Boolean functions",
-    "venue": "arXiv",
-    "url": "https://arxiv.org/abs/2309.15026",
+    "venue": "DMTCS",
+    "url": "https://dmtcs.episciences.org/15917",
+    "journal": "Discrete Mathematics & Theoretical Computer Science",
+    "volume": "28",
+    "number": "2",
+    "doi": "10.46298/dmtcs.15917",
     "authors": [
       "Alison Hsiang-Hsuan Liu",
       "Nikhil S. Mande"
-    ],
-    "arxiv_version": 4
+    ]
   },
   {
     "author": "Thomas Erlebach et al.",
@@ -893,5 +896,40 @@
       "Rui Qian"
     ],
     "arxiv_version": 1
+  },
+  {
+    "author": "Moses Charikar et al.",
+    "year": 2002,
+    "title": "Query Strategies for Priced Information",
+    "venue": "Journal of Computer and System Sciences",
+    "url": "https://doi.org/10.1006/jcss.2002.1828",
+    "journal": "Journal of Computer and System Sciences",
+    "volume": "64",
+    "number": "4",
+    "pages": "785--819",
+    "doi": "10.1006/jcss.2002.1828",
+    "authors": [
+      "Moses Charikar",
+      "Ronald Fagin",
+      "Venkatesan Guruswami",
+      "Jon Kleinberg",
+      "Prabhakar Raghavan",
+      "Amit Sahai"
+    ]
+  },
+  {
+    "author": "Guy Blanc et al.",
+    "year": 2021,
+    "title": "Query strategies for priced information, revisited",
+    "venue": "SODA",
+    "url": "https://epubs.siam.org/doi/10.1137/1.9781611976465.99",
+    "booktitle": "Proceedings of the 2021 ACM-SIAM Symposium on Discrete Algorithms (SODA)",
+    "pages": "1638--1650",
+    "doi": "10.1137/1.9781611976465.99",
+    "authors": [
+      "Guy Blanc",
+      "Jane Lange",
+      "Li-Yang Tan"
+    ]
   }
 ]

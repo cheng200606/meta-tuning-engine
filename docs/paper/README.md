@@ -2,11 +2,13 @@
 
 [中文论文 PDF](manuscript.pdf) · [中文源稿](manuscript.md) · [English preprint](en/main.pdf) · [LaTeX](en/main.tex) · [补充结果表](data-tables.md)
 
-[57 项文献与先行工作比较](literature.md) · [BibTeX](references.bib) · [完整书目](references.json) · [前瞻设计与投稿验收表](protocol.md) · [开发排程](retail-design.json) · [校验清单](checksums.json) · [投稿核查与离线资源](submission-review.md)
+[59 项文献与先行工作比较](literature.md) · [BibTeX](references.bib) · [完整书目](references.json) · [前瞻设计与投稿验收表](protocol.md) · [开发排程](retail-design.json) · [校验清单](checksums.json) · [投稿核查与离线资源](submission-review.md)
 
 **研究结论的边界。** 对固定轨迹的评分做局部纠错，可能增加相对于全面复核的选型偏差。只有先指定哪些判定可以变化，才能证明某个晋级集合已经不受这些变化影响。确定同一名单的查询量、新任务表现和供应商费用需要各自的证据。尚未证实复核普遍胜过重跑，也没有实付节省结论。
 
-本文按 NeurIPS 研究论文组织。中文稿 29 页，英文稿使用 [2026 年官方模板](https://neurips.cc/Conferences/2026/MainTrackHandbook)的 preprint 模式，正文 9 页，含参考文献与附录共 18 页。英文版按首次引用顺序选用 48 项文献，编号与中文稿不同。论文尚未投稿，作者与机构、伦理及许可确认、投稿年度清单、独立评审和真实终评仍待完成。
+**新结果。** 即便每列总分预测准确，核验仍可能接近全查，原因在于不知道支持证据的位置。以六选一、每列十二项为例，准确总分条件下最优随机策略的最坏期望代价是事后最少数的 533/192 倍。固定预测成绩并逐列打乱位置，和原预测使用同一随机优先级，移动端六域第一名的核验平均多读 57.12 条，航空两轮合计多读 18.78 条。分别占可查位置的 8.76% 和 0.52%。[理论与消融](data-tables.md)区分数学界、固定档案上的变化与未来部署代价。
+
+本文按 NeurIPS 研究论文组织。中文稿 31 页，英文稿使用 [2026 年官方模板](https://neurips.cc/Conferences/2026/MainTrackHandbook)的 preprint 模式，正文 9 页，含参考文献与附录共 20 页。英文版按首次引用顺序选用 50 项文献，编号与中文稿不同。论文尚未投稿，作者与机构、伦理及许可确认、投稿年度清单、独立评审和真实终评仍待完成。
 
 ## 1　数据、结果与边界
 
@@ -24,9 +26,11 @@
 | 表 12、图 5、附录 F | 两个交互面板、两种平局规则、七档上限与四种假设相对单价。区分完成核定和未核定回退 | [精确分布汇总](telecom-budget.json) · [全部 308 行](resource-grid.csv) |
 | 表 13、图 6、附录 G | 七种假设概率律，独立搜索数与独立终评族数分别变化。只用于设计诊断 | [区间](crossed-coverage.json) · [方向](direction-power.json) · [175 格 CSV](coverage-grid.csv) · [区间记录](crossed-coverage-plan.md) · [方向记录](direction-plan.md) |
 | 表 14、图 7、附录 H | 航空归档的四种配置与三次执行。区分判据、全表核验、题外成绩和 60 条既有人评 | [主分析](airline.json) · [分折诊断](airline-sensitivity.json) · [6,144 行 CSV](airline-grid.csv) · [原计划](airline-plan.md) · [补充记录](airline-sensitivity-plan.md) |
+| 定理 4A、附录 I | 总分预测恰好正确，但核验仍须防范错误提示。99 种设计与 7,792 个小规模总数向量 | [推导与检查计划](count-advice-plan.md) · [解析结果](count-advice.json) · [精确分数 CSV](advice-grid.csv) |
+| 表 15、图 8、附录 J | 只改变预测对应的题目，保持预测总数与核定条件。移动六域与航空两基座分开统计 | [位置消融](placement.json) · [额外配对说明](placement-tie-plan.md) · [553 行明细](placement-grid.csv) |
 | 图 4、附录 E | 独立二元配对功效，以及未来独立搜索和终评任务族的估计方案 | [功效情景](power.json) · [多块分析](../../analysis/paired_search_blocks.py) |
 
-**图件**　[电信题量](figures/telecom.png) · [排程对比](figures/selection.png) · [公开数据核验](figures/external.png) · [样本规划](figures/power.png) · [上限与回退](figures/budget.png) · [区间覆盖和方向检出](figures/coverage.png) · [航空筛查与优先级](figures/airline.png)
+**图件**　[准确总分与位置消融](figures/advice.png) · [电信题量](figures/telecom.png) · [排程对比](figures/selection.png) · [公开数据核验](figures/external.png) · [样本规划](figures/power.png) · [上限与回退](figures/budget.png) · [区间覆盖和方向检出](figures/coverage.png) · [航空筛查与优先级](figures/airline.png)
 
 **分析记录**　[网页主分析](external-plan.md) · [开题费](group-plan.md) · [移动端主分析](mobile-plan.md) · [计入校准](mobile-cost-plan.md) · [共享评审](shared-label-plan.md) · [电信主分析](telecom-plan.md) · [训练题量](telecom-size-plan.md) · [单项消融](telecom-component-plan.md) · [等额上限与回退](telecom-budget-plan.md)。这些是内部记录。推导或分析前已知的信息在各自文件中说明。结果已知后增加的探索不作确认性检验。
 
@@ -60,7 +64,7 @@ uv pip install --python $py --native-tls --index-url https://mirrors.aliyun.com/
 & $py -X utf8 -m unittest discover -s analysis -p 'test_retail_panel.py'
 ```
 
-仓库沿用仅准许 esbuild 的构建规则，按 [pnpm 11 后的配置语法](https://pnpm.io/blog/releases/11.0)指定 allowBuilds。首次安装需要读取镜像中的包元数据。此层首先执行 v11_recompute.ts。原始快照误标 v1.0，会显示版本提示。正式决议仍为 DOWNGRADE。随后执行排程、按题交叉验证、遮蔽、单轴功效、双轴覆盖和方向功效计算，与六份存档 JSON 比较，不写回实验目录。
+仓库沿用仅准许 esbuild 的构建规则，按 [pnpm 11 后的配置语法](https://pnpm.io/blog/releases/11.0)指定 allowBuilds。首次安装需要读取镜像中的包元数据。此层首先执行 v11_recompute.ts。原始快照误标 v1.0，会显示版本提示。正式决议仍为 DOWNGRADE。随后执行排程、按题交叉验证、遮蔽、单轴功效、双轴覆盖、方向功效和列总数提示的理论实例，与七份存档 JSON 比较，不写回实验目录。
 
 ### 2.3　增加四个公开来源
 
@@ -72,10 +76,12 @@ uv pip install --python $py --native-tls --index-url https://mirrors.aliyun.com/
 & $py -X utf8 -m unittest discover -s analysis -p 'test_telecom_budget.py'
 & $py -X utf8 -m unittest discover -s analysis -p 'test_airline.py'
 & $py -X utf8 -m unittest discover -s analysis -p 'test_active_order.py'
+& $py -X utf8 -m unittest discover -s analysis -p 'test_count_advice.py'
+& $py -X utf8 -m unittest discover -s analysis -p 'test_placement_replay.py'
 & $py -X utf8 analysis/verify_paper.py --external
 ```
 
-四个脚本均可追加 `-Proxy 'http://127.0.0.1:7892'`。只获取缺失文件。已存在文件如不匹配会报错。此层含上一步，共重算 21 份结果 JSON。
+四个脚本均可追加 `-Proxy 'http://127.0.0.1:7892'`。只获取缺失文件。已存在文件如不匹配会报错。此层含上一步，共重算 23 份结果 JSON。
 
 - [AgentRewardBench 固定快照](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench/tree/b6d17e646009d6cb63d5dd7be78807b680693f61)保留[上游使用条款](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench#terms-of-use)和数据卡，读取 Git 树、划分与标注 CSV 和三种 Agent 的 1,683 份开发判定文件。CSV 原件含公开划分信息，先取 dev，再做标签分析。逐个核对实际使用文件的 Git 对象。
 - [MobileJudgeBench 固定快照](https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/tree/2170e51c79ba52d8c8d1e0e224c8f7f42b004324)只取作者公布的校验文件和两个 CSV。按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)注明来源，二次分析做对齐、分层和聚合。
@@ -104,7 +110,7 @@ try {
 & $py -X utf8 analysis/verify_paper.py --external --local-retail
 ```
 
-完整 Python 测试使用已有的上游 Python 3.12 环境。最后一条共重算 22 份结果文件。表 10 需要 analysis/out 下的原始模拟轨迹和本地费用账本，不能仅从公开摘要重建。核验会阻止 Python 网络请求，检查 DB、哈希、复核证据和两条新增校准的记账。报告是一个时间截面。新校准改变目录清单后会显示差异。
+完整 Python 测试使用已有的上游 Python 3.12 环境。最后一条共重算 24 份结果文件。表 10 需要 analysis/out 下的原始模拟轨迹和本地费用账本，不能仅从公开摘要重建。核验会阻止 Python 网络请求，检查 DB、哈希、复核证据和两条新增校准的记账。报告是一个时间截面。新校准改变目录清单后会显示差异。
 
 ## 3　生成图表与稿件
 
@@ -115,6 +121,7 @@ try {
 & $py -X utf8 analysis/budget_figures.py
 & $py -X utf8 analysis/coverage_figure.py
 & $py -X utf8 analysis/airline_figure.py
+& $py -X utf8 analysis/advice_figure.py
 & $py -X utf8 analysis/english_figure.py
 & $py -X utf8 analysis/render_bibliography.py
 & $py -X utf8 analysis/render_english_refs.py
@@ -127,7 +134,7 @@ uv pip install --python $pdfpy --native-tls --index-url https://mirrors.aliyun.c
 & $pdfpy -X utf8 analysis/check_paper_pdf.py
 ```
 
-中文稿使用 Windows 字体宋体、微软雅黑、Times New Roman、Cambria 和 Arial。英文构建使用 Tectonic 0.17.0 与[官方样式包](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip)，先检验压缩文件哈希，再原样提取样式。首次可指定 -Proxy，依赖缓存后可用 -Offline。复算该版稿件时，-Reproduce 仅为排版进程指定首次生成英文稿的 UTC 时刻 2026-12-19 04:05:50，避免文件标识和生成日期变化。新稿不传此开关。字体、排版工具和操作系统仍会影响哈希。重排前先核验已交付文件，另在副本中重建。
+中文稿使用 Windows 字体宋体、微软雅黑、Times New Roman、Cambria 和 Arial。英文构建使用 Tectonic 0.17.0 与[官方样式包](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip)，先检验压缩文件哈希，再原样提取样式。首次可指定 -Proxy，依赖缓存后可用 -Offline。复算该版稿件时，-Reproduce 仅为排版进程指定首次生成英文稿的 UTC 时刻 2026-12-19 10:56:18，避免文件标识和生成日期变化。新稿不传此开关。字体、排版工具和操作系统仍会影响哈希。重排前先核验已交付文件，另在副本中重建。
 
 ## 4　从已提交版本导出复算包
 
