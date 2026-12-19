@@ -498,6 +498,12 @@ G0 两批归档分别来自 2026 年 11 月 10 日和 19 日。后者的原快�
 
 单域行和同一模型的视图行均选择首位。GPT-4o-mini 比较原条件、无截图与无树，其余三种模型比较无截图与无树。两套评审若仅在若干题有分歧，每一条分歧都关乎同一对，跨界顺序退化为编号顺序。Claude 与 Qwen 两组中，该顺序都比均匀随机期望多读。AssistantBench 的 15 条记录没有不同票，依破平顺序即可确定首位，无从分辨哪种评审更好。
 
+#### C.4　与主动选样方法共用停止规则
+
+把 Model Selector [43] 和 CODA [44] 的选样顺序接入命题 6，合并四域选首位。前者按已读命中数更新候选权重，代码默认误差参数为 0.46。后者以硬票构造共识先验，比较假设下一票不同取值时的预期熵。保留各方法的选样逻辑，用同一条件停止。跨界与前者各读 25 票，CODA 依作者代码读 27 票，按论文公式实现则读 38 票。积分网格加倍均不改变读取序列。
+
+只改变选样同分的先后次序，固定评审排名优先级。512 个配对顺序下，跨界读 22 至 29 条，均值 25.004。相对 Model Selector 默认参数，少读 188 次、持平 149 次、多读 175 次，配对差均值 +0.004 条，模拟标准误 0.058。这个精度仅反映顺序。此处无证据说明跨界优于该主动基线。原论文的限额识别率未在此比较。
+
 此扩展在看到第 8 节结果之后设定。它检验共享一个参考标签的影响，不能据此替换正式评审或证明被选评审在新轨迹上更可靠。首标是这里指定的参照。若要估计命中率、每种系统的绝对分数或一致记录中的共同错误，仍须另行抽样。
 
 <!-- page -->
@@ -726,7 +732,7 @@ Im [55] 已报告评审分歧。本文只取该公开归档的航空记录，按
 
 [43] Patrik Okanovic et al. (2025). [All models are wrong, some are useful: Model Selection with Limited Labels](https://proceedings.mlr.press/v258/okanovic25a.html). AISTATS.
 
-[44] Justin Kay et al. (2025). [Consensus-Driven Active Model Selection](https://arxiv.org/abs/2507.23771). arXiv.
+[44] Justin Kay et al. (2025). [Consensus-Driven Active Model Selection](https://openaccess.thecvf.com/content/ICCV2025/html/Kay_Consensus-Driven_Active_Model_Selection_ICCV_2025_paper.html). ICCV.
 
 [45] Wei-Jung Huang (2026). [How Many Tasks Are Enough for Agent Benchmark Decisions? A Replay Analysis of Public LLM Agent Benchmarks](https://arxiv.org/abs/2607.12338). arXiv.
 

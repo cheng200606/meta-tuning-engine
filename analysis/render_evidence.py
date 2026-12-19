@@ -124,6 +124,39 @@ def supplement():
                          f"{v['exact'][model]['uniform']:.4f}",s['draws'],f"{x['mean']:.4f}",f"{x['mc_se']:.5f}"])
     table(['名额','判定方式','共享下界','跨界优先','随机期望','排列数','模拟均值','模拟标准误'],rows)
     out.append('[共享开题费](grouped.json) · [同一专家票](shared.json)')
+    active = read('active-order')
+    main = active['pooled']
+    out.append('### 同一首位核定条件下的主动选样')
+    out.append('任务与上表一致。数据来自 AgentRewardBench 开发集的 49 道共同题。每条首标同时确定十个结果，'
+               '没有额外收集标签。首位核定采用同一停止条件。[分析前记录](active-order-plan.md)给出两种原方法的适配。'
+               '分域结果各自从空前缀开始。表中为固定选样优先级下读取的条数，合并选首位与逐域选首位不共享已读标签。')
+    labels = {'id':'固定编号','split':'投票均分','boundary':'跨界',
+              **{f'ms_{e}':f'Model Selector {e/100:.2f}' for e in (46,35,41,45,49)},
+              'coda_code':'CODA 代码读法','coda_eq':'CODA 论文读法'}
+    domains = {'assistantbench':'AssistantBench','visualwebarena':'VisualWebArena',
+               'webarena':'WebArena','workarena':'WorkArena'}
+    series = [main, *(active['domains'][d] for d in domains)]
+    rows = [['分歧池', *[d['disagreements'] for d in series]],
+            ['事后最小', *[d['minimum'] for d in series]],
+            ['均匀随机精确期望', *[f"{float(Fraction(d['uniform'])):.3f}" for d in series]]]
+    rows += [[label,*[d['methods'][m]['fixed'] for d in series]] for m,label in labels.items()]
+    table(['选样顺序','合并',*domains.values()], rows)
+    out.append('下表只改变选样同分时的读取优先级。评审排名优先级固定。每个顺序跨方法配对。'
+               '后三列依次为跨界读得更少、一样多和更多的次数。差和模拟标准误的单位均为每次选择所读条数。'
+               '编号规则在置换后即为均匀随机。512 个排列共用一张标签表。')
+    rows = []
+    for m,label in labels.items():
+        r = main['methods'][m]['randomized']
+        delta = main['boundary_minus'].get(m)
+        comparison = ([f"{delta['mean']:+.4f}",f"{delta['mc_se']:.4f}",delta['fewer'],delta['equal'],delta['more']]
+                      if delta else ['—']*5)
+        rows.append([label, f"{r['mean']:.4f}", f"{r['low']}–{r['high']}", *comparison])
+    table(['对照','均值','范围','跨界减对照','配对标准误','少','同','多'],rows)
+    out.append('主结果用 Model Selector 的实现默认参数 0.46。进入 512 个顺序后，跨界和默认方法读数的平均差小于模拟标准误。'
+               'CODA 的两种读法同时涉及先验、混合、更新和积分实现的差异，无法单独归因。五组面板的两种读法按标识破平时，'
+               '积分点数翻倍后十条完整查询序列都不变。AssistantBench 没有可查询的分歧记录。'
+               '[分域分布、配对差、查询哈希](active-order.json) · [选样实现](../../analysis/active_selection.py) · '
+               '[停止和计数](../../analysis/active_order.py) · [独立小实例复核](../../analysis/test_active_order.py)')
     out.append('## 3　移动端覆盖与前二名')
     out.append('每种来源单独选前二。校准来自另外五种来源。目标不齐指按上游任务号对齐后文字仍有差别的完整任务。')
     mobile=read('mobile')['domains']

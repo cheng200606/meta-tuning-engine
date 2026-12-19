@@ -692,8 +692,8 @@
     "author": "Justin Kay et al.",
     "year": 2025,
     "title": "Consensus-Driven Active Model Selection",
-    "venue": "arXiv",
-    "url": "https://arxiv.org/abs/2507.23771",
+    "venue": "ICCV",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Kay_Consensus-Driven_Active_Model_Selection_ICCV_2025_paper.html",
     "authors": [
       "Justin Kay",
       "Grant Van Horn",
@@ -701,7 +701,9 @@
       "Daniel Sheldon",
       "Sara Beery"
     ],
-    "arxiv_version": 1
+    "booktitle": "Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)",
+    "pages": "4594--4604",
+    "doi": "10.1109/ICCV51701.2025.00437"
   },
   {
     "author": "Wei-Jung Huang",

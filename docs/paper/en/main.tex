@@ -358,7 +358,10 @@ Qwen2.5-VL, two views & 14 & 7 & 10.50 & 11 & 11 & 11\\
 \end{tabular}
 \end{table}
 
-On the common panel, 109 of 147 trajectories have unanimous votes. The no-screenshot Llama 3.3 judge matches 131 expert verdicts. Two runners-up match 130 each. Twenty thousand permutations with seed 428315 yield a mean of 33.637 reads (Monte Carlo standard error 0.022), close to the exact 33.654. Using independent score bounds after removing unanimous rows requires all 38 reads in the same order. For two views every disagreement splits the same pair, so the adaptive order reduces to identifier order. In two of three such cases it costs more than uniform querying. Evaluator selection has a different target from ranking the agents that produced the trajectories.
+On the common panel, 109 of 147 trajectories have unanimous votes. The no-screenshot Llama 3.3 judge matches 131 expert verdicts. Two runners-up match 130 each. Ignoring the shared verdict requires all 38 reads in the same order. With two views the pair rule reduces to identifier order and loses to random in two of three cases.
+
+\paragraph{Active baselines.}
+Keeping the same certificate, we adapt the acquisition rules of Model Selector \cite{r43} and CODA \cite{r44} to hard votes. For first place, Model Selector ($\epsilon=0.46$) ties our pair rule at 25 reads. CODA takes 27 using the authors' code conventions and 38 using the printed mixture equations and update size. Doubling both integration grids preserves the query sequences. Under 512 matched item priorities for tied queries, our rule costs less than Model Selector 188 times, ties 149 times and costs more 175 times. The mean excess is 0.004 reads (Monte Carlo standard error 0.058). These orders reuse one panel. We do not test fixed-budget identification accuracy.
 
 \section{Component checks and the development pilot}
 \label{app:future}

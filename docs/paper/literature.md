@@ -2,7 +2,7 @@
 
 检索覆盖截至 2026-12-19 可公开核实的中英文资料。下表是有明确选择标准的范围综述，共 57 项研究及综述。链接指向论文、论文集、期刊或作者存档。以 arXiv 标记的条目只沿用所链接版本的题名和首次公开年份，不能据此判断同行评议状态。另列数据、代码和投稿规范。没有做带全量命中计数的系统评价或元分析。
 
-[BibTeX 文献库](references.bib)和[完整书目](references.json)共记录 253 个署名位置。键 r1 至 r57 与下表、中文稿及英文源文件引用键对应，英文版面按引用顺序重新编号。36 条 arXiv 链接另存核查版本，含以期刊版列出的第 50 项。出版信息按期刊或会议页面列示，收录 16 个已查得的 DOI。缺失字段不作推测。
+[BibTeX 文献库](references.bib)和[完整书目](references.json)共记录 253 个署名位置。键 r1 至 r57 与下表、中文稿及英文源文件引用键对应，英文版面按引用顺序重新编号。35 条 arXiv 链接另存核查版本，含以期刊版列出的第 50 项。出版信息按期刊或会议页面列示，收录 17 个已查得的 DOI。缺失字段不作推测。
 
 ## 研究定位
 
@@ -72,7 +72,7 @@
 | 41 | [Query-competitive algorithms for cheapest set problems under uncertainty](https://www.sciencedirect.com/science/article/pii/S0304397515010865) · Thomas Erlebach et al.，Theoretical Computer Science 2016 | 讨论查询不确定权重后识别最低成本集合与事后核验。一般实例使用开集或单点。 | 本文全未知二元矩阵为有限离散集合，按固定优先级选前 k。限定竞争界的适用范围，避免与一般最小集结论混用。 |
 | 42 | [Active Comparison of Prediction Models](https://proceedings.neurips.cc/paper_files/paper/2012/hash/92fb0c6d1758261f10d052e6e2c1123c-Abstract.html) · Christoph Sawade et al.，NeurIPS 2012 | 通过主动挑选测试实例提高风险比较的统计效率。 | 区分精确复现单个有限表的要求与估计风险差的检验功效。 |
 | 43 | [All models are wrong, some are useful: Model Selection with Limited Labels](https://proceedings.mlr.press/v258/okanovic25a.html) · Patrik Okanovic et al.，AISTATS 2025 | 从给定预测集合挑选有信息的标注以识别适合目标数据的模型。 | 一个实例的标签可评价多个预测器。将这类共享参考和不同 Agent 各自轨迹的标注区分。 |
-| 44 | [Consensus-Driven Active Model Selection](https://arxiv.org/abs/2507.23771) · Justin Kay et al.，arXiv 2025 | 利用候选间一致和分歧更新关于最优模型的概率判断。 | 将分歧用作排序信号。确定性保证仍由可行补全检查提供，不能以多数票代替真值。 |
+| 44 | [Consensus-Driven Active Model Selection](https://openaccess.thecvf.com/content/ICCV2025/html/Kay_Consensus-Driven_Active_Model_Selection_ICCV_2025_paper.html) · Justin Kay et al.，ICCV 2025 | 利用候选间一致和分歧更新关于最优模型的概率判断。 | 将分歧用作排序信号。确定性保证仍由可行补全检查提供，不能以多数票代替真值。 |
 | 45 | [How Many Tasks Are Enough for Agent Benchmark Decisions? A Replay Analysis of Public LLM Agent Benchmarks](https://arxiv.org/abs/2607.12338) · Wei-Jung Huang，arXiv 2026 | 讨论部分任务是否能支持完整基准上的成对决策，同时考虑覆盖与未决。 | 以所有共同可行的训练题量画曲线，同时报告拒判率及回退，不能只报最佳题量。 |
 | 46 | [Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard](https://arxiv.org/abs/2610.00651) · Michael Hardy et al.，arXiv 2026 | 从基座与整体系统两种目标区分计分信号和来自框架及任务的变异。 | 把同基座策略说明、跨 Agent 首标和机器评审选择分开讨论，禁止以某个总体替代另一个。 |
 | 47 | [What Does an LLM-Agent Leaderboard Rank Actually Compare?](https://arxiv.org/abs/2609.07785) · Wei-Jung Huang，arXiv 2026 | 要求明确被比较的量、标注来源、任务共同覆盖和实际效应阈值。 | 保留每次取交集前后的缺失及分母，列出跨条件不可直接比较处。 |
@@ -94,6 +94,8 @@
 识别最低权集合可以把每个配置的一列看成一个集合，以失败次数为代价。[41] 的不确定性区域设为开集或已知单点，[14] 利用随机分布的结构。本文把每个标签限定为 0 或 1，候选各有同量未知记录，必须按给定顺序打破平局，并且只返回前 k 名的集合。边界值可取和平局选择都会改变证明。本文的代价比采用 [39,40] 的实例复杂度思路。新的可检验命题是这个特例在固定候选数、每列任务增加时的确定性界，以及只错一个预测就足以接近两倍开销的构造。现有检索没有排除更早的等价推导，论文不作首创性断言。
 
 [38] 讨论预测辅助决策的稳健性。本文中，即使所有预测相同也要核实证据。预测完全正确时，重算剩余最小证据的次序达到事后最少读取数。任意预测时，最坏上界对所有不重复查询的正确算法都成立，因此只能据实测数据讨论平均差距。[42–44] 处理共享标签或预测的主动比较。将各条轨迹分别计费的结果拿去评估多个机器评审时，要改成每条人评同时约束全部评审。
+
+**主动选样可以直接作对照。** [43] 根据已标注命中数更新最优模型的概率，选择下一票后预期熵最低的样本。[44] 依据共识形成混淆矩阵先验，利用可能的真类更新评审正确率的分布。本文沿用两者的选样逻辑，把输出统一改为命题 6 下的确证第一名。合并网页四域后，跨界和 [43] 默认参数均需 25 票。[44] 的代码参数化需要 27 票，按正文公式的另一实现为 38 票。两者在混淆表归一化、类别混合与更新幅度上有多项差异。[实现版本与适配细节](active-order-plan.md)和[完整分布](active-order.json)保留两种读法。不能从这里推断原文固定预算下的准确率排序。
 
 **投票模型是直接先例。** 在等权二元表中，任务对应选民，配置对应候选，成功、失败、未复核对应赞成、反对、未知。[53] 定理 11 及其后讨论已处理必要成员与候选集合，可容纳比独立未知位更复杂的偏序限制。它允许并列获胜，本文预定选择顺序，要求唯一输出。等权时可把序号转换成小于一票的固定分差。固定优先级本身没有足够创新性。本文进一步问在指定真实补全下至少读取多少格、随机何时停止及读错位置怎样影响淘汰路径。[54] 的选票一次只指向一人，与可同时支持多个配置的逐格表不同。本文不把这类随机模型的保证直接用于轨迹成本。
 

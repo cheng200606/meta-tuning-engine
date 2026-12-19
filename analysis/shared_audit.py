@@ -182,8 +182,8 @@ def replay(votes, truth, k, rng, draws=DRAWS):
                 minimum=optimum, exact=exact, orders=counts)
 
 
-def run():
-    rng = np.random.default_rng(RANDOM_SEED)
+def read_panels():
+    """Align public dev rows once, keeping the fixed judge order for both studies."""
     raw, meta = zip(*(read_dev(judge_id=key) for key in JUDGES))
     blocks = {}
     for d in sorted(raw[0]):
@@ -196,6 +196,12 @@ def run():
                     raise ValueError('Nonidentical references')
                 units.append(([j for a,j,h in triple],triple[0][2]))
         blocks[d] = units
+    return blocks, meta
+
+
+def run():
+    rng = np.random.default_rng(RANDOM_SEED)
+    blocks, meta = read_panels()
     rows = [item for units in blocks.values() for item in units]
     if len(rows)!=147:
         raise ValueError('Changed intersection')

@@ -49,6 +49,7 @@ def checksums():
         'audit-schedules.ts', 'replay-g0-selection.ts', 'v11_recompute.ts', 'v11_recompute.test.ts', 'g0_crossfit.py', 'masked_replay.py',
         'arb_audit.py', 'arb_uncertainty.py', 'arb_grouped.py', 'arb_transfer.py', 'arb_variants.py', 'certificate_cost.py', 'paired_design.py',
         'mobile_audit.py', 'mobile_sensitivity.py', 'forecast_audit.py', 'fetch-mobile-labels.ps1', 'shared_audit.py',
+        'active_selection.py', 'active_order.py', 'test_active_order.py',
         'telecom_replay.py', 'telecom_size.py', 'test_telecom_replay.py', 'telecom_figures.py', 'fetch-telecom.ps1',
         'telecom_components.py', 'telecom_budget.py', 'budget_figures.py', 'test_telecom_budget.py',
         'airline_replay.py', 'airline_sensitivity.py', 'test_airline.py', 'airline_figure.py', 'fetch-airline.ps1',
@@ -315,13 +316,62 @@ def check_airline(table):
     require((PAPER/'airline-grid.csv').read_text(encoding='utf8')==airline_csv(), 'Stale Airline CSV')
 
 
+def check_active():
+    shared, a = read('shared'), read('active-order')
+    require((a['seed'],a['draws'],a['tie_tolerance_bits'])==(2026121901,512,1e-12)
+            and all(a[k]==shared[k] for k in ('revision','manifests','judges'))
+            and set(a['domains'])==set(shared['domains']), 'Active source and design')
+    n = a['draws']
+    def check_dist(row):
+        h = {int(k):v for k,v in row['histogram'].items()}
+        require(sum(h.values())==n and min(h.values())>0 and
+                (min(h),max(h))==(row['low'],row['high']), 'Active histogram')
+        mean = sum(k*v for k,v in h.items())/n
+        error = (sum((k-mean)**2*v for k,v in h.items())/(n*(n-1)))**.5
+        require(mean==row['mean'] and round(error,8)==row['mc_se'], 'Active summary moments')
+        return h
+    cases = [(a['pooled'],shared['pooled']['1'])]+[(s,shared['domains'][k]) for k,s in a['domains'].items()]
+    for s,ref in cases:
+        require(all(s[k]==ref[k] for k in ('trajectories','minimum','disagreements'))
+                and [s['winner']]==ref['selected'] and s['scores']==ref['correct']
+                and s['uniform']==ref['exact']['shared']['fraction'], 'Panel alignment')
+        methods=s['methods']
+        require(set(methods)=={'boundary','id','split','coda_code','coda_eq',
+                                'ms_46','ms_35','ms_41','ms_45','ms_49'}
+                and set(s['boundary_minus'])==set(methods)-{'boundary'}, 'Predefined methods')
+        for m,q in methods.items():
+            if m in ('id','split','boundary'):
+                r=ref['orders'][m]
+                require(q['fixed']==r['shared'] and q['trace_sha256']==r['trace_sha256'], 'Simple baseline')
+            if m.startswith('coda_'):
+                doubled=q['double_grid']
+                require(doubled['matches'] and q['fixed']==doubled['fixed'] and
+                        q['trace_sha256']==doubled['trace_sha256'], 'Integration sensitivity')
+            h=check_dist(q['randomized'])
+            require(s['minimum']<=min(min(h),q['fixed']) and max(max(h),q['fixed'])<=s['disagreements'],
+                    'Query bounds')
+        for m,d in s['boundary_minus'].items():
+            h=check_dist(d)
+            require(d['mean']==methods['boundary']['randomized']['mean']-methods[m]['randomized']['mean']
+                    and d['fewer']==sum(v for k,v in h.items() if k<0) and d['equal']==h.get(0,0)
+                    and d['more']==sum(v for k,v in h.items() if k>0), 'Paired query differences')
+    main=a['pooled']
+    require([main['methods'][m]['fixed'] for m in ('boundary','ms_46','coda_code','coda_eq')]
+            ==[25,25,27,38] and [main['boundary_minus']['ms_46'][k] for k in
+            ('fewer','equal','more','mean','mc_se')]==[188,149,175,.00390625,.05825848], 'Active comparison')
+    for doc,items in [('manuscript.md',['跨界与前者各读 25 票','少读 188 次、持平 149 次、多读 175 次']),
+                      ('en/main.tex',['ties our pair rule at 25 reads','188 times, ties 149 times and costs more 175 times'])]:
+        body=(PAPER/doc).read_text(encoding='utf8')
+        require(all(x in body for x in items), 'Active result '+doc)
+
+
 def check_resources():
     from statistics import median
     info = read('runtime')
     review = (PAPER/'submission-review.md').read_text(encoding='utf8')
     commands = result_commands(True, False)
     passes = info['passes']
-    require(len(commands)==20 and len(passes)==3, 'Expected three timing passes')
+    require(len(commands)==21 and len(passes)==3, 'Expected three timing passes')
     for seq, p in enumerate(passes, 1):
         require(p['repetition']==seq and [v['report'] for v in p['runs']]==list(commands),
                 'Timed outputs')
@@ -349,7 +399,7 @@ def check_manuscript():
     require(len({r['url'] for r in refs}) == len(refs) == 57, 'Reference list')
     require(library(refs) == (PAPER / 'references.bib').read_text(encoding='utf8'), 'Stale BibTeX library')
     require(sum(len(v['authors']) for v in refs) == 253 and
-            len({v['doi'] for v in refs if 'doi' in v}) == 16, 'Bibliographic metadata')
+            len({v['doi'] for v in refs if 'doi' in v}) == 17, 'Bibliographic metadata')
     for i, ref in enumerate(refs, 1):
         linked = f"[{ref['title']}]({ref['url']})"
         require(f"[{i}] {ref['author']} ({ref['year']}). {linked}. {ref['venue']}." in doc and
@@ -375,6 +425,7 @@ def check_manuscript():
     check_budgets(tables[11])
     check_crossed(tables[12])
     check_airline(tables[13])
+    check_active()
     check_resources()
     require((PAPER/'data-tables.md').read_text(encoding='utf8')==supplement(),'Stale secondary results')
     from plan_retail_panel import build, SPLIT
@@ -473,7 +524,7 @@ def check_manuscript():
                 if 2*sum(math.comb(d,j) for j in range(min(i,d-i)+1)) / 2**d <= .025:
                     result += mass * math.comb(d,i)*p**i*(1-p)**(d-i)
         require(abs(result-r['power']['24']) < 1e-9, 'Exact planning calculation')
-    print(f'Validated 14 Chinese and 8 English tables, 6,144 Airline designs, 308 budget rows, 175 analytic designs, 57 references ({cited} cited in English), '
+    print(f'Validated 14 Chinese and 8 English tables, 512 active-order priorities, 6,144 Airline designs, 308 budget rows, 175 analytic designs, 57 references ({cited} cited in English), '
           'Telecom counts, masked effect range and 8 planning scenarios.')
 
 
@@ -488,6 +539,7 @@ def result_commands(include_external, include_local):
     if include_external:
         outputs.update({key:[sys.executable,'analysis/'+filename+'.py'] for key,filename in
                         [('mobile','mobile_audit'),('mobile-cost','mobile_sensitivity'),('shared','shared_audit'),
+                         ('active-order','active_order'),
                          ('telecom','telecom_replay'),('telecom-size','telecom_size'),
                          ('telecom-components','telecom_components'),('telecom-budget','telecom_budget'),
                          ('airline','airline_replay'),('airline-sensitivity','airline_sensitivity')]})

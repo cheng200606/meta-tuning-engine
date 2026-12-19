@@ -14,6 +14,7 @@
 | 可判断何时不用再查 | 英文第 3、4 节及附录 A、B，代码穷举小实例 | 是否重复已有的必要获胜者判定 | [Imber 等](https://www.sciencedirect.com/science/article/pii/S0004370225001006)已研究不完整赞成票。新意候选是受限查询、成本与多轮传播的组合。还要与[选举核验](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2024.61)逐项比对 |
 | 筛查器能漏掉改变冠军的错误 | 英文第 6 节与中文表 3、4、11 | 一票人评也会错，公开评审为何能代替真实评审 | 首标是指定参照。保留不确定、复标分歧、共同错判及各数据集的交集筛选 |
 | 节约读取数依赖对照策略和代价 | 英文第 7、8 节及附录 B，中文表 5–9 | 是否只击败了不必要的全池随机 | 单列当前领先者内随机、固定次序和校准成本。697 次超过同列随机的 693.61 次期望，撤回普遍领先 |
+| 主动选样对照给出同样的读取数 | 英文附录 B，中文附录 C.4，[选样记录](active-order-plan.md) | 是否只选了有利参数，是否保留原文的终止目标 | [Model Selector](https://proceedings.mlr.press/v258/okanovic25a.html) 的默认顺序与跨界均为 25 票。[CODA](https://doi.org/10.1109/ICCV51701.2025.00437) 代码与公式两种适配分报。只比较同一停止规则下的次序，不能外推至原算法的限额识别率 |
 | 完成核验与新任务收益可以脱钩 | 英文第 8、9 节及附录 E，中文表 12 | 是否把回退收益记给复核 | 在有计划面板的指定上限下没有完成核验。两种回退使差值变号，不能将任一方向写成复核效果 |
 | 真实的评审分歧可沿淘汰过程传播 | 英文第 8 节和附录 G，中文表 14、图 7 | 原作者已报告判据分歧，新增证据是什么 | [Im](https://arxiv.org/abs/2611.14581v2)提供原判，本文二次构造两阶段决策，H 与最终人评也有 13/60 条不同。验证差随设计变号，不推出部署优势 |
 | 更多终评题不能替代独立搜索 | 英文附录 D、F，中文附录 E、G | 区间和功效是不是实际检出率 | 175 格均为解析情景。真实多候选实验的覆盖、先导概率和费用待测 |
@@ -29,7 +30,7 @@
 | 1 | 主张范围 | 摘要区分全部格式核验、有限标签、首次人评和归档重跑。没有声称跨域部署优越或实付节省。 |
 | 2 | 局限 | 英文第 10 节与附录 C–F 覆盖筛查漏错、退役档案、模拟交互、题量、平局及回退。 |
 | 3 | 理论 | 命题 1–3 与定理 4 已给证明。请独立核对二元等权、独立补全、固定优先级、全未知列、对抗输入等假设，特别是同行工作是否已蕴含同一成本界。 |
-| 4 | 复现实验 | [复算入口](README.md)涵盖 20 个非私有结果文件。Retail 的 1 个汇总另需原始账本和对话，不能从公开包重建。 |
+| 4 | 复现实验 | [复算入口](README.md)涵盖 21 个非私有结果文件。Retail 的 1 个汇总另需原始账本和对话，不能从公开包重建。 |
 | 5 | 数据与代码开放 | 有本地归档与上游固定版本。尚无公开匿名下载地址，不勾选已开放。 |
 | 6 | 实验细节 | [方案](protocol.md)和各分析记录列出比较单位、分割、预算、裁决、缺失与先后关系。没有训练新权重。需在正式实验前锁定模型快照与服务元数据。 |
 | 7 | 统计不确定性 | 完整排程与精确期望采用枚举。任务级重采样只反映特定来源的变化。重叠比较不能据行数作显著性检验，零差不证明等效。 |
@@ -45,30 +46,31 @@
 
 ## 3　离线复算资源
 
-在 Windows 11、Intel Core i9-14900HX、32 个逻辑处理器、31.7 GiB 可见内存的同一台主机上，用 Node 24.16.0、Python 3.11.16、psutil 7.0.0 连续运行三轮。每轮按同一顺序为每个结果启动一个进程。原始数据预先存于本机。20 个 JSON 均与论文归档逐项比较，三轮均一致。各轮累计耗时为 35.1427、34.3970、34.9235 秒，中位数为 34.9235 秒。没有启动本地 GPU 推理。
+在 Windows 11、Intel Core i9-14900HX、32 个逻辑处理器、31.7 GiB 可见内存的同一台主机上，用 Node 24.16.0、Python 3.11.16、psutil 7.0.0 连续运行三轮。每轮按同一顺序为每个结果启动一个进程。原始数据预先存于本机。21 个 JSON 均与论文归档逐项比较，三轮均一致。各轮累计耗时为 53.0531、54.5717、52.8070 秒，中位数为 53.0531 秒。没有启动本地 GPU 推理。
 
 | 结果文件 | 中位秒 | 三轮最小–最大秒 | 最高采样 MiB |
 |---|---:|---:|---:|
-| [schedules](schedules.json) | 1.68 | 1.64–1.70 | 110.5 |
-| [crossfit](crossfit.json) | 0.27 | 0.25–0.28 | 20.9 |
-| [masked](masked.json) | 1.43 | 1.43–1.47 | 20.7 |
-| [power](power.json) | 1.23 | 1.22–1.30 | 97.5 |
-| [crossed-coverage](crossed-coverage.json) | 1.14 | 1.12–1.15 | 46.5 |
-| [direction-power](direction-power.json) | 0.86 | 0.86–0.88 | 47.1 |
-| [external](external.json) | 0.67 | 0.67–0.70 | 36.8 |
-| [transfer](transfer.json) | 2.96 | 2.92–2.98 | 33.1 |
-| [grouped](grouped.json) | 0.29 | 0.27–0.29 | 33.6 |
-| [uncertainty](uncertainty.json) | 0.40 | 0.40–0.41 | 34.8 |
-| [variants](variants.json) | 1.41 | 1.39–1.42 | 40.7 |
-| [mobile](mobile.json) | 0.45 | 0.42–0.45 | 32.9 |
-| [mobile-cost](mobile-cost.json) | 6.87 | 6.74–6.88 | 33.7 |
-| [shared](shared.json) | 2.75 | 2.64–2.75 | 95.3 |
-| [telecom](telecom.json) | 2.31 | 2.27–2.35 | 263.9 |
-| [telecom-size](telecom-size.json) | 2.44 | 2.39–2.46 | 262.1 |
-| [telecom-components](telecom-components.json) | 3.27 | 3.17–3.31 | 263.0 |
-| [telecom-budget](telecom-budget.json) | 2.70 | 2.64–2.70 | 267.2 |
-| [airline](airline.json) | 1.07 | 1.06–1.08 | 55.0 |
-| [airline-sensitivity](airline-sensitivity.json) | 0.73 | 0.71–0.74 | 53.8 |
+| [schedules](schedules.json) | 1.64 | 1.59–1.66 | 109.3 |
+| [crossfit](crossfit.json) | 0.25 | 0.24–0.26 | 21.0 |
+| [masked](masked.json) | 1.41 | 1.40–1.66 | 20.8 |
+| [power](power.json) | 1.27 | 1.20–1.29 | 97.4 |
+| [crossed-coverage](crossed-coverage.json) | 1.18 | 1.17–1.21 | 45.9 |
+| [direction-power](direction-power.json) | 0.83 | 0.82–0.84 | 47.0 |
+| [external](external.json) | 0.65 | 0.65–0.65 | 38.5 |
+| [transfer](transfer.json) | 3.08 | 2.87–3.24 | 34.1 |
+| [grouped](grouped.json) | 0.28 | 0.27–0.29 | 34.2 |
+| [uncertainty](uncertainty.json) | 0.40 | 0.39–0.41 | 35.4 |
+| [variants](variants.json) | 1.40 | 1.34–1.42 | 41.8 |
+| [mobile](mobile.json) | 0.43 | 0.42–0.45 | 31.2 |
+| [mobile-cost](mobile-cost.json) | 6.62 | 6.55–6.62 | 30.3 |
+| [shared](shared.json) | 2.63 | 2.61–2.63 | 94.8 |
+| [active-order](active-order.json) | 19.08 | 18.81–19.19 | 113.6 |
+| [telecom](telecom.json) | 2.23 | 2.23–2.31 | 262.9 |
+| [telecom-size](telecom-size.json) | 2.36 | 2.33–2.43 | 261.3 |
+| [telecom-components](telecom-components.json) | 3.06 | 3.06–3.08 | 262.4 |
+| [telecom-budget](telecom-budget.json) | 2.63 | 2.61–3.51 | 267.2 |
+| [airline](airline.json) | 1.04 | 1.04–1.07 | 54.9 |
+| [airline-sensitivity](airline-sensitivity.json) | 0.71 | 0.70–0.73 | 54.0 |
 
 [计时原始记录](runtime.json)保留三轮各子程序、采样次数与字节数。[入口](../../analysis/profile_replays.py)的计时包括进程启动、加载、计算与写出。用临时文件接收输出，读回检查不计时。约每 20 毫秒发起一次采样，系统调度可能延长间隔。取当时入口及子孙进程的常驻内存之和，再取最大观测值。共享页可能重复计入，短暂峰值可能遗漏。测量只描述本机复算期间的负载，不能推定最低配置或云端资源。总时间不含联网、安装、编译、渲染、额外的 v1.1 一致性核查和私有校准。首次检查发现只测启动程序会漏掉解释器，故只保留改用完整进程树以后的三轮。
 
