@@ -18,6 +18,7 @@ from zipfile import ZipFile
 import numpy as np
 from certificate_cost import exact_costs
 from forecast_audit import audit, rank
+import airline_human
 
 DATA = Path(__file__).resolve().parent / 'out/airline-public/artifact_v9.zip'
 CHECK = 'c325103044152e336b9171f0b0b7225ed6a0ec896cc9b436270ce89cdfa69c17'
@@ -67,7 +68,7 @@ def votes(raw, with_policy):
     return h, any(calls), all(calls)
 
 
-def human_labels(z, decisions):
+def human_labels(z, decisions, capture=None):
     """Reconstruct the published EP IDs from shuffled index numbers, before reading labels."""
     order = list(range(120))
     # The exact mapping rule is in code/taubench_gates/annotation_kit.py in the pinned artifact.
@@ -98,6 +99,8 @@ def human_labels(z, decisions):
         ref = boolean(r['A1'])
         require(ann['A1_task_correctness']==('yes' if ref else 'no') and
                 ann['A1_source']==r['A1_src'], 'Adjudicated A1 mismatch')
+        if capture is not None:
+            capture[identity] = (candidate, int(ref))
         examples.append([ref,h,a,p])
         source[r['A1_src']]+=1
     v = np.array(examples, dtype=np.int8)
@@ -113,7 +116,7 @@ def confusion(value, reference):
                 discordant=int((value!=reference).sum()))
 
 
-def load(path=DATA):
+def load(path=DATA, *, capture=None):
     raw = path.read_bytes()
     require(len(raw)==6832165 and sha256(raw).hexdigest()==CHECK, 'Zenodo v9 archive mismatch')
     panel = {k:np.zeros((2,4,3,SIZE),dtype=np.int8) for k in ('H','A','P','A_strict','P_strict')}
@@ -161,7 +164,10 @@ def load(path=DATA):
             decisions[identity] = (h,a,p)
             for key,x in zip(panel,(h,a,p,strict,hard),strict=True):
                 panel[key][coord] = x
-        human = human_labels(z, decisions)
+        annotations = {} if capture is not None else None
+        human = human_labels(z, decisions, annotations)
+        if capture is not None:
+            capture['frame'] = airline_human.frame(summaries, annotations)
     require(len(seen)==1200, 'Unexpected number of cells')
     return panel,dict(episodes=len(seen),files_checked=3*len(seen),terminal=dict(sorted(status.items())),
                       checkpoint=dict(sorted(checkpoint.items())),human=human)
@@ -335,7 +341,8 @@ def audit_searches(panel, folds, primary):
 
 
 def report():
-    panel,source = load()
+    capture = {}
+    panel,source = load(capture=capture)
     folds = split()
     methods, held = scores(panel)
     primary = path_summary(methods,held,folds)
@@ -356,7 +363,8 @@ def report():
                 models=MODELS,candidates=CANDIDATES,folds=folds,
                 trials_abc=[[i+1 for i in row] for row in TRIPLES],source=source,
                 observations=label_metrics(panel),staged=primary,direct=direct,
-                tie_orders=ties,sensitivity=sensitivity_results,certificates=audit_searches(panel,folds,primary))
+                tie_orders=ties,sensitivity=sensitivity_results,certificates=audit_searches(panel,folds,primary),
+                human_validation=airline_human.validate(primary,folds,TRIPLES,MODELS,CANDIDATES,capture['frame']))
 
 
 if __name__=='__main__':

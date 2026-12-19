@@ -6925,5 +6925,477 @@
         ]
       }
     ]
+  },
+  "human_validation": {
+    "strata": {
+      "airline|C0|judge_solo_differs": {
+        "population": 73,
+        "sampled": 3,
+        "weight": "73/3"
+      },
+      "airline|C0|other_mixed": {
+        "population": 85,
+        "sampled": 4,
+        "weight": "85/4"
+      },
+      "airline|C0|unanimous_failure": {
+        "population": 8,
+        "sampled": 1,
+        "weight": "8"
+      },
+      "airline|C0|unanimous_success": {
+        "population": 134,
+        "sampled": 7,
+        "weight": "134/7"
+      },
+      "airline|C1|judge_solo_differs": {
+        "population": 81,
+        "sampled": 4,
+        "weight": "81/4"
+      },
+      "airline|C1|other_mixed": {
+        "population": 72,
+        "sampled": 3,
+        "weight": "24"
+      },
+      "airline|C1|unanimous_failure": {
+        "population": 5,
+        "sampled": 1,
+        "weight": "5"
+      },
+      "airline|C1|unanimous_success": {
+        "population": 142,
+        "sampled": 7,
+        "weight": "142/7"
+      },
+      "airline|C2|judge_solo_differs": {
+        "population": 69,
+        "sampled": 3,
+        "weight": "23"
+      },
+      "airline|C2|other_mixed": {
+        "population": 71,
+        "sampled": 3,
+        "weight": "71/3"
+      },
+      "airline|C2|unanimous_failure": {
+        "population": 7,
+        "sampled": 1,
+        "weight": "7"
+      },
+      "airline|C2|unanimous_success": {
+        "population": 153,
+        "sampled": 8,
+        "weight": "153/8"
+      },
+      "airline|C3|judge_solo_differs": {
+        "population": 82,
+        "sampled": 4,
+        "weight": "41/2"
+      },
+      "airline|C3|other_mixed": {
+        "population": 69,
+        "sampled": 3,
+        "weight": "23"
+      },
+      "airline|C3|unanimous_failure": {
+        "population": 7,
+        "sampled": 1,
+        "weight": "7"
+      },
+      "airline|C3|unanimous_success": {
+        "population": 142,
+        "sampled": 7,
+        "weight": "142/7"
+      }
+    },
+    "pooled": {
+      "pairs": 600,
+      "native_counts": [
+        284,
+        286
+      ],
+      "native_pp": -0.33333333,
+      "distinct_arms": [
+        550,
+        300
+      ],
+      "union": 670,
+      "cancelled": 10,
+      "nonzero": 660,
+      "mass": 820,
+      "coefficients": {
+        "-2": 120,
+        "-1": 170,
+        "1": 330,
+        "2": 40
+      },
+      "sampled_union": 33,
+      "sampled_nonzero": 32,
+      "sampled_mass": 44,
+      "discordant_nonzero": 7,
+      "bounds": {
+        "known_numerator": -10,
+        "mixed_numerator": 1,
+        "mixed_pp": 0.16666667,
+        "range_numerators": [
+          -390,
+          386
+        ],
+        "range_pp": [
+          -65.0,
+          64.33333333
+        ],
+        "unknown_nonzero": 628,
+        "unknown_by_magnitude": {
+          "1": 480,
+          "2": 148
+        },
+        "error_limits": [
+          {
+            "at_most": 0,
+            "low": 1,
+            "high": 1
+          },
+          {
+            "at_most": 1,
+            "low": -1,
+            "high": 3
+          },
+          {
+            "at_most": 2,
+            "low": -3,
+            "high": 5
+          },
+          {
+            "at_most": 5,
+            "low": -9,
+            "high": 11
+          },
+          {
+            "at_most": 10,
+            "low": -19,
+            "high": 21
+          },
+          {
+            "at_most": 20,
+            "low": -39,
+            "high": 41
+          },
+          {
+            "at_most": 50,
+            "low": -99,
+            "high": 101
+          },
+          {
+            "at_most": 100,
+            "low": -175,
+            "high": 173
+          },
+          {
+            "at_most": 200,
+            "low": -275,
+            "high": 273
+          },
+          {
+            "at_most": 628,
+            "low": -390,
+            "high": 386
+          }
+        ],
+        "first_feasible": {
+          "positive": 0,
+          "negative": 1,
+          "plus_5pp": 15,
+          "minus_5pp": 16
+        },
+        "minimum_new_for_width_pp": {
+          "10": 568,
+          "5": 598,
+          "1": 622,
+          "0": 628
+        }
+      },
+      "design": {
+        "upper_variance_total": "71129454550699/3104210880",
+        "conservative_radius_pp": 112.82695781,
+        "direct": {
+          "estimated_total": "-5589/28",
+          "pp": -33.26785714,
+          "intersected_95_pp": [
+            -65.0,
+            64.33333333
+          ]
+        },
+        "difference": {
+          "estimated_total": "1611/28",
+          "pp": 9.58928571,
+          "intersected_95_pp": [
+            -65.0,
+            64.33333333
+          ]
+        }
+      }
+    },
+    "by_model": {
+      "gpt-4.1-mini": {
+        "pairs": 300,
+        "native_counts": [
+          131,
+          140
+        ],
+        "native_pp": -3.0,
+        "distinct_arms": [
+          280,
+          150
+        ],
+        "union": 330,
+        "cancelled": 10,
+        "nonzero": 320,
+        "mass": 380,
+        "coefficients": {
+          "-2": 50,
+          "-1": 90,
+          "1": 170,
+          "2": 10
+        },
+        "sampled_union": 16,
+        "sampled_nonzero": 15,
+        "sampled_mass": 21,
+        "discordant_nonzero": 2,
+        "bounds": {
+          "known_numerator": -4,
+          "mixed_numerator": -7,
+          "mixed_pp": -2.33333333,
+          "range_numerators": [
+            -180,
+            179
+          ],
+          "range_pp": [
+            -60.0,
+            59.66666667
+          ],
+          "unknown_nonzero": 305,
+          "unknown_by_magnitude": {
+            "1": 251,
+            "2": 54
+          },
+          "error_limits": [
+            {
+              "at_most": 0,
+              "low": -7,
+              "high": -7
+            },
+            {
+              "at_most": 1,
+              "low": -9,
+              "high": -5
+            },
+            {
+              "at_most": 2,
+              "low": -11,
+              "high": -3
+            },
+            {
+              "at_most": 5,
+              "low": -17,
+              "high": 3
+            },
+            {
+              "at_most": 10,
+              "low": -27,
+              "high": 13
+            },
+            {
+              "at_most": 20,
+              "low": -47,
+              "high": 33
+            },
+            {
+              "at_most": 50,
+              "low": -85,
+              "high": 69
+            },
+            {
+              "at_most": 100,
+              "low": -135,
+              "high": 119
+            },
+            {
+              "at_most": 200,
+              "low": -180,
+              "high": 179
+            },
+            {
+              "at_most": 305,
+              "low": -180,
+              "high": 179
+            }
+          ],
+          "first_feasible": {
+            "positive": 4,
+            "negative": 0,
+            "plus_5pp": 11,
+            "minus_5pp": 4
+          },
+          "minimum_new_for_width_pp": {
+            "10": 275,
+            "5": 290,
+            "1": 302,
+            "0": 305
+          }
+        },
+        "design": {
+          "upper_variance_total": "4549111211718953/456318999360",
+          "conservative_radius_pp": 148.84105663,
+          "direct": {
+            "estimated_total": "-4609/56",
+            "pp": -27.43452381,
+            "intersected_95_pp": [
+              -60.0,
+              59.66666667
+            ]
+          },
+          "difference": {
+            "estimated_total": "117/4",
+            "pp": 9.75,
+            "intersected_95_pp": [
+              -60.0,
+              59.66666667
+            ]
+          }
+        },
+        "sampled_in_model": 28
+      },
+      "gpt-4.1": {
+        "pairs": 300,
+        "native_counts": [
+          153,
+          146
+        ],
+        "native_pp": 2.33333333,
+        "distinct_arms": [
+          270,
+          150
+        ],
+        "union": 340,
+        "cancelled": 0,
+        "nonzero": 340,
+        "mass": 440,
+        "coefficients": {
+          "-2": 70,
+          "-1": 80,
+          "1": 160,
+          "2": 30
+        },
+        "sampled_union": 17,
+        "sampled_nonzero": 17,
+        "sampled_mass": 23,
+        "discordant_nonzero": 5,
+        "bounds": {
+          "known_numerator": -6,
+          "mixed_numerator": 8,
+          "mixed_pp": 2.66666667,
+          "range_numerators": [
+            -210,
+            207
+          ],
+          "range_pp": [
+            -70.0,
+            69.0
+          ],
+          "unknown_nonzero": 323,
+          "unknown_by_magnitude": {
+            "1": 229,
+            "2": 94
+          },
+          "error_limits": [
+            {
+              "at_most": 0,
+              "low": 8,
+              "high": 8
+            },
+            {
+              "at_most": 1,
+              "low": 6,
+              "high": 10
+            },
+            {
+              "at_most": 2,
+              "low": 4,
+              "high": 12
+            },
+            {
+              "at_most": 5,
+              "low": -2,
+              "high": 18
+            },
+            {
+              "at_most": 10,
+              "low": -12,
+              "high": 28
+            },
+            {
+              "at_most": 20,
+              "low": -32,
+              "high": 48
+            },
+            {
+              "at_most": 50,
+              "low": -90,
+              "high": 104
+            },
+            {
+              "at_most": 100,
+              "low": -140,
+              "high": 154
+            },
+            {
+              "at_most": 200,
+              "low": -210,
+              "high": 207
+            },
+            {
+              "at_most": 323,
+              "low": -210,
+              "high": 207
+            }
+          ],
+          "first_feasible": {
+            "positive": 0,
+            "negative": 5,
+            "plus_5pp": 4,
+            "minus_5pp": 12
+          },
+          "minimum_new_for_width_pp": {
+            "10": 293,
+            "5": 308,
+            "1": 320,
+            "0": 323
+          }
+        },
+        "design": {
+          "upper_variance_total": "147672965180845/11407974984",
+          "conservative_radius_pp": 169.60551139,
+          "direct": {
+            "estimated_total": "-6569/56",
+            "pp": -39.10119048,
+            "intersected_95_pp": [
+              -70.0,
+              69.0
+            ]
+          },
+          "difference": {
+            "estimated_total": "198/7",
+            "pp": 9.42857143,
+            "intersected_95_pp": [
+              -70.0,
+              69.0
+            ]
+          }
+        },
+        "sampled_in_model": 32
+      }
+    }
   }
 }
