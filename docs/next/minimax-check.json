@@ -1,0 +1,611 @@
+{
+  "scope": "Finite checks only. Independent binary cells, unit costs, fixed tie priority. Correctness for all inputs and hints. Accurate totals restrict cost only.",
+  "method": "Explicit truth tables and single-cell decision trees through 9 cells. Randomized minimax by symmetrization separately for each count vector. Through 6 cells, flow LP per vector and without advice, with exact rational primal and dual checks. No simulation, calibration or recorded episodes.",
+  "formulas_matched": [
+    "deterministic",
+    "deterministic_accurate",
+    "randomized_accurate"
+  ],
+  "counts_across_designs": {
+    "tables": 9428,
+    "states": 286222,
+    "hints": 7647,
+    "verified_lps": 614
+  },
+  "designs": 46,
+  "no_advice_witness": {
+    "design": {
+      "C": 3,
+      "n": 2,
+      "k": 1,
+      "priority": "ABC"
+    },
+    "scope": "No advice. Witnesses identified after solving the finite game.",
+    "policy": "Shuffle positions independently within each column. First read A. If its first bit is zero use ABC, otherwise use the sampled order. Revert to ABC if B or C reaches two successes. Stop at unanimity. Read the first cell in that order whose flip changes the winner between two completions consistent with the observations.",
+    "order_weights_after_first_success": {
+      "ABC": 21,
+      "BCA": 8,
+      "CBA": 8
+    },
+    "adversary": "Draw a score triple by weight, then shuffle each column uniformly.",
+    "tight_triples": [
+      {
+        "scores": [
+          1,
+          1,
+          1
+        ],
+        "adversary_weight": 33,
+        "policy_ratio": "59/37"
+      },
+      {
+        "scores": [
+          2,
+          1,
+          2
+        ],
+        "adversary_weight": 2,
+        "policy_ratio": "59/37"
+      },
+      {
+        "scores": [
+          2,
+          2,
+          1
+        ],
+        "adversary_weight": 2,
+        "policy_ratio": "59/37"
+      }
+    ],
+    "other_triples": 24,
+    "maximum_over_other_triples": "57/37",
+    "best_response_to_adversary": "59/37",
+    "worst_for_policy": "59/37"
+  },
+  "cases": [
+    {
+      "C": 2,
+      "n": 1,
+      "k": 1,
+      "tables": 4,
+      "states": 8,
+      "hints": 4,
+      "deterministic": "2",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "3/2",
+      "verified_lps": 5
+    },
+    {
+      "C": 2,
+      "n": 2,
+      "k": 1,
+      "tables": 16,
+      "states": 71,
+      "hints": 9,
+      "deterministic": "2",
+      "deterministic_accurate": "2",
+      "randomized_accurate": "3/2",
+      "randomized_no_advice_lp": "5/3",
+      "verified_lps": 10
+    },
+    {
+      "C": 2,
+      "n": 3,
+      "k": 1,
+      "tables": 64,
+      "states": 643,
+      "hints": 16,
+      "deterministic": "2",
+      "deterministic_accurate": "2",
+      "randomized_accurate": "14/9",
+      "randomized_no_advice_lp": "7/4",
+      "verified_lps": 17
+    },
+    {
+      "C": 2,
+      "n": 4,
+      "k": 1,
+      "tables": 256,
+      "states": 5855,
+      "hints": 25,
+      "deterministic": "2",
+      "deterministic_accurate": "2",
+      "randomized_accurate": "5/3"
+    },
+    {
+      "C": 3,
+      "n": 1,
+      "k": 1,
+      "tables": 8,
+      "states": 26,
+      "hints": 8,
+      "deterministic": "3/2",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "11/8",
+      "verified_lps": 9
+    },
+    {
+      "C": 3,
+      "n": 1,
+      "k": 2,
+      "tables": 8,
+      "states": 26,
+      "hints": 8,
+      "deterministic": "3/2",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "11/8",
+      "verified_lps": 9
+    },
+    {
+      "C": 3,
+      "n": 2,
+      "k": 1,
+      "tables": 64,
+      "states": 694,
+      "hints": 27,
+      "deterministic": "2",
+      "deterministic_accurate": "2",
+      "randomized_accurate": "3/2",
+      "randomized_no_advice_lp": "59/37",
+      "verified_lps": 28
+    },
+    {
+      "C": 3,
+      "n": 2,
+      "k": 2,
+      "tables": 64,
+      "states": 694,
+      "hints": 27,
+      "deterministic": "2",
+      "deterministic_accurate": "2",
+      "randomized_accurate": "3/2",
+      "randomized_no_advice_lp": "59/37",
+      "verified_lps": 28
+    },
+    {
+      "C": 3,
+      "n": 3,
+      "k": 1,
+      "tables": 512,
+      "states": 18786,
+      "hints": 64,
+      "deterministic": "9/4",
+      "deterministic_accurate": "9/4",
+      "randomized_accurate": "5/3"
+    },
+    {
+      "C": 3,
+      "n": 3,
+      "k": 2,
+      "tables": 512,
+      "states": 18786,
+      "hints": 64,
+      "deterministic": "9/4",
+      "deterministic_accurate": "9/4",
+      "randomized_accurate": "5/3"
+    },
+    {
+      "C": 4,
+      "n": 1,
+      "k": 1,
+      "tables": 16,
+      "states": 80,
+      "hints": 16,
+      "deterministic": "4/3",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "9/7",
+      "verified_lps": 17
+    },
+    {
+      "C": 4,
+      "n": 1,
+      "k": 2,
+      "tables": 16,
+      "states": 80,
+      "hints": 16,
+      "deterministic": "2",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "11/8",
+      "verified_lps": 17
+    },
+    {
+      "C": 4,
+      "n": 1,
+      "k": 3,
+      "tables": 16,
+      "states": 80,
+      "hints": 16,
+      "deterministic": "4/3",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "9/7",
+      "verified_lps": 17
+    },
+    {
+      "C": 4,
+      "n": 2,
+      "k": 1,
+      "tables": 256,
+      "states": 6401,
+      "hints": 81,
+      "deterministic": "2",
+      "deterministic_accurate": "2",
+      "randomized_accurate": "3/2"
+    },
+    {
+      "C": 4,
+      "n": 2,
+      "k": 2,
+      "tables": 256,
+      "states": 6491,
+      "hints": 81,
+      "deterministic": "2",
+      "deterministic_accurate": "2",
+      "randomized_accurate": "3/2"
+    },
+    {
+      "C": 4,
+      "n": 2,
+      "k": 3,
+      "tables": 256,
+      "states": 6401,
+      "hints": 81,
+      "deterministic": "2",
+      "deterministic_accurate": "2",
+      "randomized_accurate": "3/2"
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 1,
+      "tables": 32,
+      "states": 242,
+      "hints": 32,
+      "deterministic": "5/4",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "16/13",
+      "verified_lps": 33
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 2,
+      "tables": 32,
+      "states": 242,
+      "hints": 32,
+      "deterministic": "5/3",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "4/3",
+      "verified_lps": 33
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 3,
+      "tables": 32,
+      "states": 242,
+      "hints": 32,
+      "deterministic": "5/3",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "4/3",
+      "verified_lps": 33
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 4,
+      "tables": 32,
+      "states": 242,
+      "hints": 32,
+      "deterministic": "5/4",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "16/13",
+      "verified_lps": 33
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 1,
+      "tables": 64,
+      "states": 728,
+      "hints": 64,
+      "deterministic": "6/5",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "25/21",
+      "verified_lps": 65
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 2,
+      "tables": 64,
+      "states": 728,
+      "hints": 64,
+      "deterministic": "3/2",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "67/52",
+      "verified_lps": 65
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 3,
+      "tables": 64,
+      "states": 728,
+      "hints": 64,
+      "deterministic": "2",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "4/3",
+      "verified_lps": 65
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 4,
+      "tables": 64,
+      "states": 728,
+      "hints": 64,
+      "deterministic": "3/2",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "67/52",
+      "verified_lps": 65
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 5,
+      "tables": 64,
+      "states": 728,
+      "hints": 64,
+      "deterministic": "6/5",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1",
+      "randomized_no_advice_lp": "25/21",
+      "verified_lps": 65
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 1,
+      "tables": 128,
+      "states": 2186,
+      "hints": 128,
+      "deterministic": "7/6",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 2,
+      "tables": 128,
+      "states": 2186,
+      "hints": 128,
+      "deterministic": "7/5",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 3,
+      "tables": 128,
+      "states": 2186,
+      "hints": 128,
+      "deterministic": "7/4",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 4,
+      "tables": 128,
+      "states": 2186,
+      "hints": 128,
+      "deterministic": "7/4",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 5,
+      "tables": 128,
+      "states": 2186,
+      "hints": 128,
+      "deterministic": "7/5",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 6,
+      "tables": 128,
+      "states": 2186,
+      "hints": 128,
+      "deterministic": "7/6",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 1,
+      "tables": 256,
+      "states": 6560,
+      "hints": 256,
+      "deterministic": "8/7",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 2,
+      "tables": 256,
+      "states": 6560,
+      "hints": 256,
+      "deterministic": "4/3",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 3,
+      "tables": 256,
+      "states": 6560,
+      "hints": 256,
+      "deterministic": "8/5",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 4,
+      "tables": 256,
+      "states": 6560,
+      "hints": 256,
+      "deterministic": "2",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 5,
+      "tables": 256,
+      "states": 6560,
+      "hints": 256,
+      "deterministic": "8/5",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 6,
+      "tables": 256,
+      "states": 6560,
+      "hints": 256,
+      "deterministic": "4/3",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 7,
+      "tables": 256,
+      "states": 6560,
+      "hints": 256,
+      "deterministic": "8/7",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 1,
+      "tables": 512,
+      "states": 19682,
+      "hints": 512,
+      "deterministic": "9/8",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 2,
+      "tables": 512,
+      "states": 19682,
+      "hints": 512,
+      "deterministic": "9/7",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 3,
+      "tables": 512,
+      "states": 19682,
+      "hints": 512,
+      "deterministic": "3/2",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 4,
+      "tables": 512,
+      "states": 19682,
+      "hints": 512,
+      "deterministic": "9/5",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 5,
+      "tables": 512,
+      "states": 19682,
+      "hints": 512,
+      "deterministic": "9/5",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 6,
+      "tables": 512,
+      "states": 19682,
+      "hints": 512,
+      "deterministic": "3/2",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 7,
+      "tables": 512,
+      "states": 19682,
+      "hints": 512,
+      "deterministic": "9/7",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 8,
+      "tables": 512,
+      "states": 19682,
+      "hints": 512,
+      "deterministic": "9/8",
+      "deterministic_accurate": "1",
+      "randomized_accurate": "1"
+    }
+  ]
+}
