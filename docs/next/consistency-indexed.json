@@ -1,0 +1,1301 @@
+{
+  "check": "indexed zero-error trees and first certifying prefixes",
+  "max_cells": 9,
+  "encoding": "cell (i,t) is bit i*n+t, zero-based",
+  "dimensions": 46,
+  "totals": {
+    "truth_tables": 9428,
+    "states": 286222,
+    "matched_states": 3469589,
+    "policy_runs": 6957344,
+    "distinct_budget_breakpoints": 602
+  },
+  "results": [
+    {
+      "C": 2,
+      "n": 1,
+      "k": 1,
+      "truth_tables": 4,
+      "states": 8,
+      "matched_states": 15,
+      "policy_runs": 32,
+      "distinct_budget_breakpoints": 2,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "forecast": 3,
+          "truth": 0,
+          "reads": 2,
+          "minimum": 1
+        }
+      ]
+    },
+    {
+      "C": 2,
+      "n": 2,
+      "k": 1,
+      "truth_tables": 16,
+      "states": 71,
+      "matched_states": 242,
+      "policy_runs": 512,
+      "distinct_budget_breakpoints": 4,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "forecast": 15,
+          "truth": 6,
+          "reads": 4,
+          "minimum": 2
+        }
+      ]
+    },
+    {
+      "C": 2,
+      "n": 3,
+      "k": 1,
+      "truth_tables": 64,
+      "states": 643,
+      "matched_states": 3923,
+      "policy_runs": 8192,
+      "distinct_budget_breakpoints": 6,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "forecast": 63,
+          "truth": 30,
+          "reads": 6,
+          "minimum": 3
+        }
+      ]
+    },
+    {
+      "C": 2,
+      "n": 4,
+      "k": 1,
+      "truth_tables": 256,
+      "states": 5855,
+      "matched_states": 63470,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 8,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "forecast": 255,
+          "truth": 126,
+          "reads": 8,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "n": 1,
+      "k": 1,
+      "truth_tables": 8,
+      "states": 26,
+      "matched_states": 63,
+      "policy_runs": 128,
+      "distinct_budget_breakpoints": 4,
+      "ordinary": "3/2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "3",
+          "forecast": 0,
+          "truth": 5,
+          "reads": 3,
+          "minimum": 1
+        },
+        {
+          "alpha": "3/2",
+          "beta": "3/2",
+          "forecast": 7,
+          "truth": 0,
+          "reads": 3,
+          "minimum": 2
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "n": 1,
+      "k": 2,
+      "truth_tables": 8,
+      "states": 26,
+      "matched_states": 63,
+      "policy_runs": 128,
+      "distinct_budget_breakpoints": 4,
+      "ordinary": "3/2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "3",
+          "forecast": 7,
+          "truth": 2,
+          "reads": 3,
+          "minimum": 1
+        },
+        {
+          "alpha": "3/2",
+          "beta": "3/2",
+          "forecast": 7,
+          "truth": 7,
+          "reads": 3,
+          "minimum": 2
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "n": 2,
+      "k": 1,
+      "truth_tables": 64,
+      "states": 694,
+      "matched_states": 4033,
+      "policy_runs": 8192,
+      "distinct_budget_breakpoints": 9,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "5/2",
+          "forecast": 0,
+          "truth": 35,
+          "reads": 5,
+          "minimum": 2
+        },
+        {
+          "alpha": "5/4",
+          "beta": "2",
+          "forecast": 63,
+          "truth": 22,
+          "reads": 6,
+          "minimum": 3
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "n": 2,
+      "k": 2,
+      "truth_tables": 64,
+      "states": 694,
+      "matched_states": 4033,
+      "policy_runs": 8192,
+      "distinct_budget_breakpoints": 9,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "5/2",
+          "forecast": 63,
+          "truth": 13,
+          "reads": 5,
+          "minimum": 2
+        },
+        {
+          "alpha": "5/4",
+          "beta": "2",
+          "forecast": 63,
+          "truth": 42,
+          "reads": 6,
+          "minimum": 3
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "n": 3,
+      "k": 1,
+      "truth_tables": 512,
+      "states": 18786,
+      "matched_states": 259279,
+      "policy_runs": 524288,
+      "distinct_budget_breakpoints": 18,
+      "ordinary": "9/4",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "7/3",
+          "forecast": 0,
+          "truth": 263,
+          "reads": 7,
+          "minimum": 3
+        },
+        {
+          "alpha": "7/6",
+          "beta": "9/4",
+          "forecast": 511,
+          "truth": 222,
+          "reads": 9,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "n": 3,
+      "k": 2,
+      "truth_tables": 512,
+      "states": 18786,
+      "matched_states": 259279,
+      "policy_runs": 524288,
+      "distinct_budget_breakpoints": 18,
+      "ordinary": "9/4",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "7/3",
+          "forecast": 511,
+          "truth": 59,
+          "reads": 7,
+          "minimum": 3
+        },
+        {
+          "alpha": "7/6",
+          "beta": "9/4",
+          "forecast": 511,
+          "truth": 292,
+          "reads": 9,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 1,
+      "k": 1,
+      "truth_tables": 16,
+      "states": 80,
+      "matched_states": 255,
+      "policy_runs": 512,
+      "distinct_budget_breakpoints": 6,
+      "ordinary": "4/3",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "4",
+          "forecast": 0,
+          "truth": 9,
+          "reads": 4,
+          "minimum": 1
+        },
+        {
+          "alpha": "4/3",
+          "beta": "4/3",
+          "forecast": 15,
+          "truth": 0,
+          "reads": 4,
+          "minimum": 3
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 1,
+      "k": 2,
+      "truth_tables": 16,
+      "states": 80,
+      "matched_states": 255,
+      "policy_runs": 512,
+      "distinct_budget_breakpoints": 4,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "forecast": 15,
+          "truth": 2,
+          "reads": 4,
+          "minimum": 2
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 1,
+      "k": 3,
+      "truth_tables": 16,
+      "states": 80,
+      "matched_states": 255,
+      "policy_runs": 512,
+      "distinct_budget_breakpoints": 6,
+      "ordinary": "4/3",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "4",
+          "forecast": 15,
+          "truth": 6,
+          "reads": 4,
+          "minimum": 1
+        },
+        {
+          "alpha": "4/3",
+          "beta": "4/3",
+          "forecast": 15,
+          "truth": 15,
+          "reads": 4,
+          "minimum": 3
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 2,
+      "k": 1,
+      "truth_tables": 256,
+      "states": 6401,
+      "matched_states": 65130,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 18,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "7/2",
+          "forecast": 0,
+          "truth": 131,
+          "reads": 7,
+          "minimum": 2
+        },
+        {
+          "alpha": "7/6",
+          "beta": "5/2",
+          "forecast": 170,
+          "truth": 235,
+          "reads": 5,
+          "minimum": 2
+        },
+        {
+          "alpha": "5/4",
+          "beta": "2",
+          "forecast": 255,
+          "truth": 86,
+          "reads": 8,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 2,
+      "k": 2,
+      "truth_tables": 256,
+      "states": 6491,
+      "matched_states": 65410,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 10,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "forecast": 255,
+          "truth": 94,
+          "reads": 8,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 2,
+      "k": 3,
+      "truth_tables": 256,
+      "states": 6401,
+      "matched_states": 65130,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 18,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "7/2",
+          "forecast": 255,
+          "truth": 61,
+          "reads": 7,
+          "minimum": 2
+        },
+        {
+          "alpha": "7/6",
+          "beta": "5/2",
+          "forecast": 191,
+          "truth": 62,
+          "reads": 5,
+          "minimum": 2
+        },
+        {
+          "alpha": "5/4",
+          "beta": "2",
+          "forecast": 255,
+          "truth": 170,
+          "reads": 8,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 1,
+      "truth_tables": 32,
+      "states": 242,
+      "matched_states": 1023,
+      "policy_runs": 2048,
+      "distinct_budget_breakpoints": 10,
+      "ordinary": "5/4",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "5",
+          "forecast": 0,
+          "truth": 17,
+          "reads": 5,
+          "minimum": 1
+        },
+        {
+          "alpha": "5/4",
+          "beta": "5/4",
+          "forecast": 31,
+          "truth": 0,
+          "reads": 5,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 2,
+      "truth_tables": 32,
+      "states": 242,
+      "matched_states": 1023,
+      "policy_runs": 2048,
+      "distinct_budget_breakpoints": 7,
+      "ordinary": "5/3",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "5/2",
+          "forecast": 2,
+          "truth": 19,
+          "reads": 5,
+          "minimum": 2
+        },
+        {
+          "alpha": "4/3",
+          "beta": "5/3",
+          "forecast": 31,
+          "truth": 2,
+          "reads": 5,
+          "minimum": 3
+        }
+      ]
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 3,
+      "truth_tables": 32,
+      "states": 242,
+      "matched_states": 1023,
+      "policy_runs": 2048,
+      "distinct_budget_breakpoints": 7,
+      "ordinary": "5/3",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "5/2",
+          "forecast": 31,
+          "truth": 6,
+          "reads": 5,
+          "minimum": 2
+        },
+        {
+          "alpha": "4/3",
+          "beta": "5/3",
+          "forecast": 31,
+          "truth": 15,
+          "reads": 5,
+          "minimum": 3
+        }
+      ]
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 4,
+      "truth_tables": 32,
+      "states": 242,
+      "matched_states": 1023,
+      "policy_runs": 2048,
+      "distinct_budget_breakpoints": 10,
+      "ordinary": "5/4",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "5",
+          "forecast": 31,
+          "truth": 14,
+          "reads": 5,
+          "minimum": 1
+        },
+        {
+          "alpha": "5/4",
+          "beta": "5/4",
+          "forecast": 31,
+          "truth": 31,
+          "reads": 5,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 1,
+      "truth_tables": 64,
+      "states": 728,
+      "matched_states": 4095,
+      "policy_runs": 8192,
+      "distinct_budget_breakpoints": 12,
+      "ordinary": "6/5",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "6",
+          "forecast": 0,
+          "truth": 33,
+          "reads": 6,
+          "minimum": 1
+        },
+        {
+          "alpha": "6/5",
+          "beta": "6/5",
+          "forecast": 63,
+          "truth": 0,
+          "reads": 6,
+          "minimum": 5
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 2,
+      "truth_tables": 64,
+      "states": 728,
+      "matched_states": 4095,
+      "policy_runs": 8192,
+      "distinct_budget_breakpoints": 9,
+      "ordinary": "3/2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "3",
+          "forecast": 2,
+          "truth": 35,
+          "reads": 6,
+          "minimum": 2
+        },
+        {
+          "alpha": "5/4",
+          "beta": "3/2",
+          "forecast": 63,
+          "truth": 2,
+          "reads": 6,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 3,
+      "truth_tables": 64,
+      "states": 728,
+      "matched_states": 4095,
+      "policy_runs": 8192,
+      "distinct_budget_breakpoints": 7,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "forecast": 63,
+          "truth": 6,
+          "reads": 6,
+          "minimum": 3
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 4,
+      "truth_tables": 64,
+      "states": 728,
+      "matched_states": 4095,
+      "policy_runs": 8192,
+      "distinct_budget_breakpoints": 9,
+      "ordinary": "3/2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "3",
+          "forecast": 63,
+          "truth": 14,
+          "reads": 6,
+          "minimum": 2
+        },
+        {
+          "alpha": "5/4",
+          "beta": "3/2",
+          "forecast": 63,
+          "truth": 31,
+          "reads": 6,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 5,
+      "truth_tables": 64,
+      "states": 728,
+      "matched_states": 4095,
+      "policy_runs": 8192,
+      "distinct_budget_breakpoints": 12,
+      "ordinary": "6/5",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "6",
+          "forecast": 63,
+          "truth": 30,
+          "reads": 6,
+          "minimum": 1
+        },
+        {
+          "alpha": "6/5",
+          "beta": "6/5",
+          "forecast": 63,
+          "truth": 63,
+          "reads": 6,
+          "minimum": 5
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 1,
+      "truth_tables": 128,
+      "states": 2186,
+      "matched_states": 16383,
+      "policy_runs": 32768,
+      "distinct_budget_breakpoints": 18,
+      "ordinary": "7/6",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "7",
+          "forecast": 0,
+          "truth": 65,
+          "reads": 7,
+          "minimum": 1
+        },
+        {
+          "alpha": "7/6",
+          "beta": "7/6",
+          "forecast": 127,
+          "truth": 0,
+          "reads": 7,
+          "minimum": 6
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 2,
+      "truth_tables": 128,
+      "states": 2186,
+      "matched_states": 16383,
+      "policy_runs": 32768,
+      "distinct_budget_breakpoints": 14,
+      "ordinary": "7/5",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "7/2",
+          "forecast": 2,
+          "truth": 67,
+          "reads": 7,
+          "minimum": 2
+        },
+        {
+          "alpha": "6/5",
+          "beta": "7/5",
+          "forecast": 127,
+          "truth": 2,
+          "reads": 7,
+          "minimum": 5
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 3,
+      "truth_tables": 128,
+      "states": 2186,
+      "matched_states": 16383,
+      "policy_runs": 32768,
+      "distinct_budget_breakpoints": 11,
+      "ordinary": "7/4",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "7/3",
+          "forecast": 6,
+          "truth": 71,
+          "reads": 7,
+          "minimum": 3
+        },
+        {
+          "alpha": "5/4",
+          "beta": "7/4",
+          "forecast": 127,
+          "truth": 6,
+          "reads": 7,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 4,
+      "truth_tables": 128,
+      "states": 2186,
+      "matched_states": 16383,
+      "policy_runs": 32768,
+      "distinct_budget_breakpoints": 11,
+      "ordinary": "7/4",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "7/3",
+          "forecast": 127,
+          "truth": 14,
+          "reads": 7,
+          "minimum": 3
+        },
+        {
+          "alpha": "5/4",
+          "beta": "7/4",
+          "forecast": 127,
+          "truth": 63,
+          "reads": 7,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 5,
+      "truth_tables": 128,
+      "states": 2186,
+      "matched_states": 16383,
+      "policy_runs": 32768,
+      "distinct_budget_breakpoints": 14,
+      "ordinary": "7/5",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "7/2",
+          "forecast": 127,
+          "truth": 30,
+          "reads": 7,
+          "minimum": 2
+        },
+        {
+          "alpha": "6/5",
+          "beta": "7/5",
+          "forecast": 127,
+          "truth": 63,
+          "reads": 7,
+          "minimum": 5
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 6,
+      "truth_tables": 128,
+      "states": 2186,
+      "matched_states": 16383,
+      "policy_runs": 32768,
+      "distinct_budget_breakpoints": 18,
+      "ordinary": "7/6",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "7",
+          "forecast": 127,
+          "truth": 62,
+          "reads": 7,
+          "minimum": 1
+        },
+        {
+          "alpha": "7/6",
+          "beta": "7/6",
+          "forecast": 127,
+          "truth": 127,
+          "reads": 7,
+          "minimum": 6
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 1,
+      "truth_tables": 256,
+      "states": 6560,
+      "matched_states": 65535,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 22,
+      "ordinary": "8/7",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "8",
+          "forecast": 0,
+          "truth": 129,
+          "reads": 8,
+          "minimum": 1
+        },
+        {
+          "alpha": "8/7",
+          "beta": "8/7",
+          "forecast": 255,
+          "truth": 0,
+          "reads": 8,
+          "minimum": 7
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 2,
+      "truth_tables": 256,
+      "states": 6560,
+      "matched_states": 65535,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 18,
+      "ordinary": "4/3",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "4",
+          "forecast": 2,
+          "truth": 131,
+          "reads": 8,
+          "minimum": 2
+        },
+        {
+          "alpha": "7/6",
+          "beta": "4/3",
+          "forecast": 255,
+          "truth": 2,
+          "reads": 8,
+          "minimum": 6
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 3,
+      "truth_tables": 256,
+      "states": 6560,
+      "matched_states": 65535,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 14,
+      "ordinary": "8/5",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "8/3",
+          "forecast": 6,
+          "truth": 135,
+          "reads": 8,
+          "minimum": 3
+        },
+        {
+          "alpha": "6/5",
+          "beta": "8/5",
+          "forecast": 255,
+          "truth": 6,
+          "reads": 8,
+          "minimum": 5
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 4,
+      "truth_tables": 256,
+      "states": 6560,
+      "matched_states": 65535,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 11,
+      "ordinary": "2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "forecast": 255,
+          "truth": 14,
+          "reads": 8,
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 5,
+      "truth_tables": 256,
+      "states": 6560,
+      "matched_states": 65535,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 14,
+      "ordinary": "8/5",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "8/3",
+          "forecast": 255,
+          "truth": 30,
+          "reads": 8,
+          "minimum": 3
+        },
+        {
+          "alpha": "6/5",
+          "beta": "8/5",
+          "forecast": 255,
+          "truth": 127,
+          "reads": 8,
+          "minimum": 5
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 6,
+      "truth_tables": 256,
+      "states": 6560,
+      "matched_states": 65535,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 18,
+      "ordinary": "4/3",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "4",
+          "forecast": 255,
+          "truth": 62,
+          "reads": 8,
+          "minimum": 2
+        },
+        {
+          "alpha": "7/6",
+          "beta": "4/3",
+          "forecast": 255,
+          "truth": 127,
+          "reads": 8,
+          "minimum": 6
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 7,
+      "truth_tables": 256,
+      "states": 6560,
+      "matched_states": 65535,
+      "policy_runs": 131072,
+      "distinct_budget_breakpoints": 22,
+      "ordinary": "8/7",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "8",
+          "forecast": 255,
+          "truth": 126,
+          "reads": 8,
+          "minimum": 1
+        },
+        {
+          "alpha": "8/7",
+          "beta": "8/7",
+          "forecast": 255,
+          "truth": 255,
+          "reads": 8,
+          "minimum": 7
+        }
+      ]
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 1,
+      "truth_tables": 512,
+      "states": 19682,
+      "matched_states": 262143,
+      "policy_runs": 524288,
+      "distinct_budget_breakpoints": 28,
+      "ordinary": "9/8",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "9",
+          "forecast": 0,
+          "truth": 257,
+          "reads": 9,
+          "minimum": 1
+        },
+        {
+          "alpha": "9/8",
+          "beta": "9/8",
+          "forecast": 511,
+          "truth": 0,
+          "reads": 9,
+          "minimum": 8
+        }
+      ]
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 2,
+      "truth_tables": 512,
+      "states": 19682,
+      "matched_states": 262143,
+      "policy_runs": 524288,
+      "distinct_budget_breakpoints": 23,
+      "ordinary": "9/7",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "9/2",
+          "forecast": 2,
+          "truth": 259,
+          "reads": 9,
+          "minimum": 2
+        },
+        {
+          "alpha": "8/7",
+          "beta": "9/7",
+          "forecast": 511,
+          "truth": 2,
+          "reads": 9,
+          "minimum": 7
+        }
+      ]
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 3,
+      "truth_tables": 512,
+      "states": 19682,
+      "matched_states": 262143,
+      "policy_runs": 524288,
+      "distinct_budget_breakpoints": 19,
+      "ordinary": "3/2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "3",
+          "forecast": 6,
+          "truth": 263,
+          "reads": 9,
+          "minimum": 3
+        },
+        {
+          "alpha": "7/6",
+          "beta": "3/2",
+          "forecast": 511,
+          "truth": 6,
+          "reads": 9,
+          "minimum": 6
+        }
+      ]
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 4,
+      "truth_tables": 512,
+      "states": 19682,
+      "matched_states": 262143,
+      "policy_runs": 524288,
+      "distinct_budget_breakpoints": 15,
+      "ordinary": "9/5",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "9/4",
+          "forecast": 14,
+          "truth": 271,
+          "reads": 9,
+          "minimum": 4
+        },
+        {
+          "alpha": "6/5",
+          "beta": "9/5",
+          "forecast": 511,
+          "truth": 14,
+          "reads": 9,
+          "minimum": 5
+        }
+      ]
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 5,
+      "truth_tables": 512,
+      "states": 19682,
+      "matched_states": 262143,
+      "policy_runs": 524288,
+      "distinct_budget_breakpoints": 15,
+      "ordinary": "9/5",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "9/4",
+          "forecast": 511,
+          "truth": 30,
+          "reads": 9,
+          "minimum": 4
+        },
+        {
+          "alpha": "6/5",
+          "beta": "9/5",
+          "forecast": 511,
+          "truth": 255,
+          "reads": 9,
+          "minimum": 5
+        }
+      ]
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 6,
+      "truth_tables": 512,
+      "states": 19682,
+      "matched_states": 262143,
+      "policy_runs": 524288,
+      "distinct_budget_breakpoints": 19,
+      "ordinary": "3/2",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "3",
+          "forecast": 511,
+          "truth": 62,
+          "reads": 9,
+          "minimum": 3
+        },
+        {
+          "alpha": "7/6",
+          "beta": "3/2",
+          "forecast": 511,
+          "truth": 255,
+          "reads": 9,
+          "minimum": 6
+        }
+      ]
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 7,
+      "truth_tables": 512,
+      "states": 19682,
+      "matched_states": 262143,
+      "policy_runs": 524288,
+      "distinct_budget_breakpoints": 23,
+      "ordinary": "9/7",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "9/2",
+          "forecast": 511,
+          "truth": 126,
+          "reads": 9,
+          "minimum": 2
+        },
+        {
+          "alpha": "8/7",
+          "beta": "9/7",
+          "forecast": 511,
+          "truth": 255,
+          "reads": 9,
+          "minimum": 7
+        }
+      ]
+    },
+    {
+      "C": 9,
+      "n": 1,
+      "k": 8,
+      "truth_tables": 512,
+      "states": 19682,
+      "matched_states": 262143,
+      "policy_runs": 524288,
+      "distinct_budget_breakpoints": 28,
+      "ordinary": "9/8",
+      "staircase": [
+        {
+          "alpha": "1",
+          "beta": "9",
+          "forecast": 511,
+          "truth": 254,
+          "reads": 9,
+          "minimum": 1
+        },
+        {
+          "alpha": "9/8",
+          "beta": "9/8",
+          "forecast": 511,
+          "truth": 511,
+          "reads": 9,
+          "minimum": 8
+        }
+      ]
+    }
+  ]
+}
