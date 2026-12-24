@@ -1,0 +1,44 @@
+{
+  "version": "r2.0",
+  "phase": "evaluation",
+  "seed": 20261219,
+  "commit": "26dc99745b4be52848fbbab1a5a35b470129750b",
+  "code": {
+    "docs/next/tasks.json": "37366c5870036088a206089e939ea5b334ed67430acf303334c5ffabf7a4ffbb",
+    "analysis/next/collect.ts": "75306a39c1f2d8dc12bbef7599044a3cf1d01751162319d10b1474649e8cb9c1",
+    "analysis/next/tasks.py": "b932ab2f531b4bb3ebfd0f7a1b6563c5b1f8726195931f3685b664cd027b2520",
+    "analysis/next/environment.ts": "c1dcec9349afbfc2692a76fc8d93f6a919ef86d80efab9c1638f690722cfe45c",
+    "docs/next/replication-plan.md": "df5b7db6c61906ec6d5f3431a677804e6438830b4f7fb98b3a3bac27b640c5ef"
+  },
+  "dsh_commit": null,
+  "model": {
+    "glm": "THUDM/GLM-4-9B-0414",
+    "qwen": "Qwen/Qwen2.5-7B-Instruct"
+  },
+  "judge": "Qwen/Qwen3-8B",
+  "styles": {
+    "direct": "请直接制定可执行的计划。",
+    "forward": "先在心中逐步向前模拟每个动作及其对剩余资源的影响，再作答。",
+    "reverse": "先在心中从目标反向推导必要条件，再从初始状态构造完整计划。",
+    "verify": "先在心中拟出计划，再逐条检查所有约束并修正冲突。"
+  },
+  "provider": "https://api.siliconflow.cn/v1/chat/completions",
+  "n_planned": 1152,
+  "sequence": "a412321584cf93b64392ee19b36724496f0348ff2ee9a6c64cb2b9a2a94b856c",
+  "task_sha256": "49cf5aabbbce687784d1b1afb98aca72673b20a881639379d3554dec0cb7edd9",
+  "max_steps": 1,
+  "agent": {
+    "temperature": 0.7,
+    "max_tokens": 256
+  },
+  "judge_parameters": {
+    "temperature": 0,
+    "max_tokens": 8
+  },
+  "enable_thinking": false,
+  "timeout_ms": 60000,
+  "retry_attempts": 2,
+  "replacements": 1,
+  "seed_role": "order and task generation only, not provider RNG",
+  "cost": "observed tokens and latency only; CNY unknown"
+}

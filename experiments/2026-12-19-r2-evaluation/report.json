@@ -1,0 +1,22 @@
+{
+  "state": "finished",
+  "commit": "26dc99745b4be52848fbbab1a5a35b470129750b",
+  "seed": 20261219,
+  "phase": "evaluation",
+  "as_of": "2026-12-24T15:09:14.739Z",
+  "planned": 1152,
+  "saved": 1152,
+  "infra": 0,
+  "missing_judge": 0,
+  "invalid_attempts": 5,
+  "launched": 1157,
+  "responses": 1152,
+  "input_tokens": 228292,
+  "output_tokens": 41962,
+  "provider_versions": [
+    "THUDM/GLM-4-9B-0414",
+    "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "actual_cny": null,
+  "stop": null
+}
