@@ -8,12 +8,13 @@ import numpy as np
 from scipy.stats import binomtest
 
 if __package__:
-    from . import compare, crosscheck, paired_audit, paired_data, panel, partial, replay, screen
+    from . import compare, crosscheck, paired_audit, paired_data, paired_sparse, panel, partial, replay, screen
 else:
     import compare
     import crosscheck
     import paired_audit
     import paired_data
+    import paired_sparse
     import panel
     import partial
     import replay
@@ -21,7 +22,7 @@ else:
 
 ARMS = paired_data.ARMS
 SEED = 20261223
-BASIC = ("raw","single","full","adverse")
+BASIC = paired_sparse.BASIC
 
 
 def calibration(cal, out):
@@ -56,7 +57,7 @@ def certified_path(block, target):
     return path
 
 
-def basic_scenarios(ds):
+def basic_scenarios(ds,tables=None,fixed=None):
     """Only actions defined on the first physical execution, including exact stopping."""
     for (base,i), block in sorted(ds.blocks.items()):
         positions = partial.unknowns(block,0)
@@ -64,6 +65,10 @@ def basic_scenarios(ds):
             possible = partial.branch(block,positions,bits)
             row, _, paths = replay.primary(possible)
             paths["adverse"] = certified_path(possible,paths["full"])
+            if tables is not None:
+                methods = paired_sparse.first_methods(base,possible,paths,row,tables,fixed)
+                yield dict(base=base,block=i,hypothetical=bool(positions),assignment=word,methods=methods)
+                continue
             methods = {}
             for name in BASIC:
                 path = paths[name]
@@ -78,9 +83,9 @@ def basic_scenarios(ds):
             yield dict(base=base,block=i,hypothetical=bool(positions),assignment=word,methods=methods)
 
 
-def first_run_paths(ds, with_second=False):
+def first_run_paths(ds, with_second=False, tables=None):
     """Sensitivity without calibration or an imputed second execution."""
-    grid, summary, cases = [], [], []
+    grid, summary, cases, certs = [], [], [], []
     main = None
     for tag, variant in replay.variants():
         if variant.second and not with_second:
@@ -90,6 +95,9 @@ def first_run_paths(ds, with_second=False):
             pos = [(s,j,t,v) for s,j,t,v in partial.unknowns(block,int(variant.second))
                    if block[s][j][t].context[1]!=variant.omit]
             lines = []
+            if len(pos)>paired_sparse.LIMIT:
+                groups[base,i] = []
+                continue
             for word, bits in partial.assignments(pos):
                 possible = partial.branch(block,pos,bits)
                 line, local, path = replay.primary(possible,variant)
@@ -99,20 +107,22 @@ def first_run_paths(ds, with_second=False):
                 if tag == "main":
                     partial.independent(possible,line)
                     cases.append(dict(**head,**line,local=local,rounds=replay.evidence(possible,path)))
+                    if tables is not None:
+                        certs.extend(dict(**head,**r) for r in replay.certificate_rows(possible,path["full"],tables))
             groups[base,i] = lines
-        stats = {name:partial.bounds_summary([r for (base,_),r in groups.items() if name in (base,"all")])
+        stats = {name:paired_sparse.bounds([r for (base,_),r in groups.items() if name in (base,"all")])
                  for name in (*ds.bases,"all")}
         if tag=="main":
             main = stats
         for name, info in stats.items():
             row = dict(variant=tag,base=name,n=info["n"],unresolved=info["unresolved"],
-                       complete=info["directly_observed"]["n"])
+                       complete=info["directly_observed"]["n"],not_enumerated=info.get("not_enumerated",0))
             for field in ("raw_error","single_error","introduced","repaired","net","lower",
                           "tied","higher","local_events","strict_local"):
-                row[field+"_min"], row[field+"_max"] = info["reachable"][field]
-            row["min_pp"], row["max_pp"] = info["reachable_net_pp"]
+                row[field+"_min"], row[field+"_max"] = (info["reachable"] or info["outer"])[field]
+            row["min_pp"], row["max_pp"] = info["reachable_net_pp"] or info["outer_net_pp"]
             summary.append(row)
-    return main, grid, summary, cases, []
+    return main, grid, summary, cases, certs
 
 
 def one_arm(arm, ds, tables, fixed, out):
@@ -120,7 +130,15 @@ def one_arm(arm, ds, tables, fixed, out):
         raise ValueError("Invalid selection cohort")
     dynamic = arm=="sketch" and tables is not None
     n = len(ds.blocks)//len(ds.bases)
-    if dynamic:
+    excluded = paired_sparse.blocked(ds,dynamic)
+    if excluded:
+        main,grid,summary,cases,certs = first_run_paths(ds,arm=="sketch",tables if dynamic else None)
+        short = {(e["base"],e["block"]) for e in excluded if e["retained"]}
+        omitted = {(e["base"],e["block"]) for e in excluded}
+        intact = paired_sparse.selected(ds,set(ds.blocks)-omitted)
+        worlds = list(partial.decision_scenarios(intact,tables,fixed) if dynamic else basic_scenarios(intact))
+        worlds.extend(basic_scenarios(paired_sparse.selected(ds,short),tables,fixed))
+    elif dynamic:
         main,grid,summary,cases,certs = partial.sensitivity(ds,tables)
         worlds = list(partial.decision_scenarios(ds,tables,fixed))
     else:
@@ -130,7 +148,8 @@ def one_arm(arm, ds, tables, fixed, out):
         raise ValueError("Net bounds inconsistent")
     direct = [r for r in cases if not r["hypothetical"]]
     panel.rows_file(out/"sensitivity.csv",summary)
-    panel.rows_file(out/"all-paths.csv",grid)
+    if grid:
+        panel.rows_file(out/"all-paths.csv",grid)
     panel.lines_file(out/"cases.jsonl",direct)
     panel.lines_file(out/"possible-cases.jsonl",[r for r in cases if r["hypothetical"]])
     if certs:
@@ -138,24 +157,33 @@ def one_arm(arm, ds, tables, fixed, out):
         actual = [r for r in certs if not r["hypothetical"]]
         if actual:
             panel.rows_file(out/"certificates.csv",compare.summaries_certificates(actual,ds.bases))
-    groups, methods = partial.index_worlds(worlds,ds.bases,n)
+    groups, methods = paired_sparse.index(worlds,ds.bases,n,dynamic,excluded)
     if len(methods) != (30 if dynamic else 4):
         raise ValueError("Method count mismatch")
     coords = [dict(base=base,block=i,variables=[
         dict(round=r,style=panel.STYLES[j],task=block[r][j][t].tid,var=("A0","H0","A1","H1")[v])
         for r,j,t,v in partial.unknowns(block,None if dynamic else 0)])
         for (base,i),block in sorted(ds.blocks.items()) if partial.unknowns(block,None if dynamic else 0)]
-    panel.write(out/"missing.json",dict(rows=ds.missing,ordered_assignment_keys=coords,
+    panel.write(out/"missing.json",dict(rows=ds.missing,ordered_assignment_keys=coords,not_enumerated=excluded,
             note="Assignments use round, style, task order, then A0,H0,A1,H1. For first-run cases retain trial 0."))
     panel.lines_file(out/"joint-choices.jsonl",worlds)
-    panel.rows_file(out/"method-bounds.csv",partial.resource_bounds(groups,ds.bases,methods))
+    panel.rows_file(out/"method-bounds.csv",paired_sparse.work(groups,ds.bases,methods))
     observed = [dict(base=w["base"],block=w["block"],method=name,**info)
-                for w in worlds if not w["hypothetical"] for name,info in w["methods"].items()]
+                for w in worlds if not w["hypothetical"] and len(w["methods"])==len(methods)
+                for name,info in w["methods"].items()]
     if observed:
         panel.rows_file(out/"methods-complete.csv",compare.summary_methods(observed,ds.bases))
+    if excluded and dynamic:
+        fully_first = paired_sparse.selected(ds,{key for key,block in ds.blocks.items()
+                                                if not partial.unknowns(block,0)})
+        initial = [dict(base=w["base"],block=w["block"],method=m,**detail)
+                   for w in basic_scenarios(fully_first,tables,fixed) for m,detail in w["methods"].items()]
+        if initial:
+            panel.rows_file(out/"methods-first-only.csv",compare.summary_methods(initial,ds.bases))
     info = dict(arm=arm,blocks=n,bases=ds.bases,methods=list(methods),assignment_rows=len(worlds),
                 model_blocks=len(groups),first_run_complete=len(direct),dynamic=dynamic,
-                complete_for_methods=sum(len(ws)==1 for ws in groups.values()),primary=main,
+                complete_for_methods=sum(len(ws)==1 and len(ws[0]["methods"])==len(methods)
+                                         for ws in groups.values()),primary=main,not_enumerated=excluded,
                 missing=ds.missing,ordered_assignment_keys=coords,
                 choices_sha256_lf=panel.digest(out/"joint-choices.jsonl"))
     panel.write(out/"summary.json",info)
@@ -211,7 +239,13 @@ def paired_inference(results, direct, *, draws=compare.NBOOT):
     gap = {}
     for kind in ("preregistered_net_pp","reachable_net_pp"):
         left,right = (results[a]["primary"]["all"][kind] for a in ARMS)
-        gap[kind] = [right[0]-left[1],right[1]-left[0]]
+        if left is None or right is None:
+            gap[kind] = None
+            left,right = (results[a]["primary"]["all"][kind] or results[a]["primary"]["all"]["outer_net_pp"]
+                          for a in ARMS)
+            gap["outer_net_pp"] = [right[0]-left[1],right[1]-left[0]]
+        else:
+            gap[kind] = [right[0]-left[1],right[1]-left[0]]
     return dict(first_run_complete=complete, tests_enabled=complete, tests=tests,
                 condition_difference_sketch_minus_plain=gap,draws=draws,seed=SEED,
                 complete_four_way_blocks=ids,paired_descriptive=intervals)
@@ -243,7 +277,7 @@ def select(cal, datasets, out=paired_data.OUT, *, draws=compare.NBOOT):
     for arm in ARMS:
         for name in ("summary.json","joint-choices.jsonl","cases.jsonl","possible-cases.jsonl",
                      "sensitivity.csv","missing.json","all-paths.csv","method-bounds.csv",
-                     "methods-complete.csv","certificate-paths.csv","certificates.csv",
+                     "methods-complete.csv","methods-first-only.csv","certificate-paths.csv","certificates.csv",
                      "calibration.json","calibration-incomplete.json"):
             if (out/arm/name).is_file():
                 files.append(out/arm/name)

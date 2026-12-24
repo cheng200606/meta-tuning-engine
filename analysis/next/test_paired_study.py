@@ -136,6 +136,47 @@ class Study(unittest.TestCase):
         self.assertFalse(scores["sketch"]["dynamic"])
         self.assertEqual(len(scores["sketch"]["full_panel_ranges"]),3)
 
+    def test_enumeration_limit_preserves_primary(self):
+        comp = arms("comparison")
+        for t in range(15):
+            missing(comp["sketch"],"glm",0,0,t//6,t%6,2)
+        info,scores = self.run_pipeline(comp,synthetic("cal"),arms("evaluation"))
+        self.assertTrue(info["tests_enabled"])
+        stats = scores["sketch"]["complete_block_descriptive"]
+        self.assertEqual(stats["single__full"]["blocks"],2)
+        self.assertEqual(stats["adaptive__review_only"]["blocks"],1)
+        self.assertEqual(scores["sketch"]["not_enumerated"][0]["required_bits"],15)
+        self.assertEqual(len(scores["sketch"]["not_enumerated"][0]["retained"]),17)
+
+    def test_no_second_run_dependencies_in_retained_policies(self):
+        tables,fixed=panel.calibration(synthetic("cal"))
+        ds=arms("comparison",1)["sketch"]
+        all_choices=list(study.partial.decision_scenarios(ds,tables,fixed))
+        for key,block in ds.blocks.items():
+            ds.blocks[key]=tuple(tuple(tuple(replace(c,bits=c.bits[:2],tokens=c.tokens[:1]) for c in col)
+                                       for col in stage) for stage in block)
+        first_choices=list(study.basic_scenarios(ds,tables,fixed))
+        for full,initial in zip(all_choices,first_choices,strict=True):
+            self.assertEqual((full["block"],full["base"]),(initial["block"],initial["base"]))
+            for name,record in initial["methods"].items():
+                original=full["methods"][name]
+                self.assertEqual(record["transcript"],original["transcript"])
+                self.assertEqual(record["weights"],original["weights"])
+                self.assertEqual(record["metrics"],{k:v for k,v in original["metrics"].items()
+                                                   if k!="final_both_h"})
+
+    def test_unenumerated_first_has_explicit_outer_bounds(self):
+        comp = arms("comparison")
+        for t in range(15):
+            missing(comp["plain"],"qwen",1,1,t//6,t%6,0)
+        info,scores = self.run_pipeline(comp,synthetic("cal"),arms("evaluation"))
+        self.assertFalse(info["tests_enabled"])
+        stats = info["primary"]["plain"]["qwen"]
+        self.assertEqual(stats["not_enumerated"],1)
+        self.assertIsNone(stats["reachable"])
+        self.assertEqual(stats["outer_net_pp"],stats["preregistered_net_pp"])
+        self.assertEqual(scores["plain"]["complete_block_descriptive"]["single__full"]["blocks"],1)
+
 
 if __name__=="__main__":
     unittest.main()

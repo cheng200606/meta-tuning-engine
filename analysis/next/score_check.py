@@ -42,9 +42,11 @@ def distribution(method, record):
     return tuple(exact)
 
 
-def read_branches(path, blocks, expected_methods):
+def read_branches(path, blocks, expected_methods, meta=None):
     entries = defaultdict(dict)
-    names = None
+    names = set(meta["methods"]) if meta else None
+    restricted = {(r["base"],r["block"]):set(r["retained"]) for r in
+                  (meta or {}).get("not_enumerated",[])}
     for row in c.records(path):
         key = row["base"], row["block"]
         word = row["assignment"]
@@ -52,10 +54,15 @@ def read_branches(path, blocks, expected_methods):
                 and row["hypothetical"] is bool(word), "duplicate or invalid assignment")
         if names is None:
             names = set(row["methods"])
-        require(set(row["methods"]) == names, "method coverage differs across assignments")
+        require(set(row["methods"]) == restricted.get(key,names), "method coverage differs across assignments")
         options = {name: distribution(name, value) for name, value in row["methods"].items()}
         require(options["adverse"] == options["full"], "exact method changed winner")
         entries[key][word] = options
+    for key, available in restricted.items():
+        require(available<=names,"unexpected method")
+        if not available:
+            require(key not in entries,"invented choices on unenumerated block")
+            entries[key] = {"":{}}
     require(set(entries) == set(product(c.MODELS, range(blocks))), "wrong comparison block indices")
     require(len(names) == expected_methods, "unexpected method count")
     for words in entries.values():
@@ -100,12 +107,18 @@ def bounds(entries, vertices, methods, contrasts):
                 return sum(p*s for p,s in zip(w,rates,strict=True))
             scores = [[{m:score(ws) for m,ws in world.items()} for world in opts] for opts in selected]
             for left,right in all_pairs:
-                values = [[r[left]-(r[right] if right else 0) for r in group] for group in scores]
+                def extrema(r,m):
+                    if m is None:
+                        return [0]
+                    return [r[m]] if m in r else [min(rates),max(rates)]
+                values = [[u-v for r in group for u,v in product(extrema(r,left),extrema(r,right))]
+                          for group in scores]
                 by_pair[left,right].append([100*sum(map(fn,values))/n for fn in (min,max)])
         for left, right in all_pairs:
             runs = by_pair[left,right]
             low, high = min(x[0] for x in runs), max(x[1] for x in runs)
-            changes = [[int(opt[left] != opt[right]) for opt in group] for group in selected] if right else []
+            changes = [([int(opt[left]!=opt[right]) for opt in group] if
+                        {left,right}<=group[0].keys() else [0,1]) for group in selected] if right else []
             per_model[base,left,right] = (n,low,high,sum(map(min,changes)),sum(map(max,changes)))
     for left,right in all_pairs:
         a,b = (per_model[name,left,right] for name in c.MODELS)
@@ -120,7 +133,8 @@ def load_csv(path):
 
 
 def verify_files(folder, vertices, blocks, expected_methods, expected_contrasts):
-    entries, methods = read_branches(folder/"joint-choices.jsonl", blocks, expected_methods)
+    meta = json.loads((folder/"summary.json").read_bytes()) if (folder/"summary.json").is_file() else None
+    entries, methods = read_branches(folder/"joint-choices.jsonl", blocks, expected_methods, meta)
     scores = load_csv(folder/"validation-bounds.csv")
     gaps = load_csv(folder/"contrast-bounds.csv")
     contrasts = {(r["left"],r["right"]) for r in gaps}
@@ -139,7 +153,8 @@ def verify_files(folder, vertices, blocks, expected_methods, expected_contrasts)
         if key[2]:
             require((a,b)==(int(row["min_changed"]),int(row["max_changed"])), "changed counts disagree")
     require(seen == set(computed), "missing validation statistic")
-    return dict(blocks=blocks, model_blocks=len(entries), assignments=sum(map(len,entries.values())),
+    return dict(blocks=blocks, model_blocks=len(entries), assignments=sum(len(rows) for rows in entries.values()
+                                                                        if rows[0]),
                 methods=len(methods), scores=len(scores), contrasts=len(gaps),
                 validation_vertices={b:len(v) for b,v in vertices.items()})
 

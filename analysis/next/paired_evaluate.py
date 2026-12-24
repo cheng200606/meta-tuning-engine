@@ -9,13 +9,13 @@ from pathlib import Path
 import numpy as np
 
 if __package__:
-    from . import evaluate, paired_audit, paired_data, panel, partial
+    from . import evaluate, paired_audit, paired_data, paired_sparse, panel
 else:
     import evaluate
     import paired_audit
     import paired_data
+    import paired_sparse
     import panel
-    import partial
 
 ARMS = paired_data.ARMS
 
@@ -42,7 +42,7 @@ def read_lock(out):
             raise ValueError("Choice lock mismatch")
         with path.open(encoding="utf8") as handle:
             rows = [json.loads(line) for line in handle]
-        groups, methods = partial.index_worlds(rows,meta["bases"],meta["blocks"])
+        groups, methods = paired_sparse.index(rows,meta["bases"],meta["blocks"],meta["dynamic"],meta["not_enumerated"])
         if list(methods)!=meta["methods"] or len(rows)!=meta["assignment_rows"]:
             raise ValueError("Choice shape mismatch")
         choices[arm] = (meta,groups,methods)
@@ -74,10 +74,21 @@ def identified(groups,methods,contrasts,labels,bases):
         keys = sorted(k for k in groups if k[0]==b)
         endpoints = [sorted({x/total,(x+y)/total}) for x,y in zip(observed[ib],unseen[ib],strict=True)]
         rates = np.array(list(product(*endpoints)))
-        weights = {m:[np.array([w["methods"][m]["weights"] for w in groups[k]]) for k in keys]
-                   for m in methods}
+        def candidates(key,left,right):
+            # Beyond the enumeration limit the whole simplex is an outer bound.
+            # Linear objectives reach their extrema at one of the four vertices.
+            ws = groups[key]
+            def choices(m):
+                if ws and m in ws[0]["methods"]:
+                    return np.array([w["methods"][m]["weights"] for w in ws])
+                return np.eye(4)
+            if right is None:
+                return choices(left)
+            if ws and left in ws[0]["methods"] and right in ws[0]["methods"]:
+                return choices(left)-choices(right)
+            return np.array([a-b for a,b in product(choices(left),choices(right))])
         for left,right in [*((m,None) for m in methods),*contrasts]:
-            options = weights[left] if not right else [u-v for u,v in zip(weights[left],weights[right],strict=True)]
+            options = [candidates(key,left,right) for key in keys]
             changed = [np.any(v!=0,axis=1) for v in options]
             by_block = [v @ rates.T for v in options]
             lo = np.min(np.mean([x.min(axis=0) for x in by_block],axis=0))
@@ -115,9 +126,10 @@ def held_out(meta,groups,methods,ds,out,reps):
         incomplete = {(m["base"],m["block"]) for m in meta["missing"] if m["trial"]==0}
         draws = {}
         for left,right in contrasts:
-            first = {left,right} <= {"raw","single","full"}
+            first = {left,right} <= set(paired_sparse.FIRST)
             ids = [i for i in range(meta["blocks"]) if all(
-                ((b,i) not in incomplete if first else len(groups[b,i])==1) for b in ds.bases)]
+                ((b,i) not in incomplete if first else
+                 len(groups[b,i])==1 and {left,right}<=groups[b,i][0]["methods"].keys()) for b in ds.bases)]
             if not ids:
                 continue
 
@@ -148,6 +160,8 @@ def held_out(meta,groups,methods,ds,out,reps):
     panel.rows_file(out/"contrast-bounds.csv",gaps)
     panel.rows_file(out/"validation-by-family.csv",by_family)
     return dict(arm=meta["arm"],dynamic=meta["dynamic"],locked_sha256=meta["choices_sha256_lf"],
+                not_enumerated=meta["not_enumerated"],
+                bound_type="outer for unenumerated decisions" if meta["not_enumerated"] else "reachable",
                 validation_tasks=len(labels)*labels.shape[3],
                 successes=np.nansum(labels,axis=(0,3)).astype(int).tolist(),
                 unavailable=np.isnan(labels).sum(axis=(0,3)).tolist(),missing=ds.missing,
