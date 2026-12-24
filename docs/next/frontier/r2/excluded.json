@@ -1,0 +1,290 @@
+[
+  {
+    "source": "r2",
+    "signal": "A0",
+    "base": "glm",
+    "block": 0,
+    "round": 0,
+    "calibration_labels": 0,
+    "k": 1,
+    "coordinates": [
+      [
+        "comparison-00-0-dispatch-0",
+        "reverse"
+      ],
+      [
+        "comparison-00-0-calendar-1",
+        "verify"
+      ]
+    ],
+    "lower": 6,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "A0",
+    "base": "glm",
+    "block": 0,
+    "round": 0,
+    "calibration_labels": 0,
+    "k": 2,
+    "coordinates": [
+      [
+        "comparison-00-0-dispatch-0",
+        "reverse"
+      ],
+      [
+        "comparison-00-0-calendar-1",
+        "verify"
+      ]
+    ],
+    "lower": 12,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "calibrated",
+    "base": "glm",
+    "block": 0,
+    "round": 0,
+    "calibration_labels": 2304,
+    "k": 1,
+    "coordinates": [
+      [
+        "comparison-00-0-dispatch-0",
+        "reverse"
+      ],
+      [
+        "comparison-00-0-calendar-1",
+        "verify"
+      ]
+    ],
+    "lower": 6,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "calibrated",
+    "base": "glm",
+    "block": 0,
+    "round": 0,
+    "calibration_labels": 2304,
+    "k": 2,
+    "coordinates": [
+      [
+        "comparison-00-0-dispatch-0",
+        "reverse"
+      ],
+      [
+        "comparison-00-0-calendar-1",
+        "verify"
+      ]
+    ],
+    "lower": 12,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "A0",
+    "base": "glm",
+    "block": 0,
+    "round": 1,
+    "calibration_labels": 0,
+    "k": 1,
+    "coordinates": [
+      [
+        "comparison-00-1-dispatch-1",
+        "direct"
+      ]
+    ],
+    "lower": 6,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "A0",
+    "base": "glm",
+    "block": 0,
+    "round": 1,
+    "calibration_labels": 0,
+    "k": 2,
+    "coordinates": [
+      [
+        "comparison-00-1-dispatch-1",
+        "direct"
+      ]
+    ],
+    "lower": 12,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "calibrated",
+    "base": "glm",
+    "block": 0,
+    "round": 1,
+    "calibration_labels": 2304,
+    "k": 1,
+    "coordinates": [
+      [
+        "comparison-00-1-dispatch-1",
+        "direct"
+      ]
+    ],
+    "lower": 6,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "calibrated",
+    "base": "glm",
+    "block": 0,
+    "round": 1,
+    "calibration_labels": 2304,
+    "k": 2,
+    "coordinates": [
+      [
+        "comparison-00-1-dispatch-1",
+        "direct"
+      ]
+    ],
+    "lower": 12,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "A0",
+    "base": "glm",
+    "block": 1,
+    "round": 1,
+    "calibration_labels": 0,
+    "k": 1,
+    "coordinates": [
+      [
+        "comparison-01-1-stacks-1",
+        "forward"
+      ]
+    ],
+    "lower": 6,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "A0",
+    "base": "glm",
+    "block": 1,
+    "round": 1,
+    "calibration_labels": 0,
+    "k": 2,
+    "coordinates": [
+      [
+        "comparison-01-1-stacks-1",
+        "forward"
+      ]
+    ],
+    "lower": 12,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "calibrated",
+    "base": "glm",
+    "block": 1,
+    "round": 1,
+    "calibration_labels": 2304,
+    "k": 1,
+    "coordinates": [
+      [
+        "comparison-01-1-stacks-1",
+        "forward"
+      ]
+    ],
+    "lower": 6,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "calibrated",
+    "base": "glm",
+    "block": 1,
+    "round": 1,
+    "calibration_labels": 2304,
+    "k": 2,
+    "coordinates": [
+      [
+        "comparison-01-1-stacks-1",
+        "forward"
+      ]
+    ],
+    "lower": 12,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "A0",
+    "base": "glm",
+    "block": 2,
+    "round": 0,
+    "calibration_labels": 0,
+    "k": 1,
+    "coordinates": [
+      [
+        "comparison-02-0-calendar-0",
+        "reverse"
+      ]
+    ],
+    "lower": 6,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "A0",
+    "base": "glm",
+    "block": 2,
+    "round": 0,
+    "calibration_labels": 0,
+    "k": 2,
+    "coordinates": [
+      [
+        "comparison-02-0-calendar-0",
+        "reverse"
+      ]
+    ],
+    "lower": 12,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "calibrated",
+    "base": "glm",
+    "block": 2,
+    "round": 0,
+    "calibration_labels": 2304,
+    "k": 1,
+    "coordinates": [
+      [
+        "comparison-02-0-calendar-0",
+        "reverse"
+      ]
+    ],
+    "lower": 6,
+    "upper": 24
+  },
+  {
+    "source": "r2",
+    "signal": "calibrated",
+    "base": "glm",
+    "block": 2,
+    "round": 0,
+    "calibration_labels": 2304,
+    "k": 2,
+    "coordinates": [
+      [
+        "comparison-02-0-calendar-0",
+        "reverse"
+      ]
+    ],
+    "lower": 12,
+    "upper": 24
+  }
+]

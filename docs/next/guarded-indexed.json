@@ -1,0 +1,692 @@
+{
+  "max_cells": 8,
+  "designs": 36,
+  "runs": 1714464,
+  "counts_include_equal_parameters": true,
+  "cases": [
+    {
+      "C": 2,
+      "n": 1,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 16,
+          "switched": 16
+        },
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 16,
+          "switched": 16
+        }
+      ]
+    },
+    {
+      "C": 2,
+      "n": 2,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 256,
+          "switched": 256
+        },
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 256,
+          "switched": 256
+        }
+      ]
+    },
+    {
+      "C": 2,
+      "n": 3,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 4096,
+          "switched": 4096
+        },
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 4096,
+          "switched": 4096
+        }
+      ]
+    },
+    {
+      "C": 2,
+      "n": 4,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 65536,
+          "switched": 65536
+        },
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 65536,
+          "switched": 65536
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "n": 1,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "3",
+          "runs": 64,
+          "switched": 64
+        },
+        {
+          "alpha": "3/2",
+          "beta": "3/2",
+          "runs": 64,
+          "switched": 32
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "n": 1,
+      "k": 2,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "3",
+          "runs": 64,
+          "switched": 64
+        },
+        {
+          "alpha": "3/2",
+          "beta": "3/2",
+          "runs": 64,
+          "switched": 32
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "n": 2,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "5/2",
+          "runs": 4096,
+          "switched": 2994
+        },
+        {
+          "alpha": "5/4",
+          "beta": "2",
+          "runs": 4096,
+          "switched": 3000
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "n": 2,
+      "k": 2,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "5/2",
+          "runs": 4096,
+          "switched": 2994
+        },
+        {
+          "alpha": "5/4",
+          "beta": "2",
+          "runs": 4096,
+          "switched": 3000
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 1,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "4",
+          "runs": 256,
+          "switched": 256
+        },
+        {
+          "alpha": "4/3",
+          "beta": "4/3",
+          "runs": 256,
+          "switched": 64
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 1,
+      "k": 2,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 256,
+          "switched": 256
+        },
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 256,
+          "switched": 256
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 1,
+      "k": 3,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "4",
+          "runs": 256,
+          "switched": 256
+        },
+        {
+          "alpha": "4/3",
+          "beta": "4/3",
+          "runs": 256,
+          "switched": 64
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 2,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "7/2",
+          "runs": 65536,
+          "switched": 48710
+        },
+        {
+          "alpha": "5/4",
+          "beta": "2",
+          "runs": 65536,
+          "switched": 36864
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 2,
+      "k": 2,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 65536,
+          "switched": 65536
+        },
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 65536,
+          "switched": 65536
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "n": 2,
+      "k": 3,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "7/2",
+          "runs": 65536,
+          "switched": 48710
+        },
+        {
+          "alpha": "5/4",
+          "beta": "2",
+          "runs": 65536,
+          "switched": 36864
+        }
+      ]
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "5",
+          "runs": 1024,
+          "switched": 1024
+        },
+        {
+          "alpha": "5/4",
+          "beta": "5/4",
+          "runs": 1024,
+          "switched": 128
+        }
+      ]
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 2,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "5/2",
+          "runs": 1024,
+          "switched": 1024
+        },
+        {
+          "alpha": "4/3",
+          "beta": "5/3",
+          "runs": 1024,
+          "switched": 768
+        }
+      ]
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 3,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "5/2",
+          "runs": 1024,
+          "switched": 1024
+        },
+        {
+          "alpha": "4/3",
+          "beta": "5/3",
+          "runs": 1024,
+          "switched": 768
+        }
+      ]
+    },
+    {
+      "C": 5,
+      "n": 1,
+      "k": 4,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "5",
+          "runs": 1024,
+          "switched": 1024
+        },
+        {
+          "alpha": "5/4",
+          "beta": "5/4",
+          "runs": 1024,
+          "switched": 128
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "6",
+          "runs": 4096,
+          "switched": 4096
+        },
+        {
+          "alpha": "6/5",
+          "beta": "6/5",
+          "runs": 4096,
+          "switched": 256
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 2,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "3",
+          "runs": 4096,
+          "switched": 4096
+        },
+        {
+          "alpha": "5/4",
+          "beta": "3/2",
+          "runs": 4096,
+          "switched": 2048
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 3,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 4096,
+          "switched": 4096
+        },
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 4096,
+          "switched": 4096
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 4,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "3",
+          "runs": 4096,
+          "switched": 4096
+        },
+        {
+          "alpha": "5/4",
+          "beta": "3/2",
+          "runs": 4096,
+          "switched": 2048
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "n": 1,
+      "k": 5,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "6",
+          "runs": 4096,
+          "switched": 4096
+        },
+        {
+          "alpha": "6/5",
+          "beta": "6/5",
+          "runs": 4096,
+          "switched": 256
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "7",
+          "runs": 16384,
+          "switched": 16384
+        },
+        {
+          "alpha": "7/6",
+          "beta": "7/6",
+          "runs": 16384,
+          "switched": 512
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 2,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "7/2",
+          "runs": 16384,
+          "switched": 16384
+        },
+        {
+          "alpha": "6/5",
+          "beta": "7/5",
+          "runs": 16384,
+          "switched": 5120
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 3,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "7/3",
+          "runs": 16384,
+          "switched": 16384
+        },
+        {
+          "alpha": "5/4",
+          "beta": "7/4",
+          "runs": 16384,
+          "switched": 14336
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 4,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "7/3",
+          "runs": 16384,
+          "switched": 16384
+        },
+        {
+          "alpha": "5/4",
+          "beta": "7/4",
+          "runs": 16384,
+          "switched": 14336
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 5,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "7/2",
+          "runs": 16384,
+          "switched": 16384
+        },
+        {
+          "alpha": "6/5",
+          "beta": "7/5",
+          "runs": 16384,
+          "switched": 5120
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "n": 1,
+      "k": 6,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "7",
+          "runs": 16384,
+          "switched": 16384
+        },
+        {
+          "alpha": "7/6",
+          "beta": "7/6",
+          "runs": 16384,
+          "switched": 512
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 1,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "8",
+          "runs": 65536,
+          "switched": 65536
+        },
+        {
+          "alpha": "8/7",
+          "beta": "8/7",
+          "runs": 65536,
+          "switched": 1024
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 2,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "4",
+          "runs": 65536,
+          "switched": 65536
+        },
+        {
+          "alpha": "7/6",
+          "beta": "4/3",
+          "runs": 65536,
+          "switched": 12288
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 3,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "8/3",
+          "runs": 65536,
+          "switched": 65536
+        },
+        {
+          "alpha": "6/5",
+          "beta": "8/5",
+          "runs": 65536,
+          "switched": 45056
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 4,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 65536,
+          "switched": 65536
+        },
+        {
+          "alpha": "1",
+          "beta": "2",
+          "runs": 65536,
+          "switched": 65536
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 5,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "8/3",
+          "runs": 65536,
+          "switched": 65536
+        },
+        {
+          "alpha": "6/5",
+          "beta": "8/5",
+          "runs": 65536,
+          "switched": 45056
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 6,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "4",
+          "runs": 65536,
+          "switched": 65536
+        },
+        {
+          "alpha": "7/6",
+          "beta": "4/3",
+          "runs": 65536,
+          "switched": 12288
+        }
+      ]
+    },
+    {
+      "C": 8,
+      "n": 1,
+      "k": 7,
+      "results": [
+        {
+          "alpha": "1",
+          "beta": "8",
+          "runs": 65536,
+          "switched": 65536
+        },
+        {
+          "alpha": "8/7",
+          "beta": "8/7",
+          "runs": 65536,
+          "switched": 1024
+        }
+      ]
+    }
+  ]
+}

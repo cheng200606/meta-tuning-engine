@@ -1,0 +1,14 @@
+{
+  "cohort": "archive",
+  "table_cuts_with_signals": 24,
+  "excluded": 0,
+  "forecast_exact": 0,
+  "original_problem_repeated_with_different_k_and_signals": true,
+  "checked_paths": 288,
+  "sha256_lf": {
+    "paths.csv": "8e760ebe751166e4d5c931eb5e908c8e5dceed2c79aa9f6a08d913aef6a9a3b2",
+    "excluded.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "counts.csv": "53e78cb9400d753851deb20223147af51c57e8fe482636cdba5c91b3133a19f3",
+    "paired.csv": "367b303adddf500cbf50e733a6a1dbf6da797870d126317c44d92ced7b68fc19"
+  }
+}
