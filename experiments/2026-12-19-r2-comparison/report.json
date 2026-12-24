@@ -1,0 +1,23 @@
+{
+  "state": "finished",
+  "commit": "d44eb6a94cd2d512fdeb41c845616cd24165c5ae",
+  "seed": 20261219,
+  "phase": "comparison",
+  "as_of": "2026-12-23T04:51:52.769Z",
+  "planned": 9216,
+  "saved": 9216,
+  "infra": 0,
+  "missing_judge": 13,
+  "invalid_attempts": 385,
+  "launched": 18804,
+  "responses": 18419,
+  "input_tokens": 4597691,
+  "output_tokens": 342655,
+  "provider_versions": [
+    "Qwen/Qwen2.5-7B-Instruct",
+    "Qwen/Qwen3-8B",
+    "THUDM/GLM-4-9B-0414"
+  ],
+  "actual_cny": null,
+  "stop": null
+}
