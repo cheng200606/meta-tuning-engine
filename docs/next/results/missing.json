@@ -1,0 +1,219 @@
+{
+  "rows": [
+    {
+      "uid": "comparison-00-0-dispatch-0__glm__reverse__0",
+      "block": 0,
+      "base": "glm",
+      "trial": 0,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-00-0-calendar-1__glm__verify__0",
+      "block": 0,
+      "base": "glm",
+      "trial": 0,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-00-0-stacks-1__glm__verify__1",
+      "block": 0,
+      "base": "glm",
+      "trial": 1,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-00-0-stacks-0__qwen__direct__1",
+      "block": 0,
+      "base": "qwen",
+      "trial": 1,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-00-0-dispatch-0__qwen__forward__1",
+      "block": 0,
+      "base": "qwen",
+      "trial": 1,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-00-0-calendar-0__qwen__verify__1",
+      "block": 0,
+      "base": "qwen",
+      "trial": 1,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-00-1-dispatch-1__glm__direct__0",
+      "block": 0,
+      "base": "glm",
+      "trial": 0,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-00-1-stacks-1__qwen__direct__1",
+      "block": 0,
+      "base": "qwen",
+      "trial": 1,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-01-1-stacks-1__glm__forward__0",
+      "block": 1,
+      "base": "glm",
+      "trial": 0,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-01-1-stacks-0__glm__reverse__1",
+      "block": 1,
+      "base": "glm",
+      "trial": 1,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-01-1-calendar-1__qwen__direct__1",
+      "block": 1,
+      "base": "qwen",
+      "trial": 1,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-01-1-calendar-0__qwen__forward__1",
+      "block": 1,
+      "base": "qwen",
+      "trial": 1,
+      "missing_h": false,
+      "missing_a": true
+    },
+    {
+      "uid": "comparison-02-0-calendar-0__glm__reverse__0",
+      "block": 2,
+      "base": "glm",
+      "trial": 0,
+      "missing_h": false,
+      "missing_a": true
+    }
+  ],
+  "ordered_assignment_keys": [
+    {
+      "base": "glm",
+      "block": 0,
+      "coordinates": [
+        {
+          "stage": 0,
+          "column": 2,
+          "task": "comparison-00-0-dispatch-0",
+          "var": "A0"
+        },
+        {
+          "stage": 0,
+          "column": 3,
+          "task": "comparison-00-0-calendar-1",
+          "var": "A0"
+        },
+        {
+          "stage": 0,
+          "column": 3,
+          "task": "comparison-00-0-stacks-1",
+          "var": "A1"
+        },
+        {
+          "stage": 1,
+          "column": 0,
+          "task": "comparison-00-1-dispatch-1",
+          "var": "A0"
+        }
+      ]
+    },
+    {
+      "base": "glm",
+      "block": 1,
+      "coordinates": [
+        {
+          "stage": 1,
+          "column": 1,
+          "task": "comparison-01-1-stacks-1",
+          "var": "A0"
+        },
+        {
+          "stage": 1,
+          "column": 2,
+          "task": "comparison-01-1-stacks-0",
+          "var": "A1"
+        }
+      ]
+    },
+    {
+      "base": "glm",
+      "block": 2,
+      "coordinates": [
+        {
+          "stage": 0,
+          "column": 2,
+          "task": "comparison-02-0-calendar-0",
+          "var": "A0"
+        }
+      ]
+    },
+    {
+      "base": "qwen",
+      "block": 0,
+      "coordinates": [
+        {
+          "stage": 0,
+          "column": 0,
+          "task": "comparison-00-0-stacks-0",
+          "var": "A1"
+        },
+        {
+          "stage": 0,
+          "column": 1,
+          "task": "comparison-00-0-dispatch-0",
+          "var": "A1"
+        },
+        {
+          "stage": 0,
+          "column": 3,
+          "task": "comparison-00-0-calendar-0",
+          "var": "A1"
+        },
+        {
+          "stage": 1,
+          "column": 0,
+          "task": "comparison-00-1-stacks-1",
+          "var": "A1"
+        }
+      ]
+    },
+    {
+      "base": "qwen",
+      "block": 1,
+      "coordinates": [
+        {
+          "stage": 1,
+          "column": 0,
+          "task": "comparison-01-1-calendar-1",
+          "var": "A1"
+        },
+        {
+          "stage": 1,
+          "column": 1,
+          "task": "comparison-01-1-calendar-0",
+          "var": "A1"
+        }
+      ]
+    }
+  ],
+  "note": "Bit strings in joint choices follow this order. For a single trial keep that trial only."
+}
