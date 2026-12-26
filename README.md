@@ -2,8 +2,9 @@
 
 Agent 配置自动优化的实证研究。仓库包含离线配置搜索、可审计评测、策略库和 DSH 配置注入插件。
 
-- **当前处于 M3 方案冻结前。** G0 v1.1 共记录 648 个 episode，646 个有效。C1 有 2/3 基座达到门槛，C2 增益为 1.39 个百分点，低于 3 个百分点门槛。按预注册规则执行 DOWNGRADE，保留配置自动优化与门禁方法论，取消画像预测和 M5。详见 [G0 v1.1 决议](docs/g0-decision-v11.md)、[测量效度审计](docs/g0-measurement-audit.md)和[环境状态](docs/environment-status.md)。
-- 本轮实施与 M3 冻结前任务见[迭代方案](docs/iteration-plan.md)。工作区另附《创新点.md》和《开发实验方案.md》。
+- **当前主线：评测噪声下的 Agent 配置选择——何时复核，何时重跑？** 以 τ²-bench Retail 为外部任务，用配对设计区分「同轨迹判定复核」与「独立重跑」对选型的影响。研究按[预注册草案](docs/review-vs-rerun-preregistration.md)推进：第 1 周 G0 只读回放已完成，第 2 周 Retail 校准的零 API 数据链路已跑通；**有偿开发校准与正式对照预算仍待组长批准**。
+- **G0 门禁结论（已生效）：DOWNGRADE。** G0 v1.1 共记录 648 个 episode，646 个有效；C1 有 2/3 基座达到门槛，C2 增益为 1.39 个百分点，低于 3 个百分点门槛。按预注册规则取消画像预测与 M5，保留配置自动优化与门禁方法论。详见 [G0 v1.1 决议](docs/g0-decision-v11.md)、[测量效度审计](docs/g0-measurement-audit.md)和[环境状态](docs/environment-status.md)。
+- M3 冻结前的工程任务与历史迭代见[迭代方案](docs/iteration-plan.md)。
 
 ## 结构
 
@@ -21,8 +22,8 @@ tasks/
   test/                    30 个已冻结的保留任务，M3 超参冻结后只跑一次
 configs/                   基座清单与可用性矩阵（实测填写）
 experiments/               每次运行一个目录，产物规范见其 README
-analysis/                  G0 v1.1 离线核验与 v1.0 历史效度审计
-docs/                      G0 协议、spike 记录、决议、环境状态、迭代方案
+analysis/                  G0 v1.1 离线核验、v1.0 效度审计、Retail 校准与盲审/留出统计
+docs/                      G0 协议、决议、环境状态、迭代方案、复核与重跑预注册草案
 scripts/                   G0 流水线 / M2 验证 / 一致性校验 / 搜索 CLI
 vendor/deepseek-harness/   DSH 源码（gitignore，commit 锁定）
 ```
@@ -47,9 +48,15 @@ node --import tsx/esm ../../scripts/verify-consistency-smoke.ts # 一致性通�
 # M3 配置搜索（零 API 验证，无需密钥）
 node --import tsx/esm scripts/run-search.ts --dry-run              # 配置及候选轮次
 node --import tsx/esm scripts/run-search.ts --self-test            # 零 API 端到端验证产物三件套
+
+# 当前主线：复核/重跑研究的零 API 回放（无需密钥，详见 analysis/README.md）
+node --import tsx/esm analysis/replay-g0-selection.ts              # G0 配置选择只读回放
+node --import tsx/esm analysis/quote-retail-pilot.ts               # Retail 首批校准情景报价
+# 需本地固定 tau2-bench checkout 时的只读核对：
+node --import tsx/esm analysis/quote-retail-pilot.ts --preflight <tau2-checkout>
 ```
 
-正式 G0 运行遵循[冻结协议](docs/g0-protocol.md)。M3 真实跑批需先完成方法与预算冻结并获得批准，详细条件见[迭代方案](docs/iteration-plan.md)。API 密钥存放在 Git 忽略的 `.env`（参考 `.env.example`）。
+正式 G0 运行遵循[冻结协议](docs/g0-protocol.md)。M3 真实跑批与当前复核/重跑研究的有偿校准均需先完成方法与预算冻结、获得组长批准后方可执行，详细条件见[迭代方案](docs/iteration-plan.md)与[预注册草案](docs/review-vs-rerun-preregistration.md)。API 密钥存放在 Git 忽略的 `.env`（参考 `.env.example`）。
 
 ## 纪律
 
@@ -58,4 +65,5 @@ node --import tsx/esm scripts/run-search.ts --self-test            # 零 API 端
 3. experiments/ 产物必须带配置快照 + seed + commit hash；
 4. DSH 锁定 commit（docs/dsh-commit.lock），升级前跑回归；
 5. `infra_error` 排除于指标分母外并留痕，补跑一次仍失败时按各自协议处理。G0 记录并上报，现有 M3 执行器中止并保留产物；
-6. M3 真实跑批需 30 任务集、冻结校验通过、`--approval` 批准留痕与 `.env` 密钥，禁止无批准自动执行。
+6. M3 真实跑批需 30 任务集、冻结校验通过、`--approval` 批准留痕与 `.env` 密钥，禁止无批准自动执行；
+7. 复核/重跑研究的有偿校准同样须先冻结任务、成本口径与预算上限并获批准，请求统一走费用账本计量，禁止无批准自动发起付费请求。
